@@ -18,16 +18,21 @@ before making changes. This is a handoff, not a promise: anything below marked
 - RLS fail-closed; permissions: `quote:read|write`, `invoice:read|write`,
   `payment:record`; `client_viewer` read-only.
 - VAT: 16% (1600 bp), seeded as `NEEDS_VERIFICATION`.
-- Tests: billing e2e (10 tests) + full API suite (10 files, 52 tests passed).
+- Tests at the Phase 0 baseline (`7c30511`): billing e2e has 11 cases; the full
+  suite is `56` shared + `160` API + `79` web = `295` passing cases. The older
+  "10 files, 52 tests" figure is historical and no longer valid.
 
-## Prototype surface added in this handoff
+## Prototype surface (historical snapshot, since expanded)
 
-- `apps/web/src/api.ts`: small `/api/v1` client (login, `/auth/me`, shipments
-  list/detail). No credentials or customer data in source.
-- `apps/web/src/App.tsx`: phone-first sign-in, role badge, case-file header
-  (reference, client, route/goods summary, current stage) and a read-only
-  stage-history timeline. Data comes from `GET /shipments` and `GET :id`.
-- `apps/web/src/index.css`, `apps/web/src/App.spec.tsx`: styles and five tests.
+- `apps/web/src/api.ts`: the original small `/api/v1` client (login,
+  `/auth/me`, shipments list/detail). It now covers every module in the API
+  surface. No credentials or customer data in source.
+- `apps/web/src/App.tsx`: the original phone-first sign-in, role badge,
+  case-file header and read-only stage-history timeline. It now also wires the
+  importer self-service screens, staff/driver workflows, the Sample workspace
+  and the shared rail/drawer shell.
+- `apps/web/src/index.css`, `apps/web/src/App.spec.tsx`: styles and the original
+  five tests. `App.spec.tsx` now has 41 cases.
 - **No audit-log read endpoint exists** (`AuditModule` only writes). Per the
   owner's instruction, none was added; the UI shows the stage-events timeline
   from `GET /shipments/:id/events` (also embedded in `GET :id`) instead of an
@@ -37,14 +42,16 @@ before making changes. This is a handoff, not a promise: anything below marked
 ## Phase 5 - status (completed in this handoff)
 
 Dev 1's importer-review feature was merged from `feat/importer-review-api` at
-`ca2cdf4`, alongside the case-file UI. The remaining Phase 5 slices are now in
-the working tree:
+`ca2cdf4`, alongside the case-file UI. The remaining Phase 5 slices were
+committed and are in `origin/master` at `7c30511` (not merely in a working
+tree):
 
 1. **One-way handoff export (Real).** `POST /api/v1/shipments/:id/handoff-export`
    returns a versioned JSON artifact (shipment, stage events, issued invoice)
    and writes `handoff.export_created` to the audit log. Guardrail upheld: no
-   scraping, automation or replacement of ASYCUDA World; `integrations/` stays
-   empty. A polished downloadable file and review UI remain `Roadmap, not built`.
+   scraping, automation or replacement of ASYCUDA World; `integrations/` is
+   absent from the repository. A polished downloadable file and review UI remain
+   `Roadmap, not built`.
 2. **Invoice PDF (Real).** `GET /api/v1/invoices/:id/pdf` renders an immutable
    snapshot with `invoice.pdf_generated` audit. Issued invoices are never
    edited in place. Short-lived signed-link delivery is not added because the
@@ -84,13 +91,15 @@ whose level is `Real` there may be claimed as built.
 
 ## Mock policy
 
-- Dev 1 delivered `apps/web/src/mockups/`: six static screens behind the
-  **MOCKUPS** toggle, wrapped in `MockScreen` with a `MOCK` badge and a
-  "Sample data only — no API calls" note. Announce each as "this screen is a
-  mock-up" and keep the `Mock-up, sample data` label for slide fallbacks.
-- Fallback mocks are no longer needed: the conditional Friday-midday gate was
-  satisfied by Dev 1's merge. Do not add more mock screens without an owner
-  request.
+- `apps/web/src/mockups/` holds **eight** static screens behind the **MOCKUPS**
+  toggle: USSD-lite, SMS messages, cross check-in, ASYCUDA outage notice, cost
+  check, agent reviews, Zamtel sign-up/PIN and Zamtel Money payment. There is
+  also one dev-gallery-only agent-directory mock in
+  `apps/web/src/screens/AgentDirectoryMock.tsx`. Each toggle screen is wrapped
+  in `MockScreen` and shows exactly `MOCK` plus "Sample data only — no API
+  calls. Controls are shown for layout only."
+- Use that exact on-screen wording in slides; do not rename the badge to
+  "Mock-up, sample data". Do not add more mock screens without an owner request.
 - All data shown in demos must be synthetic. No real client, cargo, customs,
   payment or SIM data.
 
@@ -102,26 +111,28 @@ Internal target was submit by Saturday 28 November 18:00 CAT; the portal lists
 29 November 23:59 CAT and the training kit lists 5 December 2026. **Deadline
 conflict is unresolved** — get it in writing from the organisers.
 
-Status against the repo at `a96e9bb` (the baseline in the division) is now
-superseded by `9731656`: the review/approval flow, assignment scoping, Draft
-check, points ledger, seed/smoke scripts, both phone-width views and the six
-labelled mock screens are **Real** and merged. The organiser email, audible
-demo video, final package and submission confirmation are Dev 2 / owner
-actions, not code.
+Status was recorded against the repo at `a96e9bb` (the baseline in the
+division), then superseded by `9731656`. The current baseline is `7c30511`:
+the review/approve flow, assignment scoping, Draft check, points ledger,
+seed/smoke scripts and both phone-width views are **Real** and merged. The
+eight toggle screens plus the dev-gallery card are **Mock**, not Real. The
+organiser email, audible demo video, final package and submission confirmation
+are Dev 2 / owner actions, not code.
 
 ## 8. Feature scope — Real / Mock / Roadmap
 
 Only the `Real` level may be claimed as built. `Mock` means a static screen
-labelled "Mock-up, sample data"; `Roadmap` means slide-only.
+labelled exactly `MOCK` with "Sample data only — no API calls"; `Roadmap` means
+slide-only. `Simulated` means the in-memory, credential-free Sample workspace.
 
 | Feature | Level | Status / evidence |
 |---|---|---|
 | Case file, roles, append-only audit trail | Real | Phase 1/2, `audit_logs` append-only trigger |
-| Guided checklist and document check (read-only) | Real | `GET /shipments/:id/documents`, `document_requirements` |
+| Guided checklist, tenant-owned document rules, private upload/signed download, scan gate | Real | `GET /shipments/:id/documents`, `document_requirements`; agencies configure their own rows and no ZRA list is seeded |
 | Draft check (flag wrong quantity, revision-bound) | Real | `checkDraft` in shared + review banner |
-| Importer approval / manual handoff gate | Real | send/query/revise/approve, exact-revision binding |
+| Importer query / agency approval, exact-revision binding | Real | agency roles approve; importer has no `review:approve` and gets `403`; stale baseline rejected. A handoff approval gate is **Roadmap, not built** — see `docs/gap-report.md` |
 | Importer access scoping (unrelated importer denied) | Real | service filter + `rls-isolation.e2e.spec.ts` |
-| Clear Points | Real | `review_points` append-only ledger |
+| Clear Points ledger | Real, no UI | `review_points` append-only ledger; no endpoint exposes it to the web. The separate loyalty/points structure is Real but inert — never conflate the two |
 | TPIN mismatch rule (synthetic) | Real | digits shape check + stored synthetic TPIN |
 | Follow / delivery status from stage events | Real, read-only | `GET /shipments/:id/events` |
 | One-way handoff **JSON artifact** | Real | `POST /shipments/:id/handoff-export`; manual keying only |
@@ -129,24 +140,28 @@ labelled "Mock-up, sample data"; `Roadmap` means slide-only.
 | AI wording steps | Real seam, off | `FEATURE_AI`, fixed fallback, no model wired; `docs/ai-safety.md` |
 | Registry guidance (agency-owned setup steps) | Real | `GET/POST/PATCH/DELETE /guidance` + `RegistryGuidance.tsx`; nothing seeded, VERIFIED needs a source; `docs/api/registry-guidance.json` |
 | SIM/NRC sign-up and real SIM checks, PACRA/ZRA registration | Mock / Roadmap | static SIM screen only; official registration stays external |
-| Agent directory, reviews rating line, Choose | Mock | seeded list, `Mock-up, sample data` label |
+| Agent directory + consented appointment | Real | API-backed `AgentDirectory.tsx`; curated published profiles; no email/phone/TPIN exposed. Only the rating/points/Choose card in the dev gallery is Mock |
 | Cost check / advance-tax figures | Mock | sample figures only; "estimate, confirm with ZRA" |
 | Notification status from the outbox | Real, read-only | `GET /notifications` + `NotificationStatus.tsx`; `sms_mock` outcomes say "nothing sent"; no recipient address returned |
-| Manual invoice payment capture | Real | `PaymentCapture.tsx` over `GET/POST /invoices`; off-platform observation only, no provider; scoped importer reads; `docs/api/invoice-payment.json` |
+| Manual invoice payment capture | Real | `PaymentCapture.tsx` over `GET /invoices` and `POST /invoices/:id/payments`; off-platform observation only, no provider; scoped importer reads; `docs/api/invoice-payment.json` |
 | Zamtel Money fee payment screen | Mock | static sample screen only; real integration stays roadmap |
 | Agent review inbox | Real | `AgentReviews.tsx` over `GET /reviews`; state, revision and query from the API; no rating line |
 | Manual driver check-in (assigned driver, event only) | Real | `POST /shipments/:id/assign-driver`, `POST /shipments/:id/check-in`; narrow `driver` role, `driver-checkins.e2e.spec.ts`, phone-first `DriverCheckIn.tsx`; `docs/api/driver-checkin.json` |
-| Border-ready arrival/congestion illustration | Mock | labelled "illustrative, not live data" |
-| Local-language strings | Mock, could | only if speaker-checked; else Roadmap |
+| Cross check-in route illustration | Mock | static route diagram with disabled Check in / Report issue; border-ready flag is Roadmap |
+| Local-language strings | Roadmap, not built | no i18n runtime or translated strings exist; native-speaker review required |
 | Polished handoff file/UI | Roadmap | only the "ready" state and JSON artifact are Real |
 | Cell-tower tracking | Roadmap | needs legal authority and driver consent |
 | Forecasts, trade indicators | Roadmap | needs ZRA data and approval |
-| ASYCUDA/ZRA integration, scraping, automation | Roadmap, not built | out of scope; `integrations/` stays empty |
+| ASYCUDA/ZRA integration, scraping, automation | Roadmap, not built | out of scope; `integrations/` is absent, not merely empty |
 | Illustrative estimator | Real, refuses by default | external VERIFIED rules only; SAMPLE mode labelled do-not-pay-or-file |
+| Credential-free Sample workspace | Simulated | five synthetic roles, in-memory cases and review/payment actions; no API calls; importer Approve works here only |
+| Published permission matrix | Real | `docs/permissions-matrix.md`, kept in step with `ROLE_PERMISSIONS` by a CI test |
 
-## 9. Importer self-service build (owner's instruction, in progress)
+## 9. Importer self-service build (delivered, merged)
 
-Branch `feat/importer-self-service`; small commits; synthetic data only. See
+Built on `feat/importer-self-service` in small commits with synthetic data only
+and merged into `origin/master` at `7c30511`. The local branch name is retained
+for history; it is several commits behind. See
 `docs/adr-importer-self-service.md` for the STEP 0 decision.
 
 | Step | Deliverable | Status |
@@ -160,7 +175,7 @@ Branch `feat/importer-self-service`; small commits; synthetic data only. See
 | 6 | Notification SMS interface + mock implementation | Done (`8065235`) |
 | 7 | Pre-import compliance assistant + VERIFIED-only estimator | Done (`5ec14ea`, `4703302`, `d46bd8a`) |
 
-### Final owner request (in progress)
+### Final owner request (code complete; owner logistics outstanding)
 
 - **Free Render plan:** API `plan: free`; no database in the Blueprint; Neon
   supplies `DATABASE_URL` and `DATABASE_MIGRATION_URL`; paid-only
@@ -187,9 +202,11 @@ Branch `feat/importer-self-service`; small commits; synthetic data only. See
   invoices and lets staff record a payment observed off-platform. No provider is
   called, no money moves, and the seeded amount is an agency service fee only —
   never duty, VAT or a ZRA assessment. Billing reads are scoped to the assigned
-  importer. Only the SIM sign-up/PIN and Zamtel Money screens remain labelled
+  importer. Eight screens behind the MOCKUPS toggle plus one dev-gallery card remain labelled
   static mocks.
-- **Outstanding:** final verification and push to `master`.
+- **Outstanding:** owner confirmation of the VAT source and deadline, organiser
+  email, demo video and submission. The code was verified and pushed to
+  `origin/master` at `7c30511`; no further push is pending.
 
 ## 10. Verification gates and handoff
 
@@ -212,10 +229,12 @@ Branch `feat/importer-self-service`; small commits; synthetic data only. See
   default remains `noop`/`skipped`.
 - Email delivery webhook and sender are not configured; default is `mock`, so
   nothing is sent in the demo. Confirm the pilot provider with the owner.
-- `integrations/` is intentionally empty.
-- Before the Phase 3 owner gate, keep phases 0-2 lean; the owner later asked to
-  start Phase 3 then do lean hardening, so confirm direction before building
-  beyond Phase 5.
+- `integrations/` is absent by design; do not create it without explicit owner
+  approval.
+- Historical context: before the Phase 3 owner gate the plan was to keep
+  phases 0-2 lean, then the owner directed Steps 1-7 and further hardening. The
+  owner interview and prototype gate for Phase 3 still need to be scheduled
+  before any Phase 3 build; see `docs/gap-report.md` for the current baseline.
 - Verification chain before any commit: `pnpm format:check`, `pnpm lint`,
   `pnpm typecheck`, `pnpm build`, `pnpm test` (or `pnpm verify`), plus
   `pnpm audit` and `pnpm secrets:scan` where available.
