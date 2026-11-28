@@ -339,12 +339,18 @@ export interface NotificationOutboxTable {
 }
 
 export type ImporterReviewState = 'draft' | 'in_review' | 'queried' | 'approved';
-/** jsonb column: array of deterministic draft-check findings. */
+/**
+ * jsonb column: array of deterministic draft-check findings. The two value
+ * fields were added additively; older rows may omit them, so reads coerce
+ * missing values to null. No column or migration change is needed.
+ */
 export type DraftFindingRow = {
   code: string;
   field: string | null;
   message: string;
   severity: 'error' | 'warning';
+  draftValue?: string | null;
+  sourceValue?: string | null;
 };
 export type ReviewPointEvent = 'review_sent' | 'review_approved';
 

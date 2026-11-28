@@ -175,7 +175,7 @@ describe('importer reviews (e2e)', () => {
       .set('Authorization', `Bearer ${staffToken}`)
       .send({ message: 'Please confirm the details below.' })
       .expect(200);
-    expect(sent.body).toMatchObject({ revision: 1, state: 'in_review' });
+    expect(sent.body).toMatchObject({ revision: 1, state: 'in_review', approvedBy: null });
     expect(sent.body.allowedActions).toContain('query');
     expect(sent.body.wording).toContain(
       shipment.id === sent.body.shipmentId ? 'Review request' : '',
@@ -220,7 +220,11 @@ describe('importer reviews (e2e)', () => {
       .post(`/api/v1/reviews/${sentAgain.body.id as string}/approve`)
       .set('Authorization', `Bearer ${staffToken}`)
       .expect(200);
-    expect(approved.body).toMatchObject({ revision: 2, state: 'approved' });
+    expect(approved.body).toMatchObject({
+      revision: 2,
+      state: 'approved',
+      approvedBy: staffAEmail,
+    });
 
     // One ledger entry per qualifying event: two sends (rev 1, rev 2), one approval.
     const points = await db.withTenant(tenantA, (trx) =>
@@ -257,9 +261,10 @@ describe('importer reviews (e2e)', () => {
       .send({ message: 'Missing contact on purpose.' })
       .expect(200);
     expect(response.body.state).toBe('draft');
-    expect(response.body.draftFindings.map((f: { code: string }) => f.code)).toContain(
-      'missing_contact',
+    const contactFinding = response.body.draftFindings.find(
+      (f: { code: string }) => f.code === 'missing_contact',
     );
+    expect(contactFinding).toMatchObject({ draftValue: null, sourceValue: null });
     expect(response.body.sentAt).toBeNull();
 
     // No points for a blocked send.
@@ -279,8 +284,13 @@ describe('importer reviews (e2e)', () => {
       .send({ message: 'TPIN needs checking.' })
       .expect(200);
     expect(response.body.state).toBe('in_review');
-    const codes = response.body.draftFindings.map((f: { code: string }) => f.code);
-    expect(codes).toContain('tpin_mismatch');
+    const mismatch = response.body.draftFindings.find(
+      (f: { code: string }) => f.code === 'tpin_mismatch',
+    );
+    expect(mismatch).toMatchObject({
+      draftValue: '9998887776',
+      sourceValue: '1001111222',
+    });
   });
 
   it('rejects approval after a material shipment edit and requires a fresh review', async () => {

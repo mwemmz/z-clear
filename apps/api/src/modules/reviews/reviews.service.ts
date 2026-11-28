@@ -44,6 +44,7 @@ const REVIEW_COLUMNS = [
   'r.approved_at',
   'r.sent_by',
   'r.approved_by',
+  'approver.email as approved_by_email',
   'r.shipment_reference',
   'r.client_name',
   'r.client_contact',
@@ -75,6 +76,8 @@ interface ReviewRow {
   approved_at: Date | null;
   sent_by: string | null;
   approved_by: string | null;
+  /** Display-safe identity resolved through a tenant-scoped left join. */
+  approved_by_email: string | null;
   shipment_reference: string;
   client_name: string;
   client_contact: string | null;
@@ -127,6 +130,11 @@ export class ReviewsService {
       let builder = trx
         .selectFrom('importer_reviews as r')
         .innerJoin('shipments as s', 's.id', 'r.shipment_id')
+        .leftJoin('users as approver', (join) =>
+          join
+            .onRef('approver.id', '=', 'r.approved_by')
+            .onRef('approver.tenant_id', '=', 'r.tenant_id'),
+        )
         .select(REVIEW_COLUMNS);
       if (viewer.role === 'client_viewer') {
         builder = builder.where('s.importer_user_id', '=', viewer.userId);
@@ -512,6 +520,11 @@ export class ReviewsService {
     const row = await trx
       .selectFrom('importer_reviews as r')
       .innerJoin('shipments as s', 's.id', 'r.shipment_id')
+      .leftJoin('users as approver', (join) =>
+        join
+          .onRef('approver.id', '=', 'r.approved_by')
+          .onRef('approver.tenant_id', '=', 'r.tenant_id'),
+      )
       .select(REVIEW_COLUMNS)
       .where('r.id', '=', id)
       .executeTakeFirst();
@@ -530,6 +543,11 @@ export class ReviewsService {
     const row = await trx
       .selectFrom('importer_reviews as r')
       .innerJoin('shipments as s', 's.id', 'r.shipment_id')
+      .leftJoin('users as approver', (join) =>
+        join
+          .onRef('approver.id', '=', 'r.approved_by')
+          .onRef('approver.tenant_id', '=', 'r.tenant_id'),
+      )
       .select(REVIEW_COLUMNS)
       .where('r.shipment_id', '=', shipmentId)
       .orderBy('r.revision', 'desc')
@@ -601,6 +619,7 @@ export class ReviewsService {
       sentAt: row.sent_at?.toISOString() ?? null,
       queriedAt: row.queried_at?.toISOString() ?? null,
       approvedAt: row.approved_at?.toISOString() ?? null,
+      approvedBy: row.approved_by_email ?? null,
       isStale: stale,
       allowedActions: this.allowedActionsFor(row.state, stale),
       draftFindings: this.findingsOf(row),
@@ -635,6 +654,9 @@ export class ReviewsService {
         field: item.field ?? null,
         message: item.message,
         severity: item.severity === 'error' ? 'error' : 'warning',
+        // Older findings predate these fields; coerce missing values to null.
+        draftValue: item.draftValue ?? null,
+        sourceValue: item.sourceValue ?? null,
       }));
   }
 }

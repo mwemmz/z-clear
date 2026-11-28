@@ -36,6 +36,10 @@ export interface ReviewFindingSummary {
   field: string | null;
   message: string;
   severity: 'error' | 'warning';
+  /** Value keyed into the flagged field on this revision, null when absent. */
+  draftValue: string | null;
+  /** Authoritative importer-record value, where one exists for this field. */
+  sourceValue: string | null;
 }
 
 export interface ImporterReviewSummary {
@@ -51,6 +55,8 @@ export interface ImporterReviewSummary {
   sentAt: string | null;
   queriedAt: string | null;
   approvedAt: string | null;
+  /** Display-safe approver identity (email), tenant-scoped; null when not approved. */
+  approvedBy: string | null;
   /** True when the shipment changed after this revision was raised. */
   isStale: boolean;
   /** Actions legal on this revision right now (from the shared transitions). */
