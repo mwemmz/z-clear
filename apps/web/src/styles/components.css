@@ -754,6 +754,8 @@
   text-align: left;
 }
 
+.review-approval,
+.review-list__approval,
 .review-list__meta,
 .review-list__sub,
 .review-list__note,

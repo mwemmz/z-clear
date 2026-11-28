@@ -206,6 +206,38 @@
   font-size: var(--text-sm);
 }
 
+.draft-check__findings,
+.review-list__findings {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.draft-check__finding,
+.review-list__findings li {
+  border-left: 3px solid var(--warning);
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-3);
+}
+
+.review-finding {
+  font-weight: 600;
+}
+
+.review-finding--error {
+  color: var(--danger);
+}
+
+.draft-check__pair,
+.review-list__pair {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
 .review-actions,
 .agent-card__actions {
   display: flex;

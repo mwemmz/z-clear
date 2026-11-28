@@ -502,6 +502,20 @@ describe('importer reviews (e2e)', () => {
       .send({ message: 'Tenant A only.' })
       .expect(200);
 
+    // An actor id from another tenant never exposes that tenant's user email.
+    await db.withTenant(tenantA, (trx) =>
+      trx
+        .updateTable('importer_reviews')
+        .set({ approved_by: ownerB })
+        .where('id', '=', sent.body.id as string)
+        .execute(),
+    );
+    const tenantAView = await server()
+      .get(`/api/v1/reviews/${sent.body.id as string}`)
+      .set('Authorization', `Bearer ${staffAToken}`)
+      .expect(200);
+    expect(tenantAView.body.approvedBy).toBeNull();
+
     // Tenant B's owner cannot read, query or approve tenant A's review.
     await server()
       .get(`/api/v1/reviews/${sent.body.id as string}`)

@@ -149,6 +149,35 @@ describe('redesigned role screens', () => {
     expect(screen.getByRole('button', { name: 'Query this draft' })).toBeDisabled();
   });
 
+  it('shows the flagged draft value beside the importer-record value', () => {
+    render(
+      <ReviewScreen
+        revision={3}
+        field="Declared TPIN"
+        draftValue="9998887776"
+        sourceValue="1001111222"
+        message="Check before you approve."
+        findings={[
+          {
+            code: 'tpin_mismatch',
+            field: 'consignment.tpin',
+            message: 'TPIN on the shipment does not match the importer record.',
+            severity: 'warning',
+            draftValue: '9998887776',
+            sourceValue: '1001111222',
+          },
+        ]}
+        onQuery={noop}
+        onApprove={noop}
+      />,
+    );
+
+    const findings = screen.getByTestId('review-findings');
+    expect(findings).toHaveTextContent('TPIN on the shipment does not match the importer record.');
+    expect(findings).toHaveTextContent('Draft: 9998887776');
+    expect(findings).toHaveTextContent('Record: 1001111222');
+  });
+
   it('renders denied access on each role screen instead of leaking case data', () => {
     render(
       <>

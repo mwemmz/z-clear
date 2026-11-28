@@ -38,7 +38,9 @@ way until explicitly approved.
 - **Works (Real):** browse the published agent directory and appoint with
   explicit consent; type their own case; read their own personalised checklist;
   read plain-language case status and valuation; query a review; read scoped
-  notifications, quotes and invoices.
+  notifications, quotes and invoices. Draft-versus-record finding values and
+  the approver's display-safe identity, time and revision are now shown on the
+  live review screen when present (**Real**, Phase 1).
 - **Does not work:** live approval. `client_viewer` has `review:read` and
   `review:query` but not `review:approve`; `POST /reviews/:id/approve` returns
   `403` (`reviews.e2e.spec.ts`). The "Approve" button in
@@ -53,12 +55,12 @@ way until explicitly approved.
 - **Works (Real):** create and stage shipments, upload documents, publish a
   directory profile, send/revise reviews, issue quotes and invoices, record
   payments, export the one-way handoff artifact, read scoped notifications.
-- **Does not work in UI:** agency-side approve control, review-scoped Clear
-  Points display, draft-vs-source comparison values and approval actor identity.
-  The stale-revision refresh prompt is now fixed (**Real**) using existing API
-  fields. The API already returns `isStale`, `approvedAt`, `revision`,
-  `draftFindings` and `allowedActions`.
-- **Next:** plan additive API fields for the remaining gaps (section 3).
+- **Does not work in UI:** agency-side approve control and review-scoped Clear
+  Points display. The stale-revision refresh prompt is fixed (**Real**, Phase 0)
+  using existing API fields; draft-versus-record finding values and the
+  approval who/when/revision block are fixed (**Real**, Phase 1).
+- **Next:** owner decision on Clear Points and on the agency approve control;
+  no API or permission change for either without approval (section 3).
 
 ### Driver (`driver`)
 
@@ -84,14 +86,14 @@ way until explicitly approved.
 ## 3. The four review affordances — verified
 
 All four were traced through shared types, DTOs, service, controller, web
-components and tests. Affordance 4 is now fixed (**Real**); the other three
-remain partially built or blocked.
+components and tests. Affordances 1, 3 and 4 are fixed (**Real**); affordance 2
+stays blocked on owner decisions.
 
 | # | Affordance | Verdict | Existing evidence | Missing piece | Fix phase |
 |---|---|---|---|---|---|
-| 1 | Draft check shows flagged field with **draft vs source value** | **Partial** | `checkDraft()` in `packages/shared/src/review.ts` returns field-aware findings; `ReviewFindingSummary[]` is on `ImporterReviewSummary`; `ReviewScreen.tsx` renders one static "Agent draft note / Your case record" comparison | Findings carry `field`, `code`, `message`, `severity` but no draft/source values; live `ImporterReviewDecision.tsx` ignores `draftFindings` | API addition + UI, later phase |
-| 2 | **Clear Points** visible to importer and agent | **Blocked** | `review_points` append-only ledger exists; `REVIEW_POINT_EVENTS` (`review_sent` 10, `review_approved` 25); seeded and e2e-tested | No endpoint exposes `review_points`; generic `/points/me` reads a different, inert loyalty table. Must not conflate the two | Additive read endpoint + UI, later phase |
-| 3 | Approval details show **who / when / revision** | **Partial** | Summary has `revision`, `approvedAt`, `sentAt`, `queriedAt`; service stores `approved_by`, `sent_by`; approved view shows "Review complete" and revision only | Actor identity not exposed in the DTO; no who/when/revision block in importer or agent UI | Additive actor field + UI, later phase |
+| 1 | Draft check shows flagged field with **draft vs source value** | **Fixed (Real, Phase 1)** | `DraftFinding` carries `draftValue`/`sourceValue` from the deterministic check; `ReviewFindingSummary` exposes both; `findingsOf()` coerces old jsonb rows to null; both live views render the comparison; shared, e2e and web tests cover it | — | Done in Phase 1 |
+| 2 | **Clear Points** visible to importer and agent | **Blocked** | `review_points` append-only ledger exists; `REVIEW_POINT_EVENTS` (`review_sent` 10, `review_approved` 25); seeded and e2e-tested | No endpoint exposes `review_points`; generic `/points/me` reads a different, inert loyalty table. Must not conflate the two | Owner decision, later phase |
+| 3 | Approval details show **who / when / revision** | **Fixed (Real, Phase 1)** | Review summaries now expose `approvedBy` (display-safe email) resolved through a `(tenant_id, id)` join; importer approved view and agency inbox show who/when/revision; e2e cross-tenant test proves a foreign actor id cannot leak an email | — | Done in Phase 1 |
 | 4 | Stale revision shows a **refresh prompt** | **Fixed (Real, Phase 0)** | `isStale`/`allowedActions` in the summary; `ReviewScreen` renders the stale `StatePanel` with a wired `Refresh review` button; both live flows pass a refresh callback and guard stale approval; approve still rejects stale with `409`; screen + app specs and API e2e cover it | — | Done in Phase 0 |
 
 ### Fix applied for affordance 4 (Phase 0)
@@ -110,19 +112,28 @@ remain partially built or blocked.
   asserts both importer and agency stale reviews reload; API e2e stale tests
   were left unchanged. No schema, migration, endpoint, DTO or sample JSON change.
 
-### Fix shape for affordances 1–3 (later phases)
+### Fix applied for affordances 1 and 3 (Phase 1)
 
-Each needs an additive API change with its own schema, permission declaration,
-sample JSON in `docs/api/`, OpenAPI exposure through code, and tests including
-cross-tenant isolation:
+- `DraftFinding` and `ReviewFindingSummary` gain `draftValue`/`sourceValue`.
+  The deterministic `checkDraft()` derives them from the stored review snapshot;
+  existing jsonb rows without the fields read as `null` (no migration needed).
+- `ImporterReviewSummary` gains `approvedBy`, a display-safe email resolved by a
+  left join on `(users.id, users.tenant_id) = (approved_by, tenant_id)`. Writes
+  and permissions are unchanged; a foreign actor id yields `null`.
+- No new endpoint, permission or table: the fields ride on the existing review
+  endpoints. `docs/api/review-samples.json` was updated with both fields.
+- Response DTOs are plain TypeScript interfaces, so the generated OpenAPI does
+  not describe response bodies. This was already true before Phase 1; documenting
+  response schemas with code-first decorators remains an open API-contract task.
+- Tests: shared `review.spec.ts`, API `reviews.e2e.spec.ts` (including a
+  cross-tenant actor-id case), web `App.spec.tsx` and `screens/index.spec.tsx`.
 
-1. Add comparison-ready values to `ReviewFindingSummary`, populated from the
-   stored review snapshot and the joined shipment source fields.
-2. Add a narrow read-only endpoint for the current user's `review_points`,
-   tenant-scoped through `withTenant`, explicitly labelled as recorded workflow
-   events and not money, reward or redemption.
-3. Expose a display-safe approval actor (email or user id, no extra PII) next to
-   the existing `approvedAt` and `revision`.
+### Still blocked: affordance 2
+
+Needs a narrow read-only endpoint for the current user's `review_points`,
+tenant-scoped through `withTenant`, explicitly labelled as recorded workflow
+events and not money, reward or redemption. Do not expose it until the owner
+confirms what the points mean.
 
 ## 4. API contract gaps found while verifying
 

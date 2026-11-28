@@ -158,6 +158,16 @@ export interface UpdateStageInput {
   holdReason?: string;
 }
 
+/** One deterministic draft-check finding with comparison-ready values. */
+export interface ReviewFindingView {
+  code: string;
+  field: string | null;
+  message: string;
+  severity: 'error' | 'warning';
+  draftValue: string | null;
+  sourceValue: string | null;
+}
+
 /** Staff inbox view backed by GET /reviews; no rating or directory data here. */
 export interface AgentReviewSummary {
   id: string;
@@ -166,8 +176,12 @@ export interface AgentReviewSummary {
   state: ImporterReviewState;
   message: string | null;
   query: string | null;
+  approvedAt: string | null;
+  /** Display-safe approver email; null before approval. */
+  approvedBy: string | null;
   isStale: boolean;
   allowedActions: ImporterReviewAction[];
+  draftFindings: ReviewFindingView[];
   createdAt: string;
   updatedAt: string;
 }

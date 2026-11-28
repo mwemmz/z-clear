@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ImporterReviewState } from '@zclear/shared';
 import { api, messageOf, type AgentReviewSummary, type ShipmentSummary } from './api';
 import { Button, StatePanel } from './ui';
+import { updatedLabelFor } from './updatedLabel';
 
 const STATE_LABELS: Record<ImporterReviewState, string> = {
   draft: 'Draft',
@@ -69,6 +70,26 @@ function ReviewRow({ review, reference, clientName, token, onChanged }: ReviewRo
         <span>{nextAction(review)}</span>
       </div>
       {review.query && <p className="review-list__note">Query: {review.query}</p>}
+      {review.draftFindings.length > 0 && (
+        <ul className="review-list__findings" data-testid={`review-findings-${review.id}`}>
+          {review.draftFindings.map((item) => (
+            <li key={`${item.code}-${item.field ?? ''}`}>
+              <span>{item.message}</span>
+              <span className="review-list__pair">
+                Draft: <strong>{item.draftValue ?? 'Not recorded'}</strong> · Record:{' '}
+                <strong>{item.sourceValue ?? 'Not recorded'}</strong>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {review.state === 'approved' && (
+        <p className="review-list__approval" data-testid={`review-approval-${review.id}`}>
+          Approved by {review.approvedBy ?? 'an agency user'} ·{' '}
+          {updatedLabelFor(review.approvedAt ?? undefined) ?? 'time not recorded'} · rev{' '}
+          {review.revision}
+        </p>
+      )}
       {review.isStale && (
         <StatePanel
           variant="stale"

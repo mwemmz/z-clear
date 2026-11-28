@@ -52,6 +52,8 @@ function stubApi(
     invoices?: Array<Record<string, unknown>>;
     staleReview?: boolean;
     staleLatestReview?: boolean;
+    reviewFindings?: Array<Record<string, unknown>>;
+    approvedReview?: boolean;
   } = {},
 ) {
   const user = {
@@ -115,17 +117,23 @@ function stubApi(
           id: 'r1',
           shipmentId: 's1',
           revision: 3,
-          state: 'in_review',
+          state: overrides.approvedReview === true ? 'approved' : 'in_review',
           message: 'Please confirm the shipment details.',
           query: null,
           wording: null,
           wordingSource: 'fixed',
           sentAt: '2026-11-27T09:00:00.000Z',
           queriedAt: null,
-          approvedAt: null,
+          approvedAt: overrides.approvedReview === true ? '2026-11-27T09:05:00.000Z' : null,
+          approvedBy: overrides.approvedReview === true ? 'staff@example.com' : null,
           isStale: overrides.staleReview === true,
-          allowedActions: overrides.staleReview === true ? ['query'] : ['query', 'approve'],
-          draftFindings: [],
+          allowedActions:
+            overrides.approvedReview === true
+              ? []
+              : overrides.staleReview === true
+                ? ['query']
+                : ['query', 'approve'],
+          draftFindings: overrides.reviewFindings ?? [],
           createdAt: '2026-11-27T09:00:00.000Z',
           updatedAt: '2026-11-27T09:00:00.000Z',
         },
@@ -141,6 +149,7 @@ function stubApi(
           sentAt: '2026-11-27T10:00:00.000Z',
           queriedAt: '2026-11-27T10:10:00.000Z',
           approvedAt: null,
+          approvedBy: null,
           isStale: overrides.staleLatestReview === true,
           allowedActions: overrides.staleLatestReview === true ? ['query'] : ['send'],
           draftFindings: [],
@@ -557,6 +566,30 @@ describe('App', () => {
     );
   });
 
+  it('shows draft-versus-record values and approval identity from GET /reviews', async () => {
+    stubApi({
+      approvedReview: true,
+      reviewFindings: [
+        {
+          code: 'tpin_mismatch',
+          field: 'consignment.tpin',
+          message: 'TPIN on the shipment does not match the importer record.',
+          severity: 'warning',
+          draftValue: '9998887776',
+          sourceValue: '1001111222',
+        },
+      ],
+    });
+    render(<App />);
+    await signIn();
+
+    const findings = await screen.findByTestId('review-findings-r1');
+    expect(findings).toHaveTextContent('Draft: 9998887776');
+    expect(findings).toHaveTextContent('Record: 1001111222');
+    expect(screen.getByTestId('review-approval-r1')).toHaveTextContent('staff@example.com');
+    expect(screen.getByTestId('review-approval-r1')).toHaveTextContent('rev 3');
+  });
+
   it('does not show the staff review inbox to an importer', async () => {
     stubApi({ role: 'client_viewer' });
     render(<App />);
@@ -901,6 +934,8 @@ describe('App', () => {
 
     expect(await screen.findByText('Review complete')).toBeInTheDocument();
     expect(screen.getByText(/agency still handles the manual handoff/)).toBeInTheDocument();
+    expect(screen.getByTestId('review-approval')).toHaveTextContent('sample-agent@example.com');
+    expect(screen.getByTestId('review-approval')).toHaveTextContent('Revision 3');
   });
 
   it('offers a working refresh prompt for a stale live review instead of approval', async () => {

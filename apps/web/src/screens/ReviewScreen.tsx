@@ -1,4 +1,5 @@
 import { CheckCircle, WarningCircle } from '@phosphor-icons/react';
+import type { ReviewFindingView } from '../api';
 import { Button, StatePanel, StatusPill, type StateVariant } from '../ui';
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
   draftValue: string;
   sourceValue: string;
   message: string;
+  findings?: ReviewFindingView[];
   stale?: boolean;
   state?: StateVariant;
   onQuery: () => void;
@@ -23,6 +25,7 @@ export function ReviewScreen({
   draftValue,
   sourceValue,
   message,
+  findings = [],
   stale = false,
   state,
   onQuery,
@@ -81,6 +84,21 @@ export function ReviewScreen({
           </div>
         </div>
         <p>{message}</p>
+        {findings.length > 0 && (
+          <ul className="draft-check__findings" data-testid="review-findings">
+            {findings.map((item) => (
+              <li key={`${item.code}-${item.field ?? ''}`} className="draft-check__finding">
+                <span className={`review-finding review-finding--${item.severity}`}>
+                  {item.message}
+                </span>
+                <span className="draft-check__pair">
+                  Draft: <strong>{item.draftValue ?? 'Not recorded'}</strong> · Record:{' '}
+                  <strong>{item.sourceValue ?? 'Not recorded'}</strong>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="provenance">
           Values shown for review only. No filing or assessment happens here.
         </p>

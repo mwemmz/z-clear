@@ -3,6 +3,7 @@ import { IMPORTER_REVIEW_STATE_LABELS } from '@zclear/shared';
 import { api, messageOf, type AgentReviewSummary } from './api';
 import { ReviewScreen } from './screens';
 import { Button, StatePanel, StatusPill } from './ui';
+import { updatedLabelFor } from './updatedLabel';
 
 interface Props {
   token: string;
@@ -128,6 +129,11 @@ export function ImporterReviewDecision({ token, caseId, onChanged }: Props) {
           <StatusPill tone="success">{IMPORTER_REVIEW_STATE_LABELS.approved}</StatusPill>
         </div>
         <p>Revision {review.revision} was approved. The agency still handles the manual handoff.</p>
+        <p className="review-approval" data-testid="review-approval">
+          Approved by {review.approvedBy ?? 'an agency user'} ·{' '}
+          {updatedLabelFor(review.approvedAt ?? undefined) ?? 'time not recorded'} · Revision{' '}
+          {review.revision}
+        </p>
         {confirmation && <p className="confirmation">{confirmation}</p>}
         <p className="provenance">Nothing was filed or assessed by this app.</p>
       </section>
@@ -190,6 +196,7 @@ export function ImporterReviewDecision({ token, caseId, onChanged }: Props) {
         draftValue={review.message ?? 'No note recorded'}
         sourceValue="Your case record"
         message="Confirm that the draft matches what you gave your agent. This is an internal check, not a declaration."
+        findings={review.draftFindings}
         stale={review.isStale}
         onQuery={() => void act('query')}
         onApprove={() => void act('approve')}
