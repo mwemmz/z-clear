@@ -47,6 +47,11 @@ export function ImporterReviewDecision({ token, caseId, onChanged }: Props) {
 
   async function act(action: 'query' | 'approve'): Promise<void> {
     if (!review) return;
+    // The API rejects a stale approval with 409; never offer a click that can
+    // only fail. Query stays legal on a stale revision.
+    if (action === 'approve' && (review.isStale || !review.allowedActions.includes('approve'))) {
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -185,8 +190,10 @@ export function ImporterReviewDecision({ token, caseId, onChanged }: Props) {
         draftValue={review.message ?? 'No note recorded'}
         sourceValue="Your case record"
         message="Confirm that the draft matches what you gave your agent. This is an internal check, not a declaration."
+        stale={review.isStale}
         onQuery={() => void act('query')}
         onApprove={() => void act('approve')}
+        onRefresh={() => setAttempt((value) => value + 1)}
         queryDisabled={busy || message.trim().length === 0}
         approveDisabled={busy}
       />

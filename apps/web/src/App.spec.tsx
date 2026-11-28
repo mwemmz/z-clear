@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { PROGRAM_NOT_CONFIGURED_NOTICE } from '@zclear/shared';
 import { App } from './App';
 import { resetSampleWorkspace } from './simulation';
@@ -50,6 +50,8 @@ function stubApi(
     loginMessage?: string;
     assignedAgentId?: string | null;
     invoices?: Array<Record<string, unknown>>;
+    staleReview?: boolean;
+    staleLatestReview?: boolean;
   } = {},
 ) {
   const user = {
@@ -107,7 +109,7 @@ function stubApi(
           : detail.events,
       });
     }
-    if (url.endsWith('/api/v1/reviews?limit=50')) {
+    if (url.includes('/api/v1/reviews?')) {
       return jsonResponse([
         {
           id: 'r1',
@@ -121,8 +123,8 @@ function stubApi(
           sentAt: '2026-11-27T09:00:00.000Z',
           queriedAt: null,
           approvedAt: null,
-          isStale: false,
-          allowedActions: ['query', 'approve'],
+          isStale: overrides.staleReview === true,
+          allowedActions: overrides.staleReview === true ? ['query'] : ['query', 'approve'],
           draftFindings: [],
           createdAt: '2026-11-27T09:00:00.000Z',
           updatedAt: '2026-11-27T09:00:00.000Z',
@@ -131,16 +133,16 @@ function stubApi(
           id: 'r2',
           shipmentId: 's1',
           revision: 4,
-          state: 'queried',
+          state: overrides.staleLatestReview === true ? 'in_review' : 'queried',
           message: 'Corrected details.',
-          query: 'Is the destination still Lusaka?',
+          query: overrides.staleLatestReview === true ? null : 'Is the destination still Lusaka?',
           wording: null,
           wordingSource: 'fixed',
           sentAt: '2026-11-27T10:00:00.000Z',
           queriedAt: '2026-11-27T10:10:00.000Z',
           approvedAt: null,
-          isStale: false,
-          allowedActions: ['send'],
+          isStale: overrides.staleLatestReview === true,
+          allowedActions: overrides.staleLatestReview === true ? ['query'] : ['send'],
           draftFindings: [],
           createdAt: '2026-11-27T10:00:00.000Z',
           updatedAt: '2026-11-27T10:10:00.000Z',
@@ -899,6 +901,33 @@ describe('App', () => {
 
     expect(await screen.findByText('Review complete')).toBeInTheDocument();
     expect(screen.getByText(/agency still handles the manual handoff/)).toBeInTheDocument();
+  });
+
+  it('offers a working refresh prompt for a stale live review instead of approval', async () => {
+    const fetchMock = stubApi({ role: 'client_viewer', staleLatestReview: true });
+    render(<App />);
+    await signIn();
+
+    expect(await screen.findByText('A newer draft is available')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Approve this draft' })).toBeDisabled();
+
+    const countReviews = () =>
+      fetchMock.mock.calls.filter(([url]) => String(url).includes('/reviews?limit=50')).length;
+    const before = countReviews();
+    fireEvent.click(screen.getByTestId('review-refresh'));
+
+    await waitFor(() => expect(countReviews()).toBeGreaterThan(before));
+    expect(await screen.findByText('A newer draft is available')).toBeInTheDocument();
+  });
+
+  it('shows agency staff a refresh prompt on a stale review in the live inbox', async () => {
+    stubApi({ staleReview: true });
+    render(<App />);
+    await signIn();
+
+    expect(await screen.findByText('Review inbox')).toBeInTheDocument();
+    expect(await screen.findByText('A newer draft is available')).toBeInTheDocument();
+    expect(screen.getAllByTestId(/^review-refresh-/).length).toBeGreaterThan(0);
   });
 
   it('carries an importer query into the staff inbox when the sample role switches', async () => {

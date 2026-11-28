@@ -54,11 +54,11 @@ way until explicitly approved.
   directory profile, send/revise reviews, issue quotes and invoices, record
   payments, export the one-way handoff artifact, read scoped notifications.
 - **Does not work in UI:** agency-side approve control, review-scoped Clear
-  Points display, draft-vs-source comparison values, approval actor identity,
-  and a stale-revision refresh prompt. The API already returns `isStale`,
-  `approvedAt`, `revision`, `draftFindings` and `allowedActions`.
-- **Next:** fix the stale prompt from existing API fields; plan additive API
-  fields for the other three (section 3).
+  Points display, draft-vs-source comparison values and approval actor identity.
+  The stale-revision refresh prompt is now fixed (**Real**) using existing API
+  fields. The API already returns `isStale`, `approvedAt`, `revision`,
+  `draftFindings` and `allowedActions`.
+- **Next:** plan additive API fields for the remaining gaps (section 3).
 
 ### Driver (`driver`)
 
@@ -84,27 +84,31 @@ way until explicitly approved.
 ## 3. The four review affordances — verified
 
 All four were traced through shared types, DTOs, service, controller, web
-components and tests. None is present as a finished live affordance.
+components and tests. Affordance 4 is now fixed (**Real**); the other three
+remain partially built or blocked.
 
 | # | Affordance | Verdict | Existing evidence | Missing piece | Fix phase |
 |---|---|---|---|---|---|
 | 1 | Draft check shows flagged field with **draft vs source value** | **Partial** | `checkDraft()` in `packages/shared/src/review.ts` returns field-aware findings; `ReviewFindingSummary[]` is on `ImporterReviewSummary`; `ReviewScreen.tsx` renders one static "Agent draft note / Your case record" comparison | Findings carry `field`, `code`, `message`, `severity` but no draft/source values; live `ImporterReviewDecision.tsx` ignores `draftFindings` | API addition + UI, later phase |
 | 2 | **Clear Points** visible to importer and agent | **Blocked** | `review_points` append-only ledger exists; `REVIEW_POINT_EVENTS` (`review_sent` 10, `review_approved` 25); seeded and e2e-tested | No endpoint exposes `review_points`; generic `/points/me` reads a different, inert loyalty table. Must not conflate the two | Additive read endpoint + UI, later phase |
 | 3 | Approval details show **who / when / revision** | **Partial** | Summary has `revision`, `approvedAt`, `sentAt`, `queriedAt`; service stores `approved_by`, `sent_by`; approved view shows "Review complete" and revision only | Actor identity not exposed in the DTO; no who/when/revision block in importer or agent UI | Additive actor field + UI, later phase |
-| 4 | Stale revision shows a **refresh prompt** | **Fixable now** | `isStale` and `allowedActions` are in the summary; `ReviewScreen.tsx` has a `stale` state panel with disabled actions; approve rejects stale with `409`; e2e covers rejection/recovery | `ImporterReviewDecision.tsx` never passes `stale`; `AgentReviews.tsx` shows text only; no refresh action is wired | Phase 0 follow-up, existing APIs only |
+| 4 | Stale revision shows a **refresh prompt** | **Fixed (Real, Phase 0)** | `isStale`/`allowedActions` in the summary; `ReviewScreen` renders the stale `StatePanel` with a wired `Refresh review` button; both live flows pass a refresh callback and guard stale approval; approve still rejects stale with `409`; screen + app specs and API e2e cover it | — | Done in Phase 0 |
 
-### Fix plan for affordance 4 (Phase 0 follow-up)
+### Fix applied for affordance 4 (Phase 0)
 
-- Pass `review.isStale` into `ReviewScreen` from `ImporterReviewDecision.tsx`.
-- Add an optional refresh callback to `ReviewScreen` and render it inside the
-  existing `StatePanel variant="stale"`, with a stable `review-refresh` test id.
-- Guard the query/approve handlers so a stale row cannot be submitted even if a
-  control is re-enabled.
-- Show the same stale prompt in `AgentReviews.tsx` for stale rows, using the
-  existing reload callback.
-- Tests: screen spec asserts prompt + callback; app spec asserts a stale review
-  reloads. Do not touch or weaken the API e2e stale tests.
-- No schema, migration, endpoint, DTO or sample JSON change is needed.
+- `ImporterReviewDecision.tsx` passes `review.isStale` and a refresh callback
+  into `ReviewScreen`; the callback increments the load attempt so the review
+  reloads from the existing `GET /reviews` endpoint.
+- `ReviewScreen.tsx` renders an optional `Refresh review` button inside the
+  existing `StatePanel variant="stale"` with a stable `review-refresh` test id.
+- Query/approve handlers are guarded so a stale row cannot be submitted even if
+  a control is re-enabled; query stays legal on a stale revision, approve does
+  not.
+- `AgentReviews.tsx` shows the same stale prompt for stale rows, wired to the
+  existing reload callback with a per-row `review-refresh-<id>` test id.
+- Tests: `screens/index.spec.tsx` asserts the prompt + callback; `App.spec.tsx`
+  asserts both importer and agency stale reviews reload; API e2e stale tests
+  were left unchanged. No schema, migration, endpoint, DTO or sample JSON change.
 
 ### Fix shape for affordances 1–3 (later phases)
 

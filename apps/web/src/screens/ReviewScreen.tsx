@@ -11,6 +11,7 @@ interface Props {
   state?: StateVariant;
   onQuery: () => void;
   onApprove: () => void;
+  onRefresh?: () => void;
   queryDisabled?: boolean;
   approveDisabled?: boolean;
 }
@@ -26,6 +27,7 @@ export function ReviewScreen({
   state,
   onQuery,
   onApprove,
+  onRefresh,
   queryDisabled = false,
   approveDisabled = false,
 }: Props) {
@@ -53,7 +55,18 @@ export function ReviewScreen({
         </StatusPill>
       </div>
 
-      {stale && <StatePanel variant="stale" />}
+      {stale && (
+        <StatePanel
+          variant="stale"
+          action={
+            onRefresh ? (
+              <Button variant="ghost" data-testid="review-refresh" onClick={onRefresh}>
+                Refresh review
+              </Button>
+            ) : undefined
+          }
+        />
+      )}
 
       <div className="sheet__section draft-check">
         <strong>{field}</strong>

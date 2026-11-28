@@ -125,7 +125,8 @@ describe('redesigned role screens', () => {
     expect(screen.queryByText('Lusaka Desk')).not.toBeInTheDocument();
   });
 
-  it('blocks approval and shows one stale-draft notice when the draft is stale', () => {
+  it('blocks approval and shows an actionable refresh prompt when the draft is stale', () => {
+    const onRefresh = vi.fn();
     render(
       <ReviewScreen
         revision={3}
@@ -136,10 +137,14 @@ describe('redesigned role screens', () => {
         stale
         onQuery={noop}
         onApprove={noop}
+        onRefresh={onRefresh}
       />,
     );
 
     expect(screen.getByText('A newer draft is available')).toBeInTheDocument();
+    expect(screen.getByTestId('review-refresh')).toHaveTextContent('Refresh review');
+    fireEvent.click(screen.getByTestId('review-refresh'));
+    expect(onRefresh).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Approve this draft' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Query this draft' })).toBeDisabled();
   });

@@ -34,7 +34,7 @@ document may be described as integrated with ZRA or ASYCUDA World.
 | One-way handoff artifact + PDF snapshot + notification outbox + requirements API | **Real** | Phase 5 slices, committed and merged into `origin/master` |
 | ClamAV INSTREAM provider behind config | **Real seam, external daemon required** | `SCAN_PROVIDER=clamav`; default `noop` reports `skipped` |
 | Border-ready flag, cell-tower tracking, Deliver indicators, local-language strings, real SIM verification | **Roadmap, not built** | `docs/roadmap.md`; the manual driver check-in above is already Real |
-| Review affordance gaps (draft-vs-source values, review Clear Points, approval actor, stale refresh prompt) | **Verified gaps** | `docs/gap-report.md`; four affordances traced to exact evidence and minimal fix plans |
+| Review affordance gaps (draft-vs-source values, review Clear Points, approval actor; stale refresh prompt **fixed**) | **Verified gaps** | `docs/gap-report.md`; four affordances traced to exact evidence; stale refresh fixed in Phase 0 with screen + app tests |
 | Owner point values, earning events, redemption/expiry rules and referral states | **Blocked** | Needed before the inert loyalty structure can do anything; keep `NEEDS_VERIFICATION` and balances `null` until supplied and checked |
 | Workload plan with a "Real" column and the MOCKS section | **Done, documented** | Received 27 Nov 2026 and recorded in `FUTURE_PLANS.md` section 8 |
 | Audit-log read endpoint | **Absent by decision** | `AuditModule` is write-only; UI shows the stage timeline instead |
@@ -55,7 +55,7 @@ empty, and stays that way.
 | Notification outbox + local `sms_mock` interface exist; no real provider configured | Configure pilot email webhook + sender | Pilot channel is email; `sms_mock` sends nothing; `sms`/`whatsapp` fail closed; no real addresses in code or fixtures (only `example.com` placeholders in unit tests); `FEATURE_NOTIFICATIONS` off by default |
 | Requirements API exists; no management UI | Tenant-scoped management UI | Never invent a ZRA document list; agencies configure their own |
 | ClamAV provider exists; no daemon bundled | Point `SCAN_PROVIDER=clamav` at a real clamd | Downloads stay blocked while `pending`/`infected`/`failed` |
-| Four review affordances are incomplete | Fix the stale-refresh prompt now; add review-scoped Clear Points, comparison values and approval actor in a later phase with endpoint schemas, samples and tests | See `docs/gap-report.md`; no UI change weakens a permission or RLS policy |
+| Three review affordances are incomplete | Stale-refresh prompt fixed in Phase 0; add review-scoped Clear Points, comparison values and approval actor in a later phase with endpoint schemas, samples and tests | See `docs/gap-report.md`; no UI change weakens a permission or RLS policy |
 | Final demo docs | Correct runbook, script, overview and account guide to match this file | Only the Real column from the workload plan may be claimed as built; eight mock screens remain behind the toggle |
 | VAT 16% unverified | Confirm against a current ZRA source | Ask the owner; keep `NEEDS_VERIFICATION` until then |
 | Docker/compose untested | Exercise local stack where Docker is available | Environment limitation, not a code change |
@@ -65,8 +65,8 @@ empty, and stays that way.
 
 1. Finish Phase 0 truth reconciliation: this file, `FUTURE_PLANS.md`, the demo
    docs and `docs/roadmap.md`; publish `docs/permissions-matrix.md`.
-2. Fix the stale-revision refresh prompt using the existing review API, with
-   tests, then plan the three API-backed affordances from `docs/gap-report.md`.
+2. Stale-revision refresh prompt fixed in Phase 0 using the existing review API
+   with tests; plan the three API-backed affordances from `docs/gap-report.md`.
 3. Deploy the Render blueprint with dashboard-only secrets and verify both
    services (health route + deployed web sign-in).
 4. Owner: confirm VAT and phase direction, send the organiser email, record the

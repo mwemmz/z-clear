@@ -69,6 +69,20 @@ function ReviewRow({ review, reference, clientName, token, onChanged }: ReviewRo
         <span>{nextAction(review)}</span>
       </div>
       {review.query && <p className="review-list__note">Query: {review.query}</p>}
+      {review.isStale && (
+        <StatePanel
+          variant="stale"
+          action={
+            <Button
+              variant="ghost"
+              data-testid={`review-refresh-${review.id}`}
+              onClick={() => void onChanged()}
+            >
+              Refresh review
+            </Button>
+          }
+        />
+      )}
       {review.allowedActions.includes('send') && (
         <div className="review-list__action">
           <label htmlFor={`review-message-${review.id}`}>Message to importer</label>
