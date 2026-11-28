@@ -27,7 +27,7 @@ refuses to run when `NODE_ENV=production`; hosted seeding uses the explicit
 | Demo role | Email | API role | What it can show |
 |---|---|---|---|
 | Clearing agent | `agent@demo-clearing.example` | `agent_staff` | Agency case file, review inbox, invoice/payment capture, driver assignment |
-| Importer / client | `importer@kafuemetals.example` | `client_viewer` | Own case, checklist, approval, case status and valuation flow |
+| Importer / client | `importer@kafuemetals.example` | `client_viewer` | Own case, checklist, review query, case status and valuation flow; cannot approve (agency-only) |
 | Admin | `admin@demo-clearing.example` | `platform_admin` | Full tenant-scoped access for setup and support |
 | Driver | `driver@demo-clearing.example` | `driver` | Only the assigned shipment, with manual check-in; no invoices, reviews, files or exports |
 

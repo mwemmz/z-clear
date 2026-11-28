@@ -111,7 +111,7 @@ Navigation was then quieted: one shared model renders a sticky desktop rail and 
 
 ```text
 USSD-lite (feature phone) | SMS thread | Driver check-in | Outage banner | Cost check
-All wrapped in MockScreen with “Mock-up, sample data”; figures say “Sample, not ZRA figures”.
+All wrapped in MockScreen with `MOCK` and “Sample data only — no API calls. Controls are shown for layout only.”; figures say “Sample, not ZRA figures”.
 ```
 
 ## Delivery phases

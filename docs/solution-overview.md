@@ -42,10 +42,12 @@ payment already made off-platform against an issued agency invoice; no provider
 is called, no money moves, and invoice/quote reads are scoped to the assigned
 importer.
 
-**Mocked (sample data, not built):** two static screens in `apps/web/src/mockups/`
-— SIM sign-up/PIN and Zamtel Money fee payment — plus the agent directory rating
-line. They carry a `MOCK` badge, say
-"sample data only — no API calls", and are announced aloud in the demo.
+**Mocked (sample data, not built):** eight static screens behind the MOCKUPS
+toggle in `apps/web/src/mockups/` (USSD-lite, SMS messages, cross check-in,
+ASYCUDA outage notice, cost check, agent reviews, signup/PIN and Zamtel Money
+payment), plus one dev-gallery-only agent-directory rating card. They carry a
+`MOCK` badge, say "Sample data only — no API calls. Controls are shown for
+layout only.", and are announced aloud in the demo.
 
 **Roadmap, not built:** a polished downloadable handoff file and review UI,
 border-ready arrival/congestion UI (the manual check-in API is Real), cell-tower
@@ -63,7 +65,8 @@ S3-compatible object storage, Docker, GitHub Actions.
 `kysely`, `pg`, `node-pg-migrate`, `zod`, `helmet`, `pino`, `pino-http`,
 `compression`, `cookie-parser`, `dotenv`, `multer`, `reflect-metadata`, `rxjs`.
 
-**Web third-party libraries:** `react`, `react-dom`.
+**Web third-party libraries:** `react`, `react-dom`, `@phosphor-icons/react`,
+`@tabler/icons-react`.
 
 **Dev/test third-party libraries:** `vite`, `@vitejs/plugin-react`, `vitest`,
 `@vitest/coverage-v8`, `@testing-library/react`, `@testing-library/jest-dom`,
@@ -90,6 +93,9 @@ flagged `NEEDS_VERIFICATION`, not a verified ZRA figure.
 ## Next steps
 
 Verify VAT against a current ZRA source; add a downloadable handoff file and
-review UI, a document-requirements management UI, a web view for the review
-flow, and real email credentials/webhook configuration; exercise Docker and a
-live ClamAV daemon. Keep phases 0-2 lean until the owner validation gate passes.
+agency review UI, a document-requirements management UI, and real email
+credentials/webhook configuration; exercise Docker and a live ClamAV daemon. A
+web view for the review flow already exists (`ImporterReviewDecision.tsx`,
+`AgentReviews.tsx`); the remaining gaps are an agency-side approve control and
+the four affordances in `docs/gap-report.md`. Keep phases 0-2 lean until the
+owner validation gate passes.

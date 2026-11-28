@@ -9,7 +9,9 @@ information — do not guess deadlines, limits or people.
       vs roadmap, tools, synthetic-data statement).
 - [ ] Prototype instructions: `docs/demo-runbook.md` (reset/seed, launch each
       role at phone width, click-by-click order, real vs mocked).
-- [ ] Roadmap slide: `docs/roadmap.md`, every row labelled `Roadmap, not built`.
+- [ ] Roadmap slide: `docs/roadmap.md`, every row labelled `Roadmap, not built`;
+      the manual driver check-in is described separately as Real, and only the
+      border-ready flag is roadmapped.
 - [ ] Spoken script: `docs/demo-script.md`, under 5 minutes, mock screens
       announced aloud.
 
@@ -18,7 +20,8 @@ information — do not guess deadlines, limits or people.
 - [ ] Audible narration; no background noise.
 - [ ] Duration **5 minutes or less** (script targets 4:40).
 - [ ] Phone-width views for agent and importer roles.
-- [ ] Every mock screen labelled `Mock-up, sample data` on screen and in speech.
+- [ ] Every mock screen labelled `MOCK` with "Sample data only — no API calls"
+      on screen, and announced aloud as a mock-up.
 - [ ] No real customer, customs, payment or SIM data visible.
 
 ## Evidence

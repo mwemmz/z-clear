@@ -58,18 +58,21 @@ pnpm dev                      # API :3000, web :5173 (web proxies /api)
    Registry guidance is also real: the agency configures its own steps and the
    UI labels anything without a current source as guidance only. The invoice
    card is real: staff record a payment observed off-platform; no money moves
-   here and it is not a customs payment. The **MOCKUPS** toggle reveals two
-   remaining static labelled screens (SIM sign-up/PIN and Zamtel Money payment).
+   here and it is not a customs payment. The **MOCKUPS** toggle reveals eight
+   static labelled screens (USSD-lite, SMS messages, cross check-in, ASYCUDA
+   outage notice, cost check, agent reviews, signup/PIN and Zamtel Money payment).
    Each has a `MOCK`
-   badge and says "sample data only — no API calls". Announce each one aloud as
+   badge and says "Sample data only — no API calls. Controls are shown for layout
+   only." Announce each one aloud as
    "this screen is a mock-up".
 
 ## 3. Exact click-by-click demo order
 
 Follow this order; the spoken lines are in `docs/demo-script.md`.
 
-1. **Importer picks an agent (mock).** Show the directory/rating card from
-   Dev 1's `mockups/`. Say "this screen is a mock-up".
+1. **Importer picks an agent (real API).** Show the live `AgentDirectory.tsx`
+   and the consented appointment. Do not show the dev-gallery rating card here;
+   if it is shown later, announce it as a mock-up.
 2. **Agent sends a draft (real API).** Use the seeded shipment and
    `POST /api/v1/shipments/:id/review/send`. The draft check runs
    deterministically; a blocked draft stays a draft and sends nothing.
@@ -78,11 +81,13 @@ Follow this order; the spoken lines are in `docs/demo-script.md`.
 4. **Importer queries (real API).** `POST /api/v1/reviews/:id/query`.
 5. **Agent corrects (real API).** `POST /api/v1/reviews/:id/revise`, then send
    again. Material edits bump review freshness; stale approvals are rejected.
-6. **Importer approves (real API).** `POST /api/v1/reviews/:id/approve`. One
-   append-only points entry is written per earned event.
-7. **Points / directory card (mock screen).** The points ledger is real in the
-   API; the directory card showing the rating line is a static mock-up. Say
-   "this screen is a mock-up".
+6. **Agency staff approve (real API).** Use the staff/admin credential for
+   `POST /api/v1/reviews/:id/approve`; an importer credential returns `403`.
+   One append-only points entry is written per earned event.
+7. **Points ledger (real, API only).** Show the review points ledger outcome;
+   there is no live Clear Points UI yet. The directory card showing the rating
+   line is a static mock-up in the dev gallery only. Say "this screen is a
+   mock-up" if you show it.
 8. **Roadmap close (slide, 20 seconds).** Show `docs/roadmap.md`. Read the items
    as "Roadmap, not built".
 
@@ -107,8 +112,9 @@ endpoint, so the stage timeline is shown instead.
 - Quotes, invoices, recorded payments and per-tenant invoice numbering in the
   API. VAT is config, flagged `NEEDS_VERIFICATION`. Invoices have an
   authenticated PDF snapshot download (`GET /api/v1/invoices/:id/pdf`).
-- Importer review: send → query → revise → approve, deterministic draft check,
-  stale-approval rejection, append-only points ledger.
+- Importer review: agency send → importer query → agency revise/approve,
+  deterministic draft check, stale-approval rejection, append-only points
+  ledger. Importers hold `review:query`, not `review:approve`.
 - One-way handoff artifact: `POST /api/v1/shipments/:id/handoff-export` returns
   versioned JSON for an agent to key into ASYCUDA World by hand, with an audit
   entry. It is not a submission and there is no live link.
@@ -120,7 +126,8 @@ endpoint, so the stage timeline is shown instead.
 - Agency-owned document-requirement configuration endpoints with RLS and audit.
 - Agency-owned registry guidance via `GET /api/v1/guidance`; no official list is
   seeded, and unverified steps are labelled as guidance only.
-- Manual invoice payment capture over `GET/POST /api/v1/invoices`: staff record a
+- Manual invoice payment capture over `GET /api/v1/invoices` and
+  `POST /api/v1/invoices/:id/payments`: staff record a
   payment already made off-platform; balances are derived, payments are
   append-only, and invoice/quote reads are scoped to the assigned importer. No
   Zamtel Money, bank or card provider is called. See
@@ -129,10 +136,13 @@ endpoint, so the stage timeline is shown instead.
 
 **Mocked (sample data, not built):**
 
-- The two screens in `apps/web/src/mockups/`: SIM sign-up and PIN and Zamtel
-  Money fee payment, plus the agent directory rating line. They carry a `MOCK`
-  badge and use sample data only.
-- Use `Mock-up, sample data` on screen and say "this screen is a mock-up" aloud.
+- The eight screens behind the MOCKUPS toggle in `apps/web/src/mockups/`:
+  USSD-lite, SMS messages, cross check-in, ASYCUDA outage notice, cost check,
+  agent reviews, signup/PIN and Zamtel Money payment. The dev-gallery agent
+  directory rating card is also a mock. All carry a `MOCK` badge and use sample
+  data only.
+- Use the exact on-screen label `MOCK` with "Sample data only — no API calls"
+  and say "this screen is a mock-up" aloud.
 
 **Roadmap, not built:**
 

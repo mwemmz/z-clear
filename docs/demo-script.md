@@ -12,10 +12,11 @@ are in brackets and are not spoken.
 record. I'll show the review flow first. The role badge and case-file header are
 real, from the API. Only the cards I explicitly call out are mock-ups."
 
-**[0:15-0:40 — importer picks an agent. Show the mock directory card.]**
+**[0:15-0:40 — importer picks an agent. Show the live directory.]**
 
-"The importer opens the agent directory and picks a clearing agent. **This screen
-is a mock-up** — it uses sample data, not a live registry."
+"The importer opens the agent directory and appoints a clearing agent with
+explicit consent. This is real, API-backed data — no rating line and no mock
+registry."
 
 **[0:40-1:15 — agent sends a draft. Show the real review summary from the API.]**
 
@@ -40,15 +41,17 @@ details. This is a real, tenant-scoped API call with an audit entry."
 "The agent corrects the quantity and raises a new revision. Material edits bump
 review freshness, so a stale approval is rejected. This is real."
 
-**[2:45-3:15 — importer approves. Show the real approval response.]**
+**[2:45-3:15 — agency staff approve. Show the real approval response.]**
 
-"The importer approves the exact revision. This is real: one append-only points
-entry is written per earned event. No approval is transmitted to ASYCUDA World."
+"Agency staff approve the exact revision using the staff credential; an importer
+cannot approve and receives a 403. This is real: one append-only points entry is
+written per earned event. No approval is transmitted to ASYCUDA World."
 
-**[3:15-4:00 — points / directory card. Show the mock card; mention the API extras.]**
+**[3:15-4:00 — points ledger; mention the API extras.]**
 
-"The points ledger is real in the API. **This screen is a mock-up** — the
-directory card showing the rating line is sample data. Behind the flow is one
+"The review points ledger is real in the API, though there is no live Clear
+Points screen yet. If we show the dev-gallery directory rating card: **this
+screen is a mock-up** and uses sample data. Behind the flow is one
 case file with a manual one-tap stage pipeline, documents, quotes and invoices.
 The invoice card is real: staff record a payment already made off-platform, and
 nothing in this app moves money or pays customs. We also added a one-way handoff
@@ -58,8 +61,9 @@ not integrate with ASYCUDA."
 
 **[4:00-4:20 — 20-second roadmap close; show docs/roadmap.md.]**
 
-"Roadmap, not built: a polished downloadable handoff file and review UI; Cross
-truck check-in and a border-ready flag; cell-tower tracking, which needs legal
+"Roadmap, not built: a polished downloadable handoff file and agency review UI;
+the border-ready flag — the manual driver check-in is already real; cell-tower
+tracking, which needs legal
 authority and driver consent; Deliver forecasts from aggregate, approved ZRA
 data; Zamtel Money payments; local languages; and real SIM verification. Every
 one is roadmap, not built. Z Clear is the workflow around customs, not a
@@ -71,9 +75,10 @@ replacement for it."
 
 - Keep the video 5 minutes or less; this script targets 4:40.
 - Audio must be audible with no background noise.
-- Say "this screen is a mock-up" on every mock screen shown (the directory and
-  points card above, and either of the two static screens from the MOCKUPS
+- Say "this screen is a mock-up" on every mock screen shown (the dev-gallery
+  directory rating card, and any of the eight static screens from the MOCKUPS
   toggle).
+- Every mock shows exactly `MOCK` and "Sample data only — no API calls. Controls
+  are shown for layout only." Use that wording on screen, not `Mock-up, sample
+  data`.
 - Do not say "integrated", "live" or "real-time" about any mock or roadmap item.
-- If a fallback mock is used (Dev 1's work not ready by Friday midday), it must
-  carry the `Mock-up, sample data` label on screen as well.
