@@ -63,6 +63,10 @@ export interface DraftFinding {
   field: string | null;
   message: string;
   severity: 'error' | 'warning';
+  /** Value keyed into the flagged field on this revision, null when absent. */
+  draftValue: string | null;
+  /** Authoritative importer-record value, where one exists for this field. */
+  sourceValue: string | null;
 }
 
 function finding(
@@ -70,8 +74,10 @@ function finding(
   field: string | null,
   message: string,
   severity: DraftFinding['severity'],
+  draftValue: string | null = null,
+  sourceValue: string | null = null,
 ): DraftFinding {
-  return { code, field, message, severity };
+  return { code, field, message, severity, draftValue, sourceValue };
 }
 
 export function checkDraft(input: DraftCheckInput): DraftFinding[] {
@@ -79,15 +85,31 @@ export function checkDraft(input: DraftCheckInput): DraftFinding[] {
 
   if (!input.clientContact || input.clientContact.trim().length === 0) {
     findings.push(
-      finding('missing_contact', 'clientContact', 'Importer contact details are missing.', 'error'),
+      finding(
+        'missing_contact',
+        'clientContact',
+        'Importer contact details are missing.',
+        'error',
+        input.clientContact ?? null,
+        null,
+      ),
     );
   }
   if (!input.origin || input.origin.trim().length === 0) {
-    findings.push(finding('missing_origin', 'origin', 'Origin is not recorded.', 'warning'));
+    findings.push(
+      finding('missing_origin', 'origin', 'Origin is not recorded.', 'warning', input.origin, null),
+    );
   }
   if (!input.destination || input.destination.trim().length === 0) {
     findings.push(
-      finding('missing_destination', 'destination', 'Destination is not recorded.', 'warning'),
+      finding(
+        'missing_destination',
+        'destination',
+        'Destination is not recorded.',
+        'warning',
+        input.destination,
+        null,
+      ),
     );
   }
 
@@ -99,7 +121,14 @@ export function checkDraft(input: DraftCheckInput): DraftFinding[] {
     // assumed to be either party's fault.
     if (!/^\d+$/.test(consignmentTpin)) {
       findings.push(
-        finding('tpin_format', 'consignment.tpin', 'TPIN should contain digits only.', 'warning'),
+        finding(
+          'tpin_format',
+          'consignment.tpin',
+          'TPIN should contain digits only.',
+          'warning',
+          consignmentTpin,
+          null,
+        ),
       );
     } else if (input.importerTpin && consignmentTpin !== input.importerTpin) {
       findings.push(
@@ -108,6 +137,8 @@ export function checkDraft(input: DraftCheckInput): DraftFinding[] {
           'consignment.tpin',
           'TPIN on the shipment does not match the importer record.',
           'warning',
+          consignmentTpin,
+          input.importerTpin,
         ),
       );
     }

@@ -75,6 +75,30 @@ describe('review transitions', () => {
     expect(findings.map((f) => f.code)).not.toContain('tpin_mismatch');
   });
 
+  it('carries the flagged draft value and importer-record value for display', () => {
+    const contact = checkDraft(input({ clientContact: null })).find(
+      (f) => f.code === 'missing_contact',
+    );
+    expect(contact?.draftValue).toBeNull();
+    expect(contact?.sourceValue).toBeNull();
+
+    const origin = checkDraft(input({ origin: '' })).find((f) => f.code === 'missing_origin');
+    expect(origin?.draftValue).toBe('');
+    expect(origin?.sourceValue).toBeNull();
+
+    const format = checkDraft(input({ consignment: { tpin: '12A45' } })).find(
+      (f) => f.code === 'tpin_format',
+    );
+    expect(format?.draftValue).toBe('12A45');
+    expect(format?.sourceValue).toBeNull();
+
+    const mismatch = checkDraft(
+      input({ consignment: { tpin: '1001111222' }, importerTpin: '1009999999' }),
+    ).find((f) => f.code === 'tpin_mismatch');
+    expect(mismatch?.draftValue).toBe('1001111222');
+    expect(mismatch?.sourceValue).toBe('1009999999');
+  });
+
   it('keeps point event values positive integers (internal engagement score only)', () => {
     for (const value of Object.values(REVIEW_POINT_EVENTS)) {
       expect(Number.isInteger(value)).toBe(true);
