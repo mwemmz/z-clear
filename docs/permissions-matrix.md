@@ -1,0 +1,80 @@
+# Permission matrix
+
+Source of truth: `ROLE_PERMISSIONS` in
+`apps/api/src/modules/policy/permissions.ts`. A CI test
+(`apps/api/src/config/permissions-matrix.spec.ts`) fails if this table drifts
+from that constant. `✓` = granted by the role; `—` = denied.
+
+Every non-public endpoint declares at least one permission via
+`@RequirePermissions(...)`. `AccessGuard` denies routes with no declaration,
+and `apps/api/test/policy.e2e.spec.ts` fails the build if one appears. Service
+code applies a second, narrower scope for `client_viewer` and `driver`; a `✓`
+here never means access to another tenant's or another importer's row.
+
+## Roles
+
+| Role | Meaning |
+|---|---|
+| `agency_owner` | Owns the tenant and its users, settings, billing and reviews. |
+| `agent_staff` | Day-to-day agency work; reads the tenant but cannot change users or tenant settings. |
+| `client_viewer` | Importer; sees only their own cases, documents, quotes, invoices, reviews and outcomes. |
+| `platform_admin` | **Tenant-scoped in this implementation**, not cross-tenant. Cross-tenant administration is a separate, audited path that has not been built. |
+| `driver` | Narrow role: sees only shipments assigned to them and records a manual check-in. |
+
+## Matrix
+
+| Permission | agency_owner | agent_staff | client_viewer | platform_admin | driver |
+|---|---|---|---|---|---|
+| `tenant:read` | ✓ | ✓ | — | ✓ | — |
+| `tenant:update` | ✓ | — | — | ✓ | — |
+| `user:read` | ✓ | ✓ | — | ✓ | — |
+| `user:create` | ✓ | — | — | ✓ | — |
+| `user:update` | ✓ | — | — | ✓ | — |
+| `user:delete` | ✓ | — | — | ✓ | — |
+| `shipment:read` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `shipment:create` | ✓ | ✓ | — | ✓ | — |
+| `shipment:update` | ✓ | ✓ | — | ✓ | — |
+| `shipment:stage` | ✓ | ✓ | — | ✓ | — |
+| `shipment:checkin` | — | — | — | — | ✓ |
+| `case:create` | — | — | ✓ | — | — |
+| `case:read` | — | — | ✓ | — | — |
+| `agent_directory:read` | — | — | ✓ | — | — |
+| `case:appoint` | — | — | ✓ | — | — |
+| `agent_profile:manage` | ✓ | ✓ | — | ✓ | — |
+| `document:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `document:write` | ✓ | ✓ | — | ✓ | — |
+| `guidance:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `guidance:write` | ✓ | ✓ | — | ✓ | — |
+| `file:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `file:create` | ✓ | ✓ | — | ✓ | — |
+| `quote:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `quote:write` | ✓ | ✓ | — | ✓ | — |
+| `invoice:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `invoice:write` | ✓ | ✓ | — | ✓ | — |
+| `payment:record` | ✓ | ✓ | — | ✓ | — |
+| `export:create` | ✓ | ✓ | — | ✓ | — |
+| `review:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `review:send` | ✓ | ✓ | — | ✓ | — |
+| `review:query` | ✓ | ✓ | ✓ | ✓ | — |
+| `review:approve` | ✓ | ✓ | — | ✓ | — |
+| `compliance:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `notification:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `points:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `referral:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `self:read` | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+## Decisions worth repeating
+
+- Importers can **query** a review but never send, revise or approve it.
+  `POST /reviews/:id/approve` requires `review:approve`, so an importer receives
+  `403`. The importer-facing "Approve" control exists only in the credential-free
+  Sample workspace, which is **Simulated** and makes no API call.
+- `review:query` is the only review write an importer holds. That is deliberate:
+  the importer answers a question; the agency owns the reviewed record.
+- `points:read` and `referral:read` expose **inert** structures. No earning
+  values, redemption, expiry or rewards are configured, and drivers have no
+  loyalty surface.
+- `driver` has no `notification:read`, no billing, no documents and no export
+  permission. Manual check-in writes one event; it does not move a stage.
+- Published agent-directory reads use a narrow `SECURITY DEFINER` function and
+  deliberately cross tenants. It exposes no email, phone or TPIN.
