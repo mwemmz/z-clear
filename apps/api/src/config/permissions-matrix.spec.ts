@@ -31,7 +31,7 @@ function documentedGrants(): Map<string, string[]> {
     // The roles glossary also uses backticks; only the wide matrix has one
     // cell per role after the permission name.
     if (cells.length !== roles.length + 1) continue;
-    const permission = cells[0].replace(/`/g, '');
+    const permission = cells[0]?.replace(/`/g, '') ?? '';
     const granted = roles.filter((_, index) => cells[index + 1] === '✓');
     grants.set(permission, granted);
   }

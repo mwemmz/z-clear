@@ -45,7 +45,7 @@ function tableRows(): string[][] {
 /** Keeps the traceability ledger complete and its evidence paths real. */
 describe('Lessons ledger', () => {
   it('contains one row for every required lesson', () => {
-    const lessons = tableRows().map((cells) => cells[0].replace(/`/g, ''));
+    const lessons = tableRows().map((cells) => cells[0]?.replace(/`/g, '') ?? '');
     for (const lesson of REQUIRED_LESSONS) {
       expect(lessons, `missing ledger row: ${lesson}`).toContain(lesson);
     }
@@ -54,9 +54,13 @@ describe('Lessons ledger', () => {
 
   it('points every evidence path at something that exists', () => {
     const paths = tableRows().flatMap((cells) =>
-      Array.from(cells[2].matchAll(/`([^`]+)`/g))
+      Array.from((cells[2] ?? '').matchAll(/`([^`]+)`/g))
         .map((match) => match[1])
-        .filter((candidate) => candidate.includes('/') || /\.(md|ts|js|json|yml)$/.test(candidate)),
+        .filter(
+          (candidate): candidate is string =>
+            candidate !== undefined &&
+            (candidate.includes('/') || /\.(md|ts|js|json|yml)$/.test(candidate)),
+        ),
     );
     expect(paths.length).toBeGreaterThan(0);
     for (const path of paths) {
