@@ -15,6 +15,7 @@ import {
 } from './plates';
 import {
   effectivePhotoSetting,
+  isPhotoSetting,
   PHOTO_CHANGE_EVENT,
   storedPhotoSetting,
   type PhotoSetting,
@@ -50,7 +51,10 @@ export function BackgroundPlate() {
 
   useEffect(() => {
     const onTheme = (event: Event) => setTheme((event as CustomEvent<Theme>).detail);
-    const onPhoto = (event: Event) => setPhotoSetting((event as CustomEvent<PhotoSetting>).detail);
+    const onPhoto = (event: Event) => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      if (isPhotoSetting(detail)) setPhotoSetting(effectivePhotoSetting(detail).setting);
+    };
     const onState = (event: Event) => {
       const detail = (event as CustomEvent<PlateState>).detail;
       setPlateState(detail === 'empty' || detail === 'success' ? detail : 'none');
@@ -82,6 +86,11 @@ export function BackgroundPlate() {
       } catch {
         // Older browsers keep the stored setting.
       }
+    }
+    const connection = (navigator as Navigator & { connection?: EventTarget }).connection;
+    if (connection) {
+      connection.addEventListener('change', refresh);
+      listeners.push(() => connection.removeEventListener('change', refresh));
     }
     refresh();
     return () => listeners.forEach((remove) => remove());

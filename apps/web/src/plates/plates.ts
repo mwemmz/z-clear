@@ -104,16 +104,21 @@ export function selectPlate(
   if (path.startsWith('/cases/')) {
     const segments = path.split('/');
     const tab = segments[3];
+    // Payment and admin-style tabs are text-heavy: solid panels, no hero.
+    if (tab === 'payments' || tab === 'settings') {
+      return { scene: '2-dashboard', intensity: 'dense' };
+    }
     if (tab === 'documents') return { scene: '4-documents', intensity: 'ambient' };
     if (tab) return { scene: '3-route', intensity: 'ambient' };
     return { scene: '3-route', intensity: 'hero' };
   }
 
   if (path === '/') {
-    // Importers get a hero moment on their one-case home; staff get ambient.
-    return role === 'client_viewer'
-      ? { scene: '2-dashboard', intensity: 'hero' }
-      : { scene: '2-dashboard', intensity: 'ambient' };
+    // Importers get a hero moment on their one-case home. Staff see an ambient
+    // plate; platform administration stays dense with solid panels.
+    if (role === 'client_viewer') return { scene: '2-dashboard', intensity: 'hero' };
+    if (role === 'platform_admin') return { scene: '2-dashboard', intensity: 'dense' };
+    return { scene: '2-dashboard', intensity: 'ambient' };
   }
 
   if (path === '/demo') return { scene: '2-dashboard', intensity: 'dense' };

@@ -101,6 +101,10 @@ describe('selectPlate', () => {
       scene: '2-dashboard',
       intensity: 'ambient',
     });
+    expect(selectPlate('/', 'platform_admin', false)).toEqual({
+      scene: '2-dashboard',
+      intensity: 'dense',
+    });
   });
 
   it('uses route-specific scenes for case detail, documents and driver check-in', () => {
@@ -112,7 +116,10 @@ describe('selectPlate', () => {
       scene: '4-documents',
       intensity: 'ambient',
     });
-    expect(selectPlate('/cases/abc/payments', 'agent_staff', false).scene).toBe('3-route');
+    expect(selectPlate('/cases/abc/payments', 'agent_staff', false)).toEqual({
+      scene: '2-dashboard',
+      intensity: 'dense',
+    });
     expect(selectPlate('/check-in', 'driver', true)).toEqual({
       scene: '5-checkin',
       intensity: 'hero',

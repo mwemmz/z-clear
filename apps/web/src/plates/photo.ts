@@ -81,6 +81,10 @@ export function applyPhotoSetting(setting: PhotoSetting, persist = true): void {
       // Preference still applies for this session when storage is blocked.
     }
   }
-  document.documentElement.setAttribute('data-photo', setting);
+  // Keep the DOM attribute honest when an automatic override is active; the
+  // event still carries the stored choice so the control can show what the
+  // person selected.
+  const effective = effectivePhotoSetting(setting);
+  document.documentElement.setAttribute('data-photo', effective.setting);
   window.dispatchEvent(new CustomEvent<PhotoSetting>(PHOTO_CHANGE_EVENT, { detail: setting }));
 }
