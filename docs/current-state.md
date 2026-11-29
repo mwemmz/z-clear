@@ -66,12 +66,13 @@ empty, and stays that way.
 
 ## 3. Next steps in order
 
-1. Finish Phase 0 truth reconciliation: this file, `FUTURE_PLANS.md`, the demo
-   docs and `docs/roadmap.md`; publish `docs/permissions-matrix.md`.
+1. Phase 0 truth reconciliation is done: this file, `FUTURE_PLANS.md`, the demo
+   docs, `docs/roadmap.md` and `docs/permissions-matrix.md` match the shipped
+   back-office shell; evidence is in `docs/backoffice-screenshots/`.
 2. Stale-revision refresh prompt fixed in Phase 0 using the existing review API;
    comparison values and approval who/when/revision fixed in Phase 1 with shared,
-   e2e, screen and app tests. Request owner decisions on review Clear Points.
+   e2e, screen and app tests. Review Clear Points still awaits owner decisions.
 3. Deploy the Render blueprint with dashboard-only secrets and verify both
    services (health route + deployed web sign-in).
-4. Owner: confirm VAT and phase direction, send the organiser email, record the
-   ≤5-minute video.
+4. Owner: confirm VAT, Clear Points and phase direction; review the before/after
+   screenshots; send the organiser email and record the ≤5-minute video.

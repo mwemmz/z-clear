@@ -182,12 +182,12 @@ drawer opened from the account menu, never in primary chrome.
 
 ## Elevation & Depth
 
-The system is flat by default. One-pixel borders and subtle surface fills convey hierarchy; shadows appear only for the account menu, phone drawer, case-sheet and points/referrals dialogs. There are no glows, gradient backgrounds or decorative layers.
+The system is flat by default. One-pixel borders and subtle surface fills convey hierarchy; shadows appear only for the account menu, Demo tools drawer, case-sheet and points/referrals dialogs. There are no glows, gradient backgrounds or decorative layers.
 
 ### Shadow Vocabulary
 
 - **Raised** (`0 8px 24px rgba(...)`): The new-case button when it floats above content.
-- **Overlay** (`0 12px 32px rgba(...)`): Account menu, phone drawer, and the native case-sheet and points/referrals dialogs.
+- **Overlay** (`0 12px 32px rgba(...)`): Account menu, Demo tools drawer, and the native case-sheet and points/referrals dialogs.
 
 ### Named Rules
 

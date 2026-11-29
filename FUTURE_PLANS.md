@@ -28,11 +28,11 @@ before making changes. This is a handoff, not a promise: anything below marked
   `/auth/me`, shipments list/detail). It now covers every module in the API
   surface. No credentials or customer data in source.
 - `apps/web/src/App.tsx`: the original phone-first sign-in, role badge,
-  case-file header and read-only stage-history timeline. It now also wires the
-  importer self-service screens, staff/driver workflows, the Sample workspace
-  and the shared rail/drawer shell.
+  case-file header and read-only stage-history timeline. It is now a thin route
+  host; screens live in `apps/web/src/pages`, the shell in `apps/web/src/layout`
+  and session work in `apps/web/src/app/WorkspaceContext.tsx`.
 - `apps/web/src/index.css`, `apps/web/src/App.spec.tsx`: styles and the original
-  five tests. `App.spec.tsx` now has 41 cases.
+  five tests. `App.spec.tsx` now has 55 cases covering the routed shell.
 - **No audit-log read endpoint exists** (`AuditModule` only writes). Per the
   owner's instruction, none was added; the UI shows the stage-events timeline
   from `GET /shipments/:id/events` (also embedded in `GET :id`) instead of an
@@ -91,13 +91,13 @@ whose level is `Real` there may be claimed as built.
 
 ## Mock policy
 
-- `apps/web/src/mockups/` holds **eight** static screens behind the **MOCKUPS**
-  toggle: USSD-lite, SMS messages, cross check-in, ASYCUDA outage notice, cost
-  check, agent reviews, Zamtel sign-up/PIN and Zamtel Money payment. There is
-  also one dev-gallery-only agent-directory mock in
-  `apps/web/src/screens/AgentDirectoryMock.tsx`. Each toggle screen is wrapped
-  in `MockScreen` and shows exactly `MOCK` plus "Sample data only — no API
-  calls. Controls are shown for layout only."
+- `apps/web/src/mockups/` holds **eight** static screens behind the account-menu
+  **Demo tools** drawer in the Sample workspace: USSD-lite, SMS messages, cross
+  check-in, ASYCUDA outage notice, cost check, agent reviews, Zamtel sign-up/PIN
+  and Zamtel Money payment. There is also one dev-gallery-only agent-directory
+  mock in `apps/web/src/screens/AgentDirectoryMock.tsx`. Each drawer screen is
+  wrapped in `MockScreen` and shows exactly `MOCK` plus "Sample data only — no
+  API calls. Controls are shown for layout only."
 - Use that exact on-screen wording in slides; do not rename the badge to
   "Mock-up, sample data". Do not add more mock screens without an owner request.
 - All data shown in demos must be synthetic. No real client, cargo, customs,
@@ -202,11 +202,11 @@ for history; it is several commits behind. See
   invoices and lets staff record a payment observed off-platform. No provider is
   called, no money moves, and the seeded amount is an agency service fee only —
   never duty, VAT or a ZRA assessment. Billing reads are scoped to the assigned
-  importer. Eight screens behind the MOCKUPS toggle plus one dev-gallery card remain labelled
+  importer. Eight screens behind the Demo tools drawer plus one dev-gallery card remain labelled
   static mocks.
 - **Outstanding:** owner confirmation of the VAT source and deadline, organiser
-  email, demo video and submission. The code was verified and pushed to
-  `origin/master` at `7c30511`; no further push is pending.
+  email, demo video and submission. Completed phases are pushed to
+  `origin/master` after checks pass; see `git log` for the current tip.
 
 ## 10. Verification gates and handoff
 

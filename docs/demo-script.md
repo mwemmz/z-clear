@@ -9,8 +9,8 @@ are in brackets and are not spoken.
 **[0:00-0:15 — show the Z Clear sign-in at phone width; sign in as importer.]**
 
 "Z Clear keeps a clearing agent and their importer client on one shipment
-record. I'll show the review flow first. The role badge and case-file header are
-real, from the API. Only the cards I explicitly call out are mock-ups."
+record. I'll show the review flow first. The case header and stage track are
+real, from the API. Only the screens I explicitly call out are mock-ups."
 
 **[0:15-0:40 — importer picks an agent. Show the live directory.]**
 
@@ -76,8 +76,8 @@ replacement for it."
 - Keep the video 5 minutes or less; this script targets 4:40.
 - Audio must be audible with no background noise.
 - Say "this screen is a mock-up" on every mock screen shown (the dev-gallery
-  directory rating card, and any of the eight static screens from the MOCKUPS
-  toggle).
+  directory rating card, and any of the eight static screens from the Demo tools
+  drawer).
 - Every mock shows exactly `MOCK` and "Sample data only — no API calls. Controls
   are shown for layout only." Use that wording on screen, not `Mock-up, sample
   data`.

@@ -24,7 +24,7 @@ a permission is **Real**. A permission is never widened to make UI work easier.
 | **Simulated** | Credential-free Sample workspace: five synthetic roles, in-memory cases, review query/approve/revise and payments. No API calls. Importer "Approve" works here only |
 | **Real, inert** | Points/referrals structure — three read-only endpoints, no earning values, redemption, expiry or rewards. No incentives may be inferred from it |
 | **Real, sends nothing** | `sms_mock` outbox outcomes; `mock` provider; `sms`/`whatsapp` fail closed. No real provider configured |
-| **Mock** | Eight screens behind the `MOCKUPS` toggle plus one dev-gallery-only agent-directory card; USSD-lite, SMS thread, ASYCUDA outage banner, cross check-in, cost check, signup/PIN, Zamtel payment. All controls disabled |
+| **Mock** | Eight screens behind the account-menu Demo tools drawer plus one dev-gallery-only agent-directory card; USSD-lite, SMS thread, ASYCUDA outage banner, cross check-in, cost check, signup/PIN, Zamtel payment. All controls disabled |
 | **Roadmap** | Polished handoff download UI, border-ready flag, cell-tower tracking, Deliver indicators, local-language strings, real SIM verification, Zamtel Money integration, simulated filing queue, real USSD-lite API |
 | **Blocked / absent** | Owner point rules and referral states; VAT source confirmation; `expectedArrival`; handoff approval gate; SMS length policy; audit-log read endpoint (absent by decision); permissions matrix was absent and is now published |
 
@@ -181,7 +181,8 @@ confirms what the points mean.
 5. AI stays behind `FEATURE_AI` with a deterministic fallback; SMS sends
    nothing until a provider is configured.
 6. Added web JavaScript stays within the ~25 KB gzip budget for the whole job;
-   the measured baseline is **138.64 kB gzip** for the existing bundle.
+   the loyalty/shell baseline was **138.64 kB gzip** and the back-office
+   restructure added **17.87 kB** for a current **157.93 kB** JS bundle.
 7. Loyalty/points/referrals stay read-only and inert; no earning values,
    redemption, expiry, rewards or incentives.
 8. Tests are never edited to pass or skipped; add coverage with every change.

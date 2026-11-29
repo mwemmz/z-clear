@@ -50,16 +50,17 @@ pnpm dev                      # API :3000, web :5173 (web proxies /api)
 5. **Admin and driver:** sign in as the demo admin (`platform_admin`) or driver
    (`driver`). The driver sees only the assigned shipment and can record a
    manual check-in.
-6. To switch roles quickly, sign out between runs; the demo token is held in
-   `sessionStorage` only.
+6. To switch sample roles quickly, open the account menu → Demo tools → Switch
+   sample role; no credentials or network request are involved. For a live API
+   role, sign out and sign in again. The token stays in `sessionStorage`.
 7. Agency staff and drivers now see real review-inbox and check-in cards backed
    by the API; staff and importers also see a notification status card reading
    recorded outcomes from `GET /notifications` (the SMS mock sends nothing).
    Registry guidance is also real: the agency configures its own steps and the
    UI labels anything without a current source as guidance only. The invoice
    card is real: staff record a payment observed off-platform; no money moves
-   here and it is not a customs payment. The **MOCKUPS** toggle reveals eight
-   static labelled screens (USSD-lite, SMS messages, cross check-in, ASYCUDA
+   here and it is not a customs payment. The account-menu **Demo tools** drawer
+   reveals eight static labelled screens (USSD-lite, SMS messages, cross check-in, ASYCUDA
    outage notice, cost check, agent reviews, signup/PIN and Zamtel Money payment).
    Each has a `MOCK`
    badge and says "Sample data only — no API calls. Controls are shown for layout
@@ -100,8 +101,8 @@ endpoint, so the stage timeline is shown instead.
 
 **Real (backed by code in this repo):**
 
-- Tenant-scoped sign-in, JWT access token, rotating refresh, RBAC and role badge
-  from `GET /api/v1/auth/me`.
+- Tenant-scoped sign-in, JWT access token, rotating refresh and RBAC from
+  `GET /api/v1/auth/me`; the signed-in role appears in the account menu.
 - Shipments list and case-file detail from `GET /api/v1/shipments` and
   `GET /api/v1/shipments/:id`.
 - Append-only stage timeline from `GET /api/v1/shipments/:id/events` (embedded
@@ -132,11 +133,12 @@ endpoint, so the stage timeline is shown instead.
   append-only, and invoice/quote reads are scoped to the assigned importer. No
   Zamtel Money, bank or card provider is called. See
   `docs/api/invoice-payment.json`.
-- Phone-first case-file header, role badge and stage timeline in `apps/web`.
+- Hash-routed case header, stage track and read-only Activity timeline in
+  `apps/web`, with a flat sidebar on desktop and one bottom bar on phones.
 
 **Mocked (sample data, not built):**
 
-- The eight screens behind the MOCKUPS toggle in `apps/web/src/mockups/`:
+- The eight screens behind the Demo tools drawer in `apps/web/src/mockups/`:
   USSD-lite, SMS messages, cross check-in, ASYCUDA outage notice, cost check,
   agent reviews, signup/PIN and Zamtel Money payment. The dev-gallery agent
   directory rating card is also a mock. All carry a `MOCK` badge and use sample

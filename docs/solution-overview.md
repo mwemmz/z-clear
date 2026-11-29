@@ -32,8 +32,8 @@ importer compliance assistant and VERIFIED-only illustrative estimator; a
 tenant-scoped driver role with manual, append-only check-ins that never change
 the stage or touch ASYCUDA; a real staff review inbox over `GET /reviews`; four
 local-only synthetic demo logins seeded with `DEMO_PASSWORD`; and a React/Vite
-phone-first case-file header, role badge, stage history and split sign-in page
-with a role guide and no embedded credentials. The SMS notification interface is
+hash-routed case header, stage track and split sign-in page with a role guide
+and no embedded credentials. The SMS notification interface is
 a local mock that sends nothing; `GET /notifications` exposes only recorded
 outcomes, and the UI states that no message was transmitted. Registry guidance
 is tenant-configured through `GET /guidance`; nothing is seeded and unverified
@@ -42,8 +42,8 @@ payment already made off-platform against an issued agency invoice; no provider
 is called, no money moves, and invoice/quote reads are scoped to the assigned
 importer.
 
-**Mocked (sample data, not built):** eight static screens behind the MOCKUPS
-toggle in `apps/web/src/mockups/` (USSD-lite, SMS messages, cross check-in,
+**Mocked (sample data, not built):** eight static screens behind the account-menu
+Demo tools drawer in `apps/web/src/mockups/` (USSD-lite, SMS messages, cross check-in,
 ASYCUDA outage notice, cost check, agent reviews, signup/PIN and Zamtel Money
 payment), plus one dev-gallery-only agent-directory rating card. They carry a
 `MOCK` badge, say "Sample data only — no API calls. Controls are shown for
