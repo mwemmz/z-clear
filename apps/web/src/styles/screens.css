@@ -368,6 +368,8 @@
 }
 
 .agent-workspace__list {
+  align-content: start;
+  align-self: start;
   display: grid;
   gap: var(--space-2);
 }
