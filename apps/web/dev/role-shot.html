@@ -17,6 +17,13 @@
         } catch (_) {
           // The app falls back to the sign-in choice when storage is unavailable.
         }
+      } else {
+        // A sign-in capture must not inherit the previous scenario's role.
+        try {
+          window.sessionStorage.removeItem('zclear_demo_token');
+        } catch (_) {
+          // Storage may be unavailable; the app still shows sign-in.
+        }
       }
       var requestedTheme = params.get('theme');
       if (['light', 'dark', 'cocoa'].indexOf(requestedTheme) >= 0) {

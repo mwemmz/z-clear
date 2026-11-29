@@ -97,3 +97,23 @@ and the sign-in display headline at 7:1, and writes
 `docs/plate-contrast-report.md`. It fails CI and records suggested minimums in
 the full manifest. Current result: **213 regions, 0 failures**; the cocoa
 headline needed `--text-on-plate: #1f1610` to clear 7:1.
+
+## Browser audit
+
+`node scripts/audit-plates-playwright.mjs after` runs while the Vite dev server
+is up. It visits sign-in, importer, agent, admin and driver across all three
+themes, Photo Full/Dim/Off and the required `1366x768`, `1920x1080` and
+`390x844` viewports. For each case it saves a screenshot, runs axe-core, and
+checks that the plate is `aria-hidden`, that Photo Off hides both picture and
+scrim, that the double focus ring is present, and that visible text has a panel
+ancestor. Evidence is written to
+`docs/ui-redesign-screenshots/plates/after/`. This is a dev-only harness and
+does not add a production route. Latest run: **135 scenarios, 0 failures**.
+
+`node scripts/lighthouse-plates.mjs` runs mobile Lighthouse audits against the
+production build and writes reports to `docs/lighthouse/`. Lighthouse numbers
+are **not recorded yet**: the CLI install was too slow on this host, so
+`lighthouse` is not a committed dependency and the harness is not part of CI.
+Install it locally before running the script. The production bundle at this
+commit is 624,339 bytes JS / 58,935 bytes CSS raw and 185,282 bytes gzipped in
+total.
