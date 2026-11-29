@@ -1,0 +1,81 @@
+{
+  "$comment": "Z Clear — agency-owned document requirements. Synthetic sample only. These rows are tenant configuration, not a ZRA list or an assessment. Nothing is filed with ZRA or ASYCUDA.",
+  "endpoints": {
+    "list": {
+      "method": "GET",
+      "path": "/api/v1/requirements",
+      "permission": "document:read",
+      "query": "shipmentType=import|export|transit and caseKind=vehicle|goods are optional"
+    },
+    "create": {
+      "method": "POST",
+      "path": "/api/v1/requirements",
+      "permission": "document:write",
+      "throttle": "60 per minute"
+    },
+    "update": {
+      "method": "PATCH",
+      "path": "/api/v1/requirements/:id",
+      "permission": "document:write"
+    },
+    "remove": {
+      "method": "DELETE",
+      "path": "/api/v1/requirements/:id",
+      "permission": "document:write"
+    }
+  },
+  "sampleRequest": {
+    "shipmentType": "import",
+    "caseKind": "vehicle",
+    "docType": "bill_of_lading",
+    "label": "Bill of lading",
+    "isMandatory": true,
+    "sortOrder": 1,
+    "sourceUrl": "https://example.com/agency-requirement",
+    "effectiveDate": "2026-11-01",
+    "verificationStatus": "NEEDS_VERIFICATION"
+  },
+  "sampleResponse": [
+    {
+      "id": "0199f2b0-0000-7000-8000-000000000040",
+      "shipmentType": "import",
+      "caseKind": "vehicle",
+      "docType": "bill_of_lading",
+      "label": "Bill of lading",
+      "isMandatory": true,
+      "sortOrder": 1,
+      "isActive": true,
+      "sourceUrl": "https://example.com/agency-requirement",
+      "effectiveDate": "2026-11-01",
+      "verificationStatus": "NEEDS_VERIFICATION"
+    }
+  ],
+  "guardrails": [
+    "No requirement rows are seeded by the platform; a new tenant sees an empty list.",
+    "VERIFIED is rejected by zod and the UI unless a sourceUrl is present; unverified rows are labelled 'Needs verification'.",
+    "Every create/update/delete writes an audit entry; rows are tenant-scoped with RLS.",
+    "Importers may read requirements but may not change them; drivers have no access.",
+    "The web manager says nothing is filed with ZRA and customs stays manual in ASYCUDA World."
+  ],
+  "errorExamples": {
+    "duplicate": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "CONFLICT",
+          "message": "That document type is already configured for this case type"
+        }
+      }
+    },
+    "verifiedWithoutSource": {
+      "status": 400,
+      "body": {
+        "error": { "code": "VALIDATION_ERROR", "message": "VERIFIED requires a sourceUrl" }
+      }
+    },
+    "wrongRole": {
+      "status": 403,
+      "body": { "error": { "code": "FORBIDDEN", "message": "Not permitted" } }
+    }
+  }
+}

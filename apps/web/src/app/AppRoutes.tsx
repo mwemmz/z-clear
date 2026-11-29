@@ -90,7 +90,7 @@ export function AppRoutes() {
         <Route
           path="requirements"
           element={
-            <RoleGuard allow={ADMIN_ROLES}>
+            <RoleGuard allow={STAFF_ROLES}>
               <RequirementsPage />
             </RoleGuard>
           }

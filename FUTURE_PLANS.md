@@ -66,10 +66,11 @@ tree):
    speaks INSTREAM to clamd; unreachable/timeout reports `failed`, which keeps
    downloads blocked. Default `noop` still reports `skipped` because no daemon
    is bundled.
-5. **Document requirements (Real API, UI roadmap).** Tenant-scoped list/create/
-   update/delete with RLS, zod validation, permissions and audit rows. The table
-   ships empty; no ZRA document list is invented. A management UI is
-   `Roadmap, not built`.
+5. **Document requirements (Real API and management UI).** Tenant-scoped
+   list/create/update/delete with RLS, zod validation, permissions and audit
+   rows. The table ships empty; no ZRA document list is invented. Agency roles
+   manage rows from Settings → Manage requirements; importers cannot open the
+   page, and sample roles see a labelled no-live-calls notice.
 6. **Web case-file refinements.** Only surface data the API already returns;
    keep stage updates one-tap and phone-first; do not invent live customs
    status.
@@ -128,7 +129,7 @@ slide-only. `Simulated` means the in-memory, credential-free Sample workspace.
 | Feature | Level | Status / evidence |
 |---|---|---|
 | Case file, roles, append-only audit trail | Real | Phase 1/2, `audit_logs` append-only trigger |
-| Guided checklist, tenant-owned document rules, private upload/signed download, scan gate | Real | `GET /shipments/:id/documents`, `document_requirements`; agencies configure their own rows and no ZRA list is seeded |
+| Guided checklist, tenant-owned document rules, private upload/signed download, scan gate | Real | `GET /shipments/:id/documents`, `document_requirements`; agencies configure their own rows through `RequirementsManager.tsx`, no ZRA list is seeded, sample in `docs/api/requirements.json` |
 | Draft check (flag wrong quantity, revision-bound) | Real | `checkDraft` in shared + review banner |
 | Importer query / agency approval, exact-revision binding | Real | agency roles approve; importer has no `review:approve` and gets `403`; stale baseline rejected. A handoff approval gate is **Roadmap, not built** — see `docs/gap-report.md` |
 | Importer access scoping (unrelated importer denied) | Real | service filter + `rls-isolation.e2e.spec.ts` |

@@ -17,7 +17,7 @@ a measurable check. Update the table whenever the referenced feature changes.
 | Single-source award | No duty, VAT, fee or legal figure is invented; rule data carries source, effective date and verification status. | `packages/shared/src/compliance.ts`, `apps/api/src/modules/compliance/tariff-rules.provider.ts`, `docs/api/compliance.json` | 0 rate amounts seeded as `VERIFIED`; 1 standard VAT row at 16% marked `NEEDS_VERIFICATION` |
 | Abandonment after funding or graduation | Deployment and demo ownership stay reproducible without secrets in source; forward-only state is documented. | `render.yaml`, `docs/render-deploy.md`, `docs/demo-runbook.md`, `.github/workflows/ci.yml` | 1 blueprint, 4 CI jobs, 0 secret values in `render.yaml` |
 | Big-bang migration | Change lands as small, timestamped, forward-only migrations that run on a fresh DB and on the prior schema. | `apps/api/migrations/`, `apps/api/test/rls-isolation.e2e.spec.ts`, `ARCHITECTURE.md` | 13 timestamped migrations; e2e suite runs all migrations on a fresh ephemeral Postgres |
-| Unproven quality | Nothing is claimed as built without tests, checks and a labelled truth entry. | `AGENTS.md` Definition of Done, `.github/workflows/ci.yml`, `apps/web/src/styles/tokens.spec.ts`, `docs/current-state.md` | Current: 61 shared + 164 API + 103 web tests pass; 8 contrast tests; 0 format/lint/typecheck errors |
+| Unproven quality | Nothing is claimed as built without tests, checks and a labelled truth entry. | `AGENTS.md` Definition of Done, `.github/workflows/ci.yml`, `apps/web/src/styles/tokens.spec.ts`, `docs/current-state.md` | Current: 61 shared + 164 API + 108 web tests pass; 8 contrast tests; 0 format/lint/typecheck errors |
 
 ## Consistency check
 

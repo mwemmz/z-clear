@@ -62,6 +62,12 @@ Two extra audits cover staff flows on the same route matrix:
   targets or overflow failures.
 - `detail-audit/audit-after.json` — `/#/cases/s1/overview`: all five case tabs
   are present, at least 44px tall, and free of contrast and overflow failures.
+- `requirements-audit/audit-after.json` — `/#/requirements`: the screenshot
+  harness uses sample tokens, so all roles see the labelled no-live-calls notice
+  without small targets or horizontal overflow. The live manager and its
+  permission boundary are covered by `App.spec.tsx`.
+- `settings-audit/audit-after.json` — `/#/settings`: the agency setup links sit
+  beside the profile panel without crowding the single-column phone layout.
 
 ## Two critique passes
 

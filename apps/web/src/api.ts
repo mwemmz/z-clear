@@ -213,6 +213,43 @@ export interface RegistryGuidanceView {
   isVerified: boolean;
 }
 
+/** Agency-owned checklist rules. These are configuration, not ZRA assessments. */
+export interface RequirementView {
+  id: string;
+  shipmentType: 'import' | 'export' | 'transit';
+  caseKind: 'vehicle' | 'goods' | null;
+  docType: string;
+  label: string;
+  isMandatory: boolean;
+  sortOrder: number;
+  isActive: boolean;
+  sourceUrl: string | null;
+  effectiveDate: string | null;
+  verificationStatus: 'NEEDS_VERIFICATION' | 'VERIFIED';
+}
+
+export type RequirementInput = {
+  shipmentType: RequirementView['shipmentType'];
+  caseKind?: RequirementView['caseKind'];
+  docType: string;
+  label: string;
+  isMandatory?: boolean;
+  sortOrder?: number;
+  sourceUrl?: string;
+  effectiveDate?: string;
+  verificationStatus?: RequirementView['verificationStatus'];
+};
+
+export type RequirementUpdate = Partial<{
+  label: string;
+  isMandatory: boolean;
+  sortOrder: number;
+  isActive: boolean;
+  sourceUrl: string | null;
+  effectiveDate: string | null;
+  verificationStatus: RequirementView['verificationStatus'];
+}>;
+
 /** Agency invoice and its recorded payments. Balances are derived, not edited. */
 export interface InvoiceSummary {
   id: string;
@@ -433,6 +470,38 @@ export const api = {
       (_role) => sampleApi.listGuidance(),
       () => request('/guidance', token),
     );
+  },
+
+  listRequirements(
+    token: string,
+    query: {
+      shipmentType?: RequirementView['shipmentType'];
+      caseKind?: RequirementView['caseKind'];
+    } = {},
+  ): Promise<RequirementView[]> {
+    const params = new URLSearchParams();
+    if (query.shipmentType) params.set('shipmentType', query.shipmentType);
+    if (query.caseKind) params.set('caseKind', query.caseKind);
+    const suffix = params.size ? `?${params.toString()}` : '';
+    return request(`/requirements${suffix}`, token);
+  },
+
+  createRequirement(token: string, input: RequirementInput): Promise<RequirementView> {
+    return request('/requirements', token, {
+      method: 'POST',
+      body: JSON.stringify(input),
+    });
+  },
+
+  updateRequirement(token: string, id: string, input: RequirementUpdate): Promise<RequirementView> {
+    return request(`/requirements/${encodeURIComponent(id)}`, token, {
+      method: 'PATCH',
+      body: JSON.stringify(input),
+    });
+  },
+
+  deleteRequirement(token: string, id: string): Promise<{ ok: true }> {
+    return request(`/requirements/${encodeURIComponent(id)}`, token, { method: 'DELETE' });
   },
 
   listInvoices(token: string): Promise<InvoiceSummary[]> {

@@ -79,8 +79,8 @@ way until explicitly approved.
   notifications, billing and reviews. `platform_admin` is **tenant-scoped** in
   this implementation; cross-tenant administration is not built.
 - **Does not exist:** a role catalogue endpoint, tenant creation, cross-tenant
-  admin, audit-log reads (by decision), and a tenant-scoped requirements
-  management UI.
+  admin and audit-log reads (by decision). Tenant-scoped requirements management
+  does exist for agency roles.
 - **Next:** do not add these without an explicit product/security decision.
 
 ## 3. The four review affordances — verified
@@ -142,7 +142,7 @@ confirms what the points mean.
 | `expectedArrival` is absent from create/update DTOs, shipment views, columns, migration and handoff export | No `expected_arrival` identifier in the API | Owner decision needed: material (bumps review freshness) or logistics-only metadata? |
 | Handoff export has no approved-review gate | `HandoffService.create()` queries only shipment, events and invoice; no `importer_reviews` query | Proposed 409 gate reuses existing approval semantics: latest revision must be `approved` and `baseline_freshness === review_freshness`. Do not implement without owner confirmation |
 | SMS body length policy is undefined | Full body stored; `SmsMockNotificationProvider` records `skipped` and ignores content | Business decision required: reject, truncate or segment, and whether subject counts. No number may be invented |
-| No sample JSON for document requirements | `docs/api/` has guidance and other samples, none for requirements | Add a sample when the management UI is built; mark agency-configured rows `NEEDS_VERIFICATION` |
+| Sample JSON for document requirements | `docs/api/requirements.json` covers all four endpoints and verification guardrails | Keep it synthetic; no row may imply a ZRA assessment |
 | No audit-log read endpoint | `AuditModule` write-only | Absent by decision; stage timeline is the UI substitute |
 | Human visual sign-off on hash-routed deep links | `react-router-dom` hash routes including `/#/cases/:caseId/:tab`; before/after evidence in `docs/backoffice-screenshots/` | Scripted audits pass; the owner must review screenshots before treating deep links as accepted |
 

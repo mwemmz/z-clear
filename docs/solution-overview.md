@@ -93,8 +93,9 @@ flagged `NEEDS_VERIFICATION`, not a verified ZRA figure.
 ## Next steps
 
 Verify VAT against a current ZRA source; add a downloadable handoff file and
-agency review UI, a document-requirements management UI, and real email
-credentials/webhook configuration; exercise Docker and a live ClamAV daemon. A
+agency review UI, and real email credentials/webhook configuration; exercise
+Docker and a live ClamAV daemon. The document-requirements management UI is
+already built for agency roles. A
 web view for the review flow already exists (`ImporterReviewDecision.tsx`,
 `AgentReviews.tsx`); the remaining gaps are an agency-side approve control and
 the four affordances in `docs/gap-report.md`. Keep phases 0-2 lean until the

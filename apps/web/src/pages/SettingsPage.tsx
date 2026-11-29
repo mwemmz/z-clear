@@ -1,5 +1,5 @@
-import { useNavigate } from 'react-router-dom';
-import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
+import { Link, useNavigate } from 'react-router-dom';
+import { roleLabel, STAFF_ROLES, useWorkspace } from '../app/WorkspaceContext';
 import { ProfilePanel } from '../screens';
 import { PageHeader, StatePanel } from '../ui';
 
@@ -12,6 +12,22 @@ export function SettingsPage() {
   return (
     <section className="page" aria-label="Profile">
       <PageHeader title="Profile" description="Account, theme and the limits of this prototype." />
+      {STAFF_ROLES.includes(user.role) && (
+        <section className="card workflow" aria-labelledby="agency-setup-heading">
+          <h2 id="agency-setup-heading">Agency setup</h2>
+          <p className="hint">
+            Checklist rules are configured here. Guidance steps stay on the separate Guidance page.
+          </p>
+          <div className="page-header__actions">
+            <Link className="link-button" to="/requirements">
+              Manage requirements
+            </Link>
+            <Link className="link-button" to="/guidance">
+              Review guidance
+            </Link>
+          </div>
+        </section>
+      )}
       <ProfilePanel
         email={user.email}
         roleLabel={roleLabel(user.role)}

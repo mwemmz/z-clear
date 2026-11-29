@@ -55,6 +55,7 @@ function stubApi(
     reviewFindings?: Array<Record<string, unknown>>;
     approvedReview?: boolean;
     shipments?: Array<Record<string, unknown>>;
+    requirements?: Array<Record<string, unknown>>;
   } = {},
 ) {
   const user = {
@@ -68,6 +69,7 @@ function stubApi(
   let queryPosted = false;
   let checkInPosted = false;
   let paymentPosted: { amountMinor: number; method: string; paidOn: string } | null = null;
+  const requirements = overrides.requirements ?? [];
   const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     if (url.endsWith('/api/v1/auth/login')) {
@@ -232,6 +234,33 @@ function stubApi(
         },
         ...(overrides.invoices ?? []),
       ]);
+    }
+    if (url === '/api/v1/requirements' && init?.method === 'POST') {
+      const body = JSON.parse(String(init.body ?? '{}')) as Record<string, unknown>;
+      const created = {
+        id: 'r1',
+        ...body,
+        caseKind: body.caseKind ?? null,
+        isActive: true,
+        sourceUrl: body.sourceUrl ?? null,
+        effectiveDate: body.effectiveDate ?? null,
+      };
+      requirements.push(created);
+      return jsonResponse(created, 201);
+    }
+    if (url === '/api/v1/requirements/r1' && init?.method === 'PATCH') {
+      const body = JSON.parse(String(init.body ?? '{}')) as Record<string, unknown>;
+      const found = requirements.find((item) => item.id === 'r1');
+      if (found) Object.assign(found, body);
+      return jsonResponse(found ?? { id: 'r1', ...body });
+    }
+    if (url === '/api/v1/requirements/r1' && init?.method === 'DELETE') {
+      const index = requirements.findIndex((item) => item.id === 'r1');
+      if (index >= 0) requirements.splice(index, 1);
+      return jsonResponse({ ok: true });
+    }
+    if (url === '/api/v1/requirements' || url.startsWith('/api/v1/requirements?')) {
+      return jsonResponse(requirements);
     }
     if (url.endsWith('/api/v1/guidance')) {
       return jsonResponse([
@@ -652,6 +681,143 @@ describe('App', () => {
     await goTo('/guidance');
 
     expect(await screen.findByTestId('guidance-row')).toHaveTextContent('TPIN registration');
+  });
+
+  it('lets agency staff add a tenant-scoped checklist requirement', async () => {
+    const fetchMock = stubApi({ role: 'agency_owner' });
+    render(<App />);
+    await signIn();
+    await goTo('/requirements');
+
+    expect(await screen.findByText('Checklist rules')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('add-requirement'));
+    const form = await screen.findByTestId('requirement-form');
+    fireEvent.change(within(form).getByLabelText('Label'), {
+      target: { value: 'Commercial invoice' },
+    });
+    fireEvent.change(within(form).getByLabelText('Document type'), {
+      target: { value: 'commercial_invoice' },
+    });
+    fireEvent.submit(form);
+
+    await waitFor(() =>
+      expect(screen.getByTestId('requirement-row')).toHaveTextContent('Commercial invoice'),
+    );
+    expect(screen.getByTestId('requirement-verification')).toHaveTextContent('Needs verification');
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/v1/requirements',
+      expect.objectContaining({ method: 'POST' }),
+    );
+  });
+
+  it('requires a source before a rule can be marked verified', async () => {
+    const fetchMock = stubApi({ role: 'agency_owner' });
+    render(<App />);
+    await signIn();
+    await goTo('/requirements');
+
+    fireEvent.click(await screen.findByTestId('add-requirement'));
+    const form = await screen.findByTestId('requirement-form');
+    fireEvent.change(within(form).getByLabelText('Label'), {
+      target: { value: 'Verified invoice rule' },
+    });
+    fireEvent.change(within(form).getByLabelText('Document type'), {
+      target: { value: 'verified_invoice' },
+    });
+    fireEvent.change(within(form).getByLabelText('Verification'), {
+      target: { value: 'VERIFIED' },
+    });
+    fireEvent.submit(form);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('verified rule needs a source link');
+    expect(fetchMock).not.toHaveBeenCalledWith(
+      '/api/v1/requirements',
+      expect.objectContaining({ method: 'POST' }),
+    );
+  });
+
+  it('lets agency staff edit and remove a requirement after confirmation', async () => {
+    const fetchMock = stubApi({
+      role: 'agency_owner',
+      requirements: [
+        {
+          id: 'r1',
+          shipmentType: 'import',
+          caseKind: null,
+          docType: 'bill_of_lading',
+          label: 'Bill of lading',
+          isMandatory: true,
+          sortOrder: 1,
+          isActive: true,
+          sourceUrl: null,
+          effectiveDate: null,
+          verificationStatus: 'NEEDS_VERIFICATION',
+        },
+      ],
+    });
+    render(<App />);
+    await signIn();
+    await goTo('/requirements');
+
+    const table = await screen.findByTestId('requirement-table');
+    expect(within(table).getByText('Bill of lading')).toBeInTheDocument();
+    fireEvent.click(within(table).getAllByRole('button', { name: 'Edit' })[0] as HTMLElement);
+    const form = await screen.findByTestId('requirement-form');
+    fireEvent.change(within(form).getByLabelText('Label'), {
+      target: { value: 'Updated bill of lading' },
+    });
+    fireEvent.submit(form);
+
+    await waitFor(() =>
+      expect(screen.getByTestId('requirement-table')).toHaveTextContent('Updated bill of lading'),
+    );
+    const patchCall = fetchMock.mock.calls.find(
+      ([url, init]) => url === '/api/v1/requirements/r1' && init?.method === 'PATCH',
+    );
+    expect(patchCall).toBeDefined();
+    const patchBody = JSON.parse(String(patchCall?.[1]?.body ?? '{}')) as Record<string, unknown>;
+    expect(patchBody).not.toHaveProperty('docType');
+    expect(patchBody).not.toHaveProperty('caseKind');
+    expect(patchBody).not.toHaveProperty('shipmentType');
+
+    const updatedTable = screen.getByTestId('requirement-table');
+    fireEvent.click(
+      within(updatedTable).getAllByRole('button', { name: 'Remove' })[0] as HTMLElement,
+    );
+    fireEvent.click(
+      within(updatedTable).getAllByRole('button', { name: 'Confirm remove' })[0] as HTMLElement,
+    );
+
+    await waitFor(() => expect(screen.queryByTestId('requirement-table')).not.toBeInTheDocument());
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/v1/requirements/r1',
+      expect.objectContaining({ method: 'DELETE' }),
+    );
+  });
+
+  it('keeps requirements read-only and off-limits to importers', async () => {
+    stubApi({ role: 'client_viewer' });
+    render(<App />);
+    await signIn();
+    await goTo('/requirements');
+
+    await waitFor(() => expect(window.location.hash).toBe('#/'));
+    expect(screen.queryByTestId('requirement-table')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('add-requirement')).not.toBeInTheDocument();
+  });
+
+  it('explains that sample roles do not manage live requirements', async () => {
+    const fetchMock = stubApi();
+    render(<App />);
+    fireEvent.click(screen.getByTestId('guide-login-platform_admin'));
+    await screen.findByTestId('role-badge');
+    await goTo('/requirements');
+
+    expect(await screen.findByText('Live agency account needed')).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalledWith(
+      expect.stringContaining('/requirements'),
+      expect.any(Object),
+    );
   });
 
   it('marks only one rail item current on the reviews route', async () => {
