@@ -11,7 +11,7 @@ export function UserMenu() {
 
   return (
     <details className="header-menu user-menu">
-      <summary aria-label="Open account menu">
+      <summary aria-label={`Open account menu for ${user.email}`}>
         <UserCircle size={20} aria-hidden="true" />
         <span>{user.email}</span>
         <CaretDown size={16} aria-hidden="true" />

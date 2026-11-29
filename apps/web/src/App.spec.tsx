@@ -448,7 +448,7 @@ async function goTo(path: string): Promise<void> {
 
 /** Sample controls live in the account drawer, never in the primary chrome. */
 async function openDemoTools(): Promise<void> {
-  const summary = await screen.findByLabelText('Open account menu');
+  const summary = await screen.findByLabelText(/Open account menu/);
   const menu = summary.closest('details') as HTMLDetailsElement;
   menu.open = true;
   fireEvent.click(await screen.findByRole('button', { name: 'Demo tools' }));

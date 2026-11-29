@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 const css = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
 const baseCss = readFileSync(resolve(process.cwd(), 'src/styles/base.css'), 'utf8');
 const componentsCss = readFileSync(resolve(process.cwd(), 'src/styles/components.css'), 'utf8');
+const platesCss = readFileSync(resolve(process.cwd(), 'src/styles/plates.css'), 'utf8');
+const platesDeclarations = platesCss.replace(/\/\*[\s\S]*?\*\//g, '');
 const themes = ['light', 'dark', 'cocoa'] as const;
 
 const SEMANTIC_TOKENS = [
@@ -98,6 +100,44 @@ describe('semantic colour tokens', () => {
     expect(componentsCss).toMatch(/\.zc-button\[data-loading\]/);
     expect(componentsCss).toMatch(/\.zc-button\[data-success\]/);
     expect(baseCss).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+  });
+
+  it.each(themes)('%s defines every plate, glass and focus-ring token', (theme) => {
+    const tokens = themeTokens(theme);
+    for (const name of [
+      'plate-scrim-top',
+      'plate-scrim-bottom',
+      'plate-scrim-hero',
+      'plate-scrim-ambient',
+      'plate-scrim-dense',
+      'plate-scrim-strength',
+      'glass-bg',
+      'glass-border',
+      'glass-shadow',
+      'solid-bg',
+      'text-on-plate',
+      'focus-ring-inner',
+      'focus-ring-outer',
+    ]) {
+      expect(tokens[name], `${theme} is missing --${name}`).toBeDefined();
+    }
+    expect(tokens['glass-bg']).toContain('color-mix');
+    expect(tokens['glass-bg']).toContain('--surface');
+  });
+
+  it('uses a double focus ring on glass, solid and chip surfaces', () => {
+    expect(baseCss).toMatch(/outline:\s*2px solid var\(--focus-ring-outer/);
+    expect(baseCss).toMatch(/box-shadow:\s*0 0 0 2px var\(--focus-ring-inner/);
+  });
+
+  it('keeps the plate layer decorative and session-safe', () => {
+    expect(platesCss).toMatch(/aria-hidden|decorative/i);
+    expect(platesDeclarations).not.toMatch(/background-attachment\s*:\s*fixed/);
+    expect(platesCss).toMatch(/height:\s*100dvh/);
+    expect(platesCss).toMatch(/@media\s*\(forced-colors: active\),\s*print/);
+    expect(platesCss).toMatch(/@media\s*\(prefers-reduced-motion: reduce\)/);
+    expect(platesCss).toMatch(/@supports\s*\(backdrop-filter/);
+    expect(platesCss).toMatch(/backdrop-filter:\s*blur\(14px\)/);
   });
 
   it('keeps raw colour values inside the token file', () => {

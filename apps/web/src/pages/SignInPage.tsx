@@ -17,7 +17,7 @@ export function SignInPage() {
         <span className="app-mark" aria-hidden="true">
           Z
         </span>
-        <h1>Z Clear</h1>
+        <h1 data-plate-headline="true">Z Clear</h1>
       </header>
 
       {error ? (

@@ -82,6 +82,12 @@ body {
   display: none;
 }
 
+/* The one permitted headline over the plate: display size and >=7:1 ink. */
+.login-brand h1 {
+  color: var(--text-on-plate);
+  font-weight: 700;
+}
+
 /* Surface layer: text always sits on one of these, never on bare photo. */
 .glass-panel {
   border: 1px solid var(--glass-border);

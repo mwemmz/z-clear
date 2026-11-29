@@ -11,7 +11,9 @@ export function NotificationsBell() {
 
   return (
     <details className="notification-bell">
-      <summary aria-label="Notifications">
+      <summary
+        aria-label={`Notifications, ${items.length} delivery outcome${items.length === 1 ? '' : 's'}`}
+      >
         <Bell size={20} aria-hidden="true" />
         {items.length > 0 ? <span className="notification-bell__count">{items.length}</span> : null}
       </summary>
