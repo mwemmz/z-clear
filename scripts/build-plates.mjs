@@ -23,6 +23,7 @@ const sourceDir = path.join(root, 'design', 'plates-src');
 const originalDir = path.join(sourceDir, 'originals');
 const publicDir = path.join(root, 'apps', 'web', 'public', 'backgrounds');
 const manifestPath = path.join(root, 'apps', 'web', 'src', 'plates', 'plates.manifest.json');
+const runtimeManifestPath = path.join(root, 'apps', 'web', 'src', 'plates', 'plates.runtime.json');
 const tokensPath = path.join(root, 'apps', 'web', 'src', 'styles', 'tokens.css');
 const checkOnly = process.argv.includes('--check');
 const manifestVersion = 1;
@@ -416,6 +417,28 @@ async function main() {
 
   mkdirSync(path.dirname(manifestPath), { recursive: true });
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+
+  // Runtime-only manifest: the browser needs paths, widths and placeholders,
+  // not provenance hashes or luminance statistics used by CI checks.
+  const runtimePlates = Object.fromEntries(
+    Object.values(plates).map((plate) => [
+      `${plate.theme}_${plate.scene}_${plate.viewportClass}`,
+      {
+        theme: plate.theme,
+        scene: plate.scene,
+        viewportClass: plate.viewportClass,
+        widths: plate.widths,
+        focalPoint: plate.focalPoint,
+        dominantColour: plate.dominantColour,
+        placeholder: plate.placeholder,
+        variants: plate.variants.map(({ format, width, path }) => ({ format, width, path })),
+      },
+    ]),
+  );
+  writeFileSync(
+    runtimeManifestPath,
+    `${JSON.stringify({ version: manifestVersion, plates: runtimePlates }, null, 2)}\n`,
+  );
   verifyManifest(manifest);
   const totals = Object.values(plates).map((plate) => plate.largestServedBytes);
   console.log(

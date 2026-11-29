@@ -1,0 +1,248 @@
+{
+  "round": "after",
+  "scenarios": 12,
+  "failures": 0,
+  "note": "Chrome DevTools DOM/computed-style audit; no pixel inspection was available in this session.",
+  "rows": [
+    {
+      "id": "importer-light-full",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "light",
+      "photo": "full",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "hero",
+      "pictureVisible": true,
+      "scrimBackground": "linear-gradient(color(srgb 0.964706 0.972549 0.980392 / 0.52",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"hero\" data-photo=\"full\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRpAAA"
+    },
+    {
+      "id": "importer-light-dim",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "light",
+      "photo": "dim",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "ambient",
+      "pictureVisible": true,
+      "scrimBackground": "linear-gradient(color(srgb 0.964706 0.972549 0.980392 / 0.74",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"ambient\" data-photo=\"dim\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRpA"
+    },
+    {
+      "id": "importer-light-off",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "light",
+      "photo": "off",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "off",
+      "pictureVisible": false,
+      "scrimBackground": "linear-gradient(color(srgb 0.964706 0.972549 0.980392 / 0.52",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"off\" data-photo=\"off\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRpAAAAB"
+    },
+    {
+      "id": "importer-dark-full",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "dark",
+      "photo": "full",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "hero",
+      "pictureVisible": true,
+      "scrimBackground": "linear-gradient(color(srgb 0.0509804 0.0666667 0.0901961 / 0",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"hero\" data-photo=\"full\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRngAA"
+    },
+    {
+      "id": "importer-dark-dim",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "dark",
+      "photo": "dim",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "ambient",
+      "pictureVisible": true,
+      "scrimBackground": "linear-gradient(color(srgb 0.0509804 0.0666667 0.0901961 / 0",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"ambient\" data-photo=\"dim\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRng"
+    },
+    {
+      "id": "importer-dark-off",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "dark",
+      "photo": "off",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "off",
+      "pictureVisible": false,
+      "scrimBackground": "linear-gradient(color(srgb 0.0509804 0.0666667 0.0901961 / 0",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"off\" data-photo=\"off\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRngAAAB"
+    },
+    {
+      "id": "importer-cocoa-full",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "cocoa",
+      "photo": "full",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "hero",
+      "pictureVisible": true,
+      "scrimBackground": "linear-gradient(color(srgb 0.964706 0.933333 0.87451 / 0.54)",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"hero\" data-photo=\"full\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRoQAA"
+    },
+    {
+      "id": "importer-cocoa-dim",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "cocoa",
+      "photo": "dim",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "ambient",
+      "pictureVisible": true,
+      "scrimBackground": "linear-gradient(color(srgb 0.964706 0.933333 0.87451 / 0.76)",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"ambient\" data-photo=\"dim\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRoQ"
+    },
+    {
+      "id": "importer-cocoa-off",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "cocoa",
+      "photo": "off",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "off",
+      "pictureVisible": false,
+      "scrimBackground": "linear-gradient(color(srgb 0.964706 0.933333 0.87451 / 0.54)",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"off\" data-photo=\"off\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRoQAAAB"
+    },
+    {
+      "id": "signin-light-full",
+      "role": "",
+      "target": "/#/sign-in",
+      "theme": "light",
+      "photo": "full",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "hero",
+      "pictureVisible": true,
+      "scrimBackground": "linear-gradient(color(srgb 0.964706 0.972549 0.980392 / 0.52",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"hero\" data-photo=\"full\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRpAAA"
+    },
+    {
+      "id": "staff-dark-full",
+      "role": "agent_staff",
+      "target": "/#/",
+      "theme": "dark",
+      "photo": "full",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "ambient",
+      "pictureVisible": true,
+      "scrimBackground": "linear-gradient(color(srgb 0.0509804 0.0666667 0.0901961 / 0",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"ambient\" data-photo=\"full\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRn"
+    },
+    {
+      "id": "driver-cocoa-full",
+      "role": "driver",
+      "target": "/#/check-in",
+      "theme": "cocoa",
+      "photo": "full",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "hero",
+      "pictureVisible": true,
+      "scrimBackground": "linear-gradient(color(srgb 0.964706 0.933333 0.87451 / 0.54)",
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "boxShadow": "none"
+      },
+      "blur": "off",
+      "bodyStart": "\n    <div id=\"root\"><div class=\"plate-layer\" aria-hidden=\"true\" data-intensity=\"hero\" data-photo=\"full\" data-testid=\"background-plate\"><div class=\"plate-layer__placeholder\" style=\"background-image: url(&quot;data:image/webp;base64,UklGRnIAA"
+    }
+  ]
+}

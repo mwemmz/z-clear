@@ -1,4 +1,4 @@
-import { Button, StatePanel, ThemeSwitcher, type StateVariant } from '../ui';
+import { Button, PhotoSettingSwitcher, StatePanel, ThemeSwitcher, type StateVariant } from '../ui';
 
 interface Props {
   email: string;
@@ -43,6 +43,10 @@ export function ProfilePanel({ email, roleLabel, onSignOut, onStatusLimits, stat
           Saved on this phone. English first; Bemba and Nyanja strings next.
         </p>
         <ThemeSwitcher />
+      </div>
+      <div className="profile-panel__section">
+        <strong>Photo backgrounds</strong>
+        <PhotoSettingSwitcher />
       </div>
       <div className="profile-panel__section">
         <strong>Prototype details</strong>

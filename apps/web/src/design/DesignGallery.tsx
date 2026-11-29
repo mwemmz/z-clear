@@ -14,7 +14,15 @@ import {
   ProfilePanel,
   ReviewScreen,
 } from '../screens';
-import { Button, StageTrack, StatePanel, StatusPill, ThemeSwitcher } from '../ui';
+import {
+  Button,
+  GlassPanel,
+  PhotoSettingSwitcher,
+  StageTrack,
+  StatePanel,
+  StatusPill,
+  ThemeSwitcher,
+} from '../ui';
 import type { StateVariant } from '../ui';
 import type { StatusTone } from '../ui';
 
@@ -34,6 +42,7 @@ const SCREENS = [
   'prototype-banner',
   'mocks',
   'profile',
+  'plates',
 ] as const;
 type PreviewScreen = (typeof SCREENS)[number];
 
@@ -177,6 +186,21 @@ function ScreenPreview({ screen, state }: { screen: PreviewScreen; state?: State
           onStatusLimits={() => undefined}
           state={state}
         />
+      );
+    case 'plates':
+      return (
+        <section className="card plate-gallery" aria-label="Plate surfaces">
+          <h2>Photo backgrounds</h2>
+          <p className="recent-cases__meta">
+            Decorative AI-generated corridor illustrations. Not real locations or live imagery.
+          </p>
+          <PhotoSettingSwitcher />
+          <div className="plate-gallery__surfaces">
+            <GlassPanel variant="glass">Glass — text panel at 90%+ opacity</GlassPanel>
+            <GlassPanel variant="solid">Solid — tables, forms and payment capture</GlassPanel>
+            <GlassPanel variant="scrim-chip">Simulated</GlassPanel>
+          </div>
+        </section>
       );
   }
 }

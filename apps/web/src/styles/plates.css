@@ -1,0 +1,188 @@
+/*
+ * Decorative plate foundation. No background-attachment: fixed, no parallax,
+ * no video. The layer is aria-hidden and removed from print and forced colors.
+ * All colour and opacity values come from tokens.css.
+ */
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: transparent;
+}
+
+.plate-layer {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--plate-fallback);
+}
+
+.plate-layer__placeholder,
+.plate-layer__picture,
+.plate-layer__image,
+.plate-layer__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.plate-layer__placeholder {
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px);
+  transform: scale(1.06);
+}
+
+.plate-layer__image {
+  object-fit: cover;
+  transition: opacity var(--dur-press, 200ms) var(--ease-out, ease);
+}
+
+.plate-layer__scrim {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--plate-scrim-top) calc(var(--plate-scrim-strength) * 100%), transparent)
+      0%,
+    color-mix(
+        in srgb,
+        var(--plate-scrim-bottom) calc(var(--plate-scrim-strength) * 100%),
+        transparent
+      )
+      100%
+  );
+}
+
+.plate-layer[data-intensity='hero'] {
+  --plate-scrim-strength: var(--plate-scrim-hero);
+}
+
+.plate-layer[data-intensity='ambient'] {
+  --plate-scrim-strength: var(--plate-scrim-ambient);
+}
+
+.plate-layer[data-intensity='dense'] {
+  --plate-scrim-strength: var(--plate-scrim-dense);
+}
+
+.plate-layer[data-photo='dim'] .plate-layer__image {
+  opacity: 0.72;
+}
+
+.plate-layer[data-intensity='off'] .plate-layer__picture {
+  display: none;
+}
+
+.plate-layer[data-intensity='off'] .plate-layer__scrim {
+  display: none;
+}
+
+/* Surface layer: text always sits on one of these, never on bare photo. */
+.glass-panel {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card, 12px);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel--glass {
+  background: var(--glass-bg);
+}
+
+.glass-panel--solid {
+  background: var(--solid-bg);
+}
+
+.glass-panel--scrim-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  padding: 2px var(--space-2, 8px);
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--plate-scrim-top) 88%, transparent);
+  color: var(--text-on-plate);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.plate-gallery__surfaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3, 12px);
+  margin-top: var(--space-4, 16px);
+}
+
+.plate-gallery__surfaces .glass-panel {
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+}
+
+/* Existing shell surfaces inherit the same treatment without rewrites. */
+html[data-plate-intensity='hero'] .shell__content,
+html[data-plate-intensity='ambient'] .shell__content {
+  background: var(--glass-bg-strong);
+}
+
+html[data-plate-intensity]:not([data-plate-intensity='off']) .card,
+html[data-plate-intensity='hero'] .shell__header,
+html[data-plate-intensity='ambient'] .shell__header,
+html[data-plate-intensity='hero'] .app-rail,
+html[data-plate-intensity='ambient'] .app-rail,
+html[data-plate-intensity='hero'] .bottom-nav,
+html[data-plate-intensity='ambient'] .bottom-nav,
+html[data-plate-intensity='hero'] .header-menu__panel,
+html[data-plate-intensity='ambient'] .header-menu__panel,
+html[data-plate-intensity='hero'] .notification-bell__panel,
+html[data-plate-intensity='ambient'] .notification-bell__panel {
+  background: var(--glass-bg-strong);
+}
+
+/* Dense back-office routes and Photo=Off keep every text surface solid. */
+html[data-plate-intensity='dense'] .card,
+html[data-plate-intensity='off'] .card,
+html[data-plate-intensity='dense'] .shell__header,
+html[data-plate-intensity='off'] .shell__header,
+html[data-plate-intensity='dense'] .app-rail,
+html[data-plate-intensity='off'] .app-rail,
+html[data-plate-intensity='dense'] .bottom-nav,
+html[data-plate-intensity='off'] .bottom-nav,
+html[data-plate-intensity='dense'] .header-menu__panel,
+html[data-plate-intensity='off'] .header-menu__panel,
+html[data-plate-intensity='dense'] .notification-bell__panel,
+html[data-plate-intensity='off'] .notification-bell__panel,
+.card table,
+.card form,
+.card input,
+.card select,
+.card textarea {
+  background: var(--solid-bg);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html[data-plate-blur='on'] .glass-panel--glass,
+  html[data-plate-blur='on'] .card {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-layer__image {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active), print {
+  .plate-layer {
+    display: none;
+  }
+
+  body {
+    background: var(--bg);
+  }
+}

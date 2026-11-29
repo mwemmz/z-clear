@@ -26,6 +26,14 @@
           // The app falls back to the system theme when storage is unavailable.
         }
       }
+      var requestedPhoto = params.get('photo');
+      if (['full', 'dim', 'off'].indexOf(requestedPhoto) >= 0) {
+        try {
+          window.localStorage.setItem('zclear-photo-backgrounds', requestedPhoto);
+        } catch (_) {
+          // The app falls back to Full when storage is unavailable.
+        }
+      }
       var target = '/#/';
       try {
         var parsed = new URL(params.get('target') || '/#/', window.location.href);
