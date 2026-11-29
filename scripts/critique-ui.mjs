@@ -13,6 +13,11 @@ import process from 'node:process';
 
 const root = process.cwd();
 const base = process.env.UI_BASE_URL ?? 'http://127.0.0.1:5173';
+const target = process.env.UI_CRITIQUE_TARGET ?? '/#/';
+const label = process.env.CRITIQUE_LABEL ?? 'after';
+const outDir = process.env.UI_CRITIQUE_OUT
+  ? path.resolve(process.env.UI_CRITIQUE_OUT)
+  : path.join(root, 'docs', 'backoffice-screenshots');
 const chrome =
   process.env.CRITIQUE_CHROME_PATH ??
   process.env.CHROME_PATH ??
@@ -95,6 +100,7 @@ const probe = `(() => {
   const railLabels = Array.from(document.querySelectorAll('.app-rail__nav button > span'));
   const nav = document.querySelector('[data-testid="bottom-nav"]');
   const navItems = nav ? Array.from(nav.querySelectorAll('button, [role="button"]')) : [];
+  const navLabels = navItems.map((item) => (item.textContent || '').trim());
   const navTops = navItems.map((item) => Math.round(item.getBoundingClientRect().top));
   const newItem = nav?.querySelector('.bottom-nav__item--new');
   const newTop = newItem ? Math.round(newItem.getBoundingClientRect().top) : null;
@@ -108,7 +114,11 @@ const probe = `(() => {
     railLabels: railLabels.length,
     railLabelsVisible: railLabels.some((label) => visible(label)),
     phoneNavItems: navItems.length,
+    phoneNavLabels: navLabels,
     raisedNewItem: nav ? newTop !== null && otherTops.length > 0 && newTop < Math.min(...otherTops) : null,
+    pageTitle: document.querySelector('.page-header h1, .topbar__place strong')?.textContent?.trim() ?? null,
+    headerActions: Array.from(document.querySelectorAll('.page-header__actions button, .page-header__actions a')).filter(visible).length,
+    caseTabs: document.querySelectorAll('.case-tabs [role="tab"]').length,
     minTapSize: all
       .filter((element) => element.matches('button, a, select, summary, [role="button"]'))
       .reduce((min, element) => {
@@ -143,12 +153,12 @@ for (const role of roles) {
         deviceScaleFactor: 1,
         mobile: false,
       });
-      const url = `${base}/role-shot.html?role=${role}&theme=${theme}&target=${encodeURIComponent('/')}`;
+      const url = `${base}/role-shot.html?role=${role}&theme=${theme}&target=${encodeURIComponent(target)}`;
       await send('Page.navigate', { url });
       let value = null;
       for (let attempt = 0; attempt < 160; attempt += 1) {
         const ready = await send('Runtime.evaluate', {
-          expression: 'Boolean(document.querySelector(\'[data-testid="role-badge"]\'))',
+          expression: "Boolean(document.querySelector('.shell__content'))",
           returnByValue: true,
         });
         if (ready.result?.result?.value === true) {
@@ -180,9 +190,10 @@ for (const role of roles) {
   }
 }
 
-const outDir = path.join(root, 'docs', 'ui-redesign-screenshots');
 mkdirSync(outDir, { recursive: true });
-writeFileSync(path.join(outDir, 'critique-after.json'), JSON.stringify(results, null, 2) + '\n');
-console.log('Wrote 30 critique rows to docs/ui-redesign-screenshots/critique-after.json');
+writeFileSync(path.join(outDir, `critique-${label}.json`), JSON.stringify(results, null, 2) + '\n');
+console.log(
+  `Wrote ${results.length} critique rows to ${path.relative(root, path.join(outDir, `critique-${label}.json`))}`,
+);
 socket.close();
 browser.kill();

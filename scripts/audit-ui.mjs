@@ -20,6 +20,10 @@ if (set !== 'before' && set !== 'after') {
 
 const root = process.cwd();
 const base = process.env.UI_BASE_URL ?? 'http://127.0.0.1:5173';
+const target = process.env.UI_AUDIT_TARGET ?? '/#/';
+const outDir = process.env.UI_AUDIT_OUT
+  ? path.resolve(process.env.UI_AUDIT_OUT)
+  : path.join(root, 'docs', 'backoffice-screenshots');
 const chrome =
   process.env.CHROME_PATH ?? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const port = Number(process.env.AUDIT_PORT ?? 9333);
@@ -160,6 +164,14 @@ const auditExpression = `(() => {
     navCount: document.querySelectorAll('nav').length,
     bottomNav: Boolean(document.querySelector('[data-testid="bottom-nav"]')),
     railWidth: rail ? Math.round(rail.getBoundingClientRect().width) : 0,
+    topbarHeight: (() => {
+      const bar = document.querySelector('.topbar');
+      return bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+    })(),
+    caseTable: Boolean(document.querySelector('.case-table')),
+    caseTabs: document.querySelectorAll('.case-tabs [role="tab"]').length,
+    demoToolsVisible: (bodyText.match(/Sample data/g) || []).length,
+    hash: window.location.hash,
     caseSwitcher: Boolean(document.querySelector('[data-testid="case-switcher"]')),
     prototypeBanner: Boolean(document.querySelector('[data-testid="prototype-banner"]')),
     modePills: document.querySelectorAll('[data-testid^="mode-pill-"]').length,
@@ -191,17 +203,17 @@ for (const role of roles) {
         deviceScaleFactor: 1,
         mobile: false,
       });
-      const url = `${base}/role-shot.html?role=${role}&theme=${theme}&target=${encodeURIComponent('/')}`;
+      const url = `${base}/role-shot.html?role=${role}&theme=${theme}&target=${encodeURIComponent(target)}`;
       await send('Page.navigate', { url });
       let value = null;
       for (let attempt = 0; attempt < 160; attempt += 1) {
         // Wait for the signed-in shell, not just the login/redirect page.
         const ready = await send('Runtime.evaluate', {
-          // Wait for the signed-in shell; the baseline uses a different role marker.
+          // Wait for the signed-in shell; the baseline uses a different marker.
           expression:
             set === 'before'
               ? "Boolean(document.querySelector('.shell__context'))"
-              : 'Boolean(document.querySelector(\'[data-testid="role-badge"]\'))',
+              : "Boolean(document.querySelector('.shell__content'))",
           returnByValue: true,
         });
         if (ready.result?.result?.value === true) {
@@ -220,9 +232,10 @@ for (const role of roles) {
   }
 }
 
-const outDir = path.join(root, 'docs', 'ui-redesign-screenshots');
 mkdirSync(outDir, { recursive: true });
 writeFileSync(path.join(outDir, `audit-${set}.json`), JSON.stringify(results, null, 2) + '\n');
-console.log(`Wrote ${results.length} audit rows to docs/ui-redesign-screenshots/audit-${set}.json`);
+console.log(
+  `Wrote ${results.length} audit rows to ${path.relative(root, path.join(outDir, `audit-${set}.json`))}`,
+);
 socket.close();
 browser.kill();

@@ -18,25 +18,28 @@ if (set !== 'before' && set !== 'after') {
 }
 
 const root = process.cwd();
-const out = path.join(root, 'docs', 'ui-redesign-screenshots', set);
+const out = process.env.UI_SHOT_DIR
+  ? path.resolve(process.env.UI_SHOT_DIR)
+  : path.join(root, 'docs', 'backoffice-screenshots', set);
 mkdirSync(out, { recursive: true });
 
 const base = process.env.UI_BASE_URL ?? 'http://127.0.0.1:5173';
 const chrome =
   process.env.CHROME_PATH ?? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const profile = path.join(tmpdir(), `zclear-shot-${set}`);
+const profile = path.join(tmpdir(), `zclear-shot-${set}-${path.basename(out)}`);
 const roles = ['platform_admin', 'agency_owner', 'agent_staff', 'client_viewer', 'driver'];
 const themes = ['light', 'dark', 'cocoa'];
 const viewports = [
   { name: '1366', size: '1366,728' },
   { name: '360', size: '360,800' },
 ];
+const target = process.env.UI_SHOT_TARGET ?? '/#/';
 
 for (const role of roles) {
   for (const theme of themes) {
     for (const viewport of viewports) {
       const file = path.join(out, `${role}-${theme}-${viewport.name}.png`).replaceAll('\\', '/');
-      const url = `${base}/role-shot.html?role=${role}&theme=${theme}&target=${encodeURIComponent('/')}`;
+      const url = `${base}/role-shot.html?role=${role}&theme=${theme}&target=${encodeURIComponent(target)}`;
       const args = [
         '--headless=new',
         '--disable-gpu',
