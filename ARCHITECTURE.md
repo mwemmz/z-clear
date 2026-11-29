@@ -117,19 +117,23 @@ Nothing here talks to ASYCUDA.
 
 `apps/web/src/styles/tokens.css` is the only place with raw colour values. The
 three palettes (`light`, `dark`, `cocoa`) are exposed as semantic tokens and
-consumed by `base.css`, `components.css` and `screens.css`. `theme.ts` applies
-the saved or system theme before first paint, stores only the theme choice in
-`localStorage` behind `try/catch`, and notifies every switcher instance so the
-header, profile and gallery controls stay in sync. No API contract changed.
+consumed by `base.css`, `components.css`, `screens.css` and `ui-rescue.css`.
+`theme.ts` applies the stored explicit choice or `prefers-color-scheme` before
+first paint. Mount and switcher synchronisation never persist a system default;
+only a deliberate ThemeSwitcher click writes `zclear-theme` in `localStorage`
+behind `try/catch`. No API contract changed.
 
 Shared primitives live in `apps/web/src/ui`; role screens in
-`apps/web/src/screens`; static, explicitly labelled sample flows in
-`apps/web/src/mockups`. Every screen accepts a state variant
+`apps/web/src/screens`; the single shell chrome, case switcher, phone bar, role
+homes and status page in `apps/web/src`; static, explicitly labelled sample
+flows in `apps/web/src/mockups`. Every screen accepts a state variant
 (`loading`, `empty`, `error`, `denied`, `stale`) so permission and freshness
-states are designed, not inferred from colour. The gallery at `/design` is
-gated by `import.meta.env.DEV` and dynamically imported, so it stays out of the
-production bundle. Its `?screen=` and `?state=` query parameters are screenshot
-aids only; they do not alter API data.
+states are designed, not inferred from colour. Navigation is state-based: a
+labelled rail on 768px and wider, one bottom bar below 768px, never both. There
+is no production router or shareable case URL. The gallery at `/design` and the
+`role-shot.html` harness are gated by `import.meta.env.DEV` and are not in the
+production bundle. Their `?screen=`, `?state=`, `?role=` and `?theme=` query
+parameters are screenshot aids only; they do not alter API data.
 
 ## Deployment (Render)
 

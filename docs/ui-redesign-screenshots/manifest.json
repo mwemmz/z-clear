@@ -1,663 +1,297 @@
-{
-  "generatedAt": "2026-11-28T07:02:14.412Z",
-  "base": "http://127.0.0.1:3000",
-  "screenshots": [
+﻿{
+  "generatedAt": "2026-11-29T00:26:42.1321205Z",
+  "base": "http://127.0.0.1:5173",
+  "purpose": "Before/after evidence for the UI rescue across every synthetic role, theme and viewport.",
+  "roles": ["platform_admin", "agency_owner", "agent_staff", "client_viewer", "driver"],
+  "themes": ["light", "dark", "cocoa"],
+  "viewports": [
     {
-      "name": "360-light-importer.png",
-      "viewport": "360x800",
-      "theme": "light",
-      "screen": "importer",
-      "url": "http://127.0.0.1:3000/design?screen=importer",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
+      "name": "1366",
+      "width": 1366,
+      "height": 728
     },
     {
-      "name": "360-light-case.png",
-      "viewport": "360x800",
-      "theme": "light",
-      "screen": "case",
-      "url": "http://127.0.0.1:3000/design?screen=case",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-light-review.png",
-      "viewport": "360x800",
-      "theme": "light",
-      "screen": "review",
-      "url": "http://127.0.0.1:3000/design?screen=review",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-light-agents.png",
-      "viewport": "360x800",
-      "theme": "light",
-      "screen": "agents",
-      "url": "http://127.0.0.1:3000/design?screen=agents",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-light-agent-workspace.png",
-      "viewport": "360x800",
-      "theme": "light",
-      "screen": "agent-workspace",
-      "url": "http://127.0.0.1:3000/design?screen=agent-workspace",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-light-mocks.png",
-      "viewport": "360x800",
-      "theme": "light",
-      "screen": "mocks",
-      "url": "http://127.0.0.1:3000/design?screen=mocks",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-light-profile.png",
-      "viewport": "360x800",
-      "theme": "light",
-      "screen": "profile",
-      "url": "http://127.0.0.1:3000/design?screen=profile",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-dark-importer.png",
-      "viewport": "360x800",
-      "theme": "dark",
-      "screen": "importer",
-      "url": "http://127.0.0.1:3000/design?screen=importer",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-dark-case.png",
-      "viewport": "360x800",
-      "theme": "dark",
-      "screen": "case",
-      "url": "http://127.0.0.1:3000/design?screen=case",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-dark-review.png",
-      "viewport": "360x800",
-      "theme": "dark",
-      "screen": "review",
-      "url": "http://127.0.0.1:3000/design?screen=review",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-dark-agents.png",
-      "viewport": "360x800",
-      "theme": "dark",
-      "screen": "agents",
-      "url": "http://127.0.0.1:3000/design?screen=agents",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-dark-agent-workspace.png",
-      "viewport": "360x800",
-      "theme": "dark",
-      "screen": "agent-workspace",
-      "url": "http://127.0.0.1:3000/design?screen=agent-workspace",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-dark-mocks.png",
-      "viewport": "360x800",
-      "theme": "dark",
-      "screen": "mocks",
-      "url": "http://127.0.0.1:3000/design?screen=mocks",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-dark-profile.png",
-      "viewport": "360x800",
-      "theme": "dark",
-      "screen": "profile",
-      "url": "http://127.0.0.1:3000/design?screen=profile",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-cocoa-importer.png",
-      "viewport": "360x800",
-      "theme": "cocoa",
-      "screen": "importer",
-      "url": "http://127.0.0.1:3000/design?screen=importer",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-cocoa-case.png",
-      "viewport": "360x800",
-      "theme": "cocoa",
-      "screen": "case",
-      "url": "http://127.0.0.1:3000/design?screen=case",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-cocoa-review.png",
-      "viewport": "360x800",
-      "theme": "cocoa",
-      "screen": "review",
-      "url": "http://127.0.0.1:3000/design?screen=review",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-cocoa-agents.png",
-      "viewport": "360x800",
-      "theme": "cocoa",
-      "screen": "agents",
-      "url": "http://127.0.0.1:3000/design?screen=agents",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-cocoa-agent-workspace.png",
-      "viewport": "360x800",
-      "theme": "cocoa",
-      "screen": "agent-workspace",
-      "url": "http://127.0.0.1:3000/design?screen=agent-workspace",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-cocoa-mocks.png",
-      "viewport": "360x800",
-      "theme": "cocoa",
-      "screen": "mocks",
-      "url": "http://127.0.0.1:3000/design?screen=mocks",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "360-cocoa-profile.png",
-      "viewport": "360x800",
-      "theme": "cocoa",
-      "screen": "profile",
-      "url": "http://127.0.0.1:3000/design?screen=profile",
-      "diagnostics": {
-        "scrollWidth": 360,
-        "clientWidth": 360,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-light-importer.png",
-      "viewport": "1280x900",
-      "theme": "light",
-      "screen": "importer",
-      "url": "http://127.0.0.1:3000/design?screen=importer",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-light-case.png",
-      "viewport": "1280x900",
-      "theme": "light",
-      "screen": "case",
-      "url": "http://127.0.0.1:3000/design?screen=case",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-light-review.png",
-      "viewport": "1280x900",
-      "theme": "light",
-      "screen": "review",
-      "url": "http://127.0.0.1:3000/design?screen=review",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-light-agents.png",
-      "viewport": "1280x900",
-      "theme": "light",
-      "screen": "agents",
-      "url": "http://127.0.0.1:3000/design?screen=agents",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-light-agent-workspace.png",
-      "viewport": "1280x900",
-      "theme": "light",
-      "screen": "agent-workspace",
-      "url": "http://127.0.0.1:3000/design?screen=agent-workspace",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-light-mocks.png",
-      "viewport": "1280x900",
-      "theme": "light",
-      "screen": "mocks",
-      "url": "http://127.0.0.1:3000/design?screen=mocks",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-light-profile.png",
-      "viewport": "1280x900",
-      "theme": "light",
-      "screen": "profile",
-      "url": "http://127.0.0.1:3000/design?screen=profile",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-dark-importer.png",
-      "viewport": "1280x900",
-      "theme": "dark",
-      "screen": "importer",
-      "url": "http://127.0.0.1:3000/design?screen=importer",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-dark-case.png",
-      "viewport": "1280x900",
-      "theme": "dark",
-      "screen": "case",
-      "url": "http://127.0.0.1:3000/design?screen=case",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-dark-review.png",
-      "viewport": "1280x900",
-      "theme": "dark",
-      "screen": "review",
-      "url": "http://127.0.0.1:3000/design?screen=review",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-dark-agents.png",
-      "viewport": "1280x900",
-      "theme": "dark",
-      "screen": "agents",
-      "url": "http://127.0.0.1:3000/design?screen=agents",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-dark-agent-workspace.png",
-      "viewport": "1280x900",
-      "theme": "dark",
-      "screen": "agent-workspace",
-      "url": "http://127.0.0.1:3000/design?screen=agent-workspace",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-dark-mocks.png",
-      "viewport": "1280x900",
-      "theme": "dark",
-      "screen": "mocks",
-      "url": "http://127.0.0.1:3000/design?screen=mocks",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-dark-profile.png",
-      "viewport": "1280x900",
-      "theme": "dark",
-      "screen": "profile",
-      "url": "http://127.0.0.1:3000/design?screen=profile",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-cocoa-importer.png",
-      "viewport": "1280x900",
-      "theme": "cocoa",
-      "screen": "importer",
-      "url": "http://127.0.0.1:3000/design?screen=importer",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-cocoa-case.png",
-      "viewport": "1280x900",
-      "theme": "cocoa",
-      "screen": "case",
-      "url": "http://127.0.0.1:3000/design?screen=case",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-cocoa-review.png",
-      "viewport": "1280x900",
-      "theme": "cocoa",
-      "screen": "review",
-      "url": "http://127.0.0.1:3000/design?screen=review",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-cocoa-agents.png",
-      "viewport": "1280x900",
-      "theme": "cocoa",
-      "screen": "agents",
-      "url": "http://127.0.0.1:3000/design?screen=agents",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-cocoa-agent-workspace.png",
-      "viewport": "1280x900",
-      "theme": "cocoa",
-      "screen": "agent-workspace",
-      "url": "http://127.0.0.1:3000/design?screen=agent-workspace",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-cocoa-mocks.png",
-      "viewport": "1280x900",
-      "theme": "cocoa",
-      "screen": "mocks",
-      "url": "http://127.0.0.1:3000/design?screen=mocks",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-cocoa-profile.png",
-      "viewport": "1280x900",
-      "theme": "cocoa",
-      "screen": "profile",
-      "url": "http://127.0.0.1:3000/design?screen=profile",
-      "diagnostics": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "horizontalOverflow": false,
-        "tooSmall": [],
-        "unlabelledIconButtons": [],
-        "clipped": []
-      }
-    },
-    {
-      "name": "1280-light-gallery.png",
-      "viewport": "1280x900",
-      "theme": "light",
-      "screen": "gallery",
-      "url": "http://127.0.0.1:3000/design"
+      "name": "360",
+      "width": 360,
+      "height": 800
     }
   ],
-  "motion": {
-    "throttled": {
-      "frames": 31,
-      "maxGap": 33,
-      "avgGap": 18,
-      "startedAnimations": [
-        {
-          "name": "stage-advance",
-          "duration": 420,
-          "playState": "running",
-          "currentTime": 0
-        }
-      ],
-      "endedAnimations": []
+  "screenshots": [
+    {
+      "name": "platform_admin-light-1366.png",
+      "role": "platform_admin",
+      "theme": "light",
+      "viewport": "1366x728",
+      "before": "before/platform_admin-light-1366.png",
+      "after": "after/platform_admin-light-1366.png",
+      "url": "/role-shot.html?role=platform_admin\u0026theme=light\u0026target=%2F"
     },
-    "reducedMotion": {
-      "duration": "1e-05s",
-      "animations": 0
+    {
+      "name": "platform_admin-light-360.png",
+      "role": "platform_admin",
+      "theme": "light",
+      "viewport": "360x800",
+      "before": "before/platform_admin-light-360.png",
+      "after": "after/platform_admin-light-360.png",
+      "url": "/role-shot.html?role=platform_admin\u0026theme=light\u0026target=%2F"
+    },
+    {
+      "name": "platform_admin-dark-1366.png",
+      "role": "platform_admin",
+      "theme": "dark",
+      "viewport": "1366x728",
+      "before": "before/platform_admin-dark-1366.png",
+      "after": "after/platform_admin-dark-1366.png",
+      "url": "/role-shot.html?role=platform_admin\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "platform_admin-dark-360.png",
+      "role": "platform_admin",
+      "theme": "dark",
+      "viewport": "360x800",
+      "before": "before/platform_admin-dark-360.png",
+      "after": "after/platform_admin-dark-360.png",
+      "url": "/role-shot.html?role=platform_admin\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "platform_admin-cocoa-1366.png",
+      "role": "platform_admin",
+      "theme": "cocoa",
+      "viewport": "1366x728",
+      "before": "before/platform_admin-cocoa-1366.png",
+      "after": "after/platform_admin-cocoa-1366.png",
+      "url": "/role-shot.html?role=platform_admin\u0026theme=cocoa\u0026target=%2F"
+    },
+    {
+      "name": "platform_admin-cocoa-360.png",
+      "role": "platform_admin",
+      "theme": "cocoa",
+      "viewport": "360x800",
+      "before": "before/platform_admin-cocoa-360.png",
+      "after": "after/platform_admin-cocoa-360.png",
+      "url": "/role-shot.html?role=platform_admin\u0026theme=cocoa\u0026target=%2F"
+    },
+    {
+      "name": "agency_owner-light-1366.png",
+      "role": "agency_owner",
+      "theme": "light",
+      "viewport": "1366x728",
+      "before": "before/agency_owner-light-1366.png",
+      "after": "after/agency_owner-light-1366.png",
+      "url": "/role-shot.html?role=agency_owner\u0026theme=light\u0026target=%2F"
+    },
+    {
+      "name": "agency_owner-light-360.png",
+      "role": "agency_owner",
+      "theme": "light",
+      "viewport": "360x800",
+      "before": "before/agency_owner-light-360.png",
+      "after": "after/agency_owner-light-360.png",
+      "url": "/role-shot.html?role=agency_owner\u0026theme=light\u0026target=%2F"
+    },
+    {
+      "name": "agency_owner-dark-1366.png",
+      "role": "agency_owner",
+      "theme": "dark",
+      "viewport": "1366x728",
+      "before": "before/agency_owner-dark-1366.png",
+      "after": "after/agency_owner-dark-1366.png",
+      "url": "/role-shot.html?role=agency_owner\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "agency_owner-dark-360.png",
+      "role": "agency_owner",
+      "theme": "dark",
+      "viewport": "360x800",
+      "before": "before/agency_owner-dark-360.png",
+      "after": "after/agency_owner-dark-360.png",
+      "url": "/role-shot.html?role=agency_owner\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "agency_owner-cocoa-1366.png",
+      "role": "agency_owner",
+      "theme": "cocoa",
+      "viewport": "1366x728",
+      "before": "before/agency_owner-cocoa-1366.png",
+      "after": "after/agency_owner-cocoa-1366.png",
+      "url": "/role-shot.html?role=agency_owner\u0026theme=cocoa\u0026target=%2F"
+    },
+    {
+      "name": "agency_owner-cocoa-360.png",
+      "role": "agency_owner",
+      "theme": "cocoa",
+      "viewport": "360x800",
+      "before": "before/agency_owner-cocoa-360.png",
+      "after": "after/agency_owner-cocoa-360.png",
+      "url": "/role-shot.html?role=agency_owner\u0026theme=cocoa\u0026target=%2F"
+    },
+    {
+      "name": "agent_staff-light-1366.png",
+      "role": "agent_staff",
+      "theme": "light",
+      "viewport": "1366x728",
+      "before": "before/agent_staff-light-1366.png",
+      "after": "after/agent_staff-light-1366.png",
+      "url": "/role-shot.html?role=agent_staff\u0026theme=light\u0026target=%2F"
+    },
+    {
+      "name": "agent_staff-light-360.png",
+      "role": "agent_staff",
+      "theme": "light",
+      "viewport": "360x800",
+      "before": "before/agent_staff-light-360.png",
+      "after": "after/agent_staff-light-360.png",
+      "url": "/role-shot.html?role=agent_staff\u0026theme=light\u0026target=%2F"
+    },
+    {
+      "name": "agent_staff-dark-1366.png",
+      "role": "agent_staff",
+      "theme": "dark",
+      "viewport": "1366x728",
+      "before": "before/agent_staff-dark-1366.png",
+      "after": "after/agent_staff-dark-1366.png",
+      "url": "/role-shot.html?role=agent_staff\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "agent_staff-dark-360.png",
+      "role": "agent_staff",
+      "theme": "dark",
+      "viewport": "360x800",
+      "before": "before/agent_staff-dark-360.png",
+      "after": "after/agent_staff-dark-360.png",
+      "url": "/role-shot.html?role=agent_staff\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "agent_staff-cocoa-1366.png",
+      "role": "agent_staff",
+      "theme": "cocoa",
+      "viewport": "1366x728",
+      "before": "before/agent_staff-cocoa-1366.png",
+      "after": "after/agent_staff-cocoa-1366.png",
+      "url": "/role-shot.html?role=agent_staff\u0026theme=cocoa\u0026target=%2F"
+    },
+    {
+      "name": "agent_staff-cocoa-360.png",
+      "role": "agent_staff",
+      "theme": "cocoa",
+      "viewport": "360x800",
+      "before": "before/agent_staff-cocoa-360.png",
+      "after": "after/agent_staff-cocoa-360.png",
+      "url": "/role-shot.html?role=agent_staff\u0026theme=cocoa\u0026target=%2F"
+    },
+    {
+      "name": "client_viewer-light-1366.png",
+      "role": "client_viewer",
+      "theme": "light",
+      "viewport": "1366x728",
+      "before": "before/client_viewer-light-1366.png",
+      "after": "after/client_viewer-light-1366.png",
+      "url": "/role-shot.html?role=client_viewer\u0026theme=light\u0026target=%2F"
+    },
+    {
+      "name": "client_viewer-light-360.png",
+      "role": "client_viewer",
+      "theme": "light",
+      "viewport": "360x800",
+      "before": "before/client_viewer-light-360.png",
+      "after": "after/client_viewer-light-360.png",
+      "url": "/role-shot.html?role=client_viewer\u0026theme=light\u0026target=%2F"
+    },
+    {
+      "name": "client_viewer-dark-1366.png",
+      "role": "client_viewer",
+      "theme": "dark",
+      "viewport": "1366x728",
+      "before": "before/client_viewer-dark-1366.png",
+      "after": "after/client_viewer-dark-1366.png",
+      "url": "/role-shot.html?role=client_viewer\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "client_viewer-dark-360.png",
+      "role": "client_viewer",
+      "theme": "dark",
+      "viewport": "360x800",
+      "before": "before/client_viewer-dark-360.png",
+      "after": "after/client_viewer-dark-360.png",
+      "url": "/role-shot.html?role=client_viewer\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "client_viewer-cocoa-1366.png",
+      "role": "client_viewer",
+      "theme": "cocoa",
+      "viewport": "1366x728",
+      "before": "before/client_viewer-cocoa-1366.png",
+      "after": "after/client_viewer-cocoa-1366.png",
+      "url": "/role-shot.html?role=client_viewer\u0026theme=cocoa\u0026target=%2F"
+    },
+    {
+      "name": "client_viewer-cocoa-360.png",
+      "role": "client_viewer",
+      "theme": "cocoa",
+      "viewport": "360x800",
+      "before": "before/client_viewer-cocoa-360.png",
+      "after": "after/client_viewer-cocoa-360.png",
+      "url": "/role-shot.html?role=client_viewer\u0026theme=cocoa\u0026target=%2F"
+    },
+    {
+      "name": "driver-light-1366.png",
+      "role": "driver",
+      "theme": "light",
+      "viewport": "1366x728",
+      "before": "before/driver-light-1366.png",
+      "after": "after/driver-light-1366.png",
+      "url": "/role-shot.html?role=driver\u0026theme=light\u0026target=%2F"
+    },
+    {
+      "name": "driver-light-360.png",
+      "role": "driver",
+      "theme": "light",
+      "viewport": "360x800",
+      "before": "before/driver-light-360.png",
+      "after": "after/driver-light-360.png",
+      "url": "/role-shot.html?role=driver\u0026theme=light\u0026target=%2F"
+    },
+    {
+      "name": "driver-dark-1366.png",
+      "role": "driver",
+      "theme": "dark",
+      "viewport": "1366x728",
+      "before": "before/driver-dark-1366.png",
+      "after": "after/driver-dark-1366.png",
+      "url": "/role-shot.html?role=driver\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "driver-dark-360.png",
+      "role": "driver",
+      "theme": "dark",
+      "viewport": "360x800",
+      "before": "before/driver-dark-360.png",
+      "after": "after/driver-dark-360.png",
+      "url": "/role-shot.html?role=driver\u0026theme=dark\u0026target=%2F"
+    },
+    {
+      "name": "driver-cocoa-1366.png",
+      "role": "driver",
+      "theme": "cocoa",
+      "viewport": "1366x728",
+      "before": "before/driver-cocoa-1366.png",
+      "after": "after/driver-cocoa-1366.png",
+      "url": "/role-shot.html?role=driver\u0026theme=cocoa\u0026target=%2F"
+    },
+    {
+      "name": "driver-cocoa-360.png",
+      "role": "driver",
+      "theme": "cocoa",
+      "viewport": "360x800",
+      "before": "before/driver-cocoa-360.png",
+      "after": "after/driver-cocoa-360.png",
+      "url": "/role-shot.html?role=driver\u0026theme=cocoa\u0026target=%2F"
     }
-  }
+  ],
+  "diagnostics": ["audit-before.json", "audit-after.json", "critique-after.json"],
+  "critiquePasses": [
+    "Pass 1: scripts/audit-ui.mjs before|after - layout, type, tap targets, labels, contrast and chrome counts.",
+    "Pass 2: scripts/critique-ui.mjs - keyboard focus, raised phone action, reduced motion, Cocoa Sky tokens and rail labels."
+  ],
+  "note": "Dev-only role-shot harness; no production router. Screenshots use synthetic sample data only."
 }

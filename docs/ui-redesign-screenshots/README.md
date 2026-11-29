@@ -1,18 +1,52 @@
-# UI redesign screenshots
+# UI rescue screenshots
 
-Captured from the Vite dev server at `/design` with headless Chrome.
+Before/after evidence for the Phase 1 UI rescue. Every synthetic role was
+captured in Light, Dark and Cocoa Sky at 1366x728 and 360x800.
 
-- Seven preview screens: `importer`, `case`, `review`, `agents`,
-  `agent-workspace`, `mocks`, `profile`.
-- Two viewports: `360x800` (mobile) and `1280x900` (desktop).
-- Three themes: `light`, `dark`, `cocoa`.
-- One extra gallery capture shows the three theme columns side by side.
+- `before/` — unmodified Phase 1 build (`226cee9`).
+- `after/` — the rescued shell.
+- `manifest.json` — the 30 screenshot pairs, the harness URL and the diagnostics
+  files. The earlier design-gallery manifest is kept as
+  `manifest-design-gallery.json`.
+- `audit-before.json` / `audit-after.json` — pass 1 layout, type, tap-target,
+  label, contrast and chrome audit.
+- `critique-after.json` — pass 2 keyboard-focus, raised phone action, reduced
+  motion, rail-label and Cocoa Sky token checks.
 
-`manifest.json` records each URL and the layout diagnostics collected at capture
-time. The final pass reports zero horizontal overflow, zero undersized tap
-targets, zero unlabelled icon buttons and zero clipped text on every screen.
+The dev-only `role-shot.html` harness sets a synthetic sample token and theme,
+then opens the real app. It is served only by Vite dev middleware; no production
+router or ZRA/ASYCUDA integration was added. All data is synthetic.
 
-The stage-track animation was sampled with Chrome's CPU throttling set to 4x:
-31 frames in 500 ms, 18 ms average gap and 33 ms maximum gap. With
-`prefers-reduced-motion: reduce`, the animation duration is effectively zero and
-no animations are active.
+## How to reproduce
+
+```bash
+pnpm --filter @zclear/web dev -- --host 127.0.0.1 --port 5173 --strictPort
+node scripts/capture-ui.mjs before
+node scripts/audit-ui.mjs before
+# apply the rescue build to the dev server
+node scripts/audit-ui.mjs after
+node scripts/critique-ui.mjs
+node scripts/capture-ui.mjs after
+```
+
+The `before` set was captured from a clean detached worktree at `226cee9` to
+avoid mixing pre- and post-edit evidence. Set `UI_BASE_URL` to point the scripts
+at a different dev server.
+
+## What the two critique passes checked
+
+1. **Broad audit.** Zero text below 13px, zero interactive targets below 44px,
+   no unlabelled icon buttons, no WCAG AA contrast failures, one brand, no
+   duplicated navigation, no "Points & referrals" in primary chrome, one case
+   switcher, one dismissible prototype banner, four explanatory mode pills, a
+   Status-and-limits page, a 192px labelled rail at 1366 and a phone bar with no
+   rail at 360.
+2. **Targeted critique.** A real Tab keypress produces a visible focus outline;
+   the centre phone action is raised above the other four items; reduced motion
+   leaves zero meaningful animations; Cocoa Sky uses `--accent-fill: #bfd9ec`
+   with `--on-accent-fill: #3b2a20`; rail labels are visible at 1366 and hidden
+   at 360.
+
+The original component-gallery captures and their animation sampling notes are
+no longer the primary evidence for this rescue; they remain in
+`manifest-design-gallery.json`.

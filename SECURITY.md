@@ -168,11 +168,15 @@ data. Full detail and model/tool disclosure in `docs/ai-safety.md`.
 - Dependency audit + lockfile; structured logging; PII redaction.
 
 ### Privacy
-- The web client stores only the chosen theme name in `localStorage`, inside
-  `try/catch`; denied storage still applies the theme for the session. It never
-  stores tokens, customer data or mock figures there.
+- The web client stores only an explicitly chosen theme name in `localStorage`,
+  inside `try/catch`; system-default themes are never persisted and denied
+  storage still applies the theme for the session. It never stores tokens,
+  customer data or mock figures there.
 - Mock screens are static, labelled `MOCK` / `Sample data only`, make no network
-  calls, and never present duty, VAT or tax figures as verified amounts.
+  calls, and never present duty, VAT or tax figures as verified amounts. The
+  dev-only `role-shot.html` harness seeds a synthetic sample role in
+  `sessionStorage`; it is served only by Vite middleware and is absent from
+  production builds. There is no production router or shareable case URL.
 - Per-tenant retention settings; data export and deletion on request; consent
   records for WhatsApp/SMS.
 - **Unverified:** the exact obligations of Zambia's data-protection law have not
