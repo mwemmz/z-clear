@@ -1,0 +1,94 @@
+{
+  "$comment": "Declared text regions for the automated plate contrast check. Every entry composites a theme scrim and panel over the named plate zone before checking text colours.",
+  "textRoles": {
+    "text": { "token": "text", "threshold": 4.5 },
+    "text-muted": { "token": "text-muted", "threshold": 4.5 },
+    "link": { "token": "primary", "threshold": 4.5 },
+    "chip": { "token": "text", "threshold": 4.5 },
+    "icon": { "token": "text-muted", "threshold": 3 },
+    "headline": { "token": "text-on-plate", "threshold": 7 }
+  },
+  "regions": {
+    "pc": [
+      {
+        "id": "sidebar",
+        "zone": "left-60",
+        "intensity": "ambient",
+        "surface": "glass-strong",
+        "roles": ["text", "text-muted", "link", "chip", "icon"]
+      },
+      {
+        "id": "top-bar",
+        "zone": "top-12",
+        "intensity": "ambient",
+        "surface": "glass-strong",
+        "roles": ["text", "text-muted", "link", "chip", "icon"]
+      },
+      {
+        "id": "content-column",
+        "zone": "left-60",
+        "intensity": "hero",
+        "surface": "glass",
+        "roles": ["text", "text-muted", "link", "chip", "icon"]
+      },
+      {
+        "id": "dense-table",
+        "zone": "left-60",
+        "intensity": "dense",
+        "surface": "solid",
+        "roles": ["text", "text-muted", "link", "chip", "icon"]
+      },
+      {
+        "id": "overlay-panel",
+        "zone": "left-60",
+        "intensity": "dense",
+        "surface": "solid",
+        "roles": ["text", "text-muted", "link", "chip", "icon"]
+      }
+    ],
+    "mobile": [
+      {
+        "id": "header",
+        "zone": "upper-55",
+        "intensity": "ambient",
+        "surface": "glass-strong",
+        "roles": ["text", "text-muted", "link", "chip", "icon"]
+      },
+      {
+        "id": "hero-cards",
+        "zone": "upper-55",
+        "intensity": "hero",
+        "surface": "glass",
+        "roles": ["text", "text-muted", "link", "chip", "icon"]
+      },
+      {
+        "id": "bottom-nav",
+        "zone": "bottom-15",
+        "intensity": "ambient",
+        "surface": "glass-strong",
+        "roles": ["text", "text-muted", "link", "icon"]
+      },
+      {
+        "id": "dense-content",
+        "zone": "lower-40",
+        "intensity": "dense",
+        "surface": "solid",
+        "roles": ["text", "text-muted", "link", "chip", "icon"]
+      },
+      {
+        "id": "sheet",
+        "zone": "lower-40",
+        "intensity": "dense",
+        "surface": "solid",
+        "roles": ["text", "text-muted", "link", "chip", "icon"]
+      },
+      {
+        "id": "display-headline",
+        "zone": "upper-55",
+        "intensity": "hero",
+        "surface": "headline",
+        "roles": ["headline"]
+      }
+    ]
+  }
+}

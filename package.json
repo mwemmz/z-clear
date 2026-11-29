@@ -17,6 +17,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "audit": "pnpm audit --audit-level high",
+    "plates:build": "node scripts/build-plates.mjs",
+    "plates:check": "node scripts/build-plates.mjs --check",
+    "plates:contrast": "node scripts/check-plate-contrast.mjs",
     "secrets:scan": "gitleaks detect --no-banner --redact",
     "verify:storage": "node --env-file=.env.local scripts/verify-neon-upload.mjs",
     "verify:queue": "node scripts/verify-case-queue.mjs",
@@ -28,6 +31,7 @@
     "@aws-sdk/s3-request-presigner": "^3.1151.0",
     "files-sdk": "^3.2.1",
     "prettier": "^3.4.2",
+    "sharp": "^0.35.6",
     "typescript": "^5.7.3"
   },
   "pnpm": {

@@ -35,6 +35,26 @@
   --shadow-overlay: 0 12px 32px rgba(31, 35, 40, 0.18);
   --scrim: rgba(31, 35, 40, 0.5);
   --skeleton: #eaeef2;
+
+  /* Photographic plate foundation. Opacity numbers are also read by the
+     contrast checker, so they stay here beside the colour tokens. */
+  --plate-scrim-top: #f6f8fa;
+  --plate-scrim-bottom: #f6f8fa;
+  --plate-scrim-hero: 0.52;
+  --plate-scrim-ambient: 0.74;
+  --plate-scrim-dense: 0.9;
+  --plate-scrim-strength: var(--plate-scrim-hero);
+  --plate-fallback: linear-gradient(160deg, #f6f8fa 0%, #ddf4ff 100%);
+  --glass-bg: color-mix(in srgb, var(--surface) 90%, transparent);
+  --glass-bg-strong: color-mix(in srgb, var(--surface) 94%, transparent);
+  --glass-opacity: 0.9;
+  --glass-opacity-strong: 0.94;
+  --glass-border: color-mix(in srgb, var(--border-strong) 55%, transparent);
+  --glass-shadow: 0 8px 24px rgba(31, 35, 40, 0.12);
+  --solid-bg: var(--surface);
+  --text-on-plate: #1f2328;
+  --focus-ring-inner: #ffffff;
+  --focus-ring-outer: #0969da;
 }
 
 [data-theme='dark'] {
@@ -66,6 +86,24 @@
   --shadow-overlay: 0 14px 36px rgba(1, 4, 9, 0.7);
   --scrim: rgba(1, 4, 9, 0.72);
   --skeleton: #2d333b;
+
+  --plate-scrim-top: #0d1117;
+  --plate-scrim-bottom: #0d1117;
+  --plate-scrim-hero: 0.58;
+  --plate-scrim-ambient: 0.78;
+  --plate-scrim-dense: 0.92;
+  --plate-scrim-strength: var(--plate-scrim-hero);
+  --plate-fallback: linear-gradient(160deg, #0d1117 0%, #21262d 100%);
+  --glass-bg: color-mix(in srgb, var(--surface) 92%, transparent);
+  --glass-bg-strong: color-mix(in srgb, var(--surface) 96%, transparent);
+  --glass-opacity: 0.92;
+  --glass-opacity-strong: 0.96;
+  --glass-border: color-mix(in srgb, var(--border-strong) 55%, transparent);
+  --glass-shadow: 0 8px 24px rgba(1, 4, 9, 0.5);
+  --solid-bg: var(--surface);
+  --text-on-plate: #f0f6fc;
+  --focus-ring-inner: #0d1117;
+  --focus-ring-outer: #58a6ff;
 }
 
 [data-theme='cocoa'] {
@@ -97,6 +135,26 @@
   --shadow-overlay: 0 12px 32px rgba(74, 48, 36, 0.2);
   --scrim: rgba(59, 42, 32, 0.44);
   --skeleton: #e6d8bd;
+
+  --plate-scrim-top: #f6eedf;
+  --plate-scrim-bottom: #f6eedf;
+  --plate-scrim-hero: 0.54;
+  --plate-scrim-ambient: 0.76;
+  --plate-scrim-dense: 0.9;
+  --plate-scrim-strength: var(--plate-scrim-hero);
+  --plate-fallback: linear-gradient(160deg, #f6eedf 0%, #efe3ce 100%);
+  --glass-bg: color-mix(in srgb, var(--surface) 92%, transparent);
+  --glass-bg-strong: color-mix(in srgb, var(--surface) 96%, transparent);
+  --glass-opacity: 0.92;
+  --glass-opacity-strong: 0.96;
+  --glass-border: color-mix(in srgb, var(--border-strong) 55%, transparent);
+  --glass-shadow: 0 12px 32px rgba(74, 48, 36, 0.2);
+  --solid-bg: var(--surface);
+  /* Near-black cocoa ink keeps the display headline at >=7:1 over the
+     lightest cocoa scrim; the regular --text token is only needed at 4.5:1. */
+  --text-on-plate: #1f1610;
+  --focus-ring-inner: #fff9ee;
+  --focus-ring-outer: #2f6a94;
 }
 
 :root {

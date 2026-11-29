@@ -1,0 +1,5133 @@
+{
+  "$comment": "Z Clear photographic plates. AI-generated illustrations of a generic Southern African freight corridor; generation model not recorded. Not real locations, live imagery, ZRA or ASYCUDA data.",
+  "version": 1,
+  "generator": "scripts/build-plates.mjs",
+  "provenance": {
+    "kind": "ai-generated-illustration",
+    "model": "not recorded with the supplied files",
+    "subject": "generic Southern African freight and customs corridor",
+    "realLocation": false,
+    "liveImagery": false,
+    "themeVariants": "deterministic graded derivatives of the supplied originals"
+  },
+  "budgets": {
+    "pc": {
+      "largestWidth": 2560,
+      "bytes": 307200
+    },
+    "mobile": {
+      "largestWidth": 1440,
+      "bytes": 153600
+    }
+  },
+  "zones": {
+    "pc": {
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "largest": 2560,
+      "budget": 307200,
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "zones": {
+        "left-60": [
+          0,
+          0,
+          0.6,
+          1
+        ],
+        "top-12": [
+          0,
+          0,
+          1,
+          0.12
+        ],
+        "bottom-20": [
+          0,
+          0.8,
+          1,
+          1
+        ],
+        "right-40": [
+          0.6,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "mobile": {
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "largest": 1440,
+      "budget": 153600,
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "zones": {
+        "upper-55": [
+          0,
+          0,
+          1,
+          0.55
+        ],
+        "lower-40": [
+          0,
+          0.6,
+          1,
+          1
+        ],
+        "bottom-15": [
+          0,
+          0.85,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "plates": {
+    "light_1-signin_pc": {
+      "theme": "light",
+      "scene": "1-signin",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_1-signin_pc.jpg",
+      "sourceSha256": "4a45494cef7a461d55ca3c2e8dccbd9467394b942ab8fd7a2b7ee3d5695df71c",
+      "original": "design/plates-src/originals/Truck_at_border_post_dusk_1223a5c5_2K.jpg",
+      "originalSha256": "25591e66d90f722f02c88057e079cd92ed196a77acc5f06981459615eff4ad57",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#281818",
+      "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJZQCdMoADTloF3yFr6yLAAPyPB7dhTNfTRIGBe/UKcl9nE6GopW8am5syszX/Jd1C9ROUAAA=",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.23,
+          "p05": 0.01,
+          "p95": 0.672
+        },
+        "top-12": {
+          "mean": 0.102,
+          "p05": 0.035,
+          "p95": 0.195
+        },
+        "bottom-20": {
+          "mean": 0.017,
+          "p05": 0.004,
+          "p95": 0.041
+        },
+        "right-40": {
+          "mean": 0.144,
+          "p05": 0.004,
+          "p95": 0.51
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.489,
+        "ambient": 0.729,
+        "dense": 0.909
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 32382,
+          "path": "light/1-signin-pc-1280-74a24ba9ca.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 58417,
+          "path": "light/1-signin-pc-1920-66cbe3b992.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 84802,
+          "path": "light/1-signin-pc-2560-9e64e3cdcb.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 43526,
+          "path": "light/1-signin-pc-1280-3808b19710.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 80562,
+          "path": "light/1-signin-pc-1920-78814570bc.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 110576,
+          "path": "light/1-signin-pc-2560-83ad843635.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 49043,
+          "path": "light/1-signin-pc-1280-39592e3da4.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 92038,
+          "path": "light/1-signin-pc-1920-b72f6c9549.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 137049,
+          "path": "light/1-signin-pc-2560-fc751b9420.jpg"
+        }
+      ],
+      "largestServedBytes": 137049
+    },
+    "light_1-signin_mobile": {
+      "theme": "light",
+      "scene": "1-signin",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_1-signin_mobile.jpg",
+      "sourceSha256": "a1fce7dc2565f5097a25b708af9d4c50675225d2b8ca62dcbb228715d8133766",
+      "original": "design/plates-src/originals/Trucks_waiting_at_border_post_05aab967_2K.jpg",
+      "originalSha256": "2ce155499f2187d637ef963accc3e8b8f8d35d7b3ef67204c62ea25f626d2a11",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#d8d8c8",
+      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJQBOmUABps8SMTaBkYAD94pVOni/jBq4PrMwgoZF++Q/LIZksvlGGdrWULGMGMMfWoAAA",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.456,
+          "p05": 0.13,
+          "p95": 0.685
+        },
+        "lower-40": {
+          "mean": 0.121,
+          "p05": 0.035,
+          "p95": 0.242
+        },
+        "bottom-15": {
+          "mean": 0.088,
+          "p05": 0.036,
+          "p95": 0.149
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.489,
+        "ambient": 0.729,
+        "dense": 0.909
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 17561,
+          "path": "light/1-signin-mobile-750-4c3e2a556a.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 30839,
+          "path": "light/1-signin-mobile-1080-b022b937bc.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 49684,
+          "path": "light/1-signin-mobile-1440-e06ac67223.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 26650,
+          "path": "light/1-signin-mobile-750-a5d8879acb.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 48118,
+          "path": "light/1-signin-mobile-1080-7eebb45f69.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 77084,
+          "path": "light/1-signin-mobile-1440-8d582a585d.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 25991,
+          "path": "light/1-signin-mobile-750-8b548b6dba.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 46677,
+          "path": "light/1-signin-mobile-1080-5c487350e0.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 73627,
+          "path": "light/1-signin-mobile-1440-945f0a7bbf.jpg"
+        }
+      ],
+      "largestServedBytes": 77084
+    },
+    "light_2-dashboard_pc": {
+      "theme": "light",
+      "scene": "2-dashboard",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_2-dashboard_pc.jpg",
+      "sourceSha256": "1d5db530cb7ed36d1b98ccd0f92db34a53a3daa21c7f88a60817cda6c5b40798",
+      "original": "design/plates-src/originals/Trucks_at_border_post_corridor_3a4ba91e_2K.jpg",
+      "originalSha256": "b2d05a1715fcbcd11476a1d4b7b99bc9f4bbdb354e1597babfebe360d82afcaa",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#d8d8d8",
+      "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoUAAsAPt1gp00opaOiMAgBEBuJQBOgBDrjxy+OJXWcAP7tm7fpgoxuDNqKUq9h4ZM4xav4bCzF4MrbVDQAAA==",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.474,
+          "p05": 0.046,
+          "p95": 0.88
+        },
+        "top-12": {
+          "mean": 0.541,
+          "p05": 0.388,
+          "p95": 0.701
+        },
+        "bottom-20": {
+          "mean": 0.072,
+          "p05": 0.028,
+          "p95": 0.123
+        },
+        "right-40": {
+          "mean": 0.351,
+          "p05": 0.031,
+          "p95": 0.691
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.52,
+        "ambient": 0.76,
+        "dense": 0.93
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 30600,
+          "path": "light/2-dashboard-pc-1280-9f2eb5d12e.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 60499,
+          "path": "light/2-dashboard-pc-1920-3df531275d.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 90330,
+          "path": "light/2-dashboard-pc-2560-dbbb0314c1.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 44044,
+          "path": "light/2-dashboard-pc-1280-0067464419.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 86970,
+          "path": "light/2-dashboard-pc-1920-8271bfbd9a.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 121876,
+          "path": "light/2-dashboard-pc-2560-60d8b73122.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 42678,
+          "path": "light/2-dashboard-pc-1280-49ae4c7ced.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 83951,
+          "path": "light/2-dashboard-pc-1920-23e80967cd.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 131025,
+          "path": "light/2-dashboard-pc-2560-5f7f31286b.jpg"
+        }
+      ],
+      "largestServedBytes": 131025
+    },
+    "light_2-dashboard_mobile": {
+      "theme": "light",
+      "scene": "2-dashboard",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_2-dashboard_mobile.jpg",
+      "sourceSha256": "ab1c8b86ba6c39f7a4eea82a12801c51bb43543027006498f1833bc3f91420b4",
+      "original": "design/plates-src/originals/Trucks_on_customs_corridor_road_478d2919_2K.jpg",
+      "originalSha256": "ebd800885f2f1a6d5bc55537fd5a3f5e1b756d395f0e433c55123ad70dd10df7",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#b8c8d8",
+      "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBQCdASoUACQAPt1YqU4opKOiMBVaqRAbiWUAp0fWBIeUKlTwmP8ytYetnyzh6zUWIAD+546m4FzUex4EtcZ63+mUF13XqZZugFGXtxLN2O8XM/HADjotSwRPnPjoYtqWxrMVwIIIv/Nqfo3UYlQZVA8nGrrMGBwJ4PMgKTjXuxsuAAA=",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.648,
+          "p05": 0.462,
+          "p95": 0.812
+        },
+        "lower-40": {
+          "mean": 0.088,
+          "p05": 0.011,
+          "p95": 0.29
+        },
+        "bottom-15": {
+          "mean": 0.035,
+          "p05": 0.013,
+          "p95": 0.079
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.519,
+        "ambient": 0.759,
+        "dense": 0.93
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 38759,
+          "path": "light/2-dashboard-mobile-750-dcb87533e8.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 74247,
+          "path": "light/2-dashboard-mobile-1080-2b76ec3d54.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 124279,
+          "path": "light/2-dashboard-mobile-1440-4a184f1ee2.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 52558,
+          "path": "light/2-dashboard-mobile-750-1f23b7800f.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 102168,
+          "path": "light/2-dashboard-mobile-1080-bca50d5145.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 128370,
+          "path": "light/2-dashboard-mobile-1440-4a106878af.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 53464,
+          "path": "light/2-dashboard-mobile-750-83d5275460.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 99411,
+          "path": "light/2-dashboard-mobile-1080-04358fd472.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 64,
+          "bytes": 132798,
+          "path": "light/2-dashboard-mobile-1440-82c8ab69e2.jpg"
+        }
+      ],
+      "largestServedBytes": 132798
+    },
+    "light_3-route_pc": {
+      "theme": "light",
+      "scene": "3-route",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_3-route_pc.jpg",
+      "sourceSha256": "ca9c6086370855feff36b2ffa8266632fa07ed3e6bc3306c89db3246f7c4024f",
+      "original": "design/plates-src/originals/Truck_heading_down_open_road_ca7a7eff_2K.jpg",
+      "originalSha256": "7c5b3113a1d333cb8992a5c97246a24355291a41cb18dd19261ace423b3c8aaf",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#181818",
+      "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBQCdASoUACQAPtVYp0yoJSOiMAqpABqJZwC7ACHe2zCWoISn+AwdwN/XlK+obAhgAP7nh/qgSdlpJ8Pcvi/qX0fjiMriS4dR1OrZLpkWlff4zDaFUsvJuTjKEhcFrEwzn5SxyPByLAD1OehM3RkDiSAAAA==",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.478,
+          "p05": 0.006,
+          "p95": 0.937
+        },
+        "top-12": {
+          "mean": 0.592,
+          "p05": 0.47,
+          "p95": 0.706
+        },
+        "bottom-20": {
+          "mean": 0.014,
+          "p05": 0.004,
+          "p95": 0.033
+        },
+        "right-40": {
+          "mean": 0.412,
+          "p05": 0.007,
+          "p95": 0.796
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.52,
+        "ambient": 0.76,
+        "dense": 0.93
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 86482,
+          "path": "light/3-route-pc-1280-b9a3274fec.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 166003,
+          "path": "light/3-route-pc-1920-ae584e4043.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 250665,
+          "path": "light/3-route-pc-2560-4d56fa80f3.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 125162,
+          "path": "light/3-route-pc-1280-72e5721335.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 212852,
+          "path": "light/3-route-pc-1920-a4e6b86793.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 306240,
+          "path": "light/3-route-pc-2560-79039a970e.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 119527,
+          "path": "light/3-route-pc-1280-f38e2ec472.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 233265,
+          "path": "light/3-route-pc-1920-2ec97e4848.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 64,
+          "bytes": 296554,
+          "path": "light/3-route-pc-2560-573ea761eb.jpg"
+        }
+      ],
+      "largestServedBytes": 306240
+    },
+    "light_3-route_mobile": {
+      "theme": "light",
+      "scene": "3-route",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_3-route_mobile.jpg",
+      "sourceSha256": "e8f5687a7001c1fc3be75689b8a4a8946968f753c7e13de213f47ef476d9b19a",
+      "original": "design/plates-src/originals/Truck_heading_down_open_road_dafbf760_2K.jpg",
+      "originalSha256": "eb6edfd1626373e3f1fadf83d376dc83ba81998efe3d110629e1d1845118c0be",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#f8f8e8",
+      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUAAsAPt1gqU2opaQiMAgBEBuJZQCdACP/efCwwybezh76AAD+ZoqjMTWtXY5lj3te6BlkQh/Wg6QnZCYbOKUGiJ8T/YnqsczZEBIQXAAAAA==",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.61,
+          "p05": 0.103,
+          "p95": 0.936
+        },
+        "lower-40": {
+          "mean": 0.082,
+          "p05": 0.007,
+          "p95": 0.255
+        },
+        "bottom-15": {
+          "mean": 0.055,
+          "p05": 0.006,
+          "p95": 0.18
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.52,
+        "ambient": 0.76,
+        "dense": 0.93
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 20166,
+          "path": "light/3-route-mobile-750-2d3b52d985.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 35250,
+          "path": "light/3-route-mobile-1080-0c48ad8462.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 55125,
+          "path": "light/3-route-mobile-1440-23c52cc334.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 29364,
+          "path": "light/3-route-mobile-750-395110792d.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 50694,
+          "path": "light/3-route-mobile-1080-8ee7ccdaed.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 80456,
+          "path": "light/3-route-mobile-1440-e0bdc5489f.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 28275,
+          "path": "light/3-route-mobile-750-e775882387.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 49812,
+          "path": "light/3-route-mobile-1080-e7b5e57933.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 78521,
+          "path": "light/3-route-mobile-1440-4cfd49f9c1.jpg"
+        }
+      ],
+      "largestServedBytes": 80456
+    },
+    "light_4-documents_pc": {
+      "theme": "light",
+      "scene": "4-documents",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_4-documents_pc.jpg",
+      "sourceSha256": "31420c4e9fbd4c6fe444831bbf73624af26ad541cce7aed1740dd9499c1aca2d",
+      "original": "design/plates-src/originals/Trucks_at_customs_corridor_4ae7ff62_2K.jpg",
+      "originalSha256": "7461758421ffa67858ace14c7db7e2b9da15536174e7d42c6240477dc597315c",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#a8c8d8",
+      "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoUACQAPt1gqk6opSQiJWzJEBuJZQC1G6aHJpwvKnIguc0e5DQQHREZfkAA/vDBgj8PCor/XOYIVzcnvT9xQsiAr2JkTxClZWwQoU7ezddajuOh0kJqCCBtowxrDUxtOI6vdwPx753zZixgzoMTfzCE//Ew9cw2Ft8bn4RcCZyEx3Wul6D8a4molSCSzacC9mzLZPFGjBTHoAAA",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.475,
+          "p05": 0.019,
+          "p95": 0.88
+        },
+        "top-12": {
+          "mean": 0.523,
+          "p05": 0.421,
+          "p95": 0.621
+        },
+        "bottom-20": {
+          "mean": 0.268,
+          "p05": 0.008,
+          "p95": 0.624
+        },
+        "right-40": {
+          "mean": 0.425,
+          "p05": 0.025,
+          "p95": 0.763
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.52,
+        "ambient": 0.76,
+        "dense": 0.93
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 106737,
+          "path": "light/4-documents-pc-1280-6bce77fb83.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 197145,
+          "path": "light/4-documents-pc-1920-e44fca3c9a.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 292401,
+          "path": "light/4-documents-pc-2560-eced9f89ab.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 165508,
+          "path": "light/4-documents-pc-1280-e649909a5c.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 282468,
+          "path": "light/4-documents-pc-1920-81ee991af4.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 64,
+          "bytes": 282816,
+          "path": "light/4-documents-pc-2560-370d0ef2cd.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 151599,
+          "path": "light/4-documents-pc-1280-b35ce45c0e.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 298232,
+          "path": "light/4-documents-pc-1920-66cbf577f2.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 48,
+          "bytes": 296061,
+          "path": "light/4-documents-pc-2560-66f65ce15a.jpg"
+        }
+      ],
+      "largestServedBytes": 296061
+    },
+    "light_4-documents_mobile": {
+      "theme": "light",
+      "scene": "4-documents",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_4-documents_mobile.jpg",
+      "sourceSha256": "44f6474cbc45a82eab5657471269b40704c049a220ae63287f2b4191da6ff747",
+      "original": "design/plates-src/originals/Trucks_at_border_customs_corridor_ec241055_2K.jpg",
+      "originalSha256": "c0cd9f737e3e68c651f4462fbabfad84ffa5f31b3887d112b69aad74345cbf90",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#080808",
+      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAAsAPt1cqE0opSQiMAgBEBuJYwCxDKnDApAIi8inncwAzj2IAbJT5OOmP4oTj4vPok1mAPP5pQwsCmt0xxrYFCvmFomiHlAxPNKmPQAAAA==",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.505,
+          "p05": 0.038,
+          "p95": 0.832
+        },
+        "lower-40": {
+          "mean": 0.156,
+          "p05": 0.002,
+          "p95": 0.44
+        },
+        "bottom-15": {
+          "mean": 0.048,
+          "p05": 0.002,
+          "p95": 0.347
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.52,
+        "ambient": 0.76,
+        "dense": 0.93
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 14873,
+          "path": "light/4-documents-mobile-750-39eb566a45.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 28330,
+          "path": "light/4-documents-mobile-1080-700880eb5c.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 47578,
+          "path": "light/4-documents-mobile-1440-d7f8cff14f.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 21496,
+          "path": "light/4-documents-mobile-750-09a3ea1702.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 41084,
+          "path": "light/4-documents-mobile-1080-e6dc4aa04e.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 71934,
+          "path": "light/4-documents-mobile-1440-ff52f27f4f.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 23095,
+          "path": "light/4-documents-mobile-750-8948d8f79b.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 41976,
+          "path": "light/4-documents-mobile-1080-ff0fcdfa55.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 68536,
+          "path": "light/4-documents-mobile-1440-48c4131755.jpg"
+        }
+      ],
+      "largestServedBytes": 71934
+    },
+    "light_5-checkin_pc": {
+      "theme": "light",
+      "scene": "5-checkin",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_5-checkin_pc.jpg",
+      "sourceSha256": "65259a788cde6fb959a891e5d7a120a9fc2974fd6d7350a8a06516bbd3c99203",
+      "original": "design/plates-src/originals/Trucks_at_border_post_78bd884d_2K.jpg",
+      "originalSha256": "33b40d622b6ae1a2f2a3587ff3c7d4d2e77b8c19dbf50cb36b954fa5f10b63da",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#d8d8d8",
+      "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoUACQAPt1go02opaKiMBVaqRAbiWcAAJHeGdJmEdWeDoXwSmwe1jAA/vDUk6nN+vxVuepDBsDHxRnMiKtoQkL4vmZpSHIUbPWkyR97hoPnvpiNCz56zuzOf4s7mJHTU13TsuyU8RM26qqoBEwAAA==",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.48,
+          "p05": 0.006,
+          "p95": 0.921
+        },
+        "top-12": {
+          "mean": 0.688,
+          "p05": 0.505,
+          "p95": 0.854
+        },
+        "bottom-20": {
+          "mean": 0.016,
+          "p05": 0.005,
+          "p95": 0.045
+        },
+        "right-40": {
+          "mean": 0.392,
+          "p05": 0.008,
+          "p95": 0.75
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.52,
+        "ambient": 0.76,
+        "dense": 0.93
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 95569,
+          "path": "light/5-checkin-pc-1280-22534f9fc4.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 170919,
+          "path": "light/5-checkin-pc-1920-0aef99aed3.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 250396,
+          "path": "light/5-checkin-pc-2560-b9215c867d.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 139616,
+          "path": "light/5-checkin-pc-1280-2fd64db5fb.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 233688,
+          "path": "light/5-checkin-pc-1920-e42501794f.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 255856,
+          "path": "light/5-checkin-pc-2560-894015bb0e.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 138478,
+          "path": "light/5-checkin-pc-1280-9a51c7a9ae.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 258920,
+          "path": "light/5-checkin-pc-1920-c0f0367367.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 284375,
+          "path": "light/5-checkin-pc-2560-b3004d8a72.jpg"
+        }
+      ],
+      "largestServedBytes": 284375
+    },
+    "light_5-checkin_mobile": {
+      "theme": "light",
+      "scene": "5-checkin",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_5-checkin_mobile.jpg",
+      "sourceSha256": "36ebc52cad6f1131097e6fc67501dec7967c0f8aba1d26a9a36d95f39fb751ad",
+      "original": "design/plates-src/originals/Trucks_waiting_at_border_post_d28ed9c0_2K.jpg",
+      "originalSha256": "a2be177fb1b4cd47bfc74f172e7ebe1d7f544b9a357536865eb686eedd5211a8",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#281818",
+      "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBQCdASoUACQAPtlcoky/pSMiMAqr8BsJZQCsACvcMR8Dnl+i2wAv8uvwuDWg08d54CjgAP7uzhf2rpVPkz5jPUmJpGY+T3Xha8Bd0TucEfWt7q8nuKXJxFQ3EuaMT05aAYOVVwoK9aQlAAAAAA==",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.687,
+          "p05": 0.48,
+          "p95": 0.888
+        },
+        "lower-40": {
+          "mean": 0.046,
+          "p05": 0.006,
+          "p95": 0.21
+        },
+        "bottom-15": {
+          "mean": 0.018,
+          "p05": 0.006,
+          "p95": 0.036
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.52,
+        "ambient": 0.76,
+        "dense": 0.93
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 31278,
+          "path": "light/5-checkin-mobile-750-4f088398a0.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 57960,
+          "path": "light/5-checkin-mobile-1080-c17b838192.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 94531,
+          "path": "light/5-checkin-mobile-1440-b943d540f5.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 40474,
+          "path": "light/5-checkin-mobile-750-37c00e9d76.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 74364,
+          "path": "light/5-checkin-mobile-1080-040543c24c.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 116710,
+          "path": "light/5-checkin-mobile-1440-19daf736e8.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 42861,
+          "path": "light/5-checkin-mobile-750-4d0c9cff81.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 77667,
+          "path": "light/5-checkin-mobile-1080-bbd3ade7b6.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 126780,
+          "path": "light/5-checkin-mobile-1440-0fd1d43723.jpg"
+        }
+      ],
+      "largestServedBytes": 126780
+    },
+    "light_6-empty_pc": {
+      "theme": "light",
+      "scene": "6-empty",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_6-empty_pc.jpg",
+      "sourceSha256": "a7be9af3d8360453bc038ef789c03ee3db98fe8be28df0112dbf49f03742c068",
+      "original": "design/plates-src/originals/Trucks_queue_at_border_corridor_aa39d32f_2K.jpg",
+      "originalSha256": "315af5d64c8f9fa9c66251dc69dd0b2c87475351bcec0f68ce2d7f41eafda3cb",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#c8d8e8",
+      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAsAPt1ep00opSOiMAgBEBuJYwC7ACHwVj9LcV/3OwAA/rISNt8oPwczvori15b/NDjQxOmdOd6/1Kd1g3M3BcOIAAAA",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.329,
+          "p05": 0.022,
+          "p95": 0.708
+        },
+        "top-12": {
+          "mean": 0.479,
+          "p05": 0.328,
+          "p95": 0.66
+        },
+        "bottom-20": {
+          "mean": 0.08,
+          "p05": 0.014,
+          "p95": 0.172
+        },
+        "right-40": {
+          "mean": 0.41,
+          "p05": 0.023,
+          "p95": 0.895
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.496,
+        "ambient": 0.736,
+        "dense": 0.916
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 45530,
+          "path": "light/6-empty-pc-1280-a69bbe4c6c.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 90666,
+          "path": "light/6-empty-pc-1920-ed7610f281.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 134711,
+          "path": "light/6-empty-pc-2560-252ae983ed.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 70882,
+          "path": "light/6-empty-pc-1280-7d75a627d0.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 139802,
+          "path": "light/6-empty-pc-1920-2a0574aec3.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 193740,
+          "path": "light/6-empty-pc-2560-bb9a3e2e8c.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 66791,
+          "path": "light/6-empty-pc-1280-665026f02c.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 130084,
+          "path": "light/6-empty-pc-1920-20a8f47efa.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 198259,
+          "path": "light/6-empty-pc-2560-95df528486.jpg"
+        }
+      ],
+      "largestServedBytes": 198259
+    },
+    "light_6-empty_mobile": {
+      "theme": "light",
+      "scene": "6-empty",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_6-empty_mobile.jpg",
+      "sourceSha256": "40cf34b6562af31294834e4d9ae3cd6ab1f6a8dc96dd6b9aa3ff309e6a365c99",
+      "original": "design/plates-src/originals/Trucks_at_border_corridor_11948bca_2K.jpg",
+      "originalSha256": "c4add2da0e12dfd5577e2288a868368b5d0355ba53a22c656fbba716236849da",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#d8c8b8",
+      "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQBQCdASoUACQAPt1gqk0opaQiMBVaqRAbiWUAtvvpBIeWBuzfHBhg6RWR3eSyqza+fnEUaBgAAP7FQtQK/tc0S1z15PFg6Py5sVmyTUxbs5eegCGdSCF+vkgc7nyj8SdxAxUbei1zVQmRJ20s4JAAAAA=",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.602,
+          "p05": 0.41,
+          "p95": 0.759
+        },
+        "lower-40": {
+          "mean": 0.058,
+          "p05": 0.006,
+          "p95": 0.183
+        },
+        "bottom-15": {
+          "mean": 0.027,
+          "p05": 0.007,
+          "p95": 0.068
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.508,
+        "ambient": 0.748,
+        "dense": 0.928
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 43379,
+          "path": "light/6-empty-mobile-750-65b5fae417.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 83204,
+          "path": "light/6-empty-mobile-1080-034fb54b6d.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 142260,
+          "path": "light/6-empty-mobile-1440-4a37d604ec.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 66454,
+          "path": "light/6-empty-mobile-750-0e5620eed7.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 126872,
+          "path": "light/6-empty-mobile-1080-8df328d1ff.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 64,
+          "bytes": 138132,
+          "path": "light/6-empty-mobile-1440-5c715557c7.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 64442,
+          "path": "light/6-empty-mobile-750-e769b39a88.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 118519,
+          "path": "light/6-empty-mobile-1080-db491e2523.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 137923,
+          "path": "light/6-empty-mobile-1440-4c5a0f79a9.jpg"
+        }
+      ],
+      "largestServedBytes": 142260
+    },
+    "light_7-success_pc": {
+      "theme": "light",
+      "scene": "7-success",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_7-success_pc.jpg",
+      "sourceSha256": "2730ab5ae2f82f3982ae73324eeb6c8d97395638a00f5fac7363804ffa011d02",
+      "original": "design/plates-src/originals/Trucks_crossing_savannah_corridor_bad19fc8_2K.jpg",
+      "originalSha256": "aab56996da5f1bd170e7afb0358255bcd9356fd42f3b8e75e0c2f1e9533ef035",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#b8c8c8",
+      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoUAAsAPt1ep00opSOiMAgBEBuJQBWABDpyuTyiN0CUAP5XVg9BaUCwwVEqNYnCxOyfrM1Qq1oxqvGiCsTdpMPonppVL+erFQAAAA==",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.274,
+          "p05": 0.019,
+          "p95": 0.54
+        },
+        "top-12": {
+          "mean": 0.498,
+          "p05": 0.411,
+          "p95": 0.558
+        },
+        "bottom-20": {
+          "mean": 0.07,
+          "p05": 0.007,
+          "p95": 0.205
+        },
+        "right-40": {
+          "mean": 0.278,
+          "p05": 0.01,
+          "p95": 0.549
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.464,
+        "ambient": 0.704,
+        "dense": 0.884
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 58262,
+          "path": "light/7-success-pc-1280-d26f75e571.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 112393,
+          "path": "light/7-success-pc-1920-9d0c045652.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 165372,
+          "path": "light/7-success-pc-2560-4ecf6fa006.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 94152,
+          "path": "light/7-success-pc-1280-7a1991b42b.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 176712,
+          "path": "light/7-success-pc-1920-5971298232.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 238026,
+          "path": "light/7-success-pc-2560-9e398b1e86.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 85341,
+          "path": "light/7-success-pc-1280-703fb0b8e8.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 165560,
+          "path": "light/7-success-pc-1920-fe5dd3d553.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 251913,
+          "path": "light/7-success-pc-2560-15f0cb9925.jpg"
+        }
+      ],
+      "largestServedBytes": 251913
+    },
+    "light_7-success_mobile": {
+      "theme": "light",
+      "scene": "7-success",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/light_7-success_mobile.jpg",
+      "sourceSha256": "d69ba9101a73de1ec0734a27903eaed9f1a2a96a2425100b46c50a5d11fc37a6",
+      "original": "design/plates-src/originals/Trucks_crossing_Southern_African…_9f706372_2K.jpg",
+      "originalSha256": "797520bf9e141732578bb7e7c6a3f08b00e4aed72ca64f6a9d21d06ba1402445",
+      "grade": {
+        "modulate": {
+          "brightness": 1.03,
+          "saturation": 0.92
+        },
+        "tint": "#ffffff",
+        "alpha": 0.03
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#a8c8d8",
+      "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBQCdASoUACQAPt1iqUyopiQiMBVaqRAbiWUAuwAubUPd5ZZm5EQeSFefnQbA2XCrnLD2vMQwAP7UqVlPm8JDqu4TTKDRh7mKSLtLKjYnqQ6PDdAzL2bPdgetQduAxBSaK61w5kc56dAMKpsFhydYgDLAwAAA",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.613,
+          "p05": 0.353,
+          "p95": 0.862
+        },
+        "lower-40": {
+          "mean": 0.08,
+          "p05": 0.004,
+          "p95": 0.276
+        },
+        "bottom-15": {
+          "mean": 0.016,
+          "p05": 0.003,
+          "p95": 0.044
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.52,
+        "ambient": 0.76,
+        "dense": 0.93
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 48087,
+          "path": "light/7-success-mobile-750-a5626ad81a.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 93112,
+          "path": "light/7-success-mobile-1080-b8def6b80a.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 48,
+          "bytes": 106932,
+          "path": "light/7-success-mobile-1440-4347b2b12f.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 71526,
+          "path": "light/7-success-mobile-750-45bc88c520.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 139748,
+          "path": "light/7-success-mobile-1080-4bbf82fbaf.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 64,
+          "bytes": 151116,
+          "path": "light/7-success-mobile-1440-8bcc39b8e8.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 66203,
+          "path": "light/7-success-mobile-750-81455933b5.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 123779,
+          "path": "light/7-success-mobile-1080-06e239a805.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 144512,
+          "path": "light/7-success-mobile-1440-a13cfffac9.jpg"
+        }
+      ],
+      "largestServedBytes": 151116
+    },
+    "dark_1-signin_pc": {
+      "theme": "dark",
+      "scene": "1-signin",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_1-signin_pc.jpg",
+      "sourceSha256": "8cb82ee6ddc1f8eb5ab186dc2ab553731cb4acea571a34bcae05b0f0896c3b04",
+      "original": "design/plates-src/originals/Truck_at_border_post_dusk_1223a5c5_2K.jpg",
+      "originalSha256": "25591e66d90f722f02c88057e079cd92ed196a77acc5f06981459615eff4ad57",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#180808",
+      "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPt1cp00opSOiMAgBEBuJZwCdACHcflef9M6J2JAA/iaY6hrEYOJRQjRRv5mmHMALVsF2xdPajT4PaEMyAAA=",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.095,
+          "p05": 0.005,
+          "p95": 0.269
+        },
+        "top-12": {
+          "mean": 0.044,
+          "p05": 0.016,
+          "p95": 0.084
+        },
+        "bottom-20": {
+          "mean": 0.008,
+          "p05": 0.002,
+          "p95": 0.019
+        },
+        "right-40": {
+          "mean": 0.06,
+          "p05": 0.002,
+          "p95": 0.209
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.381,
+        "ambient": 0.621,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 26311,
+          "path": "dark/1-signin-pc-1280-b78c654599.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 46816,
+          "path": "dark/1-signin-pc-1920-1c7ad36eb2.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 67926,
+          "path": "dark/1-signin-pc-2560-4580a14e15.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 32322,
+          "path": "dark/1-signin-pc-1280-a4dc3c5d4f.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 57868,
+          "path": "dark/1-signin-pc-1920-e337879019.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 83208,
+          "path": "dark/1-signin-pc-2560-1405f5e186.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 38463,
+          "path": "dark/1-signin-pc-1280-b53d1fef1b.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 70554,
+          "path": "dark/1-signin-pc-1920-359f3e34b7.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 106616,
+          "path": "dark/1-signin-pc-2560-ba81610925.jpg"
+        }
+      ],
+      "largestServedBytes": 106616
+    },
+    "dark_1-signin_mobile": {
+      "theme": "dark",
+      "scene": "1-signin",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_1-signin_mobile.jpg",
+      "sourceSha256": "9055ca2d0ebcfe2cf930bf780d63556fb8645d37aa4a9e39ef5c8e012d874968",
+      "original": "design/plates-src/originals/Trucks_waiting_at_border_post_05aab967_2K.jpg",
+      "originalSha256": "2ce155499f2187d637ef963accc3e8b8f8d35d7b3ef67204c62ea25f626d2a11",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#888888",
+      "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAsAPt1ep00opSOiMAgBEBuJYwCdABuBQWp2H+wkAAD9RYFwfVEwuElxKPqNLWCNrftNomw9aLssNjWofXiLpwmAAA==",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.186,
+          "p05": 0.056,
+          "p95": 0.273
+        },
+        "lower-40": {
+          "mean": 0.052,
+          "p05": 0.017,
+          "p95": 0.101
+        },
+        "bottom-15": {
+          "mean": 0.038,
+          "p05": 0.017,
+          "p95": 0.064
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.38,
+        "ambient": 0.62,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 14585,
+          "path": "dark/1-signin-mobile-750-a2da68c2c5.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 25570,
+          "path": "dark/1-signin-mobile-1080-fa2cf3e7df.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 40665,
+          "path": "dark/1-signin-mobile-1440-51b468b77c.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 20226,
+          "path": "dark/1-signin-mobile-750-ce1201527a.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 36256,
+          "path": "dark/1-signin-mobile-1080-832867fe7f.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 56474,
+          "path": "dark/1-signin-mobile-1440-039be417f1.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 20292,
+          "path": "dark/1-signin-mobile-750-9fde2bd01c.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 36000,
+          "path": "dark/1-signin-mobile-1080-f8a409afff.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 56920,
+          "path": "dark/1-signin-mobile-1440-0fb9d6ea48.jpg"
+        }
+      ],
+      "largestServedBytes": 56920
+    },
+    "dark_2-dashboard_pc": {
+      "theme": "dark",
+      "scene": "2-dashboard",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_2-dashboard_pc.jpg",
+      "sourceSha256": "9dbbcf0317a28c0819a0b6e9a0c91b5d784e85697555fab8316ed7154df5ffd4",
+      "original": "design/plates-src/originals/Trucks_at_border_post_corridor_3a4ba91e_2K.jpg",
+      "originalSha256": "b2d05a1715fcbcd11476a1d4b7b99bc9f4bbdb354e1597babfebe360d82afcaa",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#989898",
+      "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAAsAPt1epkyopSOiMAgBEBuJQBOgBDswEKd+ZYwA/IEnCGtHJ7n45wGmfIPM4xarvy4fbBuqcW/AAAA=",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.192,
+          "p05": 0.021,
+          "p95": 0.348
+        },
+        "top-12": {
+          "mean": 0.22,
+          "p05": 0.159,
+          "p95": 0.283
+        },
+        "bottom-20": {
+          "mean": 0.032,
+          "p05": 0.013,
+          "p95": 0.053
+        },
+        "right-40": {
+          "mean": 0.143,
+          "p05": 0.014,
+          "p95": 0.277
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.397,
+        "ambient": 0.637,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 24726,
+          "path": "dark/2-dashboard-pc-1280-ce3b241138.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 48255,
+          "path": "dark/2-dashboard-pc-1920-48eaf1c5f3.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 70911,
+          "path": "dark/2-dashboard-pc-2560-e03e729a34.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 32418,
+          "path": "dark/2-dashboard-pc-1280-f6102fba27.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 62528,
+          "path": "dark/2-dashboard-pc-1920-a66c9f4862.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 86180,
+          "path": "dark/2-dashboard-pc-2560-1146a73753.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 32932,
+          "path": "dark/2-dashboard-pc-1280-eeaa74b9bf.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 64279,
+          "path": "dark/2-dashboard-pc-1920-58605fc89a.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 99668,
+          "path": "dark/2-dashboard-pc-2560-c36ef6251a.jpg"
+        }
+      ],
+      "largestServedBytes": 99668
+    },
+    "dark_2-dashboard_mobile": {
+      "theme": "dark",
+      "scene": "2-dashboard",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_2-dashboard_mobile.jpg",
+      "sourceSha256": "9d68f159e4f6c161d4d54e2d16882da49056d67027c1fd654b069b86df5ba88c",
+      "original": "design/plates-src/originals/Trucks_on_customs_corridor_road_478d2919_2K.jpg",
+      "originalSha256": "ebd800885f2f1a6d5bc55537fd5a3f5e1b756d395f0e433c55123ad70dd10df7",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoUACQAPt1ipk2opaMmKqwBEBuJZQC+SE5hAycrojyrMNOhQAD+ue3tWA350qZ2QQ/cOQ1fIQNe1UaFS0ApFww/Bph6DDGBltwQ2zJsqvATvp+r5hxeZYpIdyL/Gqt8q/vGnQwAAAA=",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.261,
+          "p05": 0.185,
+          "p95": 0.324
+        },
+        "lower-40": {
+          "mean": 0.038,
+          "p05": 0.005,
+          "p95": 0.12
+        },
+        "bottom-15": {
+          "mean": 0.016,
+          "p05": 0.006,
+          "p95": 0.035
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.393,
+        "ambient": 0.633,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 31083,
+          "path": "dark/2-dashboard-mobile-750-625130ec20.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 57807,
+          "path": "dark/2-dashboard-mobile-1080-b01d2078ad.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 94230,
+          "path": "dark/2-dashboard-mobile-1440-c834d49182.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 38536,
+          "path": "dark/2-dashboard-mobile-750-50f20fc8fb.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 73580,
+          "path": "dark/2-dashboard-mobile-1080-17251f63bc.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 114688,
+          "path": "dark/2-dashboard-mobile-1440-8c661e3d31.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 41282,
+          "path": "dark/2-dashboard-mobile-750-e498cbd51c.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 75748,
+          "path": "dark/2-dashboard-mobile-1080-d2b007527d.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 123710,
+          "path": "dark/2-dashboard-mobile-1440-3b711e488c.jpg"
+        }
+      ],
+      "largestServedBytes": 123710
+    },
+    "dark_3-route_pc": {
+      "theme": "dark",
+      "scene": "3-route",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_3-route_pc.jpg",
+      "sourceSha256": "3abc2120a5aa6404e38833fd0fe4d82a3db71337a705c2ff421d25e53124206e",
+      "original": "design/plates-src/originals/Truck_heading_down_open_road_ca7a7eff_2K.jpg",
+      "originalSha256": "7c5b3113a1d333cb8992a5c97246a24355291a41cb18dd19261ace423b3c8aaf",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#989898",
+      "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoUACQAPtlcoUy7pSMiMAqrcBsJZwDDrCu/JSoOM5fNWRXT/4KbkAD+0AcYVTMOsbAsTHT+WNWRQ+/tvhdD3w9ORr/xo3G71twAzr7jUL0ZH9cvqR5MKAYeS3/2gAAA",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.193,
+          "p05": 0.003,
+          "p95": 0.376
+        },
+        "top-12": {
+          "mean": 0.24,
+          "p05": 0.192,
+          "p95": 0.282
+        },
+        "bottom-20": {
+          "mean": 0.007,
+          "p05": 0.002,
+          "p95": 0.016
+        },
+        "right-40": {
+          "mean": 0.167,
+          "p05": 0.003,
+          "p95": 0.317
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.405,
+        "ambient": 0.645,
+        "dense": 0.825
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 67837,
+          "path": "dark/3-route-pc-1280-52313a1a4e.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 125552,
+          "path": "dark/3-route-pc-1920-093c53c2b5.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 185879,
+          "path": "dark/3-route-pc-2560-16cecbce07.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 89198,
+          "path": "dark/3-route-pc-1280-6e007253c9.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 150618,
+          "path": "dark/3-route-pc-1920-41f143e185.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 219112,
+          "path": "dark/3-route-pc-2560-385841755b.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 92069,
+          "path": "dark/3-route-pc-1280-99fa270e9f.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 173829,
+          "path": "dark/3-route-pc-1920-ceefb7eb2a.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 272924,
+          "path": "dark/3-route-pc-2560-d9107f44a0.jpg"
+        }
+      ],
+      "largestServedBytes": 272924
+    },
+    "dark_3-route_mobile": {
+      "theme": "dark",
+      "scene": "3-route",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_3-route_mobile.jpg",
+      "sourceSha256": "90f71b1d758f4cc99ec670c3c19cc4780625d3dabf57f507492d6c0ac02f9581",
+      "original": "design/plates-src/originals/Truck_heading_down_open_road_dafbf760_2K.jpg",
+      "originalSha256": "eb6edfd1626373e3f1fadf83d376dc83ba81998efe3d110629e1d1845118c0be",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#382818",
+      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwBACdASoUAAsAPt1apkyopSOiMAgBEBuJZQCdMoADVSsCqV7PPHZvFeAA+4yRaSj8y7x6UD4DiTYSNEbqNMPl8Cq4A1TIr/GygAAA",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.246,
+          "p05": 0.045,
+          "p95": 0.376
+        },
+        "lower-40": {
+          "mean": 0.035,
+          "p05": 0.003,
+          "p95": 0.106
+        },
+        "bottom-15": {
+          "mean": 0.024,
+          "p05": 0.003,
+          "p95": 0.076
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.404,
+        "ambient": 0.644,
+        "dense": 0.824
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 16941,
+          "path": "dark/3-route-mobile-750-fb89573e9f.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 29392,
+          "path": "dark/3-route-mobile-1080-b2b9e48694.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 45016,
+          "path": "dark/3-route-mobile-1440-f2cc4e241d.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 21438,
+          "path": "dark/3-route-mobile-750-d9887f57dc.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 37368,
+          "path": "dark/3-route-mobile-1080-e56f984a6c.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 59508,
+          "path": "dark/3-route-mobile-1440-ac901bde86.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 21770,
+          "path": "dark/3-route-mobile-750-c6eb094d6d.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 38356,
+          "path": "dark/3-route-mobile-1080-d8ff34014c.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 60124,
+          "path": "dark/3-route-mobile-1440-a909a40d8a.jpg"
+        }
+      ],
+      "largestServedBytes": 60124
+    },
+    "dark_4-documents_pc": {
+      "theme": "dark",
+      "scene": "4-documents",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_4-documents_pc.jpg",
+      "sourceSha256": "f4d5a05a29489985961f5c586f210f2fbb0f1e85a82ba0e800b74b36352acd96",
+      "original": "design/plates-src/originals/Trucks_at_customs_corridor_4ae7ff62_2K.jpg",
+      "originalSha256": "7461758421ffa67858ace14c7db7e2b9da15536174e7d42c6240477dc597315c",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBQCdASoUACQAPt1apkyopSOiMBVdURAbiWVmQFUy3IEmi9DvEg+bU7RsFLwlwYGnJ+rGoAD+yuE9yfv/OMz/jatmBucJNKL3MwKALSa/L19wv5WM7PoBB59Qy7ct23dZ9DLVGOtHingT+xZL7BaslPytSup7tynscLmfCJaQrcoAAAA=",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.192,
+          "p05": 0.009,
+          "p95": 0.35
+        },
+        "top-12": {
+          "mean": 0.212,
+          "p05": 0.172,
+          "p95": 0.252
+        },
+        "bottom-20": {
+          "mean": 0.11,
+          "p05": 0.004,
+          "p95": 0.252
+        },
+        "right-40": {
+          "mean": 0.173,
+          "p05": 0.012,
+          "p95": 0.305
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.399,
+        "ambient": 0.639,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 85180,
+          "path": "dark/4-documents-pc-1280-592de274b1.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 157473,
+          "path": "dark/4-documents-pc-1920-9beb3de061.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 231896,
+          "path": "dark/4-documents-pc-2560-a92bc8a6d6.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 120140,
+          "path": "dark/4-documents-pc-1280-1ba64a5cbc.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 202006,
+          "path": "dark/4-documents-pc-1920-da545bfd12.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 290352,
+          "path": "dark/4-documents-pc-2560-2e3cc557bc.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 115895,
+          "path": "dark/4-documents-pc-1280-9aa9c5a33a.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 228410,
+          "path": "dark/4-documents-pc-1920-a1b999dffb.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 64,
+          "bytes": 295718,
+          "path": "dark/4-documents-pc-2560-fc38837d40.jpg"
+        }
+      ],
+      "largestServedBytes": 295718
+    },
+    "dark_4-documents_mobile": {
+      "theme": "dark",
+      "scene": "4-documents",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_4-documents_mobile.jpg",
+      "sourceSha256": "2fb495aa14bc1763511bcee8e0ab7d054383af3a9bd0cd53d702f80817b7336c",
+      "original": "design/plates-src/originals/Trucks_at_border_customs_corridor_ec241055_2K.jpg",
+      "originalSha256": "c0cd9f737e3e68c651f4462fbabfad84ffa5f31b3887d112b69aad74345cbf90",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#080808",
+      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJZQCdAB58EqjLE+b74gAA/q0gtCTbqEx48XbCuPQzS6jitSf2Y9Od1PClNZCkDRN9T4ESrfoAAA==",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.204,
+          "p05": 0.018,
+          "p95": 0.333
+        },
+        "lower-40": {
+          "mean": 0.065,
+          "p05": 0.001,
+          "p95": 0.179
+        },
+        "bottom-15": {
+          "mean": 0.02,
+          "p05": 0,
+          "p95": 0.144
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.395,
+        "ambient": 0.635,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 12278,
+          "path": "dark/4-documents-mobile-750-44df472a37.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 22936,
+          "path": "dark/4-documents-mobile-1080-b51b934bc1.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 38937,
+          "path": "dark/4-documents-mobile-1440-10320b15ee.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 15718,
+          "path": "dark/4-documents-mobile-750-780041ffbb.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 29752,
+          "path": "dark/4-documents-mobile-1080-86acb7368a.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 51420,
+          "path": "dark/4-documents-mobile-1440-8bc90ffbe6.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 18240,
+          "path": "dark/4-documents-mobile-750-66663faa90.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 32401,
+          "path": "dark/4-documents-mobile-1080-f7f434fbd9.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 52320,
+          "path": "dark/4-documents-mobile-1440-2439830d19.jpg"
+        }
+      ],
+      "largestServedBytes": 52320
+    },
+    "dark_5-checkin_pc": {
+      "theme": "dark",
+      "scene": "5-checkin",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_5-checkin_pc.jpg",
+      "sourceSha256": "530ac0a1535e92c179b363db6fa9d550e5fd6be37925e7feefdaf192f8b139fa",
+      "original": "design/plates-src/originals/Trucks_at_border_post_78bd884d_2K.jpg",
+      "originalSha256": "33b40d622b6ae1a2f2a3587ff3c7d4d2e77b8c19dbf50cb36b954fa5f10b63da",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#989888",
+      "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwBACdASoUACQAPt1mp00or6OiMBqoAfAbiWcAyrQ+RVOtnEFkwSZC3toulYA8AP7Zzlf6Y8whnAmLb4NXg8z4mM8DxkKdgb1ntfvI2lMuv+MvtX0BsP3+czWa4twHL0rgAAAA",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.193,
+          "p05": 0.003,
+          "p95": 0.369
+        },
+        "top-12": {
+          "mean": 0.277,
+          "p05": 0.206,
+          "p95": 0.34
+        },
+        "bottom-20": {
+          "mean": 0.008,
+          "p05": 0.002,
+          "p95": 0.021
+        },
+        "right-40": {
+          "mean": 0.159,
+          "p05": 0.004,
+          "p95": 0.303
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.403,
+        "ambient": 0.643,
+        "dense": 0.823
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 76245,
+          "path": "dark/5-checkin-pc-1280-42f281b125.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 134240,
+          "path": "dark/5-checkin-pc-1920-c968c42a81.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 197117,
+          "path": "dark/5-checkin-pc-2560-16afa37d97.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 99656,
+          "path": "dark/5-checkin-pc-1280-5c486a4e01.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 168320,
+          "path": "dark/5-checkin-pc-1920-8488618842.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 241832,
+          "path": "dark/5-checkin-pc-2560-5a524fdc23.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 107159,
+          "path": "dark/5-checkin-pc-1280-5c93a15d1f.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 198994,
+          "path": "dark/5-checkin-pc-1920-e79c495205.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 305859,
+          "path": "dark/5-checkin-pc-2560-4bd1b6af96.jpg"
+        }
+      ],
+      "largestServedBytes": 305859
+    },
+    "dark_5-checkin_mobile": {
+      "theme": "dark",
+      "scene": "5-checkin",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_5-checkin_mobile.jpg",
+      "sourceSha256": "c092fcc82c1d9e7d07eeb4e2c7eed2dcc72b62d9f5e103f6c0b579fc70f4c78b",
+      "original": "design/plates-src/originals/Trucks_waiting_at_border_post_d28ed9c0_2K.jpg",
+      "originalSha256": "a2be177fb1b4cd47bfc74f172e7ebe1d7f544b9a357536865eb686eedd5211a8",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoUACQAPt1co00ovKMiMBqqq5AbiWcAxcg96M46/YQTY9TGR2LCmYAA/quZaV7zohkWmrIx5jx+HVk5VtSrTYAygJmUayXJW3MoRBu8JPVNMTUzzHKPYAAA",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.276,
+          "p05": 0.196,
+          "p95": 0.352
+        },
+        "lower-40": {
+          "mean": 0.02,
+          "p05": 0.003,
+          "p95": 0.088
+        },
+        "bottom-15": {
+          "mean": 0.009,
+          "p05": 0.003,
+          "p95": 0.017
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.399,
+        "ambient": 0.639,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 25392,
+          "path": "dark/5-checkin-mobile-750-852f42d762.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 45861,
+          "path": "dark/5-checkin-mobile-1080-b4a3b4a557.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 73060,
+          "path": "dark/5-checkin-mobile-1440-200fd5a540.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 29462,
+          "path": "dark/5-checkin-mobile-750-598bb0c1b6.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 54200,
+          "path": "dark/5-checkin-mobile-1080-9f1d611c26.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 84622,
+          "path": "dark/5-checkin-mobile-1440-e7fd1de078.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 33114,
+          "path": "dark/5-checkin-mobile-750-a9838fd90d.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 59591,
+          "path": "dark/5-checkin-mobile-1080-cba6251b54.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 95743,
+          "path": "dark/5-checkin-mobile-1440-03c91b3109.jpg"
+        }
+      ],
+      "largestServedBytes": 95743
+    },
+    "dark_6-empty_pc": {
+      "theme": "dark",
+      "scene": "6-empty",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_6-empty_pc.jpg",
+      "sourceSha256": "7caabf98efe6a2c2d7c9628517b0dc650469b7145071cf3dceda52d2649b44c4",
+      "original": "design/plates-src/originals/Trucks_queue_at_border_corridor_aa39d32f_2K.jpg",
+      "originalSha256": "315af5d64c8f9fa9c66251dc69dd0b2c87475351bcec0f68ce2d7f41eafda3cb",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCw7BuCNh5kk4Q6JUAA+mDSUYW4lcUGIciMc9HraEQosDJgujlbffwAAA==",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.135,
+          "p05": 0.01,
+          "p95": 0.285
+        },
+        "top-12": {
+          "mean": 0.195,
+          "p05": 0.136,
+          "p95": 0.266
+        },
+        "bottom-20": {
+          "mean": 0.035,
+          "p05": 0.007,
+          "p95": 0.072
+        },
+        "right-40": {
+          "mean": 0.166,
+          "p05": 0.011,
+          "p95": 0.356
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.384,
+        "ambient": 0.624,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 37747,
+          "path": "dark/6-empty-pc-1280-e180d89b80.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 74575,
+          "path": "dark/6-empty-pc-1920-3a3dd14ccd.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 110544,
+          "path": "dark/6-empty-pc-2560-8e58b743e1.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 53948,
+          "path": "dark/6-empty-pc-1280-bfc8014a5c.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 103686,
+          "path": "dark/6-empty-pc-1920-b6f588033c.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 141020,
+          "path": "dark/6-empty-pc-2560-2a533ef7b7.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 51141,
+          "path": "dark/6-empty-pc-1280-468f90d11b.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 99540,
+          "path": "dark/6-empty-pc-1920-976cb342e5.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 153785,
+          "path": "dark/6-empty-pc-2560-a00d3fd632.jpg"
+        }
+      ],
+      "largestServedBytes": 153785
+    },
+    "dark_6-empty_mobile": {
+      "theme": "dark",
+      "scene": "6-empty",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_6-empty_mobile.jpg",
+      "sourceSha256": "a50d848f57baafd7fc12447790c5ef2c9943f9e3354705db829d43280f80842c",
+      "original": "design/plates-src/originals/Trucks_at_border_corridor_11948bca_2K.jpg",
+      "originalSha256": "c4add2da0e12dfd5577e2288a868368b5d0355ba53a22c656fbba716236849da",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#788888",
+      "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAwCdASoUACQAPt1gp02opaQiKqwBEBuJZwDJEEzo/KKEZwJGAAD+kfuyEXb6WzBCubVZkGZS0q+IbeRLhZvFvP9M+TjGlegL10COu7zgOaFOoWKFUU/1hw27z0GFEw/SIr7PMJIAAA==",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.243,
+          "p05": 0.168,
+          "p95": 0.304
+        },
+        "lower-40": {
+          "mean": 0.025,
+          "p05": 0.003,
+          "p95": 0.078
+        },
+        "bottom-15": {
+          "mean": 0.012,
+          "p05": 0.003,
+          "p95": 0.03
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.389,
+        "ambient": 0.629,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 35986,
+          "path": "dark/6-empty-mobile-750-40fbfbf805.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 67451,
+          "path": "dark/6-empty-mobile-1080-f6c8568b4a.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 112746,
+          "path": "dark/6-empty-mobile-1440-f89579197d.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 49072,
+          "path": "dark/6-empty-mobile-750-77511c6eab.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 93018,
+          "path": "dark/6-empty-mobile-1080-953e9c014a.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 151692,
+          "path": "dark/6-empty-mobile-1440-5adc00202f.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 50029,
+          "path": "dark/6-empty-mobile-750-78662322da.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 91652,
+          "path": "dark/6-empty-mobile-1080-3221114f37.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 149808,
+          "path": "dark/6-empty-mobile-1440-c7a60adba5.jpg"
+        }
+      ],
+      "largestServedBytes": 151692
+    },
+    "dark_7-success_pc": {
+      "theme": "dark",
+      "scene": "7-success",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_7-success_pc.jpg",
+      "sourceSha256": "ec8710c26f3b50c2f8a3c8ea499e751461879b131efc10867323c99a9d40b6a3",
+      "original": "design/plates-src/originals/Trucks_crossing_savannah_corridor_bad19fc8_2K.jpg",
+      "originalSha256": "aab56996da5f1bd170e7afb0358255bcd9356fd42f3b8e75e0c2f1e9533ef035",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#788888",
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCdMoADDQrt/guNG5sgAPmgjLqMDTeagF9bVK5Pct6zsqDI6lHpHeUnMgAA",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.113,
+          "p05": 0.009,
+          "p95": 0.22
+        },
+        "top-12": {
+          "mean": 0.203,
+          "p05": 0.168,
+          "p95": 0.227
+        },
+        "bottom-20": {
+          "mean": 0.03,
+          "p05": 0.003,
+          "p95": 0.086
+        },
+        "right-40": {
+          "mean": 0.114,
+          "p05": 0.005,
+          "p95": 0.222
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.38,
+        "ambient": 0.62,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 48523,
+          "path": "dark/7-success-pc-1280-1bd1220d87.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 93296,
+          "path": "dark/7-success-pc-1920-8ef50c0851.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 136377,
+          "path": "dark/7-success-pc-2560-1d8d5b46c8.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 67966,
+          "path": "dark/7-success-pc-1280-e2385ea877.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 127550,
+          "path": "dark/7-success-pc-1920-b298f988b9.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 172970,
+          "path": "dark/7-success-pc-2560-2b0e16d04f.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 66644,
+          "path": "dark/7-success-pc-1280-dbf0dcef59.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 128749,
+          "path": "dark/7-success-pc-1920-cd0550e306.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 197112,
+          "path": "dark/7-success-pc-2560-c48d9ed8df.jpg"
+        }
+      ],
+      "largestServedBytes": 197112
+    },
+    "dark_7-success_mobile": {
+      "theme": "dark",
+      "scene": "7-success",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/dark_7-success_mobile.jpg",
+      "sourceSha256": "c8465d6f7d546f8af4441f2ef5d5f4e8005938d7c1db72dbe63b4ff210ad8a74",
+      "original": "design/plates-src/originals/Trucks_crossing_Southern_African…_9f706372_2K.jpg",
+      "originalSha256": "797520bf9e141732578bb7e7c6a3f08b00e4aed72ca64f6a9d21d06ba1402445",
+      "grade": {
+        "modulate": {
+          "brightness": 0.78,
+          "saturation": 0.86
+        },
+        "tint": "#0d1117",
+        "alpha": 0.1
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQBQCdASoUACQAPt1kp0yopiOiMBVaqRAbiWcAwoAhSuq0Cut1GxEZcTpsjXYXc7i0MJM44ADtBXk9CuiqhgTS0wkgL2er47TKGT8g3zDFQ1acoSv7TWyA9Cyqx0/eyqFD6tjrm97HvwAA",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.248,
+          "p05": 0.146,
+          "p95": 0.344
+        },
+        "lower-40": {
+          "mean": 0.034,
+          "p05": 0.002,
+          "p95": 0.114
+        },
+        "bottom-15": {
+          "mean": 0.007,
+          "p05": 0.001,
+          "p95": 0.02
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.398,
+        "ambient": 0.638,
+        "dense": 0.82
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 39637,
+          "path": "dark/7-success-mobile-750-60c715f3ee.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 75076,
+          "path": "dark/7-success-mobile-1080-9f6e48ebf5.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 124870,
+          "path": "dark/7-success-mobile-1440-6782a4d7dc.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 52030,
+          "path": "dark/7-success-mobile-750-3b814730be.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 97086,
+          "path": "dark/7-success-mobile-1080-4b57ee9d4a.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 118176,
+          "path": "dark/7-success-mobile-1440-bc165da709.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 51481,
+          "path": "dark/7-success-mobile-750-4281809c82.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 95443,
+          "path": "dark/7-success-mobile-1080-c54cb685bc.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 64,
+          "bytes": 126083,
+          "path": "dark/7-success-mobile-1440-bf8a17bd79.jpg"
+        }
+      ],
+      "largestServedBytes": 126083
+    },
+    "cocoa_1-signin_pc": {
+      "theme": "cocoa",
+      "scene": "1-signin",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_1-signin_pc.jpg",
+      "sourceSha256": "bdf637fa1e0862d82cb69e96c24adbad9a765cf4c581c730c9ee479af111049c",
+      "original": "design/plates-src/originals/Truck_at_border_post_dusk_1223a5c5_2K.jpg",
+      "originalSha256": "25591e66d90f722f02c88057e079cd92ed196a77acc5f06981459615eff4ad57",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#281818",
+      "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJZwCdACHXHcsT81xN+DAAy0RW6U26ErZFL3CNtsNcuNMOYAY6flzDTRXOZMrCwAA=",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.163,
+          "p05": 0.007,
+          "p95": 0.476
+        },
+        "top-12": {
+          "mean": 0.072,
+          "p05": 0.024,
+          "p95": 0.14
+        },
+        "bottom-20": {
+          "mean": 0.011,
+          "p05": 0.003,
+          "p95": 0.028
+        },
+        "right-40": {
+          "mean": 0.102,
+          "p05": 0.003,
+          "p95": 0.364
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.456,
+        "ambient": 0.696,
+        "dense": 0.876
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 29987,
+          "path": "cocoa/1-signin-pc-1280-310e013135.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 53802,
+          "path": "cocoa/1-signin-pc-1920-3ca0625ec0.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 78294,
+          "path": "cocoa/1-signin-pc-2560-9997ab7a0d.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 39464,
+          "path": "cocoa/1-signin-pc-1280-50ca67a9df.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 70972,
+          "path": "cocoa/1-signin-pc-1920-5e33e2e9bd.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 99630,
+          "path": "cocoa/1-signin-pc-2560-4465715ab7.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 44770,
+          "path": "cocoa/1-signin-pc-1280-37b962e5d5.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 82420,
+          "path": "cocoa/1-signin-pc-1920-423167a5fe.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 124975,
+          "path": "cocoa/1-signin-pc-2560-9853b8ffc9.jpg"
+        }
+      ],
+      "largestServedBytes": 124975
+    },
+    "cocoa_1-signin_mobile": {
+      "theme": "cocoa",
+      "scene": "1-signin",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_1-signin_mobile.jpg",
+      "sourceSha256": "ac196200d01cc40b1f5e7fbf3299eac4d196cbd06750f6b9ca73cac05dfedd60",
+      "original": "design/plates-src/originals/Trucks_waiting_at_border_post_05aab967_2K.jpg",
+      "originalSha256": "2ce155499f2187d637ef963accc3e8b8f8d35d7b3ef67204c62ea25f626d2a11",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJQBOl4AA6JMEOVKpuAADeMt1LIEJc2YNqrBwgjF+KCOlxfha9s/Cin6C2AAAA",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.324,
+          "p05": 0.092,
+          "p95": 0.485
+        },
+        "lower-40": {
+          "mean": 0.086,
+          "p05": 0.025,
+          "p95": 0.172
+        },
+        "bottom-15": {
+          "mean": 0.062,
+          "p05": 0.025,
+          "p95": 0.106
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.456,
+        "ambient": 0.696,
+        "dense": 0.876
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 16494,
+          "path": "cocoa/1-signin-mobile-750-55a1049255.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 28780,
+          "path": "cocoa/1-signin-mobile-1080-b3ab443883.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 46043,
+          "path": "cocoa/1-signin-mobile-1440-d71e108263.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 24126,
+          "path": "cocoa/1-signin-mobile-750-612dfe70f5.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 43202,
+          "path": "cocoa/1-signin-mobile-1080-7d5da8cd27.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 69418,
+          "path": "cocoa/1-signin-mobile-1440-eb264238d9.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 23653,
+          "path": "cocoa/1-signin-mobile-750-82a839423d.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 42531,
+          "path": "cocoa/1-signin-mobile-1080-9a2113edef.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 66872,
+          "path": "cocoa/1-signin-mobile-1440-b8e5f44898.jpg"
+        }
+      ],
+      "largestServedBytes": 69418
+    },
+    "cocoa_2-dashboard_pc": {
+      "theme": "cocoa",
+      "scene": "2-dashboard",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_2-dashboard_pc.jpg",
+      "sourceSha256": "492dfaeaeb58cfd6c70e1f077760e9cf21bb4bd1507e62c52bc3a380d322f22c",
+      "original": "design/plates-src/originals/Trucks_at_border_post_corridor_3a4ba91e_2K.jpg",
+      "originalSha256": "b2d05a1715fcbcd11476a1d4b7b99bc9f4bbdb354e1597babfebe360d82afcaa",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#b8b8b8",
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJQBOgBDuHILcm15mYAP7UqXC1iWQQ4CALYgjSKwBOlZyZ3SoPOHSEM0qY0gAA",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.337,
+          "p05": 0.032,
+          "p95": 0.624
+        },
+        "top-12": {
+          "mean": 0.386,
+          "p05": 0.276,
+          "p95": 0.498
+        },
+        "bottom-20": {
+          "mean": 0.051,
+          "p05": 0.02,
+          "p95": 0.087
+        },
+        "right-40": {
+          "mean": 0.25,
+          "p05": 0.022,
+          "p95": 0.49
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.487,
+        "ambient": 0.727,
+        "dense": 0.907
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 28416,
+          "path": "cocoa/2-dashboard-pc-1280-5f2f696800.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 55888,
+          "path": "cocoa/2-dashboard-pc-1920-369d20df13.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 82943,
+          "path": "cocoa/2-dashboard-pc-2560-420bbc31f5.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 39482,
+          "path": "cocoa/2-dashboard-pc-1280-918c295c9b.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 76812,
+          "path": "cocoa/2-dashboard-pc-1920-1b6e5cae2e.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 106982,
+          "path": "cocoa/2-dashboard-pc-2560-7d4b99fcfd.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 38912,
+          "path": "cocoa/2-dashboard-pc-1280-8f5fcad426.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 76349,
+          "path": "cocoa/2-dashboard-pc-1920-faa37d49e5.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 118882,
+          "path": "cocoa/2-dashboard-pc-2560-d400625590.jpg"
+        }
+      ],
+      "largestServedBytes": 118882
+    },
+    "cocoa_2-dashboard_mobile": {
+      "theme": "cocoa",
+      "scene": "2-dashboard",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_2-dashboard_mobile.jpg",
+      "sourceSha256": "084bd24415812e1bf1395e556bb7c6b47a407c99546711364f18e7fc22ef4d2a",
+      "original": "design/plates-src/originals/Trucks_on_customs_corridor_road_478d2919_2K.jpg",
+      "originalSha256": "ebd800885f2f1a6d5bc55537fd5a3f5e1b756d395f0e433c55123ad70dd10df7",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#98a8b8",
+      "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBQCdASoUACQAPt1epk4opSMiMBVaqRAbiWUAqSfaxV1FN3X0ub9g4uI8Kfi9aduAAAD+64BvasBvzriu1nJIb/q7xTBChw1YopRV9yKd4+ke1idgwuY7s+GVVjMQ8ettXAVNG+kmcfzcnHrqXTW2kLQQAGCIAAA=",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.461,
+          "p05": 0.324,
+          "p95": 0.577
+        },
+        "lower-40": {
+          "mean": 0.062,
+          "p05": 0.007,
+          "p95": 0.205
+        },
+        "bottom-15": {
+          "mean": 0.024,
+          "p05": 0.009,
+          "p95": 0.055
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.478,
+        "ambient": 0.718,
+        "dense": 0.898
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 35406,
+          "path": "cocoa/2-dashboard-mobile-750-195de56a4d.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 67351,
+          "path": "cocoa/2-dashboard-mobile-1080-65aec3db72.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 112697,
+          "path": "cocoa/2-dashboard-mobile-1440-52b902d788.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 47962,
+          "path": "cocoa/2-dashboard-mobile-750-9ec8f65c4c.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 90068,
+          "path": "cocoa/2-dashboard-mobile-1080-d0ed35d892.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 148178,
+          "path": "cocoa/2-dashboard-mobile-1440-ad448006a0.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 48484,
+          "path": "cocoa/2-dashboard-mobile-750-36426cded0.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 89766,
+          "path": "cocoa/2-dashboard-mobile-1080-a2c3a6ff54.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 147884,
+          "path": "cocoa/2-dashboard-mobile-1440-dedee3dcc5.jpg"
+        }
+      ],
+      "largestServedBytes": 148178
+    },
+    "cocoa_3-route_pc": {
+      "theme": "cocoa",
+      "scene": "3-route",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_3-route_pc.jpg",
+      "sourceSha256": "5dd87f9b92644ee8f756262057e26cbd95cd77395d4ed8860e3b0b1f160e06e3",
+      "original": "design/plates-src/originals/Truck_heading_down_open_road_ca7a7eff_2K.jpg",
+      "originalSha256": "7c5b3113a1d333cb8992a5c97246a24355291a41cb18dd19261ace423b3c8aaf",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#d8c8b8",
+      "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoUACQAPtlYpUyoJSOiMAqpABsJZwC4MDAebwjSVeejLlsgsKWAAP7sZdXAS2BdGy+CdgfVn5ghR/H6hjE2Xu73hQBMoHsecxgN3eHQbAoI/uOe8RzSZFNBp1bwjCf+aCE7VMeLi5I6gAAA",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.341,
+          "p05": 0.004,
+          "p95": 0.67
+        },
+        "top-12": {
+          "mean": 0.422,
+          "p05": 0.336,
+          "p95": 0.496
+        },
+        "bottom-20": {
+          "mean": 0.01,
+          "p05": 0.003,
+          "p95": 0.023
+        },
+        "right-40": {
+          "mean": 0.294,
+          "p05": 0.005,
+          "p95": 0.567
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.499,
+        "ambient": 0.739,
+        "dense": 0.919
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 79114,
+          "path": "cocoa/3-route-pc-1280-23147a2234.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 149998,
+          "path": "cocoa/3-route-pc-1920-da48fd3b3f.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 225050,
+          "path": "cocoa/3-route-pc-2560-7d90aeeb19.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 111446,
+          "path": "cocoa/3-route-pc-1280-3810125f66.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 188928,
+          "path": "cocoa/3-route-pc-1920-78987f87d4.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 271760,
+          "path": "cocoa/3-route-pc-2560-5c3be3f2df.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 108612,
+          "path": "cocoa/3-route-pc-1280-3b48963dcc.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 208791,
+          "path": "cocoa/3-route-pc-1920-428e27934f.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 64,
+          "bytes": 267299,
+          "path": "cocoa/3-route-pc-2560-cf1945ecf1.jpg"
+        }
+      ],
+      "largestServedBytes": 271760
+    },
+    "cocoa_3-route_mobile": {
+      "theme": "cocoa",
+      "scene": "3-route",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_3-route_mobile.jpg",
+      "sourceSha256": "c041303b0202083012f26aa6c21e3be776e1711268a215a90b852b79b0e8eea3",
+      "original": "design/plates-src/originals/Truck_heading_down_open_road_dafbf760_2K.jpg",
+      "originalSha256": "eb6edfd1626373e3f1fadf83d376dc83ba81998efe3d110629e1d1845118c0be",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#483828",
+      "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoUAAsAPt1epkyopSOiMAgBEBuJZQCdMoADgsm+UTcSVNSV1mQAAPjeQcJsbale5ss7uez9QhtaCYfTkKFIlJbOPH26HLQixrKKE6AA",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.435,
+          "p05": 0.073,
+          "p95": 0.669
+        },
+        "lower-40": {
+          "mean": 0.058,
+          "p05": 0.005,
+          "p95": 0.18
+        },
+        "bottom-15": {
+          "mean": 0.038,
+          "p05": 0.004,
+          "p95": 0.128
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.499,
+        "ambient": 0.739,
+        "dense": 0.919
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 18782,
+          "path": "cocoa/3-route-mobile-750-85fef9eed1.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 33118,
+          "path": "cocoa/3-route-mobile-1080-5f067a5887.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 51576,
+          "path": "cocoa/3-route-mobile-1440-cbab823ea1.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 26240,
+          "path": "cocoa/3-route-mobile-750-5238fcef21.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 45414,
+          "path": "cocoa/3-route-mobile-1080-5e8492e3b9.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 71996,
+          "path": "cocoa/3-route-mobile-1440-b7c9dd8970.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 25764,
+          "path": "cocoa/3-route-mobile-750-df0d1ea49d.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 45446,
+          "path": "cocoa/3-route-mobile-1080-32f44c016e.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 70859,
+          "path": "cocoa/3-route-mobile-1440-234c9a23c5.jpg"
+        }
+      ],
+      "largestServedBytes": 71996
+    },
+    "cocoa_4-documents_pc": {
+      "theme": "cocoa",
+      "scene": "4-documents",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_4-documents_pc.jpg",
+      "sourceSha256": "786dc98e055b4984caef7011fcd16a2024670ce599cf93093d7b971059081daf",
+      "original": "design/plates-src/originals/Trucks_at_customs_corridor_4ae7ff62_2K.jpg",
+      "originalSha256": "7461758421ffa67858ace14c7db7e2b9da15536174e7d42c6240477dc597315c",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#98a8b8",
+      "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBQCdASoUACQAPt1Wp02opCOiMBVdURAbiWUAwNxdbWFGUHtkyUqFMrLqmiHdxWXxqtS4PxIAAP7Fb6MiYPeCLRYwuKC8DCIxShh4VDb5Py51D7EsjAqSGfSwynE21eRBTUNkZ6Xum2NUGvuDGmY9g7XeRGwkGRTk0pKZ7oq7/DVsWuT6Jcr5v//t5IAAAAA=",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.338,
+          "p05": 0.013,
+          "p95": 0.625
+        },
+        "top-12": {
+          "mean": 0.372,
+          "p05": 0.297,
+          "p95": 0.443
+        },
+        "bottom-20": {
+          "mean": 0.19,
+          "p05": 0.006,
+          "p95": 0.445
+        },
+        "right-40": {
+          "mean": 0.302,
+          "p05": 0.018,
+          "p95": 0.545
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.489,
+        "ambient": 0.729,
+        "dense": 0.909
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 98061,
+          "path": "cocoa/4-documents-pc-1280-97427778c4.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 181380,
+          "path": "cocoa/4-documents-pc-1920-7474a4b7c5.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 267840,
+          "path": "cocoa/4-documents-pc-2560-66fff4254f.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 146662,
+          "path": "cocoa/4-documents-pc-1280-ed11dcfab3.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 253056,
+          "path": "cocoa/4-documents-pc-1920-58054794d4.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 275168,
+          "path": "cocoa/4-documents-pc-2560-7342e0dd84.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 137601,
+          "path": "cocoa/4-documents-pc-1280-774874cb5f.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 271061,
+          "path": "cocoa/4-documents-pc-1920-6f3b9560ab.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 48,
+          "bytes": 268147,
+          "path": "cocoa/4-documents-pc-2560-ff092382c2.jpg"
+        }
+      ],
+      "largestServedBytes": 275168
+    },
+    "cocoa_4-documents_mobile": {
+      "theme": "cocoa",
+      "scene": "4-documents",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_4-documents_mobile.jpg",
+      "sourceSha256": "7e42e911f851f03af41168e7073ce1d9a2599eb7f6df00f2d0fd30e211c02915",
+      "original": "design/plates-src/originals/Trucks_at_border_customs_corridor_ec241055_2K.jpg",
+      "originalSha256": "c0cd9f737e3e68c651f4462fbabfad84ffa5f31b3887d112b69aad74345cbf90",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#080808",
+      "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAAsAPt1eqE0opSQiMAgBEBuJZQCdACHZp1t1nY+sAAD8L3v6nNnzUZUH236rMtG3k6ofpAsOTGxIomMAvC9eIAEazJYbmMpLh2HaAAA=",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.359,
+          "p05": 0.027,
+          "p95": 0.59
+        },
+        "lower-40": {
+          "mean": 0.111,
+          "p05": 0.001,
+          "p95": 0.313
+        },
+        "bottom-15": {
+          "mean": 0.034,
+          "p05": 0.001,
+          "p95": 0.247
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.482,
+        "ambient": 0.722,
+        "dense": 0.902
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 13798,
+          "path": "cocoa/4-documents-mobile-750-40f85c1465.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 26064,
+          "path": "cocoa/4-documents-mobile-1080-fab86ee619.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 44114,
+          "path": "cocoa/4-documents-mobile-1440-3b0e5a15cf.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 19272,
+          "path": "cocoa/4-documents-mobile-750-1c0adb8f62.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 36926,
+          "path": "cocoa/4-documents-mobile-1080-61afc44c05.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 64202,
+          "path": "cocoa/4-documents-mobile-1440-1a1b8d8c39.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 21164,
+          "path": "cocoa/4-documents-mobile-750-3d98760f6b.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 38236,
+          "path": "cocoa/4-documents-mobile-1080-c0c7450914.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 62084,
+          "path": "cocoa/4-documents-mobile-1440-9a608cc835.jpg"
+        }
+      ],
+      "largestServedBytes": 64202
+    },
+    "cocoa_5-checkin_pc": {
+      "theme": "cocoa",
+      "scene": "5-checkin",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_5-checkin_pc.jpg",
+      "sourceSha256": "01424618f61e19e282e79f5fde3fc38a75220c58c4edd956c06276a0f0c23574",
+      "original": "design/plates-src/originals/Trucks_at_border_post_78bd884d_2K.jpg",
+      "originalSha256": "33b40d622b6ae1a2f2a3587ff3c7d4d2e77b8c19dbf50cb36b954fa5f10b63da",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#b8b8b8",
+      "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBQCdASoUACQAPt1kqE4otKOiMBVYApAbiWcAxNg1xg+XwGoFZ4yB5w75iBy9l7BugAD+7caf9bFMMNZhg2xOI7v1Yfn1z/CN9IuTsq8/ie1nuTXPtvAmsLyIE0wEWLdhQmdyWsnjbFxaG+d+h4cJQAA=",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.342,
+          "p05": 0.004,
+          "p95": 0.655
+        },
+        "top-12": {
+          "mean": 0.49,
+          "p05": 0.362,
+          "p95": 0.602
+        },
+        "bottom-20": {
+          "mean": 0.011,
+          "p05": 0.003,
+          "p95": 0.031
+        },
+        "right-40": {
+          "mean": 0.279,
+          "p05": 0.005,
+          "p95": 0.537
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.496,
+        "ambient": 0.736,
+        "dense": 0.916
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 87973,
+          "path": "cocoa/5-checkin-pc-1280-7e2c9f9a4d.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 156723,
+          "path": "cocoa/5-checkin-pc-1920-b8f76d1b25.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 229240,
+          "path": "cocoa/5-checkin-pc-2560-161088d075.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 125282,
+          "path": "cocoa/5-checkin-pc-1280-0a8f4e8b38.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 204648,
+          "path": "cocoa/5-checkin-pc-1920-0e13a7000d.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 295090,
+          "path": "cocoa/5-checkin-pc-2560-085dc3569b.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 126190,
+          "path": "cocoa/5-checkin-pc-1280-87f5cf1580.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 236049,
+          "path": "cocoa/5-checkin-pc-1920-9fcbe5fde5.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 64,
+          "bytes": 294684,
+          "path": "cocoa/5-checkin-pc-2560-1032d766eb.jpg"
+        }
+      ],
+      "largestServedBytes": 295090
+    },
+    "cocoa_5-checkin_mobile": {
+      "theme": "cocoa",
+      "scene": "5-checkin",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_5-checkin_mobile.jpg",
+      "sourceSha256": "d93564273f3141ae13581af6a241cd2489f08219c7fc4d7c9e68673daf32c9c6",
+      "original": "design/plates-src/originals/Trucks_waiting_at_border_post_d28ed9c0_2K.jpg",
+      "originalSha256": "a2be177fb1b4cd47bfc74f172e7ebe1d7f544b9a357536865eb686eedd5211a8",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#281818",
+      "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBQCdASoUACQAPtlco0y/pSMisAqr8BsJZwC4qCvcGi3KZnSZzg9GvaqxGKCLPA2ogAD+6lYHnXedvDX9SsGLiScRXct6/IANs0EjQvbi7P6Yy/h3ZrexpiD1rX51MtmF4tMAAAA=",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.488,
+          "p05": 0.34,
+          "p95": 0.632
+        },
+        "lower-40": {
+          "mean": 0.033,
+          "p05": 0.004,
+          "p95": 0.15
+        },
+        "bottom-15": {
+          "mean": 0.013,
+          "p05": 0.004,
+          "p95": 0.026
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.491,
+        "ambient": 0.731,
+        "dense": 0.911
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 29051,
+          "path": "cocoa/5-checkin-mobile-750-ccd891344e.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 53475,
+          "path": "cocoa/5-checkin-mobile-1080-6fe23c895c.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 86602,
+          "path": "cocoa/5-checkin-mobile-1440-85dbe612e4.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 36204,
+          "path": "cocoa/5-checkin-mobile-750-0701f8e7f7.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 64850,
+          "path": "cocoa/5-checkin-mobile-1080-bf536034c5.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 80,
+          "bytes": 104268,
+          "path": "cocoa/5-checkin-mobile-1440-753ff862b4.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 39065,
+          "path": "cocoa/5-checkin-mobile-750-94d3b4be0c.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 70628,
+          "path": "cocoa/5-checkin-mobile-1080-97d66d8163.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 114419,
+          "path": "cocoa/5-checkin-mobile-1440-96cc3566b3.jpg"
+        }
+      ],
+      "largestServedBytes": 114419
+    },
+    "cocoa_6-empty_pc": {
+      "theme": "cocoa",
+      "scene": "6-empty",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_6-empty_pc.jpg",
+      "sourceSha256": "1224652915df56a76c6128e02dbf6d8e2140eb515b79516f4e17c226f881f195",
+      "original": "design/plates-src/originals/Trucks_queue_at_border_corridor_aa39d32f_2K.jpg",
+      "originalSha256": "315af5d64c8f9fa9c66251dc69dd0b2c87475351bcec0f68ce2d7f41eafda3cb",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#98a8b8",
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCdACHZqhT1bdN6J4AA/H+59e184phwi/YefgHnrndwBOd3V9lric1eU0AA",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.234,
+          "p05": 0.015,
+          "p95": 0.502
+        },
+        "top-12": {
+          "mean": 0.339,
+          "p05": 0.232,
+          "p95": 0.469
+        },
+        "bottom-20": {
+          "mean": 0.056,
+          "p05": 0.01,
+          "p95": 0.121
+        },
+        "right-40": {
+          "mean": 0.292,
+          "p05": 0.016,
+          "p95": 0.638
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.461,
+        "ambient": 0.701,
+        "dense": 0.881
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 42387,
+          "path": "cocoa/6-empty-pc-1280-b47d1366c0.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 84416,
+          "path": "cocoa/6-empty-pc-1920-3dfcfe6bf2.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 124687,
+          "path": "cocoa/6-empty-pc-2560-f08e6a3cda.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 63970,
+          "path": "cocoa/6-empty-pc-1280-1d086b3938.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 126276,
+          "path": "cocoa/6-empty-pc-1920-cf79bf898d.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 171114,
+          "path": "cocoa/6-empty-pc-2560-2713aefb12.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 60439,
+          "path": "cocoa/6-empty-pc-1280-61f7c65905.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 118049,
+          "path": "cocoa/6-empty-pc-1920-0fce929500.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 180152,
+          "path": "cocoa/6-empty-pc-2560-9033fe093d.jpg"
+        }
+      ],
+      "largestServedBytes": 180152
+    },
+    "cocoa_6-empty_mobile": {
+      "theme": "cocoa",
+      "scene": "6-empty",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_6-empty_mobile.jpg",
+      "sourceSha256": "04d02ffd468d3e4716048ad9e43f46cb7025430c38d27f60f48f9d515bdd50e9",
+      "original": "design/plates-src/originals/Trucks_at_border_corridor_11948bca_2K.jpg",
+      "originalSha256": "c4add2da0e12dfd5577e2288a868368b5d0355ba53a22c656fbba716236849da",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#b8b8b8",
+      "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBQCdASoUACQAPt1iqEyopiQiMBVaqRAbiWcAuzOwBIbak6toe2gIPMPKsF0iJJjuJAAA/d0tHnS44mZ4DI4o+eEYhlseUnsm2THKIB8gwOUVaKs+qlwOsrhvKxo8PX8ycc3EihINVrjuwoCy8nml4AA=",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.428,
+          "p05": 0.29,
+          "p95": 0.542
+        },
+        "lower-40": {
+          "mean": 0.041,
+          "p05": 0.004,
+          "p95": 0.131
+        },
+        "bottom-15": {
+          "mean": 0.019,
+          "p05": 0.004,
+          "p95": 0.048
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.471,
+        "ambient": 0.711,
+        "dense": 0.891
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 40396,
+          "path": "cocoa/6-empty-mobile-750-839a06ff8f.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 76692,
+          "path": "cocoa/6-empty-mobile-1080-078d530dc6.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 130112,
+          "path": "cocoa/6-empty-mobile-1440-eb36b04435.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 59702,
+          "path": "cocoa/6-empty-mobile-750-4d76e69932.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 113960,
+          "path": "cocoa/6-empty-mobile-1080-195cb407d8.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 138812,
+          "path": "cocoa/6-empty-mobile-1440-a1baa6b093.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 58508,
+          "path": "cocoa/6-empty-mobile-750-ca00121ed9.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 107519,
+          "path": "cocoa/6-empty-mobile-1080-86fbf729bd.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 64,
+          "bytes": 144100,
+          "path": "cocoa/6-empty-mobile-1440-498b5582d0.jpg"
+        }
+      ],
+      "largestServedBytes": 144100
+    },
+    "cocoa_7-success_pc": {
+      "theme": "cocoa",
+      "scene": "7-success",
+      "viewportClass": "pc",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_7-success_pc.jpg",
+      "sourceSha256": "bbf0f26ad470b873c9f41f67e386320ba0272b2fa8d6f4a274a5e31b8df5c9ca",
+      "original": "design/plates-src/originals/Trucks_crossing_savannah_corridor_bad19fc8_2K.jpg",
+      "originalSha256": "aab56996da5f1bd170e7afb0358255bcd9356fd42f3b8e75e0c2f1e9533ef035",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
+      "dominantColour": "#a8a8a8",
+      "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJYwCw7B8wdIbxA9lkg3MgAPcm5XDQQYbkrkaRqKDo+zYY8524uDv2aoGX+LaJvvRsvQJrdAA=",
+      "zoneLuminance": {
+        "left-60": {
+          "mean": 0.195,
+          "p05": 0.013,
+          "p95": 0.388
+        },
+        "top-12": {
+          "mean": 0.354,
+          "p05": 0.291,
+          "p95": 0.399
+        },
+        "bottom-20": {
+          "mean": 0.049,
+          "p05": 0.005,
+          "p95": 0.147
+        },
+        "right-40": {
+          "mean": 0.197,
+          "p05": 0.007,
+          "p95": 0.391
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.439,
+        "ambient": 0.679,
+        "dense": 0.859
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 1280,
+          "quality": 56,
+          "bytes": 54437,
+          "path": "cocoa/7-success-pc-1280-6b76266ac5.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1920,
+          "quality": 56,
+          "bytes": 104664,
+          "path": "cocoa/7-success-pc-1920-7b584de385.avif"
+        },
+        {
+          "format": "avif",
+          "width": 2560,
+          "quality": 56,
+          "bytes": 153778,
+          "path": "cocoa/7-success-pc-2560-f00a808130.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1280,
+          "quality": 80,
+          "bytes": 85040,
+          "path": "cocoa/7-success-pc-1280-7e22fba432.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1920,
+          "quality": 80,
+          "bytes": 154388,
+          "path": "cocoa/7-success-pc-1920-6cb77e9a47.webp"
+        },
+        {
+          "format": "webp",
+          "width": 2560,
+          "quality": 80,
+          "bytes": 211772,
+          "path": "cocoa/7-success-pc-2560-6fba61edf6.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 1280,
+          "quality": 72,
+          "bytes": 77776,
+          "path": "cocoa/7-success-pc-1280-824bc79024.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1920,
+          "quality": 72,
+          "bytes": 151077,
+          "path": "cocoa/7-success-pc-1920-4a08f735e6.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 2560,
+          "quality": 72,
+          "bytes": 229440,
+          "path": "cocoa/7-success-pc-2560-71cbefaacb.jpg"
+        }
+      ],
+      "largestServedBytes": 229440
+    },
+    "cocoa_7-success_mobile": {
+      "theme": "cocoa",
+      "scene": "7-success",
+      "viewportClass": "mobile",
+      "provenance": "graded-derivative",
+      "source": "design/plates-src/cocoa_7-success_mobile.jpg",
+      "sourceSha256": "7974f3a837081b6c13a3e7111d181dae3796eaa178bf3e2374045d075ff20c62",
+      "original": "design/plates-src/originals/Trucks_crossing_Southern_African…_9f706372_2K.jpg",
+      "originalSha256": "797520bf9e141732578bb7e7c6a3f08b00e4aed72ca64f6a9d21d06ba1402445",
+      "grade": {
+        "modulate": {
+          "brightness": 0.95,
+          "saturation": 0.82,
+          "sepia": 0.2
+        },
+        "tint": "#3b2a20",
+        "alpha": 0.07
+      },
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
+      "dominantColour": "#98a8b8",
+      "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBQCdASoUACQAPtVcqEyoJaQiMAqpABqJZQDIXCHe2h+jmlu4LMNQ7Xp+IJhpfYMlmgAA/d19bDLKYqnS03lSr8nmEhZVtuJdkKQFfLdyOikc552fX2Fq4NTWxnF9+1BJgjhKFAakAAAA",
+      "zoneLuminance": {
+        "upper-55": {
+          "mean": 0.436,
+          "p05": 0.252,
+          "p95": 0.613
+        },
+        "lower-40": {
+          "mean": 0.056,
+          "p05": 0.003,
+          "p95": 0.196
+        },
+        "bottom-15": {
+          "mean": 0.011,
+          "p05": 0.002,
+          "p95": 0.031
+        }
+      },
+      "recommendedScrim": {
+        "hero": 0.487,
+        "ambient": 0.727,
+        "dense": 0.907
+      },
+      "variants": [
+        {
+          "format": "avif",
+          "width": 750,
+          "quality": 56,
+          "bytes": 44853,
+          "path": "cocoa/7-success-mobile-750-cf63515352.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1080,
+          "quality": 56,
+          "bytes": 85653,
+          "path": "cocoa/7-success-mobile-1080-a8a8feaa8a.avif"
+        },
+        {
+          "format": "avif",
+          "width": 1440,
+          "quality": 56,
+          "bytes": 143883,
+          "path": "cocoa/7-success-mobile-1440-48973f644a.avif"
+        },
+        {
+          "format": "webp",
+          "width": 750,
+          "quality": 80,
+          "bytes": 62984,
+          "path": "cocoa/7-success-mobile-750-5469f083f0.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1080,
+          "quality": 80,
+          "bytes": 123536,
+          "path": "cocoa/7-success-mobile-1080-748360de63.webp"
+        },
+        {
+          "format": "webp",
+          "width": 1440,
+          "quality": 72,
+          "bytes": 148284,
+          "path": "cocoa/7-success-mobile-1440-d50e10c6ad.webp"
+        },
+        {
+          "format": "jpg",
+          "width": 750,
+          "quality": 72,
+          "bytes": 60135,
+          "path": "cocoa/7-success-mobile-750-e18a1a1248.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1080,
+          "quality": 72,
+          "bytes": 112331,
+          "path": "cocoa/7-success-mobile-1080-a8cd5ed276.jpg"
+        },
+        {
+          "format": "jpg",
+          "width": 1440,
+          "quality": 64,
+          "bytes": 151572,
+          "path": "cocoa/7-success-mobile-1440-517a0ac1d8.jpg"
+        }
+      ],
+      "largestServedBytes": 151572
+    }
+  },
+  "contrastSuggestions": {}
+}
