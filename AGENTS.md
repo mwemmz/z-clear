@@ -24,6 +24,10 @@ reviewable steps. Plan before coding.
    environment variables and `.env.example`.
 7. **No destructive commands** (dropping databases, `rm -rf`, force-push, mass
    deletes) without asking.
+8. **Commit and push at each phase boundary.** The owner has authorized pushing
+   completed phases to `origin/master`. After the Definition of Done checks
+   pass, commit small logical changes and push to `master`; do not push partial
+   or failing work, and never force-push.
 
 ## 3. Product boundary (non-negotiable for MVP)
 - Customs happens in **ASYCUDA World** (ZRA). We **do not** integrate with,
