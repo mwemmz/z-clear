@@ -26,9 +26,9 @@
           // The app falls back to the system theme when storage is unavailable.
         }
       }
-      var target = '/';
+      var target = '/#/';
       try {
-        var parsed = new URL(params.get('target') || '/', window.location.href);
+        var parsed = new URL(params.get('target') || '/#/', window.location.href);
         if (parsed.origin === window.location.origin) {
           target = parsed.pathname + parsed.search + parsed.hash;
         }

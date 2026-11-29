@@ -30,7 +30,7 @@ const LIMITS = [
   'No duty, VAT or fee amount is calculated or verified here. Any figure shown is an agency record.',
   'Loyalty and referrals are read-only structure with no configured rules.',
   'The SMS channel is a mock that records a skipped outcome and sends nothing.',
-  'Sharing a direct link to a case is not available; this build has no production router.',
+  'Case links are shareable inside this workspace; they carry only an opaque case ID and tab.',
 ];
 
 /** The single place that explains every label and every hard boundary. */

@@ -54,6 +54,7 @@ function stubApi(
     staleLatestReview?: boolean;
     reviewFindings?: Array<Record<string, unknown>>;
     approvedReview?: boolean;
+    shipments?: Array<Record<string, unknown>>;
   } = {},
 ) {
   const user = {
@@ -63,6 +64,7 @@ function stubApi(
     role: overrides.role ?? 'agent_staff',
   };
   const shipment = { ...summary, assignedAgentId: overrides.assignedAgentId ?? null };
+  const shipments = overrides.shipments ?? [shipment];
   let queryPosted = false;
   let checkInPosted = false;
   let paymentPosted: { amountMinor: number; method: string; paidOn: string } | null = null;
@@ -77,7 +79,7 @@ function stubApi(
         : jsonResponse({ accessToken: 'demo-token', user });
     }
     if (url.endsWith('/api/v1/auth/me')) return jsonResponse(user);
-    if (url.endsWith('/api/v1/shipments?limit=50')) return jsonResponse([shipment]);
+    if (url.endsWith('/api/v1/shipments?limit=50')) return jsonResponse(shipments);
     if (url.endsWith('/api/v1/shipments/s1/check-in') && init?.method === 'POST') {
       checkInPosted = true;
       const body = JSON.parse(String(init.body ?? '{}')) as { borderPost: string; note?: string };
@@ -91,24 +93,32 @@ function stubApi(
         createdAt: '2026-11-27T10:30:00.000Z',
       });
     }
-    if (url.endsWith('/api/v1/shipments/s1')) {
+    const detailMatch = /\/api\/v1\/shipments\/([^/?]+)$/.exec(url);
+    if (detailMatch) {
+      const id = detailMatch[1];
+      const found = shipments.find((item) => item.id === id);
+      if (!found) return jsonResponse({ error: { message: 'Case not found' } }, 404);
+      const assignedAgentId =
+        (found as { assignedAgentId?: string | null }).assignedAgentId ?? null;
       return jsonResponse({
         ...detail,
-        assignedAgentId: shipment.assignedAgentId,
-        events: checkInPosted
-          ? [
-              ...detail.events,
-              {
-                id: 'e2',
-                fromStage: summary.stage,
-                toStage: summary.stage,
-                note: 'Border check-in at Kasumbalesa',
-                source: 'driver',
-                actorUserId: 'u1',
-                createdAt: '2026-11-27T10:30:00.000Z',
-              },
-            ]
-          : detail.events,
+        ...found,
+        assignedAgentId,
+        events:
+          id === 's1' && checkInPosted
+            ? [
+                ...detail.events,
+                {
+                  id: 'e2',
+                  fromStage: summary.stage,
+                  toStage: summary.stage,
+                  note: 'Border check-in at Kasumbalesa',
+                  source: 'driver',
+                  actorUserId: 'u1',
+                  createdAt: '2026-11-27T10:30:00.000Z',
+                },
+              ]
+            : detail.events,
       });
     }
     if (url.includes('/api/v1/reviews?')) {
@@ -373,6 +383,11 @@ async function signIn(): Promise<void> {
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'agent@example.com' } });
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'demo-password' } });
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+  // The auth call and the follow-up profile/case load are asynchronous. Tests
+  // must not race the shell by acting while the form is still submitting.
+  await waitFor(() =>
+    expect(screen.queryByRole('button', { name: 'Signing in…' })).not.toBeInTheDocument(),
+  );
 }
 
 /** jsdom has no layout engine; the shell asks this media query which bar to render. */
@@ -392,9 +407,33 @@ function setPhoneViewport(): void {
   );
 }
 
+/** The route is now the source of truth; helpers use it for feature tests. */
+async function goTo(path: string): Promise<void> {
+  window.location.hash = `#${path}`;
+  await waitFor(() => expect(window.location.hash).toBe(`#${path}`));
+  // Wait until the loading gate has cleared before a test queries page content.
+  await waitFor(() =>
+    expect(screen.queryByText('Getting your case ready')).not.toBeInTheDocument(),
+  );
+}
+
+/** Sample controls live in the account drawer, never in the primary chrome. */
+async function openDemoTools(): Promise<void> {
+  const summary = await screen.findByLabelText('Open account menu');
+  const menu = summary.closest('details') as HTMLDetailsElement;
+  menu.open = true;
+  fireEvent.click(await screen.findByRole('button', { name: 'Demo tools' }));
+  await screen.findByTestId('sample-toolbar');
+}
+
+async function selectCaseTab(name: string): Promise<void> {
+  fireEvent.click(await screen.findByRole('tab', { name }));
+}
+
 describe('App', () => {
   beforeEach(() => {
     sessionStorage.clear();
+    window.location.hash = '';
     resetSampleWorkspace();
   });
 
@@ -433,8 +472,33 @@ describe('App', () => {
     fireEvent.click(screen.getByTestId('guide-login-agent_staff'));
 
     expect(await screen.findByTestId('role-badge')).toHaveTextContent('Clearing agent');
-    expect(await screen.findByTestId('sample-toolbar')).toBeInTheDocument();
+    await openDemoTools();
+    expect(screen.getByTestId('sample-toolbar')).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('closes the Demo tools drawer on Escape', async () => {
+    stubApi();
+    render(<App />);
+    fireEvent.click(screen.getByTestId('guide-login-agent_staff'));
+    await openDemoTools();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByTestId('sample-toolbar')).not.toBeInTheDocument());
+  });
+
+  it('keeps case search terms out of the shareable URL', async () => {
+    stubApi();
+    render(<App />);
+    await signIn();
+    await screen.findByTestId('case-reference');
+
+    const input = screen.getByLabelText('Search cases');
+    fireEvent.change(input, { target: { value: 'Example Imports' } });
+    fireEvent.submit(input.closest('form') as HTMLFormElement);
+
+    await waitFor(() => expect(window.location.hash).toBe('#/cases'));
+    expect(window.location.hash).not.toContain('Example');
   });
 
   it('shows the signed-in role and the case file from the shipment endpoint', async () => {
@@ -454,6 +518,8 @@ describe('App', () => {
     const fetchMock = stubApi();
     render(<App />);
     await signIn();
+    await screen.findByTestId('case-reference');
+    await goTo('/notifications');
 
     expect(await screen.findByText('Notification status')).toBeInTheDocument();
     expect(await screen.findByTestId('notification-status-value')).toHaveTextContent('skipped');
@@ -469,6 +535,7 @@ describe('App', () => {
     const fetchMock = stubApi();
     render(<App />);
     await signIn();
+    await selectCaseTab('Payments');
 
     expect(await screen.findByTestId('invoice-row')).toHaveTextContent('INV-0001');
     expect(screen.getByTestId('payment-notice')).toHaveTextContent(/not a ZRA assessment/);
@@ -512,6 +579,7 @@ describe('App', () => {
     });
     render(<App />);
     await signIn();
+    await selectCaseTab('Payments');
 
     expect(await screen.findByTestId('case-reference')).toHaveTextContent('ZC-1001');
     expect(await screen.findByText('INV-0001')).toBeInTheDocument();
@@ -522,6 +590,7 @@ describe('App', () => {
     stubApi({ role: 'client_viewer' });
     render(<App />);
     await signIn();
+    await selectCaseTab('Payments');
 
     expect(await screen.findByTestId('invoice-row')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Record payment' })).not.toBeInTheDocument();
@@ -533,14 +602,16 @@ describe('App', () => {
     render(<App />);
     await signIn();
 
-    expect(await screen.findByTestId('case-reference')).toBeInTheDocument();
+    expect(await screen.findByTestId('checkin-card')).toBeInTheDocument();
     expect(screen.queryByText('Invoices & payments')).not.toBeInTheDocument();
   });
 
   it('shows agency-configured guidance with its verification status', async () => {
-    const fetchMock = stubApi();
+    const fetchMock = stubApi({ role: 'platform_admin' });
     render(<App />);
     await signIn();
+    await screen.findByTestId('case-reference');
+    await goTo('/guidance');
 
     expect(await screen.findByTestId('guidance-row')).toHaveTextContent('TPIN registration');
     expect(screen.getByTestId('guidance-verification')).toHaveTextContent('Needs verification');
@@ -551,12 +622,67 @@ describe('App', () => {
     );
   });
 
+  it('replaces the loaded case detail when a deep link switches cases', async () => {
+    const second = {
+      ...summary,
+      id: 's2',
+      reference: 'ZC-2002',
+      clientName: 'Second Imports Ltd',
+      stage: 'docs_received',
+    };
+    const fetchMock = stubApi({ shipments: [summary, second] });
+    render(<App />);
+    await signIn();
+
+    expect(await screen.findByTestId('case-reference')).toHaveTextContent('ZC-1001');
+    await goTo('/cases/s2/overview');
+
+    await waitFor(() => expect(screen.getByTestId('case-reference')).toHaveTextContent('ZC-2002'));
+    expect(screen.queryByText('Example Imports Ltd')).not.toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/shipments/s2'),
+      expect.any(Object),
+    );
+  });
+
+  it('lets agency staff open registry guidance from the dashboard action', async () => {
+    stubApi({ role: 'agency_owner' });
+    render(<App />);
+    await signIn();
+    await goTo('/guidance');
+
+    expect(await screen.findByTestId('guidance-row')).toHaveTextContent('TPIN registration');
+  });
+
+  it('marks only one rail item current on the reviews route', async () => {
+    stubApi();
+    render(<App />);
+    await signIn();
+    await goTo('/reviews');
+
+    const rail = await screen.findByTestId('app-rail');
+    expect(rail.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
+    expect(within(rail).getByRole('button', { name: 'Reviews' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('names the case tab in the top bar', async () => {
+    stubApi();
+    render(<App />);
+    await signIn();
+    await goTo('/cases/s1/documents');
+
+    expect(document.querySelector('.topbar__place strong')).toHaveTextContent('Documents');
+  });
+
   it('does not show registry guidance to the driver role', async () => {
     stubApi({ role: 'driver' });
     render(<App />);
     await signIn();
 
-    expect(await screen.findByTestId('case-reference')).toBeInTheDocument();
+    expect(await screen.findByTestId('checkin-card')).toBeInTheDocument();
     expect(screen.queryByText('Registry guidance')).not.toBeInTheDocument();
   });
 
@@ -565,7 +691,7 @@ describe('App', () => {
     render(<App />);
     await signIn();
 
-    expect(await screen.findByTestId('case-reference')).toBeInTheDocument();
+    expect(await screen.findByTestId('checkin-card')).toBeInTheDocument();
     expect(screen.queryByText('Notification status')).not.toBeInTheDocument();
   });
 
@@ -573,6 +699,7 @@ describe('App', () => {
     const fetchMock = stubApi();
     render(<App />);
     await signIn();
+    await goTo('/reviews');
 
     expect(await screen.findByText('Review inbox')).toBeInTheDocument();
     expect(await screen.findByText('Waiting for importer')).toBeInTheDocument();
@@ -635,15 +762,19 @@ describe('App', () => {
     );
   });
 
-  it('shows the read-only stage timeline and no audit activity list', async () => {
+  it('shows the read-only stage timeline in the Activity tab', async () => {
     stubApi();
     render(<App />);
     await signIn();
+    await selectCaseTab('Activity');
 
-    expect(await screen.findByText('Draft sent')).toBeInTheDocument();
-    expect(screen.getByText('Submitted to customs')).toBeInTheDocument();
-    expect(screen.getByText(/Read-only timeline/)).toBeInTheDocument();
-    expect(screen.queryByText('Activity')).not.toBeInTheDocument();
+    const timeline = (await screen.findByRole('heading', { name: 'Stage history' })).closest(
+      'section',
+    ) as HTMLElement;
+    expect(within(timeline).getByText('Draft sent')).toBeInTheDocument();
+    expect(within(timeline).getByText('Submitted to customs')).toBeInTheDocument();
+    expect(within(timeline).getByText(/Read-only timeline/)).toBeInTheDocument();
+    expect(screen.queryByText('Audit log')).not.toBeInTheDocument();
   });
 
   it('makes an importer role obvious in the header', async () => {
@@ -784,7 +915,8 @@ describe('App', () => {
 
     render(<App />);
     await signIn();
-    fireEvent.click(await screen.findByRole('button', { name: 'Open a new case' }));
+    await waitFor(() => expect(window.location.hash).toBe('#/cases'));
+    fireEvent.click(await screen.findByRole('button', { name: 'New case' }));
 
     fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'New Imports Ltd' } });
     fireEvent.change(screen.getByLabelText('Phone or email'), {
@@ -803,6 +935,7 @@ describe('App', () => {
     fireEvent.change(screen.getByLabelText('Origin'), { target: { value: 'Japan' } });
     fireEvent.change(screen.getByLabelText('Port of entry'), { target: { value: 'Ndola' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create case' }));
+    await waitFor(() => expect(window.location.hash).toBe('#/cases/s9/overview'));
 
     expect(await screen.findByTestId('case-reference')).toHaveTextContent('CASE-ABC123');
     const call = fetchMock.mock.calls.find(
@@ -831,6 +964,8 @@ describe('App', () => {
     stubApi({ role: 'client_viewer' });
     render(<App />);
     await signIn();
+    await screen.findByTestId('case-reference');
+    await goTo('/agents');
 
     expect(await screen.findByTestId('agent-directory')).toBeInTheDocument();
     expect(screen.getByTestId('agent-directory-notice')).toHaveTextContent(
@@ -840,17 +975,17 @@ describe('App', () => {
     expect(screen.getByTestId('agent-licence-a1')).toHaveTextContent('Simulated, pending ZRA API');
   });
 
-  it('shows one real agent directory in the Agents tab and no mock controls', async () => {
+  it('shows one real agent directory on the phone and no mock controls', async () => {
     stubApi({ role: 'client_viewer' });
     setPhoneViewport();
     render(<App />);
     await signIn();
 
-    expect(await screen.findByTestId('agent-directory')).toBeInTheDocument();
     const phoneNav = await screen.findByTestId('bottom-nav');
-    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Agents' }));
+    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Find an agent' }));
+    expect(await screen.findByTestId('agent-directory')).toBeInTheDocument();
     expect(await screen.findByTestId('agent-a1')).toHaveTextContent('Copperbelt Clearing');
-    expect(within(phoneNav).getByRole('button', { name: 'Agents' })).toHaveAttribute(
+    expect(within(phoneNav).getByRole('button', { name: 'Find an agent' })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -863,6 +998,8 @@ describe('App', () => {
     const fetchMock = stubApi({ role: 'client_viewer' });
     render(<App />);
     await signIn();
+    await screen.findByTestId('case-reference');
+    await goTo('/agents');
 
     const appointButton = await screen.findByRole(
       'button',
@@ -909,6 +1046,7 @@ describe('App', () => {
     const fetchMock = stubApi();
     render(<App />);
     fireEvent.click(screen.getByTestId('sample-login-agent_staff'));
+    await openDemoTools();
 
     expect(await screen.findByTestId('sample-toolbar')).toHaveTextContent('Sample data');
     expect(await screen.findByTestId('role-badge')).toHaveTextContent('Clearing agent');
@@ -924,7 +1062,7 @@ describe('App', () => {
     expect(await screen.findByTestId('case-stage')).toHaveTextContent('In transit');
     fireEvent.click(screen.getByRole('button', { name: 'Mark Delivered' }));
 
-    expect(await screen.findByTestId('case-stage')).toHaveTextContent('Delivered');
+    await waitFor(() => expect(screen.getByTestId('case-stage')).toHaveTextContent('Delivered'));
     expect(screen.getAllByText('Delivered').length).toBeGreaterThan(1);
     expect(screen.getByText(/Manual record: Delivered/)).toBeInTheDocument();
   });
@@ -934,17 +1072,26 @@ describe('App', () => {
     setPhoneViewport();
     render(<App />);
     fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
+    await waitFor(() => expect(window.location.hash).toMatch(/\/cases\/[^/]+/));
 
     const phoneNav = await screen.findByTestId('bottom-nav');
-    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Cases' }));
-    const sheet = await screen.findByRole('dialog', { name: /Case details/ });
+    fireEvent.click(within(phoneNav).getByRole('button', { name: 'My cases' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Quick view' }));
+    await waitFor(() => expect(document.querySelector('.case-sheet')).not.toBeNull());
+    const sheet = document.querySelector('.case-sheet') as HTMLElement;
     fireEvent.click(within(sheet).getByRole('tab', { name: 'Payments' }));
-    await waitFor(() => expect(document.getElementById('case-payments')).not.toBeNull());
+    expect(
+      within(sheet).getByText(
+        'Invoices and off-platform payment records are in the case file below.',
+      ),
+    ).toBeInTheDocument();
     fireEvent.click(within(sheet).getByRole('button', { name: 'Go to payments' }));
 
-    expect(screen.queryByRole('dialog', { name: /Case details/ })).not.toBeInTheDocument();
-    await waitFor(() =>
-      expect(document.activeElement).toBe(document.getElementById('case-payments')),
+    expect(sheet).not.toBeInTheDocument();
+    await waitFor(() => expect(window.location.hash).toMatch(/\/payments$/));
+    expect(await screen.findByRole('tab', { name: 'Payments' })).toHaveAttribute(
+      'aria-selected',
+      'true',
     );
   });
 
@@ -952,6 +1099,7 @@ describe('App', () => {
     stubApi();
     render(<App />);
     fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
+    await selectCaseTab('Review');
 
     expect(await screen.findByRole('button', { name: 'Approve this draft' })).toBeInTheDocument();
     expect(screen.getByTestId('review-screen')).toHaveTextContent('Review draft');
@@ -967,6 +1115,7 @@ describe('App', () => {
     const fetchMock = stubApi({ role: 'client_viewer', staleLatestReview: true });
     render(<App />);
     await signIn();
+    await selectCaseTab('Review');
 
     expect(await screen.findByText('A newer draft is available')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Approve this draft' })).toBeDisabled();
@@ -984,6 +1133,8 @@ describe('App', () => {
     stubApi({ staleReview: true });
     render(<App />);
     await signIn();
+    await screen.findByTestId('case-reference');
+    await goTo('/reviews');
 
     expect(await screen.findByText('Review inbox')).toBeInTheDocument();
     expect(await screen.findByText('A newer draft is available')).toBeInTheDocument();
@@ -994,6 +1145,7 @@ describe('App', () => {
     stubApi();
     render(<App />);
     fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
+    await selectCaseTab('Review');
 
     expect(await screen.findByLabelText('Question for your agent')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Question for your agent'), {
@@ -1002,9 +1154,14 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Query this draft' }));
 
     expect(await screen.findByText(/Question recorded on revision/)).toBeInTheDocument();
+    await openDemoTools();
     fireEvent.change(screen.getByLabelText('Switch sample role'), {
       target: { value: 'agent_staff' },
     });
+    await waitFor(() =>
+      expect(screen.getByTestId('role-badge')).toHaveTextContent('Clearing agent'),
+    );
+    await goTo('/reviews');
 
     expect(await screen.findByText('Review inbox')).toBeInTheDocument();
     expect(await screen.findByText('Query: Please check the sample value.')).toBeInTheDocument();
@@ -1020,9 +1177,10 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Mark Delivered' }));
     expect(await screen.findByTestId('case-stage')).toHaveTextContent('Delivered');
 
+    await openDemoTools();
     fireEvent.click(screen.getByRole('button', { name: 'Reset sample data' }));
 
-    expect(await screen.findByTestId('case-stage')).toHaveTextContent('In transit');
+    await waitFor(() => expect(screen.getByTestId('case-stage')).toHaveTextContent('In transit'));
     expect(screen.queryByText(/Manual record: Delivered/)).not.toBeInTheDocument();
   });
 
@@ -1055,11 +1213,11 @@ describe('App', () => {
     expect(screen.queryByTestId('app-rail')).not.toBeInTheDocument();
     expect(screen.queryByTestId('nav-toggle')).not.toBeInTheDocument();
     const phoneNav = screen.getByTestId('bottom-nav');
-    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Agents' }));
+    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Find an agent' }));
 
     expect(await screen.findByTestId('agent-directory')).toBeInTheDocument();
     expect(screen.queryByTestId('nav-drawer')).not.toBeInTheDocument();
-    expect(within(phoneNav).getByRole('button', { name: 'Agents' })).toHaveAttribute(
+    expect(within(phoneNav).getByRole('button', { name: 'Find an agent' })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -1085,14 +1243,18 @@ describe('App', () => {
     stubApi({ role: 'platform_admin' });
     render(<App />);
     await signIn();
+    // Wait for the case detail, not just the summary row: the dashboard's
+    // recent activity comes from the loaded event log.
+    await screen.findByText('Draft sent');
 
     const rail = await screen.findByTestId('app-rail');
-    fireEvent.click(within(rail).getByRole('button', { name: 'Home' }));
+    fireEvent.click(within(rail).getByRole('button', { name: 'Dashboard' }));
 
-    expect(await screen.findByTestId('role-home')).toHaveTextContent('Operations overview');
+    const home = await screen.findByTestId('role-home');
+    expect(home).toHaveTextContent('Operations overview');
     expect(screen.getAllByTestId('home-tile')).toHaveLength(3);
     expect(screen.getByTestId('recent-activity')).toBeInTheDocument();
-    expect(screen.getAllByTestId('quick-action')).toHaveLength(3);
+    expect(screen.getAllByTestId('quick-action')).toHaveLength(2);
     expect(screen.queryByText('Needs your action')).not.toBeInTheDocument();
   });
 
@@ -1102,7 +1264,7 @@ describe('App', () => {
     await signIn();
 
     const rail = await screen.findByTestId('app-rail');
-    fireEvent.click(within(rail).getByRole('button', { name: 'Home' }));
+    fireEvent.click(within(rail).getByRole('button', { name: 'Dashboard' }));
 
     const action = await screen.findByText('Needs your action');
     const firstTile = await screen.findAllByTestId('home-tile');
@@ -1112,30 +1274,30 @@ describe('App', () => {
     ).toBeTruthy();
   });
 
-  it('gives a driver one home with a single check-in card', async () => {
+  it('gives a driver one check-in page with no dashboard tiles', async () => {
     stubApi({ role: 'driver' });
     render(<App />);
     await signIn();
 
-    const rail = await screen.findByTestId('app-rail');
-    fireEvent.click(within(rail).getByRole('button', { name: 'Home' }));
-
-    expect(await screen.findAllByTestId('role-home')).toHaveLength(1);
-    expect(screen.getByTestId('checkin-card')).toBeInTheDocument();
+    expect(await screen.findByTestId('checkin-card')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Driver check-in' })).toBeInTheDocument();
     expect(screen.queryByTestId('home-tile')).not.toBeInTheDocument();
     expect(screen.queryByText('Needs your action')).not.toBeInTheDocument();
   });
 
-  it('shows agent cases as a queue beside one detail pane', async () => {
+  it('shows agent cases in a table and opens one case as its own route', async () => {
     stubApi();
     render(<App />);
     await signIn();
+    await goTo('/cases');
 
-    const queue = await screen.findByTestId('case-queue');
-    await waitFor(() => expect(queue).toHaveTextContent('ZC-1001'));
-    const detail = document.querySelector('.agent-workspace__detail');
-    expect(detail).not.toBeNull();
-    expect(queue.parentElement).toBe(detail?.parentElement);
+    expect(await screen.findByTestId('case-queue')).toHaveTextContent('ZC-1001');
+    fireEvent.click(
+      within(screen.getByTestId('case-queue')).getByRole('button', { name: 'ZC-1001' }),
+    );
+
+    await waitFor(() => expect(window.location.hash).toBe('#/cases/s1'));
+    expect(await screen.findByTestId('case-reference')).toHaveTextContent('ZC-1001');
   });
 
   it('uses the shared rail to open profile for staff', async () => {
@@ -1144,7 +1306,7 @@ describe('App', () => {
     await signIn();
 
     const rail = await screen.findByTestId('app-rail');
-    fireEvent.click(within(rail).getByRole('button', { name: 'Profile' }));
+    fireEvent.click(within(rail).getByRole('button', { name: 'Settings' }));
 
     expect(await screen.findByTestId('profile-panel')).toBeInTheDocument();
     expect(screen.queryByTestId('agent-workspace')).not.toBeInTheDocument();
@@ -1154,10 +1316,11 @@ describe('App', () => {
     const fetchMock = stubApi({ role: 'client_viewer' });
     render(<App />);
     await signIn();
-    const rail = await screen.findByTestId('app-rail');
-    fireEvent.click(within(rail).getByRole('button', { name: 'Profile' }));
+    await screen.findByTestId('case-reference');
+    await goTo('/settings');
     expect(screen.queryByTestId('status-and-limits')).not.toBeInTheDocument();
     fireEvent.click(await screen.findByTestId('status-open'));
+    await waitFor(() => expect(window.location.hash).toBe('#/status'));
     expect(await screen.findByTestId('status-and-limits')).toBeInTheDocument();
 
     fireEvent.click(await screen.findByTestId('loyalty-open'));
@@ -1187,9 +1350,9 @@ describe('App', () => {
     fireEvent.click(screen.getByTestId('guide-login-driver'));
     expect(await screen.findByTestId('role-badge')).toHaveTextContent('Driver');
 
-    const phoneNav = await screen.findByTestId('bottom-nav');
-    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Profile' }));
+    await goTo('/settings');
     fireEvent.click(await screen.findByTestId('status-open'));
+    await waitFor(() => expect(window.location.hash).toBe('#/status'));
     fireEvent.click(await screen.findByTestId('loyalty-open'));
     const panel = await screen.findByTestId('loyalty-panel');
     expect(within(panel).getByText('Not available for this role')).toBeInTheDocument();

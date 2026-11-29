@@ -123,8 +123,7 @@ try {
         url: `${base}/role-shot.html?role=${role}&theme=${theme}&target=${encodeURIComponent(target)}`,
       });
       for (let attempt = 0; attempt < 160; attempt += 1) {
-        if (await evaluate('Boolean(document.querySelector(\'[data-testid="role-badge"]\'))'))
-          break;
+        if (await evaluate("Boolean(document.querySelector('.shell__content'))")) break;
         await sleep(250);
       }
       // The pre-router shell needs the rail click; the router shell reads the hash.
