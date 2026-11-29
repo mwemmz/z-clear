@@ -13,14 +13,14 @@ Audience and job: importers and clearing agents need to see the current case, it
 
 ## Direction contract
 
-THESIS: A GitHub/Primer-influenced case console, not a marketing page or a decorative card gallery. The category default is a dashboard of equal cards and vague status colour; this refuses that by making the case reference and its next action the first thing read.
+THESIS: A quiet case ledger, not a card gallery. The category default is a dashboard of equal cards and a long scroll of caveats; this refuses it with a persistent sidebar, a task-scoped page, a list-and-detail pair, and one dominant next action.
 
-OWN-WORLD: Neutral canvas and surfaces from the existing tokens, one reserved accent for primary action and current selection, hairline borders, compact aligned rows, restrained status vocabulary, no glow, no gradient text. Raised by orienteering-map discipline: the stage track is an active route layer over fixed case facts. Raised by reference-setting discipline: small provenance marks carry source and freshness without decoration.
+OWN-WORLD: Pinned light/dark/cocoa semantic tokens, system sans, 8px rhythm, hairline separation, neutral surfaces, one reserved accent, status colour only in chips. Flat at rest; overlays alone carry shadow. No eyebrows, no decorative cards, no repeated provenance paragraphs.
 
-STORY: The visitor sees where the case really is, what is known, what is only sample, and what they may do next. Nothing implies live ASYCUDA status.
+STORY: A user arrives at a URL, sees only the work for their role, scans a table, opens one case, and acts from a tab that owns that task. Demo honesty lives in a small Demo tag, per-feature pills and Status and limits, never in primary chrome.
 
-FIRST VIEWPORT: At 360px, a single app bar, a compact current-case block with reference and stage track, one primary action, then a short list of related records and a thumb-safe bottom nav. At 1280px, a left nav rail, top toolbar, main case list, and right detail/provenance panel; one action is visually dominant.
+FIRST VIEWPORT: At 1366x728, a 240px flat sidebar, a 56px top bar with title/search/bell/user menu, and a max-1200px content column. Dashboard shows compact counts and a needs-action list; Cases shows a table with visible rows. At 360px, the sidebar becomes a bottom bar and list/detail are separate hash routes.
 
-FORM: GitHub/Primer-influenced Operate console, pinned override over rolled direction 6; seed key 6c1c8b35. The scholarly two-column reference world is declined for conflicting with pinned palettes and task truth, but its state marks and provenance rail are kept as disciplines.
+FORM: Pinned conventional back-office console (extends the existing GitHub/Primer-influenced case console, rolled direction 6, seed key 6c1c8b35) with hash routing and task tabs inside case detail.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.

@@ -144,7 +144,7 @@ confirms what the points mean.
 | SMS body length policy is undefined | Full body stored; `SmsMockNotificationProvider` records `skipped` and ignores content | Business decision required: reject, truncate or segment, and whether subject counts. No number may be invented |
 | No sample JSON for document requirements | `docs/api/` has guidance and other samples, none for requirements | Add a sample when the management UI is built; mark agency-configured rows `NEEDS_VERIFICATION` |
 | No audit-log read endpoint | `AuditModule` write-only | Absent by decision; stage timeline is the UI substitute |
-| No production router or deep links | Only dev gallery `/design?screen=...`; no router dependency | Add routing deliberately if case/review deep links are required |
+| Human visual sign-off on hash-routed deep links | `react-router-dom` hash routes including `/#/cases/:caseId/:tab`; before/after evidence in `docs/backoffice-screenshots/` | Scripted audits pass; the owner must review screenshots before treating deep links as accepted |
 
 ## 5. Resilience seams — safe foundations, no filing
 

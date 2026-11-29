@@ -166,11 +166,19 @@ The palette is semantic and theme-scoped. Raw colour values live only in `apps/w
 
 ## Layout
 
-Mobile first and single column. A sticky, compact app bar holds the brand, role, hamburger, points/referrals trigger and account menu. The current case block places the reference first, then the stage track, then a short fact row, then one primary action. The hamburger opens a 44px-target drawer with one shared navigation model; the previously floating bottom bar is hidden while the shell is active so the case stays first.
+The shipped back-office shell supersedes the early single-column/hamburger
+sketch below. At 1280px and above a 240px flat sidebar carries the role's flat
+navigation. A 56px top bar holds the page title, case search, notification bell
+and account menu. Content is capped at roughly 1200px: dashboards use compact
+counts and a needs-action list; Cases uses a table with one derived next action
+per row; case detail uses Overview, Documents, Review, Payments and Activity
+tabs. From 768–1279px the sidebar collapses to icons. Below 768px list and
+detail are separate hash routes and one bottom bar replaces the sidebar.
 
-At 1280px the shell becomes a console: a quiet 12rem left rail carries Home, Cases, Agents (importers only), Profile and a low-emphasis points/referrals link. The agent workspace uses a 20rem case queue and a flexible detail column; its old in-page sidebar and the importer's duplicate bottom bar are suppressed. The importer home keeps a compact side rail for the next action while the case block and recent cases stay in the main column.
-
-Spacing uses a 4px base rhythm: 4, 8, 12, 16, 20, 24, 32 and 48px. Rows are separated by 1px borders rather than nested cards. Content never exceeds 72rem for standard screens or 88rem for the agent workspace.
+Spacing uses a 4px base rhythm: 4, 8, 12, 16, 20, 24, 32 and 48px. Rows are
+separated by 1px borders rather than nested cards. Body copy is 14–15px with
+13px compact labels. Demo tools, sample reset and role switching sit in a
+drawer opened from the account menu, never in primary chrome.
 
 ## Elevation & Depth
 
@@ -223,10 +231,17 @@ Small radii only: 6px for controls, 8px for surfaces, and 999px for pills and st
 
 ### Navigation
 
-- **One model:** Home, Cases, Agents (importers only) and Profile are defined once and rendered by both the desktop rail and the phone drawer, with `aria-current` for the active view.
-- **Mobile:** Header hamburger opens a left drawer over a scrim. It closes on backdrop click, Escape or a navigation choice, returns focus to the trigger, and uses 44px targets with 20px Phosphor icons.
-- **Desktop:** A quiet sticky left rail replaces the in-page rails. Points & referrals sits at the foot as a ghost link, below the case navigation and its “Structure only · no verified rules yet” note.
-- **Not a basket:** Points & referrals opens a secondary right-side panel, never a purchase/checkout flow.
+- **One model:** destinations are defined once per role in `app/navigation.tsx`
+  and rendered by the desktop sidebar or the phone bottom bar, never both, with
+  `aria-current` for the active view.
+- **Mobile:** the bottom bar uses the first five role destinations; the driver
+  sees Check-in only. Case detail is its own route, not a sheet stacked over the
+  list. Every target is at least 44px.
+- **Desktop:** a sticky sidebar uses the full flat role list, including
+  Guidance and Requirements for admins and Reviews for agency roles. Status and
+  limits and demo controls live behind the account menu.
+- **Not a basket:** points and referrals remain inert structure in Status and
+  limits, never a purchase/checkout flow.
 
 ### Points & Referrals Panel
 

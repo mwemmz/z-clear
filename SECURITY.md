@@ -176,7 +176,10 @@ data. Full detail and model/tool disclosure in `docs/ai-safety.md`.
   calls, and never present duty, VAT or tax figures as verified amounts. The
   dev-only `role-shot.html` harness seeds a synthetic sample role in
   `sessionStorage`; it is served only by Vite middleware and is absent from
-  production builds. There is no production router or shareable case URL.
+  production builds. The web client uses hash routing so case URLs are
+  shareable on static hosts; the URL carries only opaque case IDs and tab
+  names, never tokens or duty figures. Case search terms stay in navigation
+  state and are not written into the URL, logs or persistent storage.
 - Per-tenant retention settings; data export and deletion on request; consent
   records for WhatsApp/SMS.
 - **Unverified:** the exact obligations of Zambia's data-protection law have not

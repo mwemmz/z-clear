@@ -133,3 +133,9 @@ screen at `360x800` and `1280x900` in all three themes are in
 `docs/ui-redesign-screenshots`; the capture manifest records zero overflow,
 undersized controls, unlabelled icon buttons and clipped text. The stage-track
 animation was checked at 4x CPU throttling and disabled under reduced motion.
+
+The back-office restructure was measured separately from `af0c6ed`: JS rose from
+`141.33 kB` to `157.93 kB` gzip and CSS from `8.01 kB` to `9.28 kB`, a combined
+`+17.87 kB` gzip. Before/after screenshots and two critique passes for every
+role, theme and both viewports are in `docs/backoffice-screenshots`.
+

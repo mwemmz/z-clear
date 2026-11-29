@@ -123,17 +123,23 @@ first paint. Mount and switcher synchronisation never persist a system default;
 only a deliberate ThemeSwitcher click writes `zclear-theme` in `localStorage`
 behind `try/catch`. No API contract changed.
 
-Shared primitives live in `apps/web/src/ui`; role screens in
-`apps/web/src/screens`; the single shell chrome, case switcher, phone bar, role
-homes and status page in `apps/web/src`; static, explicitly labelled sample
-flows in `apps/web/src/mockups`. Every screen accepts a state variant
-(`loading`, `empty`, `error`, `denied`, `stale`) so permission and freshness
-states are designed, not inferred from colour. Navigation is state-based: a
-labelled rail on 768px and wider, one bottom bar below 768px, never both. There
-is no production router or shareable case URL. The gallery at `/design` and the
-`role-shot.html` harness are gated by `import.meta.env.DEV` and are not in the
-production bundle. Their `?screen=`, `?state=`, `?role=` and `?theme=` query
-parameters are screenshot aids only; they do not alter API data.
+Shared primitives live in `apps/web/src/ui`; reusable role views in
+`apps/web/src/screens`; the persistent shell in `apps/web/src/layout`; routed
+screens in `apps/web/src/pages`; and static, explicitly labelled sample flows
+in `apps/web/src/mockups`. `WorkspaceContext` owns session, API reads and
+mutations; route components only render their screen. Every screen accepts a
+state variant (`loading`, `empty`, `error`, `denied`, `stale`) so permission and
+freshness states are designed, not inferred from colour.
+
+Navigation is hash-routed (`/#/cases/:caseId/:tab`) so static hosting needs no
+rewrites, deep links work and the browser back button is intact. The shell has
+a full labelled sidebar from 1280px, a slim icon rail from 768–1279px and one
+bottom bar below 768px; never both desktop and phone navigation. `nextCaseAction` in
+`@zclear/shared` derives one next step from the manual stage and case flags.
+The gallery at `/design` and the `role-shot.html` harness are gated by
+`import.meta.env.DEV` and are not in the production bundle. Their `?screen=`,
+`?state=`, `?role=` and `?theme=` query parameters are screenshot aids only;
+they do not alter API data.
 
 ## Deployment (Render)
 

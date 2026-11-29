@@ -14,8 +14,10 @@ captured in Light, Dark and Cocoa Sky at 1366x728 and 360x800.
   motion, rail-label and Cocoa Sky token checks.
 
 The dev-only `role-shot.html` harness sets a synthetic sample token and theme,
-then opens the real app. It is served only by Vite dev middleware; no production
-router or ZRA/ASYCUDA integration was added. All data is synthetic.
+then opens the real app. It is served only by Vite dev middleware. At the time
+of this pass no production router or ZRA/ASYCUDA integration was added; hash
+routing arrived later in the back-office restructure documented in
+`docs/backoffice-screenshots`. All data is synthetic.
 
 ## How to reproduce
 
@@ -30,8 +32,10 @@ node scripts/capture-ui.mjs after
 ```
 
 The `before` set was captured from a clean detached worktree at `226cee9` to
-avoid mixing pre- and post-edit evidence. Set `UI_BASE_URL` to point the scripts
-at a different dev server.
+avoid mixing pre- and post-edit evidence. These commands describe that history:
+the visual scripts now default to `docs/backoffice-screenshots`, so reproducing
+this folder requires the `UI_SHOT_DIR`, `UI_AUDIT_OUT` and `UI_CRITIQUE_OUT`
+overrides.
 
 ## What the two critique passes checked
 
