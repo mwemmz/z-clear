@@ -32,14 +32,19 @@ export function initialTheme(): Theme {
   return storedTheme() ?? systemTheme();
 }
 
-/** Applies the theme before React paints and persists it without throwing. */
-export function applyTheme(theme: Theme): void {
+/**
+ * Applies the theme before React paints. Mount/sync paints never persist; only
+ * an explicit choice does, so the default keeps following the OS preference.
+ */
+export function applyTheme(theme: Theme, persist = true): void {
   document.documentElement.setAttribute('data-theme', theme);
   document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
-  try {
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-  } catch {
-    // Theme still applies for this session when storage is blocked.
+  if (persist) {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Theme still applies for this session when storage is blocked.
+    }
   }
   window.dispatchEvent(new CustomEvent<Theme>(THEME_CHANGE_EVENT, { detail: theme }));
 }

@@ -122,6 +122,21 @@ export function ImporterHome({
           <p className="provenance">Check the case file before acting. No live ZRA feed.</p>
         </section>
 
+        <section className="readiness-strip" aria-label="Case readiness">
+          <div>
+            <span>Recorded stage</span>
+            <strong>{SHIPMENT_STATUS_LABELS[stage]}</strong>
+          </div>
+          <div>
+            <span>Last manual update</span>
+            <strong>{updatedLabel ?? 'Not recorded'}</strong>
+          </div>
+          <div>
+            <span>Customs system</span>
+            <strong>ASYCUDA World</strong>
+          </div>
+        </section>
+
         {children}
 
         <section className="home__recent" aria-labelledby="recent-cases-heading">

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Z Clear role screenshot harness</title>
+  </head>
+  <body>
+    <script>
+      // Dev-only: sets a role-only sample token and a theme, then opens the app.
+      // This page is served by the Vite plugin and is never part of a production build.
+      var params = new URLSearchParams(window.location.search);
+      var roles = ['agency_owner', 'agent_staff', 'client_viewer', 'platform_admin', 'driver'];
+      var role = params.get('role');
+      if (roles.indexOf(role) >= 0) {
+        try {
+          window.sessionStorage.setItem('zclear_demo_token', 'sample:' + role);
+        } catch (_) {
+          // The app falls back to the sign-in choice when storage is unavailable.
+        }
+      }
+      var requestedTheme = params.get('theme');
+      if (['light', 'dark', 'cocoa'].indexOf(requestedTheme) >= 0) {
+        try {
+          window.localStorage.setItem('zclear-theme', requestedTheme);
+        } catch (_) {
+          // The app falls back to the system theme when storage is unavailable.
+        }
+      }
+      var target = '/';
+      try {
+        var parsed = new URL(params.get('target') || '/', window.location.href);
+        if (parsed.origin === window.location.origin) {
+          target = parsed.pathname + parsed.search + parsed.hash;
+        }
+      } catch (_) {
+        // An invalid target falls back to the app home page.
+      }
+      window.location.replace(target);
+    </script>
+  </body>
+</html>

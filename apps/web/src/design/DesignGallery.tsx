@@ -1,5 +1,11 @@
 import { THEMES } from '../theme';
 import { Mockups } from '../mockups';
+import { BottomNav } from '../BottomNav';
+import { CaseSwitcher } from '../CaseSwitcher';
+import { ModePills } from '../ModePills';
+import { PrototypeBanner } from '../PrototypeBanner';
+import { RoleHome } from '../RoleHome';
+import { StatusAndLimits } from '../StatusAndLimits';
 import {
   AgentDirectoryMock,
   AgentWorkspace,
@@ -20,6 +26,12 @@ const SCREENS = [
   'review',
   'agents',
   'agent-workspace',
+  'role-home',
+  'status-limits',
+  'bottom-nav',
+  'case-switcher',
+  'mode-pills',
+  'prototype-banner',
   'mocks',
   'profile',
 ] as const;
@@ -103,6 +115,57 @@ function ScreenPreview({ screen, state }: { screen: PreviewScreen; state?: State
           </section>
         </AgentWorkspace>
       );
+    case 'role-home':
+      return (
+        <RoleHome
+          eyebrow="Agency workspace"
+          heading="Your workspace"
+          description="Manual case records, reviews and stage history for this account."
+          tiles={[
+            { label: 'Cases', value: '2', hint: 'Available to this account' },
+            { label: 'Stage records', value: '1', hint: 'In the selected case' },
+            { label: 'Review drafts', value: 'Open', hint: 'In the case file' },
+          ]}
+          activity={[{ label: 'In transit', meta: 'Today · manual record' }]}
+          actions={[
+            { label: 'Open case queue', primary: true, onClick: () => undefined },
+            { label: 'Status and limits', onClick: () => undefined },
+          ]}
+          state={state}
+        >
+          <section className="card needs-action">
+            <span className="eyebrow">Needs your action</span>
+            <h2>Check one review draft</h2>
+          </section>
+        </RoleHome>
+      );
+    case 'status-limits':
+      return <StatusAndLimits onOpenLoyalty={() => undefined} onSignOut={() => undefined} />;
+    case 'bottom-nav':
+      return (
+        <BottomNav
+          view="home"
+          secondaryLabel="Agents"
+          newLabel="New case"
+          onHome={() => undefined}
+          onCases={() => undefined}
+          onNew={() => undefined}
+          onSecondary={() => undefined}
+          onProfile={() => undefined}
+        />
+      );
+    case 'case-switcher':
+      return (
+        <CaseSwitcher
+          cases={SAMPLE_CASES.map((item) => ({ ...item, stageLabel: 'In transit' }))}
+          activeId="s1"
+          onSelect={() => undefined}
+        />
+      );
+    case 'mode-pills':
+      return <ModePills isSample={false} />;
+    case 'prototype-banner':
+      return <PrototypeBanner />;
     case 'mocks':
       return <Mockups />;
     case 'profile':
@@ -111,6 +174,7 @@ function ScreenPreview({ screen, state }: { screen: PreviewScreen; state?: State
           email="sample.importer@example.test"
           roleLabel="Importer / client"
           onSignOut={() => undefined}
+          onStatusLimits={() => undefined}
           state={state}
         />
       );

@@ -190,6 +190,7 @@ describe('redesigned role screens', () => {
           email="private@example.test"
           roleLabel="Importer"
           onSignOut={noop}
+          onStatusLimits={noop}
           state="denied"
         />
         <ReviewScreen

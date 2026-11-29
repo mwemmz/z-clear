@@ -9,14 +9,17 @@ function devScreenshotHarness(): Plugin {
   return {
     name: 'zclear-dev-screenshot-harness',
     configureServer(server) {
-      const html = readFileSync(
-        fileURLToPath(new URL('./dev/theme-shot.html', import.meta.url)),
-        'utf8',
-      );
-      server.middlewares.use('/theme-shot.html', (_request, response) => {
-        response.setHeader('Content-Type', 'text/html; charset=utf-8');
-        response.end(html);
-      });
+      const pages = new Map([
+        ['/theme-shot.html', './dev/theme-shot.html'],
+        ['/role-shot.html', './dev/role-shot.html'],
+      ]);
+      for (const [route, file] of pages) {
+        const html = readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8');
+        server.middlewares.use(route, (_request, response) => {
+          response.setHeader('Content-Type', 'text/html; charset=utf-8');
+          response.end(html);
+        });
+      }
     },
   };
 }

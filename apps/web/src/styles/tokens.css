@@ -47,10 +47,10 @@
   --border: #30363d;
   --border-strong: #8b949e;
   --text: #f0f6fc;
-  --text-muted: #9198a1;
+  --text-muted: #a3aab3;
   --primary: #4493f8;
   --on-primary: #0d1117;
-  --primary-subtle: #132f4c;
+  --primary-subtle: #10263c;
   --accent-fill: #1f6feb;
   --on-accent-fill: #ffffff;
   --success: #3fb950;
@@ -113,10 +113,10 @@
   --radius-pill: 999px;
   --size-tap: 44px;
   --size-icon: 20px;
-  --text-xs: 12px;
-  --text-sm: 13px;
-  --text-base: 14px;
-  --text-lg: 16px;
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-base: 15px;
+  --text-lg: 17px;
   --text-title: 20px;
   --text-display: 24px;
   --leading-tight: 1.25;

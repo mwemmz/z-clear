@@ -355,6 +355,7 @@
 .bottom-nav__item--new {
   justify-self: center;
   margin-top: -24px;
+  transform: translateY(-12px);
 }
 
 .case-sheet {

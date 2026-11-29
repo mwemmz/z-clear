@@ -70,7 +70,7 @@ export function AgentWorkspace({
         </aside>
       )}
 
-      <section className="agent-workspace__list" aria-label="Case queue">
+      <section className="agent-workspace__list" data-testid="case-queue" aria-label="Case queue">
         <h2>Case queue</h2>
         {cases.length === 0 ? (
           <p className="empty">No cases are assigned to this account.</p>

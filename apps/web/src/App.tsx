@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Gift, List } from '@phosphor-icons/react';
+import { Cards, UserCircle, UsersThree } from '@phosphor-icons/react';
 import { SHIPMENT_STATUS_LABELS } from '@zclear/shared';
 import { AgentDirectory } from './AgentDirectory';
 import { AgentReviews } from './AgentReviews';
+import { BottomNav } from './BottomNav';
 import { CaseForm } from './CaseForm';
 import { CaseStatus } from './CaseStatus';
+import { CaseSwitcher } from './CaseSwitcher';
 import { Checklist } from './Checklist';
 import { LoyaltyPanel } from './LoyaltyPanel';
-import { ShellChrome } from './ShellChrome';
+import { ModePills } from './ModePills';
+import { PrototypeBanner } from './PrototypeBanner';
+import { RoleHome } from './RoleHome';
+import { ShellChrome, type AppView } from './ShellChrome';
+import { StatusAndLimits } from './StatusAndLimits';
 import { DriverCheckIn } from './DriverCheckIn';
 import { ImporterReviewDecision } from './ImporterReviewDecision';
 import { Mockups } from './mockups';
@@ -18,7 +24,7 @@ import { PaymentCapture } from './PaymentCapture';
 import { RegistryGuidance } from './RegistryGuidance';
 import { ValuationQuery } from './ValuationQuery';
 import { AgentWorkspace, CaseSheet, ImporterHome, ProfilePanel, type CaseSection } from './screens';
-import { Button, ThemeSwitcher } from './ui';
+import { Button, StatePanel, ThemeSwitcher } from './ui';
 import { updatedLabelFor } from './updatedLabel';
 import {
   SAMPLE_ROLE_LABELS,
@@ -64,24 +70,66 @@ const GUIDE_ROLES = [
   },
 ] as const;
 
-type View = 'home' | 'agents' | 'profile';
+type View = AppView;
 
-function display(value: unknown): string {
-  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-    return String(value);
-  }
-  return JSON.stringify(value);
+const PHONE_LAYOUT_QUERY = '(max-width: 47.99rem)';
+
+/** One navigation model per viewport: rail on screens, phone bar on phones. */
+function usePhoneLayout(): boolean {
+  const [phone, setPhone] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia(PHONE_LAYOUT_QUERY).matches;
+  });
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const media = window.matchMedia(PHONE_LAYOUT_QUERY);
+    const update = () => setPhone(media.matches);
+    update();
+    if (media.addEventListener) {
+      media.addEventListener('change', update);
+      return () => media.removeEventListener('change', update);
+    }
+    media.addListener(update);
+    return () => media.removeListener(update);
+  }, []);
+
+  return phone;
 }
 
+/** Plain-language goods summary; never dumps the raw consignment JSON. */
 function goodsSummary(consignment: Record<string, unknown>): string {
-  const entries = Object.entries(consignment);
-  if (entries.length === 0) {
-    return 'No goods summary recorded';
+  const value = (key: string): unknown => consignment[key];
+  if (consignment.caseKind === 'vehicle') {
+    const vehicle = value('vehicle');
+    if (vehicle && typeof vehicle === 'object' && !Array.isArray(vehicle)) {
+      const make = (vehicle as Record<string, unknown>).make;
+      if (typeof make === 'string') return `Vehicle: ${make}`;
+    }
+    return 'Vehicle details recorded';
   }
-  return entries
-    .slice(0, 4)
-    .map(([key, value]) => `${key}: ${display(value)}`)
-    .join('; ');
+  const goods = value('goods') ?? value('description');
+  if (typeof goods === 'string') {
+    const quantity = value('quantity');
+    return typeof quantity === 'string' ? `goods: ${goods}, ${quantity}` : `goods: ${goods}`;
+  }
+  if (goods && typeof goods === 'object' && !Array.isArray(goods)) {
+    const record = goods as Record<string, unknown>;
+    const parts: string[] = [];
+    if (typeof record.description === 'string') parts.push(record.description);
+    if (typeof record.quantity !== 'undefined' && typeof record.unit === 'string') {
+      parts.push(`${String(record.quantity)} ${record.unit}`);
+    } else if (typeof record.quantity !== 'undefined') {
+      parts.push(String(record.quantity));
+    }
+    if (typeof record.origin === 'string' && typeof record.portOfEntry === 'string') {
+      parts.push(`${record.origin} → ${record.portOfEntry}`);
+    }
+    return parts.length > 0 ? parts.join(', ') : 'Goods details recorded';
+  }
+  return Object.keys(consignment).length === 0
+    ? 'No goods summary recorded'
+    : 'Goods details recorded';
 }
 
 export function App() {
@@ -95,11 +143,11 @@ export function App() {
   const [showMockups, setShowMockups] = useState(false);
   const [showCaseForm, setShowCaseForm] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [navOpen, setNavOpen] = useState(false);
   const [loyaltyOpen, setLoyaltyOpen] = useState(false);
   const [view, setView] = useState<View>('home');
   const [appointmentNotice, setAppointmentNotice] = useState<string | null>(null);
   const [caseRefreshKey, setCaseRefreshKey] = useState(0);
+  const phoneLayout = usePhoneLayout();
   // A slow initial shipment load must not erase a case the importer has just
   // created while that request was in flight.
   const createdCaseRef = useRef(false);
@@ -147,7 +195,6 @@ export function App() {
         setShipments([]);
         setSelectedId(null);
         setDetail(null);
-        setNavOpen(false);
         setLoyaltyOpen(false);
         setError(
           `${messageOf(cause)}. Session cleared — sign in again or open the sample workspace.`,
@@ -203,8 +250,7 @@ export function App() {
       setToken(result.accessToken);
       setUser(result.user);
       setAppointmentNotice(null);
-      setView('home');
-      setNavOpen(false);
+      setView('cases');
       setLoyaltyOpen(false);
     } catch (cause) {
       setError(messageOf(cause));
@@ -236,10 +282,9 @@ export function App() {
       setSelectedId(null);
       setDetail(null);
       setAppointmentNotice(null);
-      setView('home');
+      setView('cases');
       setShowCaseForm(false);
       setSheetOpen(false);
-      setNavOpen(false);
       setLoyaltyOpen(false);
     } catch (cause) {
       setError(messageOf(cause));
@@ -267,7 +312,6 @@ export function App() {
     setDetail(null);
     setError(null);
     setSheetOpen(false);
-    setNavOpen(false);
     setLoyaltyOpen(false);
     setView('home');
     setCaseRefreshKey((value) => value + 1);
@@ -315,9 +359,13 @@ export function App() {
   }
 
   function handleCasesNav(): void {
-    setView('home');
-    if (user?.role === 'client_viewer') setSheetOpen(true);
-    else focusCaseContent();
+    if (user?.role === 'client_viewer') {
+      setView('home');
+      setSheetOpen(true);
+      return;
+    }
+    setView('cases');
+    focusCaseContent();
   }
 
   function handleAgentsNav(): void {
@@ -328,6 +376,36 @@ export function App() {
   function handleProfileNav(): void {
     setView('profile');
     focusCaseContent();
+  }
+
+  function handleStatusNav(): void {
+    setView('status');
+    focusCaseContent();
+  }
+
+  function handlePhoneSecondary(): void {
+    if (user?.role === 'client_viewer') {
+      handleAgentsNav();
+      return;
+    }
+    handleCasesNav();
+    if (isAgent) jumpToCaseSection('review');
+  }
+
+  function handlePhoneNew(): void {
+    if (user?.role === 'client_viewer') {
+      setShowCaseForm(true);
+      document.getElementById('new-case-toggle')?.scrollIntoView({ block: 'center' });
+      return;
+    }
+    handleCasesNav();
+  }
+
+  async function handleCheckedIn(): Promise<void> {
+    if (!token || !detail) return;
+    const updated = await api.getShipment(token, detail.id);
+    setDetail(updated);
+    setCaseRefreshKey((value) => value + 1);
   }
 
   function handleAppointed(_result: AppointmentResult): void {
@@ -347,7 +425,20 @@ export function App() {
   const caseSections = (
     <>
       {token && user && shipments.length === 0 && !busy && (
-        <p className="empty">No shipments are available for this account yet.</p>
+        <StatePanel
+          variant="empty"
+          title="No cases are assigned to this account yet"
+          message={
+            user.role === 'client_viewer'
+              ? 'Open a new case to start the manual workflow.'
+              : 'Ask your agency to assign a case, or refresh the list.'
+          }
+          action={
+            <Button variant="primary" onClick={() => void refreshCase(false)}>
+              Refresh cases
+            </Button>
+          }
+        />
       )}
 
       {token && user && user.role !== 'driver' && (
@@ -369,24 +460,6 @@ export function App() {
 
       {token && user && shipments.length > 0 && (
         <>
-          {shipments.length > 1 && (
-            <nav aria-label="Choose a shipment" className="switcher">
-              {shipments.map((shipment) => (
-                <button
-                  key={shipment.id}
-                  type="button"
-                  className={
-                    shipment.id === selectedId ? 'switcher__item is-active' : 'switcher__item'
-                  }
-                  aria-current={shipment.id === selectedId ? 'true' : undefined}
-                  onClick={() => setSelectedId(shipment.id)}
-                >
-                  {shipment.reference}
-                </button>
-              ))}
-            </nav>
-          )}
-
           {isAgent && token && (
             <div id="case-review" className="case-section-target" tabIndex={-1}>
               <AgentReviews
@@ -426,25 +499,19 @@ export function App() {
               </section>
 
               {isAgent && (
-                <StageAction
-                  key={`stage-${caseRefreshKey}`}
-                  token={token}
-                  shipment={detail}
-                  canUpdate={STAFF_ROLES.includes(user?.role ?? '')}
-                  onUpdated={() => refreshCase(false)}
-                />
+                <div id="case-stage" className="case-section-target" tabIndex={-1}>
+                  <StageAction
+                    key={`stage-${caseRefreshKey}`}
+                    token={token}
+                    shipment={detail}
+                    canUpdate={STAFF_ROLES.includes(user?.role ?? '')}
+                    onUpdated={() => refreshCase(false)}
+                  />
+                </div>
               )}
 
               {user?.role === 'driver' && (
-                <DriverCheckIn
-                  token={token}
-                  shipment={detail}
-                  onCheckedIn={async () => {
-                    const updated = await api.getShipment(token, detail.id);
-                    setDetail(updated);
-                    setCaseRefreshKey((value) => value + 1);
-                  }}
-                />
+                <DriverCheckIn token={token} shipment={detail} onCheckedIn={handleCheckedIn} />
               )}
 
               {user?.role === 'client_viewer' && (
@@ -517,6 +584,92 @@ export function App() {
     </>
   );
 
+  const recentActivity = (detail?.events ?? []).map((event) => ({
+    label: SHIPMENT_STATUS_LABELS[event.toStage],
+    meta: `${new Date(event.createdAt).toLocaleString()} · manual record`,
+  }));
+
+  const staffHome = token && user && (
+    <RoleHome
+      eyebrow={user.role === 'platform_admin' ? 'Platform workspace' : 'Agency workspace'}
+      heading={user.role === 'platform_admin' ? 'Operations overview' : 'Your workspace'}
+      description="Manual case records, reviews and stage history for this account."
+      tiles={[
+        {
+          label: 'Cases',
+          value: String(shipments.length),
+          hint: 'Available to this account',
+          onClick: handleCasesNav,
+        },
+        {
+          label: 'Stage records',
+          value: String(detail?.events.length ?? 0),
+          hint: 'In the selected case',
+          onClick: () => {
+            handleCasesNav();
+            focusCaseContent();
+          },
+        },
+        {
+          label: 'Review drafts',
+          value: 'Open',
+          hint: 'In the case file',
+          onClick: () => {
+            handleCasesNav();
+            jumpToCaseSection('review');
+          },
+        },
+      ]}
+      activity={recentActivity}
+      actions={[
+        { label: 'Open case queue', onClick: handleCasesNav, primary: true },
+        {
+          label: 'Review drafts',
+          onClick: () => {
+            handleCasesNav();
+            jumpToCaseSection('review');
+          },
+        },
+        { label: 'Status and limits', onClick: handleStatusNav },
+      ]}
+    >
+      {user.role !== 'platform_admin' && (
+        <section className="card needs-action" aria-labelledby="needs-action-heading">
+          <span className="eyebrow">Needs your action</span>
+          <h2 id="needs-action-heading">{actionText}</h2>
+          <Button
+            variant="primary"
+            onClick={() => {
+              handleCasesNav();
+              jumpToCaseSection('review');
+            }}
+          >
+            Open review
+          </Button>
+        </section>
+      )}
+    </RoleHome>
+  );
+
+  const driverHome = token && user && (
+    <RoleHome
+      eyebrow="Driver workspace"
+      heading="Your delivery"
+      description="One assigned case and one manual check-in. No ZRA status feed."
+      tiles={[]}
+      activity={[]}
+      actions={[{ label: 'Open case file', onClick: handleCasesNav, primary: true }]}
+    >
+      <div className="checkin-card" data-testid="checkin-card">
+        {detail ? (
+          <DriverCheckIn token={token} shipment={detail} onCheckedIn={handleCheckedIn} />
+        ) : (
+          <StatePanel variant="loading" />
+        )}
+      </div>
+    </RoleHome>
+  );
+
   return (
     <main className={shellClassName}>
       <a className="skip-link" href="#case-content">
@@ -527,36 +680,27 @@ export function App() {
           <span className="app-mark" aria-hidden="true">
             Z
           </span>
-          <div>
-            <h1 className="app-brand__name">Z Clear</h1>
-            <span className="app-brand__tagline">Case operations · manual customs workflow</span>
-          </div>
+          <h1 className="app-brand__name">Z Clear</h1>
         </div>
 
         {user && (
-          <div className="shell__context">
-            <div className="context-item">
-              <span className="context-item__label">Role</span>
-              <span className="role-badge" data-testid="role-badge">
-                {ROLE_LABELS[user.role] ?? user.role}
-              </span>
-            </div>
-            {current && (
-              <>
-                <div className="context-item">
-                  <span className="context-item__label">Case</span>
-                  <span className="context-item__value">{current.reference}</span>
-                </div>
-                <div className="context-item">
-                  <span className="context-item__label">Recorded stage</span>
-                  <span className="context-item__value">
-                    {SHIPMENT_STATUS_LABELS[current.stage]}
-                  </span>
-                </div>
-              </>
-            )}
-          </div>
+          <span className="role-badge" data-testid="role-badge">
+            {ROLE_LABELS[user.role] ?? user.role}
+          </span>
         )}
+
+        {user && (
+          <CaseSwitcher
+            cases={shipments.map((item) => ({
+              id: item.id,
+              reference: item.reference,
+              stageLabel: SHIPMENT_STATUS_LABELS[item.stage],
+            }))}
+            activeId={current?.id ?? null}
+            onSelect={setSelectedId}
+          />
+        )}
+        {user && <ModePills isSample={Boolean(sampleRole)} />}
 
         {sampleRole && user && (
           <div className="sample-toolbar" data-testid="sample-toolbar">
@@ -583,36 +727,18 @@ export function App() {
 
         <div className="shell__actions">
           {user && (
-            <Button
-              variant="icon"
-              iconOnly
-              className="nav-toggle"
-              data-testid="nav-toggle"
-              aria-label="Open navigation"
-              aria-expanded={navOpen}
-              onClick={() => setNavOpen(true)}
-            >
-              <List size={20} aria-hidden="true" />
-            </Button>
-          )}
-          {user && (
-            <Button
-              variant="ghost"
-              className="shell__loyalty-trigger"
-              data-testid="loyalty-open"
-              onClick={() => setLoyaltyOpen(true)}
-            >
-              <Gift size={20} aria-hidden="true" />
-              Points & referrals
-            </Button>
-          )}
-          {user && (
             <details className="header-menu">
               <summary aria-label="Open account menu">
-                <List size={20} aria-hidden="true" /> Account
+                <UserCircle size={20} aria-hidden="true" /> Account
               </summary>
               <div className="header-menu__panel">
                 <ThemeSwitcher compact />
+                <button type="button" onClick={handleHomeNav}>
+                  Home
+                </button>
+                <button type="button" onClick={handleStatusNav}>
+                  Status and limits
+                </button>
                 <button type="button" onClick={handleSignOut}>
                   Sign out
                 </button>
@@ -623,20 +749,17 @@ export function App() {
       </header>
 
       <div className="shell__body">
-        {token && user && (
+        {token && user && !phoneLayout && (
           <ShellChrome
-            navOpen={navOpen}
-            onCloseNav={() => setNavOpen(false)}
-            onOpenLoyalty={() => setLoyaltyOpen(true)}
-            role={user.role}
             view={view}
             onHome={handleHomeNav}
             onCases={handleCasesNav}
-            onAgents={handleAgentsNav}
             onProfile={handleProfileNav}
           />
         )}
         <div className="shell__content">
+          {token && user && <PrototypeBanner />}
+
           {error && (
             <p className="alert" role="alert">
               {error}
@@ -724,47 +847,47 @@ export function App() {
 
           {token && busy && <p className="hint">Loading case file…</p>}
 
-          {token && user?.role === 'client_viewer' && current && (
-            <ImporterHome
-              reference={current.reference}
-              clientName={current.clientName}
-              stage={current.stage}
-              updatedLabel={updatedLabel}
-              actionText={actionText}
-              recentCases={recentCases}
-              onOpenCase={() => setSheetOpen(true)}
-              onSelectCase={(id) => setSelectedId(id)}
-              onNewCase={() => {
-                setShowCaseForm(true);
-                document.getElementById('new-case-toggle')?.scrollIntoView({ block: 'center' });
-              }}
-              onAgents={handleAgentsNav}
-              onProfile={handleProfileNav}
-              view={view}
-              onHome={handleHomeNav}
-              hideNavigation={Boolean(token && user)}
-            >
-              {view === 'agents' &&
-                (detail && !detail.assignedAgentId ? (
-                  <AgentDirectory token={token} caseId={detail.id} onAppointed={handleAppointed} />
-                ) : (
-                  <p className="empty">
-                    {detail?.assignedAgentId
-                      ? 'An agent is already assigned to this case.'
-                      : 'Loading available agencies…'}
-                  </p>
-                ))}
-              {view === 'profile' && (
-                <ProfilePanel
-                  email={user.email}
-                  roleLabel={ROLE_LABELS[user.role] ?? user.role}
-                  onSignOut={handleSignOut}
-                />
-              )}
-            </ImporterHome>
-          )}
+          {token &&
+            user?.role === 'client_viewer' &&
+            current &&
+            (view === 'home' || view === 'agents') && (
+              <ImporterHome
+                reference={current.reference}
+                clientName={current.clientName}
+                stage={current.stage}
+                updatedLabel={updatedLabel}
+                actionText={actionText}
+                recentCases={recentCases}
+                onOpenCase={() => setSheetOpen(true)}
+                onSelectCase={(id) => setSelectedId(id)}
+                onNewCase={() => {
+                  setShowCaseForm(true);
+                  document.getElementById('new-case-toggle')?.scrollIntoView({ block: 'center' });
+                }}
+                onAgents={handleAgentsNav}
+                onProfile={handleProfileNav}
+                view={view === 'agents' ? 'agents' : 'home'}
+                onHome={handleHomeNav}
+                hideNavigation
+              >
+                {view === 'agents' &&
+                  (detail && !detail.assignedAgentId ? (
+                    <AgentDirectory
+                      token={token}
+                      caseId={detail.id}
+                      onAppointed={handleAppointed}
+                    />
+                  ) : (
+                    <p className="empty">
+                      {detail?.assignedAgentId
+                        ? 'An agent is already assigned to this case.'
+                        : 'Loading available agencies…'}
+                    </p>
+                  ))}
+              </ImporterHome>
+            )}
 
-          {token && user?.role === 'client_viewer' && (
+          {token && user?.role === 'client_viewer' && view !== 'profile' && view !== 'status' && (
             <section aria-labelledby="new-case-toggle" className="case-form-disclosure">
               <button
                 id="new-case-toggle"
@@ -777,19 +900,28 @@ export function App() {
             </section>
           )}
 
-          {token && user && user.role !== 'client_viewer' && view === 'profile' && (
+          {token && user && view === 'profile' && (
             <ProfilePanel
               email={user.email}
               roleLabel={ROLE_LABELS[user.role] ?? user.role}
               onSignOut={handleSignOut}
+              onStatusLimits={handleStatusNav}
             />
+          )}
+
+          {token && user && view === 'status' && (
+            <StatusAndLimits onOpenLoyalty={() => setLoyaltyOpen(true)} onSignOut={handleSignOut} />
           )}
 
           <div id="case-content" tabIndex={-1}>
             {token &&
-            user &&
-            view === 'profile' &&
-            user.role !== 'client_viewer' ? null : isAgent ? (
+              user &&
+              view === 'home' &&
+              user.role !== 'client_viewer' &&
+              user.role !== 'driver' &&
+              staffHome}
+            {token && user && view === 'home' && user.role === 'driver' && driverHome}
+            {token && user && view === 'cases' && isAgent && (
               <AgentWorkspace
                 cases={shipments.map((item) => ({
                   id: item.id,
@@ -802,9 +934,12 @@ export function App() {
               >
                 {caseSections}
               </AgentWorkspace>
-            ) : (
-              caseSections
             )}
+            {token &&
+              user &&
+              ((view === 'cases' && !isAgent) ||
+                (view === 'home' && user.role === 'client_viewer')) &&
+              caseSections}
           </div>
 
           {token && detail && sheetOpen && (
@@ -856,6 +991,32 @@ export function App() {
           </section>
         </div>
       </div>
+
+      {token && user && phoneLayout && (
+        <BottomNav
+          view={
+            view === 'cases' ? 'cases' : view === 'profile' || view === 'status' ? 'profile' : view
+          }
+          secondaryLabel={
+            user.role === 'client_viewer' ? 'Agents' : isAgent ? 'Reviews' : 'Case file'
+          }
+          secondaryIcon={
+            user.role === 'client_viewer' ? (
+              <UsersThree size={24} aria-hidden="true" />
+            ) : (
+              <Cards size={24} aria-hidden="true" />
+            )
+          }
+          newLabel={
+            user.role === 'client_viewer' ? 'New case' : isAgent ? 'Case queue' : 'Case file'
+          }
+          onHome={handleHomeNav}
+          onCases={handleCasesNav}
+          onNew={user.role === 'driver' ? handleCasesNav : handlePhoneNew}
+          onSecondary={handlePhoneSecondary}
+          onProfile={handleProfileNav}
+        />
+      )}
     </main>
   );
 }

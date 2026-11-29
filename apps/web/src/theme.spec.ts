@@ -22,6 +22,13 @@ describe('theme', () => {
     expect(initialTheme()).toBe('cocoa');
   });
 
+  it('paints a system theme without turning it into a stored choice', () => {
+    applyTheme('dark', false);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
+    expect(initialTheme()).toBe('light');
+  });
+
   it('notifies every switcher when the theme changes', () => {
     const listener = vi.fn();
     window.addEventListener(THEME_CHANGE_EVENT, listener);

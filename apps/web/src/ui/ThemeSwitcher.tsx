@@ -1,6 +1,13 @@
 import { Coffee, Moon, Sun } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
-import { applyTheme, initialTheme, isTheme, THEME_CHANGE_EVENT, type Theme } from '../theme';
+import {
+  applyTheme,
+  initialTheme,
+  isTheme,
+  storedTheme,
+  THEME_CHANGE_EVENT,
+  type Theme,
+} from '../theme';
 
 const OPTIONS: Array<{ value: Theme; label: string; icon: typeof Sun }> = [
   { value: 'light', label: 'Light', icon: Sun },
@@ -17,7 +24,8 @@ export function ThemeSwitcher({ compact = false }: Props) {
   const [theme, setTheme] = useState<Theme>(initialTheme);
 
   useEffect(() => {
-    applyTheme(theme);
+    // Painting the initial/system theme must not become a stored choice.
+    applyTheme(theme, false);
   }, [theme]);
 
   useEffect(() => {
@@ -28,6 +36,15 @@ export function ThemeSwitcher({ compact = false }: Props) {
     };
     window.addEventListener(THEME_CHANGE_EVENT, sync);
     return () => window.removeEventListener(THEME_CHANGE_EVENT, sync);
+  }, []);
+
+  useEffect(() => {
+    if (storedTheme()) return;
+    const media = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!media?.addEventListener) return;
+    const followSystem = (event: MediaQueryListEvent) => setTheme(event.matches ? 'dark' : 'light');
+    media.addEventListener('change', followSystem);
+    return () => media.removeEventListener('change', followSystem);
   }, []);
 
   return (
@@ -42,7 +59,10 @@ export function ThemeSwitcher({ compact = false }: Props) {
           type="button"
           className="theme-switcher__option"
           aria-pressed={theme === value}
-          onClick={() => setTheme(value)}
+          onClick={() => {
+            setTheme(value);
+            applyTheme(value);
+          }}
         >
           <Icon size={compact ? 16 : 20} aria-hidden="true" />
           {compact ? <span className="sr-only">{label}</span> : <span>{label}</span>}

@@ -1,0 +1,346 @@
+/* UI rescue: fewer chrome layers, one navigation model, readable phone scale. */
+
+.shell__header {
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+
+.app-brand__name {
+  font-size: var(--text-lg);
+}
+
+.header-menu__panel button {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.prototype-banner {
+  align-items: flex-start;
+  background: var(--info-fill);
+  border: 1px solid var(--info);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+}
+
+.prototype-banner p {
+  flex: 1;
+  font-size: var(--text-sm);
+  margin: 0;
+  min-width: 0;
+}
+
+.mode-pills {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mode-pill {
+  position: relative;
+}
+
+.mode-pill > summary {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  gap: var(--space-1);
+  list-style: none;
+  min-height: var(--size-tap);
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+
+.mode-pill > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mode-pill > p {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-sm);
+  left: 0;
+  margin: 0;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: var(--space-3);
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  z-index: 45;
+}
+
+.case-switcher {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.case-switcher__label {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.case-switcher__control {
+  position: relative;
+}
+
+.case-switcher select {
+  appearance: none;
+  font-size: var(--text-sm);
+  min-width: min(17rem, calc(100vw - 8rem));
+  padding-right: var(--space-8);
+}
+
+.case-switcher__control svg {
+  pointer-events: none;
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.role-home {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.role-home__intro {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-3);
+}
+
+.role-home__intro p {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+.role-home__tiles {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+.home-tile {
+  align-items: start;
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  min-height: 88px;
+  text-align: left;
+}
+
+.home-tile__label,
+.home-tile__hint {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.home-tile__value {
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+}
+
+.needs-action {
+  border-color: var(--primary);
+}
+
+.activity-list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.activity-list__item {
+  align-items: center;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  gap: var(--space-2);
+  justify-content: space-between;
+  min-height: var(--size-tap);
+  padding: var(--space-2) 0;
+}
+
+.activity-list__item span {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.role-home__actions,
+.status-limits__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.readiness-strip {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  padding: var(--space-3);
+}
+
+.readiness-strip span {
+  color: var(--text-muted);
+  display: block;
+  font-size: var(--text-xs);
+}
+
+.readiness-strip strong {
+  font-size: var(--text-sm);
+}
+
+.checkin-card {
+  max-width: 32rem;
+}
+
+.status-limits h3 {
+  margin-top: var(--space-4);
+}
+
+.status-limits__list div {
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+}
+
+.status-limits__list dt {
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.status-limits__list dd {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+.status-limits__limits {
+  padding-left: var(--space-5);
+}
+
+.status-limits__limits li {
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
+}
+
+.design-gallery__panel .bottom-nav {
+  position: static;
+}
+
+/* Below 768px: no rail. One phone bar, with the primary action raised. */
+@media (max-width: 47.99rem) {
+  .app-rail {
+    display: none;
+  }
+
+  .bottom-nav {
+    display: grid;
+  }
+}
+
+/* 768-1279px: the rail is icons only, so content keeps its full width. */
+@media (min-width: 48rem) {
+  .bottom-nav {
+    display: none;
+  }
+
+  .shell--with-rail .shell__body {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .app-rail {
+    align-self: start;
+    display: flex;
+    min-height: 0;
+    position: sticky;
+    top: 4.5rem;
+  }
+
+  .app-rail__nav button {
+    justify-content: center;
+    min-height: var(--size-tap);
+    min-width: var(--size-tap);
+    padding: 0;
+    width: var(--size-tap);
+  }
+
+  .app-rail__nav button > span {
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+}
+
+/* 1280px+: flat rail with labels, capped content, list beside detail. */
+@media (min-width: 64rem) {
+  .shell {
+    max-width: 92rem;
+  }
+
+  .shell__content {
+    margin: 0 auto;
+    max-width: 82rem;
+    width: 100%;
+  }
+
+  .shell--with-rail .shell__body {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .app-rail {
+    top: 5rem;
+  }
+
+  .app-rail__nav button {
+    justify-content: flex-start;
+    min-width: 0;
+    padding: var(--space-2) var(--space-3);
+    width: 100%;
+  }
+
+  .app-rail__nav button > span {
+    clip: auto;
+    clip-path: none;
+    height: auto;
+    overflow: visible;
+    position: static;
+    white-space: normal;
+    width: auto;
+  }
+
+  .agent-workspace--no-rail {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+
+  .role-home__tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

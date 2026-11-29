@@ -375,6 +375,23 @@ async function signIn(): Promise<void> {
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 }
 
+/** jsdom has no layout engine; the shell asks this media query which bar to render. */
+function setPhoneViewport(): void {
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn((query: string) => ({
+      matches: query.includes('max-width'),
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+      onchange: null,
+    })),
+  );
+}
+
 describe('App', () => {
   beforeEach(() => {
     sessionStorage.clear();
@@ -825,15 +842,18 @@ describe('App', () => {
 
   it('shows one real agent directory in the Agents tab and no mock controls', async () => {
     stubApi({ role: 'client_viewer' });
+    setPhoneViewport();
     render(<App />);
     await signIn();
 
     expect(await screen.findByTestId('agent-directory')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('nav-toggle'));
-    fireEvent.click(
-      within(await screen.findByTestId('nav-drawer')).getByRole('button', { name: 'Agents' }),
-    );
+    const phoneNav = await screen.findByTestId('bottom-nav');
+    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Agents' }));
     expect(await screen.findByTestId('agent-a1')).toHaveTextContent('Copperbelt Clearing');
+    expect(within(phoneNav).getByRole('button', { name: 'Agents' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
 
     expect(screen.getAllByTestId('agent-directory')).toHaveLength(1);
     expect(screen.queryByText(/Sample, not ZRA figures/)).not.toBeInTheDocument();
@@ -911,16 +931,21 @@ describe('App', () => {
 
   it('jumps from the sample case sheet to the real case sections', async () => {
     stubApi();
+    setPhoneViewport();
     render(<App />);
     fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Open case' }));
+    const phoneNav = await screen.findByTestId('bottom-nav');
+    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Cases' }));
     const sheet = await screen.findByRole('dialog', { name: /Case details/ });
     fireEvent.click(within(sheet).getByRole('tab', { name: 'Payments' }));
+    await waitFor(() => expect(document.getElementById('case-payments')).not.toBeNull());
     fireEvent.click(within(sheet).getByRole('button', { name: 'Go to payments' }));
 
     expect(screen.queryByRole('dialog', { name: /Case details/ })).not.toBeInTheDocument();
-    expect(document.activeElement).toBe(document.getElementById('case-payments'));
+    await waitFor(() =>
+      expect(document.activeElement).toBe(document.getElementById('case-payments')),
+    );
   });
 
   it('lets an importer approve a live review draft in the sample workspace', async () => {
@@ -1020,20 +1045,97 @@ describe('App', () => {
     expect(sessionStorage.getItem('zclear_demo_token')).toBeNull();
   });
 
-  it('opens the phone drawer from the hamburger and navigates from it', async () => {
+  it('navigates from one phone bottom bar without a hamburger drawer', async () => {
     stubApi({ role: 'client_viewer' });
+    setPhoneViewport();
     render(<App />);
     await signIn();
 
-    expect(await screen.findByTestId('app-rail')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('nav-toggle'));
-
-    const drawer = await screen.findByTestId('nav-drawer');
-    expect(screen.getByTestId('nav-toggle')).toHaveAttribute('aria-expanded', 'true');
-    fireEvent.click(within(drawer).getByRole('button', { name: 'Agents' }));
+    expect(await screen.findByTestId('bottom-nav')).toBeInTheDocument();
+    expect(screen.queryByTestId('app-rail')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('nav-toggle')).not.toBeInTheDocument();
+    const phoneNav = screen.getByTestId('bottom-nav');
+    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Agents' }));
 
     expect(await screen.findByTestId('agent-directory')).toBeInTheDocument();
     expect(screen.queryByTestId('nav-drawer')).not.toBeInTheDocument();
+    expect(within(phoneNav).getByRole('button', { name: 'Agents' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('renders exactly one navigation model for each viewport', async () => {
+    stubApi();
+    const desktop = render(<App />);
+    await signIn();
+    expect(await screen.findByTestId('app-rail')).toBeInTheDocument();
+    expect(screen.queryByTestId('bottom-nav')).not.toBeInTheDocument();
+    desktop.unmount();
+    sessionStorage.clear();
+
+    setPhoneViewport();
+    render(<App />);
+    await signIn();
+    expect(await screen.findByTestId('bottom-nav')).toBeInTheDocument();
+    expect(screen.queryByTestId('app-rail')).not.toBeInTheDocument();
+  });
+
+  it('gives a platform admin one overview with tiles, activity and quick actions', async () => {
+    stubApi({ role: 'platform_admin' });
+    render(<App />);
+    await signIn();
+
+    const rail = await screen.findByTestId('app-rail');
+    fireEvent.click(within(rail).getByRole('button', { name: 'Home' }));
+
+    expect(await screen.findByTestId('role-home')).toHaveTextContent('Operations overview');
+    expect(screen.getAllByTestId('home-tile')).toHaveLength(3);
+    expect(screen.getByTestId('recent-activity')).toBeInTheDocument();
+    expect(screen.getAllByTestId('quick-action')).toHaveLength(3);
+    expect(screen.queryByText('Needs your action')).not.toBeInTheDocument();
+  });
+
+  it('puts the agent action card before tiles on the home screen', async () => {
+    stubApi({ role: 'agent_staff' });
+    render(<App />);
+    await signIn();
+
+    const rail = await screen.findByTestId('app-rail');
+    fireEvent.click(within(rail).getByRole('button', { name: 'Home' }));
+
+    const action = await screen.findByText('Needs your action');
+    const firstTile = await screen.findAllByTestId('home-tile');
+    expect(
+      action.compareDocumentPosition(firstTile[0] as HTMLElement) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it('gives a driver one home with a single check-in card', async () => {
+    stubApi({ role: 'driver' });
+    render(<App />);
+    await signIn();
+
+    const rail = await screen.findByTestId('app-rail');
+    fireEvent.click(within(rail).getByRole('button', { name: 'Home' }));
+
+    expect(await screen.findAllByTestId('role-home')).toHaveLength(1);
+    expect(screen.getByTestId('checkin-card')).toBeInTheDocument();
+    expect(screen.queryByTestId('home-tile')).not.toBeInTheDocument();
+    expect(screen.queryByText('Needs your action')).not.toBeInTheDocument();
+  });
+
+  it('shows agent cases as a queue beside one detail pane', async () => {
+    stubApi();
+    render(<App />);
+    await signIn();
+
+    const queue = await screen.findByTestId('case-queue');
+    await waitFor(() => expect(queue).toHaveTextContent('ZC-1001'));
+    const detail = document.querySelector('.agent-workspace__detail');
+    expect(detail).not.toBeNull();
+    expect(queue.parentElement).toBe(detail?.parentElement);
   });
 
   it('uses the shared rail to open profile for staff', async () => {
@@ -1052,9 +1154,13 @@ describe('App', () => {
     const fetchMock = stubApi({ role: 'client_viewer' });
     render(<App />);
     await signIn();
-    expect(await screen.findByTestId('app-rail')).toBeInTheDocument();
+    const rail = await screen.findByTestId('app-rail');
+    fireEvent.click(within(rail).getByRole('button', { name: 'Profile' }));
+    expect(screen.queryByTestId('status-and-limits')).not.toBeInTheDocument();
+    fireEvent.click(await screen.findByTestId('status-open'));
+    expect(await screen.findByTestId('status-and-limits')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByTestId('loyalty-open'));
+    fireEvent.click(await screen.findByTestId('loyalty-open'));
     const panel = await screen.findByTestId('loyalty-panel');
 
     expect(await within(panel).findAllByText(PROGRAM_NOT_CONFIGURED_NOTICE)).toHaveLength(2);
@@ -1076,11 +1182,15 @@ describe('App', () => {
 
   it('shows a denied loyalty panel to a sample driver without a request', async () => {
     const fetchMock = stubApi();
+    setPhoneViewport();
     render(<App />);
     fireEvent.click(screen.getByTestId('guide-login-driver'));
     expect(await screen.findByTestId('role-badge')).toHaveTextContent('Driver');
 
-    fireEvent.click(screen.getByTestId('loyalty-open'));
+    const phoneNav = await screen.findByTestId('bottom-nav');
+    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Profile' }));
+    fireEvent.click(await screen.findByTestId('status-open'));
+    fireEvent.click(await screen.findByTestId('loyalty-open'));
     const panel = await screen.findByTestId('loyalty-panel');
     expect(within(panel).getByText('Not available for this role')).toBeInTheDocument();
     expect(within(panel).getByTestId('loyalty-sample-label')).toBeInTheDocument();

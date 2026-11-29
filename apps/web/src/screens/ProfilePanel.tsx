@@ -1,14 +1,15 @@
-import { StatePanel, ThemeSwitcher, type StateVariant } from '../ui';
+import { Button, StatePanel, ThemeSwitcher, type StateVariant } from '../ui';
 
 interface Props {
   email: string;
   roleLabel: string;
   onSignOut: () => void;
+  onStatusLimits: () => void;
   state?: StateVariant;
 }
 
-/** Profile/settings: the second entry point for the three-theme control. */
-export function ProfilePanel({ email, roleLabel, onSignOut, state }: Props) {
+/** Profile/settings: the single entry point for themes and status labels. */
+export function ProfilePanel({ email, roleLabel, onSignOut, onStatusLimits, state }: Props) {
   if (state) {
     return (
       <section
@@ -42,6 +43,15 @@ export function ProfilePanel({ email, roleLabel, onSignOut, state }: Props) {
           Saved on this phone. English first; Bemba and Nyanja strings next.
         </p>
         <ThemeSwitcher />
+      </div>
+      <div className="profile-panel__section">
+        <strong>Prototype details</strong>
+        <p className="recent-cases__meta">
+          What is real, simulated, mock or roadmap, and what this app cannot do.
+        </p>
+        <Button variant="secondary" data-testid="status-open" onClick={onStatusLimits}>
+          Status and limits
+        </Button>
       </div>
       <button type="button" onClick={onSignOut}>
         Sign out
