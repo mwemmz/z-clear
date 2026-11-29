@@ -1,0 +1,99 @@
+# Visual foundation: photographic plates
+
+Z Clear uses AI-generated **illustrations** of a generic Southern African
+freight and customs corridor as a decorative foundation behind the product UI.
+They are not real locations, not live imagery, not camera/GPS feeds and not
+ZRA or ASYCUDA material. The generation model was **not recorded** with the
+supplied files, so no provider or model name is claimed here.
+
+## Contract
+
+1. The photo is a foundation only. Real text, icons and controls are never
+   baked into an image; they always live on a surface layer
+   (`photo -> scrim -> panel`). The only exception is one sign-in display
+   headline, which is checked at ≥7:1.
+2. Readability beats beauty. Hero screens show the plate prominently; dense
+   screens use a heavily scrimmed ambient plate or no plate with solid panels.
+   Text is never shrunk or thinned to fit.
+3. Every plate is decorative (`aria-hidden="true"`), fixed behind the app at
+   `100dvh`, with no `background-attachment: fixed`, parallax or video.
+
+## Source pipeline
+
+- Expected sources: `design/plates-src/{theme}_{scene}_{pc|mobile}.jpg`, with
+  themes `light`, `dark`, `cocoa` and scenes `1-signin`, `2-dashboard`,
+  `3-route`, `4-documents`, `5-checkin`, `6-empty`, `7-success`.
+- The 14 supplied originals are copied into `design/plates-src/originals/`;
+  `photos/` is left untouched. `design/plates-src/ORIGINS.md` records the
+  scene mapping and the limitation that scene mood was assigned from filenames
+  and measured luminance, not a visual review.
+- `pnpm plates:build` derives the three theme variants with a deterministic
+  grade, then emits AVIF → WebP → JPEG at PC widths `1280/1920/2560` and mobile
+  `750/1080/1440` into `apps/web/public/backgrounds/{theme}/`.
+- It writes `apps/web/src/plates/plates.manifest.json` (full, CI-facing) and
+  `apps/web/src/plates/plates.runtime.json` (slim, bundled into the client).
+  The full manifest records sources, width lists, a ~20px blurred data-URI
+  placeholder, dominant colour, mean/p05/p95 luminance for each declared zone,
+  focal point, recommended scrim strength, and per-variant bytes.
+- Missing originals produce a calm token-gradient placeholder instead of a
+  broken build; provenance is marked in the manifest.
+- Largest served variant budgets: **300 KB PC** at 2560w and **150 KB mobile**
+  at 1440w. Builds fail rather than silently exceed them.
+- `pnpm plates:check` verifies sources, variants and budgets against the
+  manifest without re-encoding. Both commands run in CI.
+
+## Runtime system
+
+- `apps/web/src/plates/plates.ts` maps route, role and state to a scene and
+  intensity. Importer home and sign-in are hero; staff home is ambient; case
+  detail is hero with an ambient document tab; driver check-in is hero;
+  Cases/Payments/Settings/Admin/Requirements/Guidance use `2-dashboard` dense
+  with solid panels. `setPlateState()` allows one-screen empty/success
+  overrides (`6-empty`, `7-success`).
+- `BackgroundPlate` is mounted once inside `AppRoutes` so it covers sign-in
+  and the authenticated shell. It uses `picture`/`srcset` for AVIF → WebP →
+  JPEG, `object-fit: cover`, the manifest focal point, a blurred placeholder
+  underneath and a theme scrim above. The first route plate is preloaded;
+  swaps are lazy. A load error or Photo Off falls back to the token gradient.
+- Theme switching swaps plate sources without a flash; opacity transitions are
+  removed under `prefers-reduced-motion`.
+- Plate layer uses `html` background so it is not hidden by an opaque `body`.
+
+## Surfaces and focus
+
+`GlassPanel` has three variants:
+
+| Variant | Use |
+|---|---|
+| `glass` | General text panels, at least 90% effective opacity |
+| `solid` | Tables, forms, invoices, payment capture, review comparisons |
+| `scrim-chip` | Labels, chips and status pills over a plate |
+
+`backdrop-filter: blur(14px)` is only applied inside `@supports`, and is
+disabled when `navigator.deviceMemory <= 4`, `hardwareConcurrency <= 4`,
+`prefers-reduced-transparency` is set, or Photo is Dim/Off. Focus uses a
+two-token ring: 2px inner surface colour plus 2px outer high-contrast colour.
+
+## Photo backgrounds setting
+
+Settings → Profile → **Photo backgrounds** offers `Full`, `Dim`, `Off`, saved
+in `localStorage` with try/catch. Automatic overrides are visible to the user:
+
+| Condition | Effective setting |
+|---|---|
+| `forced-colors: active` | Off |
+| `prefers-contrast: more` | Off |
+| Save-Data | Off |
+| `prefers-reduced-transparency: reduce` | Dim |
+
+`Off` disables the picture and scrim; `Dim` steps hero down to ambient and
+ambient down to dense. Reduced motion removes transitions.
+
+## Contrast automation
+
+`pnpm plates:contrast` composites the scrim and panel opacity over each plate
+zone's p05/p95 luminance, checks body/muted/link/chip at 4.5:1, icons at 3:1
+and the sign-in display headline at 7:1, and writes
+`docs/plate-contrast-report.md`. It fails CI and records suggested minimums in
+the full manifest. Current result: **213 regions, 0 failures**; the cocoa
+headline needed `--text-on-plate: #1f1610` to clear 7:1.

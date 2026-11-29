@@ -42,6 +42,7 @@ document may be described as integrated with ZRA or ASYCUDA World.
 | Workload plan with a "Real" column and the MOCKS section | **Done, documented** | Received 27 Nov 2026 and recorded in `FUTURE_PLANS.md` section 8 |
 | Audit-log read endpoint | **Absent by decision** | `AuditModule` is write-only; UI shows the stage timeline instead |
 | Render deployment blueprint + guide | **Real, not deployed** | `render.yaml`, `docs/render-deploy.md`; dashboard secrets and service creation still pending |
+| Photographic visual foundation: generated plates, glass surfaces, Photo setting and contrast gate | **Real, decorative only** | `design/plates-src/`, `apps/web/public/backgrounds/`, `apps/web/src/plates/`, `GlassPanel.tsx`, `docs/visual-foundation.md`, `docs/plate-contrast-report.md`; AI illustrations of a generic corridor, model not recorded, not real locations or live imagery; human visual sign-off still open |
 
 The credential-free Sample workspace is in `origin/master` at `7c30511`
 (merged from `feat/usable-simulated-workspace`). It uses role-only sample tokens
@@ -62,7 +63,7 @@ empty, and stays that way.
 | Final demo docs | Correct runbook, script, overview and account guide to match this file | Only the Real column from the workload plan may be claimed as built; eight mock screens remain behind the Demo tools drawer |
 | VAT 16% unverified | Confirm against a current ZRA source | Ask the owner; keep `NEEDS_VERIFICATION` until then |
 | Docker/compose untested | Exercise local stack where Docker is available | Environment limitation, not a code change |
-| Human visual sign-off on the back-office screenshots | Open until the owner reviews before/after evidence | Scripted audits pass; do not treat the automated critique as a substitute for owner approval |
+| Human visual sign-off on the back-office and plate screenshots | Open until the owner reviews before/after evidence | Scripted audits pass; do not treat the automated critique as a substitute for owner approval. Plate DOM audit: `docs/plate-screenshots/plate-audit-after.json`; no pixel review was possible in this session |
 | Submission logistics unconfirmed | Organiser email + completed checklist | Deadline, portal, file limits, submitter = registered group leader |
 
 ## 3. Next steps in order

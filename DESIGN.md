@@ -107,6 +107,8 @@ The visual system is deliberately quiet. Neutral surfaces and compact type carry
 
 Three themes share the same semantic token names. `light` and `dark` are neutral GitHub/Primer-influenced console palettes. `cocoa` keeps brown for text, structure and primary actions, a cream canvas, and powder blue only as a fill with brown text and a visible border.
 
+A decorative photographic foundation sits behind that calm console: AI-generated illustrations of a generic Southern African freight corridor, not real locations or live imagery. Every label and control is rendered above it on a surface layer via `GlassPanel` variants; settings offer Full/Dim/Off and automatic high-contrast, Save-Data and reduced-transparency overrides. Full rules live in `docs/visual-foundation.md`.
+
 **Key Characteristics:**
 
 - Case-first hierarchy: reference and next action are read before anything else.

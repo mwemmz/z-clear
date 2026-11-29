@@ -40,7 +40,11 @@ is tenant-configured through `GET /guidance`; nothing is seeded and unverified
 steps are labelled as guidance only. `PaymentCapture.tsx` lets staff record a
 payment already made off-platform against an issued agency invoice; no provider
 is called, no money moves, and invoice/quote reads are scoped to the assigned
-importer.
+importer. A built-in set of AI-generated **illustrations** of a generic Southern
+African freight corridor provides decorative photo plates behind the UI;
+generation model was not recorded with the files, so none is claimed. They are
+not real locations, live imagery, or ZRA/ASYCUDA data. See
+`docs/visual-foundation.md`.
 
 **Mocked (sample data, not built):** eight static screens behind the account-menu
 Demo tools drawer in `apps/web/src/mockups/` (USSD-lite, SMS messages, cross check-in,
@@ -74,7 +78,8 @@ S3-compatible object storage, Docker, GitHub Actions.
 `@nestjs/testing`, `@swc/core`, `unplugin-swc`, `eslint`, `@eslint/js`,
 `typescript-eslint`, `eslint-config-prettier`, `eslint-plugin-react-hooks`,
 `eslint-plugin-react-refresh`, `globals`, `prettier`, `pino-pretty`,
-`gitleaks` (CI secret scan). `@types/*` packages provide TypeScript types only.
+`gitleaks` (CI secret scan), `sharp` (plate image pipeline). `@types/*`
+packages provide TypeScript types only.
 `@zclear/shared` is an internal workspace package, not third-party.
 
 **AI model:** No AI model is called by the application code. These submission

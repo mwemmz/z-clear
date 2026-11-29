@@ -99,19 +99,12 @@
       "theme": "light",
       "scene": "1-signin",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_1-signin_pc.jpg",
       "sourceSha256": "4a45494cef7a461d55ca3c2e8dccbd9467394b942ab8fd7a2b7ee3d5695df71c",
       "original": "design/plates-src/originals/Truck_at_border_post_dusk_1223a5c5_2K.jpg",
       "originalSha256": "25591e66d90f722f02c88057e079cd92ed196a77acc5f06981459615eff4ad57",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -221,19 +214,12 @@
       "theme": "light",
       "scene": "1-signin",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_1-signin_mobile.jpg",
       "sourceSha256": "a1fce7dc2565f5097a25b708af9d4c50675225d2b8ca62dcbb228715d8133766",
       "original": "design/plates-src/originals/Trucks_waiting_at_border_post_05aab967_2K.jpg",
       "originalSha256": "2ce155499f2187d637ef963accc3e8b8f8d35d7b3ef67204c62ea25f626d2a11",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -338,19 +324,12 @@
       "theme": "light",
       "scene": "2-dashboard",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_2-dashboard_pc.jpg",
       "sourceSha256": "1d5db530cb7ed36d1b98ccd0f92db34a53a3daa21c7f88a60817cda6c5b40798",
       "original": "design/plates-src/originals/Trucks_at_border_post_corridor_3a4ba91e_2K.jpg",
       "originalSha256": "b2d05a1715fcbcd11476a1d4b7b99bc9f4bbdb354e1597babfebe360d82afcaa",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -460,19 +439,12 @@
       "theme": "light",
       "scene": "2-dashboard",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_2-dashboard_mobile.jpg",
       "sourceSha256": "ab1c8b86ba6c39f7a4eea82a12801c51bb43543027006498f1833bc3f91420b4",
       "original": "design/plates-src/originals/Trucks_on_customs_corridor_road_478d2919_2K.jpg",
       "originalSha256": "ebd800885f2f1a6d5bc55537fd5a3f5e1b756d395f0e433c55123ad70dd10df7",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -577,19 +549,12 @@
       "theme": "light",
       "scene": "3-route",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_3-route_pc.jpg",
       "sourceSha256": "ca9c6086370855feff36b2ffa8266632fa07ed3e6bc3306c89db3246f7c4024f",
       "original": "design/plates-src/originals/Truck_heading_down_open_road_ca7a7eff_2K.jpg",
       "originalSha256": "7c5b3113a1d333cb8992a5c97246a24355291a41cb18dd19261ace423b3c8aaf",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -699,19 +664,12 @@
       "theme": "light",
       "scene": "3-route",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_3-route_mobile.jpg",
       "sourceSha256": "e8f5687a7001c1fc3be75689b8a4a8946968f753c7e13de213f47ef476d9b19a",
       "original": "design/plates-src/originals/Truck_heading_down_open_road_dafbf760_2K.jpg",
       "originalSha256": "eb6edfd1626373e3f1fadf83d376dc83ba81998efe3d110629e1d1845118c0be",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -816,19 +774,12 @@
       "theme": "light",
       "scene": "4-documents",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_4-documents_pc.jpg",
       "sourceSha256": "31420c4e9fbd4c6fe444831bbf73624af26ad541cce7aed1740dd9499c1aca2d",
       "original": "design/plates-src/originals/Trucks_at_customs_corridor_4ae7ff62_2K.jpg",
       "originalSha256": "7461758421ffa67858ace14c7db7e2b9da15536174e7d42c6240477dc597315c",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -938,19 +889,12 @@
       "theme": "light",
       "scene": "4-documents",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_4-documents_mobile.jpg",
       "sourceSha256": "44f6474cbc45a82eab5657471269b40704c049a220ae63287f2b4191da6ff747",
       "original": "design/plates-src/originals/Trucks_at_border_customs_corridor_ec241055_2K.jpg",
       "originalSha256": "c0cd9f737e3e68c651f4462fbabfad84ffa5f31b3887d112b69aad74345cbf90",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -1055,19 +999,12 @@
       "theme": "light",
       "scene": "5-checkin",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_5-checkin_pc.jpg",
       "sourceSha256": "65259a788cde6fb959a891e5d7a120a9fc2974fd6d7350a8a06516bbd3c99203",
       "original": "design/plates-src/originals/Trucks_at_border_post_78bd884d_2K.jpg",
       "originalSha256": "33b40d622b6ae1a2f2a3587ff3c7d4d2e77b8c19dbf50cb36b954fa5f10b63da",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -1177,19 +1114,12 @@
       "theme": "light",
       "scene": "5-checkin",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_5-checkin_mobile.jpg",
       "sourceSha256": "36ebc52cad6f1131097e6fc67501dec7967c0f8aba1d26a9a36d95f39fb751ad",
       "original": "design/plates-src/originals/Trucks_waiting_at_border_post_d28ed9c0_2K.jpg",
       "originalSha256": "a2be177fb1b4cd47bfc74f172e7ebe1d7f544b9a357536865eb686eedd5211a8",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -1294,19 +1224,12 @@
       "theme": "light",
       "scene": "6-empty",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_6-empty_pc.jpg",
       "sourceSha256": "a7be9af3d8360453bc038ef789c03ee3db98fe8be28df0112dbf49f03742c068",
       "original": "design/plates-src/originals/Trucks_queue_at_border_corridor_aa39d32f_2K.jpg",
       "originalSha256": "315af5d64c8f9fa9c66251dc69dd0b2c87475351bcec0f68ce2d7f41eafda3cb",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -1416,19 +1339,12 @@
       "theme": "light",
       "scene": "6-empty",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_6-empty_mobile.jpg",
       "sourceSha256": "40cf34b6562af31294834e4d9ae3cd6ab1f6a8dc96dd6b9aa3ff309e6a365c99",
       "original": "design/plates-src/originals/Trucks_at_border_corridor_11948bca_2K.jpg",
       "originalSha256": "c4add2da0e12dfd5577e2288a868368b5d0355ba53a22c656fbba716236849da",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -1533,19 +1449,12 @@
       "theme": "light",
       "scene": "7-success",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_7-success_pc.jpg",
       "sourceSha256": "2730ab5ae2f82f3982ae73324eeb6c8d97395638a00f5fac7363804ffa011d02",
       "original": "design/plates-src/originals/Trucks_crossing_savannah_corridor_bad19fc8_2K.jpg",
       "originalSha256": "aab56996da5f1bd170e7afb0358255bcd9356fd42f3b8e75e0c2f1e9533ef035",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -1655,19 +1564,12 @@
       "theme": "light",
       "scene": "7-success",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/light_7-success_mobile.jpg",
       "sourceSha256": "d69ba9101a73de1ec0734a27903eaed9f1a2a96a2425100b46c50a5d11fc37a6",
       "original": "design/plates-src/originals/Trucks_crossing_Southern_African…_9f706372_2K.jpg",
       "originalSha256": "797520bf9e141732578bb7e7c6a3f08b00e4aed72ca64f6a9d21d06ba1402445",
-      "grade": {
-        "modulate": {
-          "brightness": 1.03,
-          "saturation": 0.92
-        },
-        "tint": "#ffffff",
-        "alpha": 0.03
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -1772,19 +1674,12 @@
       "theme": "dark",
       "scene": "1-signin",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_1-signin_pc.jpg",
       "sourceSha256": "8cb82ee6ddc1f8eb5ab186dc2ab553731cb4acea571a34bcae05b0f0896c3b04",
       "original": "design/plates-src/originals/Truck_at_border_post_dusk_1223a5c5_2K.jpg",
       "originalSha256": "25591e66d90f722f02c88057e079cd92ed196a77acc5f06981459615eff4ad57",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -1894,19 +1789,12 @@
       "theme": "dark",
       "scene": "1-signin",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_1-signin_mobile.jpg",
       "sourceSha256": "9055ca2d0ebcfe2cf930bf780d63556fb8645d37aa4a9e39ef5c8e012d874968",
       "original": "design/plates-src/originals/Trucks_waiting_at_border_post_05aab967_2K.jpg",
       "originalSha256": "2ce155499f2187d637ef963accc3e8b8f8d35d7b3ef67204c62ea25f626d2a11",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -2011,19 +1899,12 @@
       "theme": "dark",
       "scene": "2-dashboard",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_2-dashboard_pc.jpg",
       "sourceSha256": "9dbbcf0317a28c0819a0b6e9a0c91b5d784e85697555fab8316ed7154df5ffd4",
       "original": "design/plates-src/originals/Trucks_at_border_post_corridor_3a4ba91e_2K.jpg",
       "originalSha256": "b2d05a1715fcbcd11476a1d4b7b99bc9f4bbdb354e1597babfebe360d82afcaa",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -2133,19 +2014,12 @@
       "theme": "dark",
       "scene": "2-dashboard",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_2-dashboard_mobile.jpg",
       "sourceSha256": "9d68f159e4f6c161d4d54e2d16882da49056d67027c1fd654b069b86df5ba88c",
       "original": "design/plates-src/originals/Trucks_on_customs_corridor_road_478d2919_2K.jpg",
       "originalSha256": "ebd800885f2f1a6d5bc55537fd5a3f5e1b756d395f0e433c55123ad70dd10df7",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -2250,19 +2124,12 @@
       "theme": "dark",
       "scene": "3-route",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_3-route_pc.jpg",
       "sourceSha256": "3abc2120a5aa6404e38833fd0fe4d82a3db71337a705c2ff421d25e53124206e",
       "original": "design/plates-src/originals/Truck_heading_down_open_road_ca7a7eff_2K.jpg",
       "originalSha256": "7c5b3113a1d333cb8992a5c97246a24355291a41cb18dd19261ace423b3c8aaf",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -2372,19 +2239,12 @@
       "theme": "dark",
       "scene": "3-route",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_3-route_mobile.jpg",
       "sourceSha256": "90f71b1d758f4cc99ec670c3c19cc4780625d3dabf57f507492d6c0ac02f9581",
       "original": "design/plates-src/originals/Truck_heading_down_open_road_dafbf760_2K.jpg",
       "originalSha256": "eb6edfd1626373e3f1fadf83d376dc83ba81998efe3d110629e1d1845118c0be",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -2489,19 +2349,12 @@
       "theme": "dark",
       "scene": "4-documents",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_4-documents_pc.jpg",
       "sourceSha256": "f4d5a05a29489985961f5c586f210f2fbb0f1e85a82ba0e800b74b36352acd96",
       "original": "design/plates-src/originals/Trucks_at_customs_corridor_4ae7ff62_2K.jpg",
       "originalSha256": "7461758421ffa67858ace14c7db7e2b9da15536174e7d42c6240477dc597315c",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -2611,19 +2464,12 @@
       "theme": "dark",
       "scene": "4-documents",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_4-documents_mobile.jpg",
       "sourceSha256": "2fb495aa14bc1763511bcee8e0ab7d054383af3a9bd0cd53d702f80817b7336c",
       "original": "design/plates-src/originals/Trucks_at_border_customs_corridor_ec241055_2K.jpg",
       "originalSha256": "c0cd9f737e3e68c651f4462fbabfad84ffa5f31b3887d112b69aad74345cbf90",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -2728,19 +2574,12 @@
       "theme": "dark",
       "scene": "5-checkin",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_5-checkin_pc.jpg",
       "sourceSha256": "530ac0a1535e92c179b363db6fa9d550e5fd6be37925e7feefdaf192f8b139fa",
       "original": "design/plates-src/originals/Trucks_at_border_post_78bd884d_2K.jpg",
       "originalSha256": "33b40d622b6ae1a2f2a3587ff3c7d4d2e77b8c19dbf50cb36b954fa5f10b63da",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -2850,19 +2689,12 @@
       "theme": "dark",
       "scene": "5-checkin",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_5-checkin_mobile.jpg",
       "sourceSha256": "c092fcc82c1d9e7d07eeb4e2c7eed2dcc72b62d9f5e103f6c0b579fc70f4c78b",
       "original": "design/plates-src/originals/Trucks_waiting_at_border_post_d28ed9c0_2K.jpg",
       "originalSha256": "a2be177fb1b4cd47bfc74f172e7ebe1d7f544b9a357536865eb686eedd5211a8",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -2967,19 +2799,12 @@
       "theme": "dark",
       "scene": "6-empty",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_6-empty_pc.jpg",
       "sourceSha256": "7caabf98efe6a2c2d7c9628517b0dc650469b7145071cf3dceda52d2649b44c4",
       "original": "design/plates-src/originals/Trucks_queue_at_border_corridor_aa39d32f_2K.jpg",
       "originalSha256": "315af5d64c8f9fa9c66251dc69dd0b2c87475351bcec0f68ce2d7f41eafda3cb",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -3089,19 +2914,12 @@
       "theme": "dark",
       "scene": "6-empty",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_6-empty_mobile.jpg",
       "sourceSha256": "a50d848f57baafd7fc12447790c5ef2c9943f9e3354705db829d43280f80842c",
       "original": "design/plates-src/originals/Trucks_at_border_corridor_11948bca_2K.jpg",
       "originalSha256": "c4add2da0e12dfd5577e2288a868368b5d0355ba53a22c656fbba716236849da",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -3206,19 +3024,12 @@
       "theme": "dark",
       "scene": "7-success",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_7-success_pc.jpg",
       "sourceSha256": "ec8710c26f3b50c2f8a3c8ea499e751461879b131efc10867323c99a9d40b6a3",
       "original": "design/plates-src/originals/Trucks_crossing_savannah_corridor_bad19fc8_2K.jpg",
       "originalSha256": "aab56996da5f1bd170e7afb0358255bcd9356fd42f3b8e75e0c2f1e9533ef035",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -3328,19 +3139,12 @@
       "theme": "dark",
       "scene": "7-success",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/dark_7-success_mobile.jpg",
       "sourceSha256": "c8465d6f7d546f8af4441f2ef5d5f4e8005938d7c1db72dbe63b4ff210ad8a74",
       "original": "design/plates-src/originals/Trucks_crossing_Southern_African…_9f706372_2K.jpg",
       "originalSha256": "797520bf9e141732578bb7e7c6a3f08b00e4aed72ca64f6a9d21d06ba1402445",
-      "grade": {
-        "modulate": {
-          "brightness": 0.78,
-          "saturation": 0.86
-        },
-        "tint": "#0d1117",
-        "alpha": 0.1
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -3445,20 +3249,12 @@
       "theme": "cocoa",
       "scene": "1-signin",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_1-signin_pc.jpg",
       "sourceSha256": "bdf637fa1e0862d82cb69e96c24adbad9a765cf4c581c730c9ee479af111049c",
       "original": "design/plates-src/originals/Truck_at_border_post_dusk_1223a5c5_2K.jpg",
       "originalSha256": "25591e66d90f722f02c88057e079cd92ed196a77acc5f06981459615eff4ad57",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -3568,20 +3364,12 @@
       "theme": "cocoa",
       "scene": "1-signin",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_1-signin_mobile.jpg",
       "sourceSha256": "ac196200d01cc40b1f5e7fbf3299eac4d196cbd06750f6b9ca73cac05dfedd60",
       "original": "design/plates-src/originals/Trucks_waiting_at_border_post_05aab967_2K.jpg",
       "originalSha256": "2ce155499f2187d637ef963accc3e8b8f8d35d7b3ef67204c62ea25f626d2a11",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -3686,20 +3474,12 @@
       "theme": "cocoa",
       "scene": "2-dashboard",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_2-dashboard_pc.jpg",
       "sourceSha256": "492dfaeaeb58cfd6c70e1f077760e9cf21bb4bd1507e62c52bc3a380d322f22c",
       "original": "design/plates-src/originals/Trucks_at_border_post_corridor_3a4ba91e_2K.jpg",
       "originalSha256": "b2d05a1715fcbcd11476a1d4b7b99bc9f4bbdb354e1597babfebe360d82afcaa",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -3809,20 +3589,12 @@
       "theme": "cocoa",
       "scene": "2-dashboard",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_2-dashboard_mobile.jpg",
       "sourceSha256": "084bd24415812e1bf1395e556bb7c6b47a407c99546711364f18e7fc22ef4d2a",
       "original": "design/plates-src/originals/Trucks_on_customs_corridor_road_478d2919_2K.jpg",
       "originalSha256": "ebd800885f2f1a6d5bc55537fd5a3f5e1b756d395f0e433c55123ad70dd10df7",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -3927,20 +3699,12 @@
       "theme": "cocoa",
       "scene": "3-route",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_3-route_pc.jpg",
       "sourceSha256": "5dd87f9b92644ee8f756262057e26cbd95cd77395d4ed8860e3b0b1f160e06e3",
       "original": "design/plates-src/originals/Truck_heading_down_open_road_ca7a7eff_2K.jpg",
       "originalSha256": "7c5b3113a1d333cb8992a5c97246a24355291a41cb18dd19261ace423b3c8aaf",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -4050,20 +3814,12 @@
       "theme": "cocoa",
       "scene": "3-route",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_3-route_mobile.jpg",
       "sourceSha256": "c041303b0202083012f26aa6c21e3be776e1711268a215a90b852b79b0e8eea3",
       "original": "design/plates-src/originals/Truck_heading_down_open_road_dafbf760_2K.jpg",
       "originalSha256": "eb6edfd1626373e3f1fadf83d376dc83ba81998efe3d110629e1d1845118c0be",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -4168,20 +3924,12 @@
       "theme": "cocoa",
       "scene": "4-documents",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_4-documents_pc.jpg",
       "sourceSha256": "786dc98e055b4984caef7011fcd16a2024670ce599cf93093d7b971059081daf",
       "original": "design/plates-src/originals/Trucks_at_customs_corridor_4ae7ff62_2K.jpg",
       "originalSha256": "7461758421ffa67858ace14c7db7e2b9da15536174e7d42c6240477dc597315c",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -4291,20 +4039,12 @@
       "theme": "cocoa",
       "scene": "4-documents",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_4-documents_mobile.jpg",
       "sourceSha256": "7e42e911f851f03af41168e7073ce1d9a2599eb7f6df00f2d0fd30e211c02915",
       "original": "design/plates-src/originals/Trucks_at_border_customs_corridor_ec241055_2K.jpg",
       "originalSha256": "c0cd9f737e3e68c651f4462fbabfad84ffa5f31b3887d112b69aad74345cbf90",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -4409,20 +4149,12 @@
       "theme": "cocoa",
       "scene": "5-checkin",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_5-checkin_pc.jpg",
       "sourceSha256": "01424618f61e19e282e79f5fde3fc38a75220c58c4edd956c06276a0f0c23574",
       "original": "design/plates-src/originals/Trucks_at_border_post_78bd884d_2K.jpg",
       "originalSha256": "33b40d622b6ae1a2f2a3587ff3c7d4d2e77b8c19dbf50cb36b954fa5f10b63da",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -4532,20 +4264,12 @@
       "theme": "cocoa",
       "scene": "5-checkin",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_5-checkin_mobile.jpg",
       "sourceSha256": "d93564273f3141ae13581af6a241cd2489f08219c7fc4d7c9e68673daf32c9c6",
       "original": "design/plates-src/originals/Trucks_waiting_at_border_post_d28ed9c0_2K.jpg",
       "originalSha256": "a2be177fb1b4cd47bfc74f172e7ebe1d7f544b9a357536865eb686eedd5211a8",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -4650,20 +4374,12 @@
       "theme": "cocoa",
       "scene": "6-empty",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_6-empty_pc.jpg",
       "sourceSha256": "1224652915df56a76c6128e02dbf6d8e2140eb515b79516f4e17c226f881f195",
       "original": "design/plates-src/originals/Trucks_queue_at_border_corridor_aa39d32f_2K.jpg",
       "originalSha256": "315af5d64c8f9fa9c66251dc69dd0b2c87475351bcec0f68ce2d7f41eafda3cb",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -4773,20 +4489,12 @@
       "theme": "cocoa",
       "scene": "6-empty",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_6-empty_mobile.jpg",
       "sourceSha256": "04d02ffd468d3e4716048ad9e43f46cb7025430c38d27f60f48f9d515bdd50e9",
       "original": "design/plates-src/originals/Trucks_at_border_corridor_11948bca_2K.jpg",
       "originalSha256": "c4add2da0e12dfd5577e2288a868368b5d0355ba53a22c656fbba716236849da",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         750,
         1080,
@@ -4891,20 +4599,12 @@
       "theme": "cocoa",
       "scene": "7-success",
       "viewportClass": "pc",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_7-success_pc.jpg",
       "sourceSha256": "bbf0f26ad470b873c9f41f67e386320ba0272b2fa8d6f4a274a5e31b8df5c9ca",
       "original": "design/plates-src/originals/Trucks_crossing_savannah_corridor_bad19fc8_2K.jpg",
       "originalSha256": "aab56996da5f1bd170e7afb0358255bcd9356fd42f3b8e75e0c2f1e9533ef035",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         1280,
         1920,
@@ -5014,20 +4714,12 @@
       "theme": "cocoa",
       "scene": "7-success",
       "viewportClass": "mobile",
-      "provenance": "graded-derivative",
+      "provenance": "committed-source",
       "source": "design/plates-src/cocoa_7-success_mobile.jpg",
       "sourceSha256": "7974f3a837081b6c13a3e7111d181dae3796eaa178bf3e2374045d075ff20c62",
       "original": "design/plates-src/originals/Trucks_crossing_Southern_African…_9f706372_2K.jpg",
       "originalSha256": "797520bf9e141732578bb7e7c6a3f08b00e4aed72ca64f6a9d21d06ba1402445",
-      "grade": {
-        "modulate": {
-          "brightness": 0.95,
-          "saturation": 0.82,
-          "sepia": 0.2
-        },
-        "tint": "#3b2a20",
-        "alpha": 0.07
-      },
+      "grade": null,
       "widths": [
         750,
         1080,

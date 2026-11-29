@@ -5,8 +5,15 @@
       "theme": "light",
       "scene": "1-signin",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#281818",
       "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJZQCdMoADTloF3yFr6yLAAPyPB7dhTNfTRIGBe/UKcl9nE6GopW8am5syszX/Jd1C9ROUAAA=",
       "variants": [
@@ -61,8 +68,15 @@
       "theme": "light",
       "scene": "1-signin",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#d8d8c8",
       "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJQBOmUABps8SMTaBkYAD94pVOni/jBq4PrMwgoZF++Q/LIZksvlGGdrWULGMGMMfWoAAA",
       "variants": [
@@ -117,8 +131,15 @@
       "theme": "light",
       "scene": "2-dashboard",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#d8d8d8",
       "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoUAAsAPt1gp00opaOiMAgBEBuJQBOgBDrjxy+OJXWcAP7tm7fpgoxuDNqKUq9h4ZM4xav4bCzF4MrbVDQAAA==",
       "variants": [
@@ -173,8 +194,15 @@
       "theme": "light",
       "scene": "2-dashboard",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#b8c8d8",
       "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBQCdASoUACQAPt1YqU4opKOiMBVaqRAbiWUAp0fWBIeUKlTwmP8ytYetnyzh6zUWIAD+546m4FzUex4EtcZ63+mUF13XqZZugFGXtxLN2O8XM/HADjotSwRPnPjoYtqWxrMVwIIIv/Nqfo3UYlQZVA8nGrrMGBwJ4PMgKTjXuxsuAAA=",
       "variants": [
@@ -229,8 +257,15 @@
       "theme": "light",
       "scene": "3-route",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#181818",
       "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBQCdASoUACQAPtVYp0yoJSOiMAqpABqJZwC7ACHe2zCWoISn+AwdwN/XlK+obAhgAP7nh/qgSdlpJ8Pcvi/qX0fjiMriS4dR1OrZLpkWlff4zDaFUsvJuTjKEhcFrEwzn5SxyPByLAD1OehM3RkDiSAAAA==",
       "variants": [
@@ -285,8 +320,15 @@
       "theme": "light",
       "scene": "3-route",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#f8f8e8",
       "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUAAsAPt1gqU2opaQiMAgBEBuJZQCdACP/efCwwybezh76AAD+ZoqjMTWtXY5lj3te6BlkQh/Wg6QnZCYbOKUGiJ8T/YnqsczZEBIQXAAAAA==",
       "variants": [
@@ -341,8 +383,15 @@
       "theme": "light",
       "scene": "4-documents",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#a8c8d8",
       "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoUACQAPt1gqk6opSQiJWzJEBuJZQC1G6aHJpwvKnIguc0e5DQQHREZfkAA/vDBgj8PCor/XOYIVzcnvT9xQsiAr2JkTxClZWwQoU7ezddajuOh0kJqCCBtowxrDUxtOI6vdwPx753zZixgzoMTfzCE//Ew9cw2Ft8bn4RcCZyEx3Wul6D8a4molSCSzacC9mzLZPFGjBTHoAAA",
       "variants": [
@@ -397,8 +446,15 @@
       "theme": "light",
       "scene": "4-documents",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#080808",
       "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAAsAPt1cqE0opSQiMAgBEBuJYwCxDKnDApAIi8inncwAzj2IAbJT5OOmP4oTj4vPok1mAPP5pQwsCmt0xxrYFCvmFomiHlAxPNKmPQAAAA==",
       "variants": [
@@ -453,8 +509,15 @@
       "theme": "light",
       "scene": "5-checkin",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#d8d8d8",
       "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoUACQAPt1go02opaKiMBVaqRAbiWcAAJHeGdJmEdWeDoXwSmwe1jAA/vDUk6nN+vxVuepDBsDHxRnMiKtoQkL4vmZpSHIUbPWkyR97hoPnvpiNCz56zuzOf4s7mJHTU13TsuyU8RM26qqoBEwAAA==",
       "variants": [
@@ -509,8 +572,15 @@
       "theme": "light",
       "scene": "5-checkin",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#281818",
       "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBQCdASoUACQAPtlcoky/pSMiMAqr8BsJZQCsACvcMR8Dnl+i2wAv8uvwuDWg08d54CjgAP7uzhf2rpVPkz5jPUmJpGY+T3Xha8Bd0TucEfWt7q8nuKXJxFQ3EuaMT05aAYOVVwoK9aQlAAAAAA==",
       "variants": [
@@ -565,8 +635,15 @@
       "theme": "light",
       "scene": "6-empty",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#c8d8e8",
       "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAsAPt1ep00opSOiMAgBEBuJYwC7ACHwVj9LcV/3OwAA/rISNt8oPwczvori15b/NDjQxOmdOd6/1Kd1g3M3BcOIAAAA",
       "variants": [
@@ -621,8 +698,15 @@
       "theme": "light",
       "scene": "6-empty",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#d8c8b8",
       "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQBQCdASoUACQAPt1gqk0opaQiMBVaqRAbiWUAtvvpBIeWBuzfHBhg6RWR3eSyqza+fnEUaBgAAP7FQtQK/tc0S1z15PFg6Py5sVmyTUxbs5eegCGdSCF+vkgc7nyj8SdxAxUbei1zVQmRJ20s4JAAAAA=",
       "variants": [
@@ -677,8 +761,15 @@
       "theme": "light",
       "scene": "7-success",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#b8c8c8",
       "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoUAAsAPt1ep00opSOiMAgBEBuJQBWABDpyuTyiN0CUAP5XVg9BaUCwwVEqNYnCxOyfrM1Qq1oxqvGiCsTdpMPonppVL+erFQAAAA==",
       "variants": [
@@ -733,8 +824,15 @@
       "theme": "light",
       "scene": "7-success",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#a8c8d8",
       "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBQCdASoUACQAPt1iqUyopiQiMBVaqRAbiWUAuwAubUPd5ZZm5EQeSFefnQbA2XCrnLD2vMQwAP7UqVlPm8JDqu4TTKDRh7mKSLtLKjYnqQ6PDdAzL2bPdgetQduAxBSaK61w5kc56dAMKpsFhydYgDLAwAAA",
       "variants": [
@@ -789,8 +887,15 @@
       "theme": "dark",
       "scene": "1-signin",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#180808",
       "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPt1cp00opSOiMAgBEBuJZwCdACHcflef9M6J2JAA/iaY6hrEYOJRQjRRv5mmHMALVsF2xdPajT4PaEMyAAA=",
       "variants": [
@@ -845,8 +950,15 @@
       "theme": "dark",
       "scene": "1-signin",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#888888",
       "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAsAPt1ep00opSOiMAgBEBuJYwCdABuBQWp2H+wkAAD9RYFwfVEwuElxKPqNLWCNrftNomw9aLssNjWofXiLpwmAAA==",
       "variants": [
@@ -901,8 +1013,15 @@
       "theme": "dark",
       "scene": "2-dashboard",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#989898",
       "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAAsAPt1epkyopSOiMAgBEBuJQBOgBDswEKd+ZYwA/IEnCGtHJ7n45wGmfIPM4xarvy4fbBuqcW/AAAA=",
       "variants": [
@@ -957,8 +1076,15 @@
       "theme": "dark",
       "scene": "2-dashboard",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#788898",
       "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoUACQAPt1ipk2opaMmKqwBEBuJZQC+SE5hAycrojyrMNOhQAD+ue3tWA350qZ2QQ/cOQ1fIQNe1UaFS0ApFww/Bph6DDGBltwQ2zJsqvATvp+r5hxeZYpIdyL/Gqt8q/vGnQwAAAA=",
       "variants": [
@@ -1013,8 +1139,15 @@
       "theme": "dark",
       "scene": "3-route",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#989898",
       "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoUACQAPtlcoUy7pSMiMAqrcBsJZwDDrCu/JSoOM5fNWRXT/4KbkAD+0AcYVTMOsbAsTHT+WNWRQ+/tvhdD3w9ORr/xo3G71twAzr7jUL0ZH9cvqR5MKAYeS3/2gAAA",
       "variants": [
@@ -1069,8 +1202,15 @@
       "theme": "dark",
       "scene": "3-route",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#382818",
       "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwBACdASoUAAsAPt1apkyopSOiMAgBEBuJZQCdMoADVSsCqV7PPHZvFeAA+4yRaSj8y7x6UD4DiTYSNEbqNMPl8Cq4A1TIr/GygAAA",
       "variants": [
@@ -1125,8 +1265,15 @@
       "theme": "dark",
       "scene": "4-documents",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#788898",
       "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBQCdASoUACQAPt1apkyopSOiMBVdURAbiWVmQFUy3IEmi9DvEg+bU7RsFLwlwYGnJ+rGoAD+yuE9yfv/OMz/jatmBucJNKL3MwKALSa/L19wv5WM7PoBB59Qy7ct23dZ9DLVGOtHingT+xZL7BaslPytSup7tynscLmfCJaQrcoAAAA=",
       "variants": [
@@ -1181,8 +1328,15 @@
       "theme": "dark",
       "scene": "4-documents",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#080808",
       "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJZQCdAB58EqjLE+b74gAA/q0gtCTbqEx48XbCuPQzS6jitSf2Y9Od1PClNZCkDRN9T4ESrfoAAA==",
       "variants": [
@@ -1237,8 +1391,15 @@
       "theme": "dark",
       "scene": "5-checkin",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#989888",
       "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwBACdASoUACQAPt1mp00or6OiMBqoAfAbiWcAyrQ+RVOtnEFkwSZC3toulYA8AP7Zzlf6Y8whnAmLb4NXg8z4mM8DxkKdgb1ntfvI2lMuv+MvtX0BsP3+czWa4twHL0rgAAAA",
       "variants": [
@@ -1293,8 +1454,15 @@
       "theme": "dark",
       "scene": "5-checkin",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#788898",
       "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoUACQAPt1co00ovKMiMBqqq5AbiWcAxcg96M46/YQTY9TGR2LCmYAA/quZaV7zohkWmrIx5jx+HVk5VtSrTYAygJmUayXJW3MoRBu8JPVNMTUzzHKPYAAA",
       "variants": [
@@ -1349,8 +1517,15 @@
       "theme": "dark",
       "scene": "6-empty",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#788898",
       "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCw7BuCNh5kk4Q6JUAA+mDSUYW4lcUGIciMc9HraEQosDJgujlbffwAAA==",
       "variants": [
@@ -1405,8 +1580,15 @@
       "theme": "dark",
       "scene": "6-empty",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#788888",
       "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAwCdASoUACQAPt1gp02opaQiKqwBEBuJZwDJEEzo/KKEZwJGAAD+kfuyEXb6WzBCubVZkGZS0q+IbeRLhZvFvP9M+TjGlegL10COu7zgOaFOoWKFUU/1hw27z0GFEw/SIr7PMJIAAA==",
       "variants": [
@@ -1461,8 +1643,15 @@
       "theme": "dark",
       "scene": "7-success",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#788888",
       "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCdMoADDQrt/guNG5sgAPmgjLqMDTeagF9bVK5Pct6zsqDI6lHpHeUnMgAA",
       "variants": [
@@ -1517,8 +1706,15 @@
       "theme": "dark",
       "scene": "7-success",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#788898",
       "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQBQCdASoUACQAPt1kp0yopiOiMBVaqRAbiWcAwoAhSuq0Cut1GxEZcTpsjXYXc7i0MJM44ADtBXk9CuiqhgTS0wkgL2er47TKGT8g3zDFQ1acoSv7TWyA9Cyqx0/eyqFD6tjrm97HvwAA",
       "variants": [
@@ -1573,8 +1769,15 @@
       "theme": "cocoa",
       "scene": "1-signin",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#281818",
       "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJZwCdACHXHcsT81xN+DAAy0RW6U26ErZFL3CNtsNcuNMOYAY6flzDTRXOZMrCwAA=",
       "variants": [
@@ -1629,8 +1832,15 @@
       "theme": "cocoa",
       "scene": "1-signin",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#788898",
       "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJQBOl4AA6JMEOVKpuAADeMt1LIEJc2YNqrBwgjF+KCOlxfha9s/Cin6C2AAAA",
       "variants": [
@@ -1685,8 +1895,15 @@
       "theme": "cocoa",
       "scene": "2-dashboard",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#b8b8b8",
       "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJQBOgBDuHILcm15mYAP7UqXC1iWQQ4CALYgjSKwBOlZyZ3SoPOHSEM0qY0gAA",
       "variants": [
@@ -1741,8 +1958,15 @@
       "theme": "cocoa",
       "scene": "2-dashboard",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#98a8b8",
       "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBQCdASoUACQAPt1epk4opSMiMBVaqRAbiWUAqSfaxV1FN3X0ub9g4uI8Kfi9aduAAAD+64BvasBvzriu1nJIb/q7xTBChw1YopRV9yKd4+ke1idgwuY7s+GVVjMQ8ettXAVNG+kmcfzcnHrqXTW2kLQQAGCIAAA=",
       "variants": [
@@ -1797,8 +2021,15 @@
       "theme": "cocoa",
       "scene": "3-route",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#d8c8b8",
       "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoUACQAPtlYpUyoJSOiMAqpABsJZwC4MDAebwjSVeejLlsgsKWAAP7sZdXAS2BdGy+CdgfVn5ghR/H6hjE2Xu73hQBMoHsecxgN3eHQbAoI/uOe8RzSZFNBp1bwjCf+aCE7VMeLi5I6gAAA",
       "variants": [
@@ -1853,8 +2084,15 @@
       "theme": "cocoa",
       "scene": "3-route",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#483828",
       "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoUAAsAPt1epkyopSOiMAgBEBuJZQCdMoADgsm+UTcSVNSV1mQAAPjeQcJsbale5ss7uez9QhtaCYfTkKFIlJbOPH26HLQixrKKE6AA",
       "variants": [
@@ -1909,8 +2147,15 @@
       "theme": "cocoa",
       "scene": "4-documents",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#98a8b8",
       "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBQCdASoUACQAPt1Wp02opCOiMBVdURAbiWUAwNxdbWFGUHtkyUqFMrLqmiHdxWXxqtS4PxIAAP7Fb6MiYPeCLRYwuKC8DCIxShh4VDb5Py51D7EsjAqSGfSwynE21eRBTUNkZ6Xum2NUGvuDGmY9g7XeRGwkGRTk0pKZ7oq7/DVsWuT6Jcr5v//t5IAAAAA=",
       "variants": [
@@ -1965,8 +2210,15 @@
       "theme": "cocoa",
       "scene": "4-documents",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#080808",
       "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAAsAPt1eqE0opSQiMAgBEBuJZQCdACHZp1t1nY+sAAD8L3v6nNnzUZUH236rMtG3k6ofpAsOTGxIomMAvC9eIAEazJYbmMpLh2HaAAA=",
       "variants": [
@@ -2021,8 +2273,15 @@
       "theme": "cocoa",
       "scene": "5-checkin",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#b8b8b8",
       "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBQCdASoUACQAPt1kqE4otKOiMBVYApAbiWcAxNg1xg+XwGoFZ4yB5w75iBy9l7BugAD+7caf9bFMMNZhg2xOI7v1Yfn1z/CN9IuTsq8/ie1nuTXPtvAmsLyIE0wEWLdhQmdyWsnjbFxaG+d+h4cJQAA=",
       "variants": [
@@ -2077,8 +2336,15 @@
       "theme": "cocoa",
       "scene": "5-checkin",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#281818",
       "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBQCdASoUACQAPtlco0y/pSMisAqr8BsJZwC4qCvcGi3KZnSZzg9GvaqxGKCLPA2ogAD+6lYHnXedvDX9SsGLiScRXct6/IANs0EjQvbi7P6Yy/h3ZrexpiD1rX51MtmF4tMAAAA=",
       "variants": [
@@ -2133,8 +2399,15 @@
       "theme": "cocoa",
       "scene": "6-empty",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#98a8b8",
       "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCdACHZqhT1bdN6J4AA/H+59e184phwi/YefgHnrndwBOd3V9lric1eU0AA",
       "variants": [
@@ -2189,8 +2462,15 @@
       "theme": "cocoa",
       "scene": "6-empty",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#b8b8b8",
       "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBQCdASoUACQAPt1iqEyopiQiMBVaqRAbiWcAuzOwBIbak6toe2gIPMPKsF0iJJjuJAAA/d0tHnS44mZ4DI4o+eEYhlseUnsm2THKIB8gwOUVaKs+qlwOsrhvKxo8PX8ycc3EihINVrjuwoCy8nml4AA=",
       "variants": [
@@ -2245,8 +2525,15 @@
       "theme": "cocoa",
       "scene": "7-success",
       "viewportClass": "pc",
-      "widths": [1280, 1920, 2560],
-      "focalPoint": [0.8, 0.65],
+      "widths": [
+        1280,
+        1920,
+        2560
+      ],
+      "focalPoint": [
+        0.8,
+        0.65
+      ],
       "dominantColour": "#a8a8a8",
       "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJYwCw7B8wdIbxA9lkg3MgAPcm5XDQQYbkrkaRqKDo+zYY8524uDv2aoGX+LaJvvRsvQJrdAA=",
       "variants": [
@@ -2301,8 +2588,15 @@
       "theme": "cocoa",
       "scene": "7-success",
       "viewportClass": "mobile",
-      "widths": [750, 1080, 1440],
-      "focalPoint": [0.5, 0.62],
+      "widths": [
+        750,
+        1080,
+        1440
+      ],
+      "focalPoint": [
+        0.5,
+        0.62
+      ],
       "dominantColour": "#98a8b8",
       "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBQCdASoUACQAPtVcqEyoJaQiMAqpABqJZQDIXCHe2h+jmlu4LMNQ7Xp+IJhpfYMlmgAA/d19bDLKYqnS03lSr8nmEhZVtuJdkKQFfLdyOikc552fX2Fq4NTWxnF9+1BJgjhKFAakAAAA",
       "variants": [
