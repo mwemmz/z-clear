@@ -20,6 +20,7 @@
     "plates:build": "node scripts/build-plates.mjs",
     "plates:check": "node scripts/build-plates.mjs --check",
     "plates:contrast": "node scripts/check-plate-contrast.mjs",
+    "plates:contact": "node scripts/build-plate-contact-sheet.mjs",
     "plates:audit": "node scripts/audit-plates-playwright.mjs after",
     "lighthouse:plates": "node scripts/lighthouse-plates.mjs",
     "secrets:scan": "gitleaks detect --no-banner --redact",

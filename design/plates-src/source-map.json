@@ -1,0 +1,86 @@
+{
+  "$comment": "Visual review of the supplied pixels, not filename inference. Landscape originals are PC-only (aspect >= 1.5); portrait originals are mobile-only (aspect <= 0.65). Every original is used exactly once. The images remain AI-generated illustrations of a generic Southern African freight and customs corridor; the generation model was not recorded.",
+  "orientationRules": {
+    "pc": { "shape": "landscape", "minAspectRatio": 1.5 },
+    "mobile": { "shape": "portrait", "maxAspectRatio": 0.65 }
+  },
+  "scenes": [
+    {
+      "scene": "1-signin",
+      "pc": {
+        "file": "Trucks_waiting_at_border_post_05aab967_2K.jpg",
+        "content": "Gate and canopy with a calm foreground"
+      },
+      "mobile": {
+        "file": "Trucks_at_border_post_78bd884d_2K.jpg",
+        "content": "Gate and canopy with generous sky"
+      }
+    },
+    {
+      "scene": "2-dashboard",
+      "pc": {
+        "file": "Trucks_queue_at_border_corridor_aa39d32f_2K.jpg",
+        "content": "Queue along the corridor, subject to the right"
+      },
+      "mobile": {
+        "file": "Trucks_waiting_at_border_post_d28ed9c0_2K.jpg",
+        "content": "Trucks waiting in a line along the road"
+      }
+    },
+    {
+      "scene": "3-route",
+      "pc": {
+        "file": "Trucks_crossing_savannah_corridor_bad19fc8_2K.jpg",
+        "content": "Aerial view of the savannah corridor"
+      },
+      "mobile": {
+        "file": "Trucks_crossing_Southern_African…_9f706372_2K.jpg",
+        "content": "Aerial view of trucks crossing the corridor"
+      }
+    },
+    {
+      "scene": "4-documents",
+      "pc": {
+        "file": "Trucks_at_border_customs_corridor_ec241055_2K.jpg",
+        "content": "Office window with papers and a stamp"
+      },
+      "mobile": {
+        "file": "Trucks_at_customs_corridor_4ae7ff62_2K.jpg",
+        "content": "Window ledge with papers and a stamp"
+      }
+    },
+    {
+      "scene": "5-checkin",
+      "pc": {
+        "file": "Truck_at_border_post_dusk_1223a5c5_2K.jpg",
+        "content": "Dusk at the border post with trucks at the right"
+      },
+      "mobile": {
+        "file": "Trucks_on_customs_corridor_road_478d2919_2K.jpg",
+        "content": "Truck travelling on the customs corridor road"
+      }
+    },
+    {
+      "scene": "6-empty",
+      "pc": {
+        "file": "Trucks_at_border_post_corridor_3a4ba91e_2K.jpg",
+        "content": "Misty, calm border post corridor"
+      },
+      "mobile": {
+        "file": "Trucks_at_border_corridor_11948bca_2K.jpg",
+        "content": "Hazy corridor with a quiet road"
+      }
+    },
+    {
+      "scene": "7-success",
+      "pc": {
+        "file": "Truck_heading_down_open_road_dafbf760_2K.jpg",
+        "content": "Truck leaving down an open road"
+      },
+      "mobile": {
+        "file": "Truck_heading_down_open_road_ca7a7eff_2K.jpg",
+        "content": "Truck leaving down an open road"
+      }
+    }
+  ]
+}

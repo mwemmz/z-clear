@@ -1,4 +1,7 @@
+import { resolve } from 'node:path';
+import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
+import sourceMapData from '../../../../design/plates-src/source-map.json';
 import fullManifestData from './plates.manifest.json';
 import {
   fallbackSrc,
@@ -9,6 +12,70 @@ import {
   variantAtLeast,
   variantsFor,
 } from './plates';
+
+describe('plate source map', () => {
+  type SourceMap = {
+    scenes: Array<{
+      scene: string;
+      pc: { file: string };
+      mobile: { file: string };
+    }>;
+    orientationRules: {
+      pc: { minAspectRatio: number };
+      mobile: { maxAspectRatio: number };
+    };
+  };
+  const sourceMap = sourceMapData as SourceMap;
+  const originalDir = resolve(process.cwd(), '..', '..', 'design', 'plates-src', 'originals');
+
+  it('maps the reviewed scene and viewport pairing without reuse', () => {
+    expect(sourceMap.scenes.map((entry) => entry.scene)).toEqual([
+      '1-signin',
+      '2-dashboard',
+      '3-route',
+      '4-documents',
+      '5-checkin',
+      '6-empty',
+      '7-success',
+    ]);
+    const files = sourceMap.scenes.flatMap((entry) => [entry.pc.file, entry.mobile.file]);
+    expect(files).toHaveLength(14);
+    expect(new Set(files).size).toBe(14);
+  });
+
+  it('keeps every PC source landscape and every mobile source portrait', async () => {
+    for (const entry of sourceMap.scenes) {
+      for (const viewportClass of ['pc', 'mobile'] as const) {
+        const file = entry[viewportClass].file;
+        const { width, height } = await sharp(resolve(originalDir, file)).metadata();
+        const ratio = width / height;
+        if (viewportClass === 'pc') {
+          expect(ratio, `${file} must be landscape`).toBeGreaterThanOrEqual(
+            sourceMap.orientationRules.pc.minAspectRatio,
+          );
+        } else {
+          expect(ratio, `${file} must be portrait`).toBeLessThanOrEqual(
+            sourceMap.orientationRules.mobile.maxAspectRatio,
+          );
+        }
+      }
+    }
+  });
+
+  it('records the same original in the generated manifest', () => {
+    const full = fullManifestData as unknown as {
+      plates: Record<string, { original: string }>;
+    };
+    for (const entry of sourceMap.scenes) {
+      for (const viewportClass of ['pc', 'mobile'] as const) {
+        const key = `light_${entry.scene}_${viewportClass}`;
+        expect(full.plates[key]!.original).toBe(
+          `design/plates-src/originals/${entry[viewportClass].file}`,
+        );
+      }
+    }
+  });
+});
 
 describe('plate manifest', () => {
   it('contains every theme, scene and viewport class', () => {

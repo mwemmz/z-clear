@@ -24,9 +24,10 @@ supplied files, so no provider or model name is claimed here.
   themes `light`, `dark`, `cocoa` and scenes `1-signin`, `2-dashboard`,
   `3-route`, `4-documents`, `5-checkin`, `6-empty`, `7-success`.
 - The 14 supplied originals are copied into `design/plates-src/originals/`;
-  `photos/` is left untouched. `design/plates-src/ORIGINS.md` records the
-  scene mapping and the limitation that scene mood was assigned from filenames
-  and measured luminance, not a visual review.
+  `photos/` is left untouched. The reviewed mapping is
+  `design/plates-src/source-map.json`; `design/plates-src/ORIGINS.md` explains
+  why the earlier filename-based pairing was replaced. Landscape originals are
+  PC-only and portrait originals are mobile-only.
 - `pnpm plates:build` derives the three theme variants with a deterministic
   grade, then emits AVIF → WebP → JPEG at PC widths `1280/1920/2560` and mobile
   `750/1080/1440` into `apps/web/public/backgrounds/{theme}/`.
@@ -39,8 +40,11 @@ supplied files, so no provider or model name is claimed here.
   broken build; provenance is marked in the manifest.
 - Largest served variant budgets: **300 KB PC** at 2560w and **150 KB mobile**
   at 1440w. Builds fail rather than silently exceed them.
-- `pnpm plates:check` verifies sources, variants and budgets against the
+- `pnpm plates:check` verifies source mapping completeness, orientation
+  (PC aspect ratio ≥1.5, mobile ≤0.65), variants and budgets against the
   manifest without re-encoding. Both commands run in CI.
+- `pnpm plates:contact` writes `docs/plate-contact-sheet.jpg`, a labelled
+  review sheet of every theme, scene and viewport class.
 
 ## Runtime system
 

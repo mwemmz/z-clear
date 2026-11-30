@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build and verify background plates
+      - name: Build and verify background plates (orientation, contrast, budgets)
         run: pnpm plates:build && pnpm plates:check && pnpm plates:contrast
 
       - name: Format check

@@ -14,53 +14,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#281818",
-      "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJZQCdMoADTloF3yFr6yLAAPyPB7dhTNfTRIGBe/UKcl9nE6GopW8am5syszX/Jd1C9ROUAAA=",
+      "dominantColour": "#d8d8c8",
+      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJQBOmUABps8SMTaBkYAD94pVOni/jBq4PrMwgoZF++Q/LIZksvlGGdrWULGMGMMfWoAAA",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "light/1-signin-pc-1280-74a24ba9ca.avif"
+          "path": "light/1-signin-pc-1280-7adcc91e3b.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "light/1-signin-pc-1920-66cbe3b992.avif"
+          "path": "light/1-signin-pc-1920-51bdccd250.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "light/1-signin-pc-2560-9e64e3cdcb.avif"
+          "path": "light/1-signin-pc-2560-f2399f9b2e.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "light/1-signin-pc-1280-3808b19710.webp"
+          "path": "light/1-signin-pc-1280-a0d3ede277.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "light/1-signin-pc-1920-78814570bc.webp"
+          "path": "light/1-signin-pc-1920-f11b8c7b8f.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "light/1-signin-pc-2560-83ad843635.webp"
+          "path": "light/1-signin-pc-2560-f64e2c1bf7.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "light/1-signin-pc-1280-39592e3da4.jpg"
+          "path": "light/1-signin-pc-1280-ff0173afa1.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "light/1-signin-pc-1920-b72f6c9549.jpg"
+          "path": "light/1-signin-pc-1920-7bbe7c9554.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "light/1-signin-pc-2560-fc751b9420.jpg"
+          "path": "light/1-signin-pc-2560-80ea414f69.jpg"
         }
       ]
     },
@@ -77,53 +77,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#d8d8c8",
-      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJQBOmUABps8SMTaBkYAD94pVOni/jBq4PrMwgoZF++Q/LIZksvlGGdrWULGMGMMfWoAAA",
+      "dominantColour": "#d8d8d8",
+      "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoUACQAPt1go02opaKiMBVaqRAbiWcAAJHeGdJmEdWeDoXwSmwe1jAA/vDUk6nN+vxVuepDBsDHxRnMiKtoQkL4vmZpSHIUbPWkyR97hoPnvpiNCz56zuzOf4s7mJHTU13TsuyU8RM26qqoBEwAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "light/1-signin-mobile-750-4c3e2a556a.avif"
+          "path": "light/1-signin-mobile-750-6b5489b39f.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "light/1-signin-mobile-1080-b022b937bc.avif"
+          "path": "light/1-signin-mobile-1080-82745f62b7.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "light/1-signin-mobile-1440-e06ac67223.avif"
+          "path": "light/1-signin-mobile-1440-bf84686889.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "light/1-signin-mobile-750-a5d8879acb.webp"
+          "path": "light/1-signin-mobile-750-f547771126.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "light/1-signin-mobile-1080-7eebb45f69.webp"
+          "path": "light/1-signin-mobile-1080-a318d579f3.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "light/1-signin-mobile-1440-8d582a585d.webp"
+          "path": "light/1-signin-mobile-1440-fb545602e8.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "light/1-signin-mobile-750-8b548b6dba.jpg"
+          "path": "light/1-signin-mobile-750-48ee5625cd.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "light/1-signin-mobile-1080-5c487350e0.jpg"
+          "path": "light/1-signin-mobile-1080-ae1b38328f.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "light/1-signin-mobile-1440-945f0a7bbf.jpg"
+          "path": "light/1-signin-mobile-1440-af74e7be96.jpg"
         }
       ]
     },
@@ -140,53 +140,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#d8d8d8",
-      "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoUAAsAPt1gp00opaOiMAgBEBuJQBOgBDrjxy+OJXWcAP7tm7fpgoxuDNqKUq9h4ZM4xav4bCzF4MrbVDQAAA==",
+      "dominantColour": "#c8d8e8",
+      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAsAPt1ep00opSOiMAgBEBuJYwC7ACHwVj9LcV/3OwAA/rISNt8oPwczvori15b/NDjQxOmdOd6/1Kd1g3M3BcOIAAAA",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "light/2-dashboard-pc-1280-9f2eb5d12e.avif"
+          "path": "light/2-dashboard-pc-1280-a69bbe4c6c.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "light/2-dashboard-pc-1920-3df531275d.avif"
+          "path": "light/2-dashboard-pc-1920-ed7610f281.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "light/2-dashboard-pc-2560-dbbb0314c1.avif"
+          "path": "light/2-dashboard-pc-2560-252ae983ed.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "light/2-dashboard-pc-1280-0067464419.webp"
+          "path": "light/2-dashboard-pc-1280-7d75a627d0.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "light/2-dashboard-pc-1920-8271bfbd9a.webp"
+          "path": "light/2-dashboard-pc-1920-2a0574aec3.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "light/2-dashboard-pc-2560-60d8b73122.webp"
+          "path": "light/2-dashboard-pc-2560-bb9a3e2e8c.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "light/2-dashboard-pc-1280-49ae4c7ced.jpg"
+          "path": "light/2-dashboard-pc-1280-665026f02c.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "light/2-dashboard-pc-1920-23e80967cd.jpg"
+          "path": "light/2-dashboard-pc-1920-20a8f47efa.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "light/2-dashboard-pc-2560-5f7f31286b.jpg"
+          "path": "light/2-dashboard-pc-2560-95df528486.jpg"
         }
       ]
     },
@@ -203,53 +203,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#b8c8d8",
-      "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBQCdASoUACQAPt1YqU4opKOiMBVaqRAbiWUAp0fWBIeUKlTwmP8ytYetnyzh6zUWIAD+546m4FzUex4EtcZ63+mUF13XqZZugFGXtxLN2O8XM/HADjotSwRPnPjoYtqWxrMVwIIIv/Nqfo3UYlQZVA8nGrrMGBwJ4PMgKTjXuxsuAAA=",
+      "dominantColour": "#281818",
+      "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBQCdASoUACQAPtlcoky/pSMiMAqr8BsJZQCsACvcMR8Dnl+i2wAv8uvwuDWg08d54CjgAP7uzhf2rpVPkz5jPUmJpGY+T3Xha8Bd0TucEfWt7q8nuKXJxFQ3EuaMT05aAYOVVwoK9aQlAAAAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "light/2-dashboard-mobile-750-dcb87533e8.avif"
+          "path": "light/2-dashboard-mobile-750-4f088398a0.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "light/2-dashboard-mobile-1080-2b76ec3d54.avif"
+          "path": "light/2-dashboard-mobile-1080-c17b838192.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "light/2-dashboard-mobile-1440-4a184f1ee2.avif"
+          "path": "light/2-dashboard-mobile-1440-b943d540f5.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "light/2-dashboard-mobile-750-1f23b7800f.webp"
+          "path": "light/2-dashboard-mobile-750-37c00e9d76.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "light/2-dashboard-mobile-1080-bca50d5145.webp"
+          "path": "light/2-dashboard-mobile-1080-040543c24c.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "light/2-dashboard-mobile-1440-4a106878af.webp"
+          "path": "light/2-dashboard-mobile-1440-19daf736e8.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "light/2-dashboard-mobile-750-83d5275460.jpg"
+          "path": "light/2-dashboard-mobile-750-4d0c9cff81.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "light/2-dashboard-mobile-1080-04358fd472.jpg"
+          "path": "light/2-dashboard-mobile-1080-bbd3ade7b6.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "light/2-dashboard-mobile-1440-82c8ab69e2.jpg"
+          "path": "light/2-dashboard-mobile-1440-0fd1d43723.jpg"
         }
       ]
     },
@@ -266,53 +266,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#181818",
-      "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBQCdASoUACQAPtVYp0yoJSOiMAqpABqJZwC7ACHe2zCWoISn+AwdwN/XlK+obAhgAP7nh/qgSdlpJ8Pcvi/qX0fjiMriS4dR1OrZLpkWlff4zDaFUsvJuTjKEhcFrEwzn5SxyPByLAD1OehM3RkDiSAAAA==",
+      "dominantColour": "#b8c8c8",
+      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoUAAsAPt1ep00opSOiMAgBEBuJQBWABDpyuTyiN0CUAP5XVg9BaUCwwVEqNYnCxOyfrM1Qq1oxqvGiCsTdpMPonppVL+erFQAAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "light/3-route-pc-1280-b9a3274fec.avif"
+          "path": "light/3-route-pc-1280-d26f75e571.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "light/3-route-pc-1920-ae584e4043.avif"
+          "path": "light/3-route-pc-1920-9d0c045652.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "light/3-route-pc-2560-4d56fa80f3.avif"
+          "path": "light/3-route-pc-2560-4ecf6fa006.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "light/3-route-pc-1280-72e5721335.webp"
+          "path": "light/3-route-pc-1280-7a1991b42b.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "light/3-route-pc-1920-a4e6b86793.webp"
+          "path": "light/3-route-pc-1920-5971298232.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "light/3-route-pc-2560-79039a970e.webp"
+          "path": "light/3-route-pc-2560-9e398b1e86.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "light/3-route-pc-1280-f38e2ec472.jpg"
+          "path": "light/3-route-pc-1280-703fb0b8e8.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "light/3-route-pc-1920-2ec97e4848.jpg"
+          "path": "light/3-route-pc-1920-fe5dd3d553.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "light/3-route-pc-2560-573ea761eb.jpg"
+          "path": "light/3-route-pc-2560-15f0cb9925.jpg"
         }
       ]
     },
@@ -329,53 +329,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#f8f8e8",
-      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUAAsAPt1gqU2opaQiMAgBEBuJZQCdACP/efCwwybezh76AAD+ZoqjMTWtXY5lj3te6BlkQh/Wg6QnZCYbOKUGiJ8T/YnqsczZEBIQXAAAAA==",
+      "dominantColour": "#a8c8d8",
+      "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBQCdASoUACQAPt1iqUyopiQiMBVaqRAbiWUAuwAubUPd5ZZm5EQeSFefnQbA2XCrnLD2vMQwAP7UqVlPm8JDqu4TTKDRh7mKSLtLKjYnqQ6PDdAzL2bPdgetQduAxBSaK61w5kc56dAMKpsFhydYgDLAwAAA",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "light/3-route-mobile-750-2d3b52d985.avif"
+          "path": "light/3-route-mobile-750-a5626ad81a.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "light/3-route-mobile-1080-0c48ad8462.avif"
+          "path": "light/3-route-mobile-1080-b8def6b80a.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "light/3-route-mobile-1440-23c52cc334.avif"
+          "path": "light/3-route-mobile-1440-4347b2b12f.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "light/3-route-mobile-750-395110792d.webp"
+          "path": "light/3-route-mobile-750-45bc88c520.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "light/3-route-mobile-1080-8ee7ccdaed.webp"
+          "path": "light/3-route-mobile-1080-4bbf82fbaf.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "light/3-route-mobile-1440-e0bdc5489f.webp"
+          "path": "light/3-route-mobile-1440-8bcc39b8e8.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "light/3-route-mobile-750-e775882387.jpg"
+          "path": "light/3-route-mobile-750-81455933b5.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "light/3-route-mobile-1080-e7b5e57933.jpg"
+          "path": "light/3-route-mobile-1080-06e239a805.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "light/3-route-mobile-1440-4cfd49f9c1.jpg"
+          "path": "light/3-route-mobile-1440-a13cfffac9.jpg"
         }
       ]
     },
@@ -392,53 +392,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#a8c8d8",
-      "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoUACQAPt1gqk6opSQiJWzJEBuJZQC1G6aHJpwvKnIguc0e5DQQHREZfkAA/vDBgj8PCor/XOYIVzcnvT9xQsiAr2JkTxClZWwQoU7ezddajuOh0kJqCCBtowxrDUxtOI6vdwPx753zZixgzoMTfzCE//Ew9cw2Ft8bn4RcCZyEx3Wul6D8a4molSCSzacC9mzLZPFGjBTHoAAA",
+      "dominantColour": "#080808",
+      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAAsAPt1cqE0opSQiMAgBEBuJYwCxDKnDApAIi8inncwAzj2IAbJT5OOmP4oTj4vPok1mAPP5pQwsCmt0xxrYFCvmFomiHlAxPNKmPQAAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "light/4-documents-pc-1280-6bce77fb83.avif"
+          "path": "light/4-documents-pc-1280-39208ce287.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "light/4-documents-pc-1920-e44fca3c9a.avif"
+          "path": "light/4-documents-pc-1920-4aa2bb8fd2.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "light/4-documents-pc-2560-eced9f89ab.avif"
+          "path": "light/4-documents-pc-2560-08d440dc2f.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "light/4-documents-pc-1280-e649909a5c.webp"
+          "path": "light/4-documents-pc-1280-9e35ae6d86.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "light/4-documents-pc-1920-81ee991af4.webp"
+          "path": "light/4-documents-pc-1920-e422702193.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "light/4-documents-pc-2560-370d0ef2cd.webp"
+          "path": "light/4-documents-pc-2560-7e01abb1f7.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "light/4-documents-pc-1280-b35ce45c0e.jpg"
+          "path": "light/4-documents-pc-1280-b41d1a230c.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "light/4-documents-pc-1920-66cbf577f2.jpg"
+          "path": "light/4-documents-pc-1920-be9fa9f2fb.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "light/4-documents-pc-2560-66f65ce15a.jpg"
+          "path": "light/4-documents-pc-2560-519d8b02f7.jpg"
         }
       ]
     },
@@ -455,53 +455,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#080808",
-      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAAsAPt1cqE0opSQiMAgBEBuJYwCxDKnDApAIi8inncwAzj2IAbJT5OOmP4oTj4vPok1mAPP5pQwsCmt0xxrYFCvmFomiHlAxPNKmPQAAAA==",
+      "dominantColour": "#a8c8d8",
+      "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoUACQAPt1gqk6opSQiJWzJEBuJZQC1G6aHJpwvKnIguc0e5DQQHREZfkAA/vDBgj8PCor/XOYIVzcnvT9xQsiAr2JkTxClZWwQoU7ezddajuOh0kJqCCBtowxrDUxtOI6vdwPx753zZixgzoMTfzCE//Ew9cw2Ft8bn4RcCZyEx3Wul6D8a4molSCSzacC9mzLZPFGjBTHoAAA",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "light/4-documents-mobile-750-39eb566a45.avif"
+          "path": "light/4-documents-mobile-750-81aa8fd231.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "light/4-documents-mobile-1080-700880eb5c.avif"
+          "path": "light/4-documents-mobile-1080-d791c47ee0.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "light/4-documents-mobile-1440-d7f8cff14f.avif"
+          "path": "light/4-documents-mobile-1440-063b8ce944.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "light/4-documents-mobile-750-09a3ea1702.webp"
+          "path": "light/4-documents-mobile-750-1dfe333f2d.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "light/4-documents-mobile-1080-e6dc4aa04e.webp"
+          "path": "light/4-documents-mobile-1080-cbf8c62b7d.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "light/4-documents-mobile-1440-ff52f27f4f.webp"
+          "path": "light/4-documents-mobile-1440-50c87c2ab2.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "light/4-documents-mobile-750-8948d8f79b.jpg"
+          "path": "light/4-documents-mobile-750-96e08ebd5c.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "light/4-documents-mobile-1080-ff0fcdfa55.jpg"
+          "path": "light/4-documents-mobile-1080-fbda30cd59.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "light/4-documents-mobile-1440-48c4131755.jpg"
+          "path": "light/4-documents-mobile-1440-fd58f901f1.jpg"
         }
       ]
     },
@@ -518,53 +518,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#d8d8d8",
-      "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoUACQAPt1go02opaKiMBVaqRAbiWcAAJHeGdJmEdWeDoXwSmwe1jAA/vDUk6nN+vxVuepDBsDHxRnMiKtoQkL4vmZpSHIUbPWkyR97hoPnvpiNCz56zuzOf4s7mJHTU13TsuyU8RM26qqoBEwAAA==",
+      "dominantColour": "#281818",
+      "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJZQCdMoADTloF3yFr6yLAAPyPB7dhTNfTRIGBe/UKcl9nE6GopW8am5syszX/Jd1C9ROUAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "light/5-checkin-pc-1280-22534f9fc4.avif"
+          "path": "light/5-checkin-pc-1280-74a24ba9ca.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "light/5-checkin-pc-1920-0aef99aed3.avif"
+          "path": "light/5-checkin-pc-1920-66cbe3b992.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "light/5-checkin-pc-2560-b9215c867d.avif"
+          "path": "light/5-checkin-pc-2560-9e64e3cdcb.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "light/5-checkin-pc-1280-2fd64db5fb.webp"
+          "path": "light/5-checkin-pc-1280-3808b19710.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "light/5-checkin-pc-1920-e42501794f.webp"
+          "path": "light/5-checkin-pc-1920-78814570bc.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "light/5-checkin-pc-2560-894015bb0e.webp"
+          "path": "light/5-checkin-pc-2560-83ad843635.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "light/5-checkin-pc-1280-9a51c7a9ae.jpg"
+          "path": "light/5-checkin-pc-1280-39592e3da4.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "light/5-checkin-pc-1920-c0f0367367.jpg"
+          "path": "light/5-checkin-pc-1920-b72f6c9549.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "light/5-checkin-pc-2560-b3004d8a72.jpg"
+          "path": "light/5-checkin-pc-2560-fc751b9420.jpg"
         }
       ]
     },
@@ -581,53 +581,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#281818",
-      "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBQCdASoUACQAPtlcoky/pSMiMAqr8BsJZQCsACvcMR8Dnl+i2wAv8uvwuDWg08d54CjgAP7uzhf2rpVPkz5jPUmJpGY+T3Xha8Bd0TucEfWt7q8nuKXJxFQ3EuaMT05aAYOVVwoK9aQlAAAAAA==",
+      "dominantColour": "#b8c8d8",
+      "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBQCdASoUACQAPt1YqU4opKOiMBVaqRAbiWUAp0fWBIeUKlTwmP8ytYetnyzh6zUWIAD+546m4FzUex4EtcZ63+mUF13XqZZugFGXtxLN2O8XM/HADjotSwRPnPjoYtqWxrMVwIIIv/Nqfo3UYlQZVA8nGrrMGBwJ4PMgKTjXuxsuAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "light/5-checkin-mobile-750-4f088398a0.avif"
+          "path": "light/5-checkin-mobile-750-dcb87533e8.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "light/5-checkin-mobile-1080-c17b838192.avif"
+          "path": "light/5-checkin-mobile-1080-2b76ec3d54.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "light/5-checkin-mobile-1440-b943d540f5.avif"
+          "path": "light/5-checkin-mobile-1440-4a184f1ee2.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "light/5-checkin-mobile-750-37c00e9d76.webp"
+          "path": "light/5-checkin-mobile-750-1f23b7800f.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "light/5-checkin-mobile-1080-040543c24c.webp"
+          "path": "light/5-checkin-mobile-1080-bca50d5145.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "light/5-checkin-mobile-1440-19daf736e8.webp"
+          "path": "light/5-checkin-mobile-1440-4a106878af.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "light/5-checkin-mobile-750-4d0c9cff81.jpg"
+          "path": "light/5-checkin-mobile-750-83d5275460.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "light/5-checkin-mobile-1080-bbd3ade7b6.jpg"
+          "path": "light/5-checkin-mobile-1080-04358fd472.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "light/5-checkin-mobile-1440-0fd1d43723.jpg"
+          "path": "light/5-checkin-mobile-1440-82c8ab69e2.jpg"
         }
       ]
     },
@@ -644,53 +644,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#c8d8e8",
-      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAsAPt1ep00opSOiMAgBEBuJYwC7ACHwVj9LcV/3OwAA/rISNt8oPwczvori15b/NDjQxOmdOd6/1Kd1g3M3BcOIAAAA",
+      "dominantColour": "#d8d8d8",
+      "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoUAAsAPt1gp00opaOiMAgBEBuJQBOgBDrjxy+OJXWcAP7tm7fpgoxuDNqKUq9h4ZM4xav4bCzF4MrbVDQAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "light/6-empty-pc-1280-a69bbe4c6c.avif"
+          "path": "light/6-empty-pc-1280-9f2eb5d12e.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "light/6-empty-pc-1920-ed7610f281.avif"
+          "path": "light/6-empty-pc-1920-3df531275d.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "light/6-empty-pc-2560-252ae983ed.avif"
+          "path": "light/6-empty-pc-2560-dbbb0314c1.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "light/6-empty-pc-1280-7d75a627d0.webp"
+          "path": "light/6-empty-pc-1280-0067464419.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "light/6-empty-pc-1920-2a0574aec3.webp"
+          "path": "light/6-empty-pc-1920-8271bfbd9a.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "light/6-empty-pc-2560-bb9a3e2e8c.webp"
+          "path": "light/6-empty-pc-2560-60d8b73122.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "light/6-empty-pc-1280-665026f02c.jpg"
+          "path": "light/6-empty-pc-1280-49ae4c7ced.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "light/6-empty-pc-1920-20a8f47efa.jpg"
+          "path": "light/6-empty-pc-1920-23e80967cd.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "light/6-empty-pc-2560-95df528486.jpg"
+          "path": "light/6-empty-pc-2560-5f7f31286b.jpg"
         }
       ]
     },
@@ -770,53 +770,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#b8c8c8",
-      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoUAAsAPt1ep00opSOiMAgBEBuJQBWABDpyuTyiN0CUAP5XVg9BaUCwwVEqNYnCxOyfrM1Qq1oxqvGiCsTdpMPonppVL+erFQAAAA==",
+      "dominantColour": "#f8f8e8",
+      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUAAsAPt1gqU2opaQiMAgBEBuJZQCdACP/efCwwybezh76AAD+ZoqjMTWtXY5lj3te6BlkQh/Wg6QnZCYbOKUGiJ8T/YnqsczZEBIQXAAAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "light/7-success-pc-1280-d26f75e571.avif"
+          "path": "light/7-success-pc-1280-99bb55edb2.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "light/7-success-pc-1920-9d0c045652.avif"
+          "path": "light/7-success-pc-1920-3f44284267.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "light/7-success-pc-2560-4ecf6fa006.avif"
+          "path": "light/7-success-pc-2560-cd5252b671.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "light/7-success-pc-1280-7a1991b42b.webp"
+          "path": "light/7-success-pc-1280-729d0f7ff5.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "light/7-success-pc-1920-5971298232.webp"
+          "path": "light/7-success-pc-1920-4b92c43fd5.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "light/7-success-pc-2560-9e398b1e86.webp"
+          "path": "light/7-success-pc-2560-61810d864e.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "light/7-success-pc-1280-703fb0b8e8.jpg"
+          "path": "light/7-success-pc-1280-182d01e09d.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "light/7-success-pc-1920-fe5dd3d553.jpg"
+          "path": "light/7-success-pc-1920-5fb444e277.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "light/7-success-pc-2560-15f0cb9925.jpg"
+          "path": "light/7-success-pc-2560-e988442a57.jpg"
         }
       ]
     },
@@ -833,53 +833,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#a8c8d8",
-      "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBQCdASoUACQAPt1iqUyopiQiMBVaqRAbiWUAuwAubUPd5ZZm5EQeSFefnQbA2XCrnLD2vMQwAP7UqVlPm8JDqu4TTKDRh7mKSLtLKjYnqQ6PDdAzL2bPdgetQduAxBSaK61w5kc56dAMKpsFhydYgDLAwAAA",
+      "dominantColour": "#181818",
+      "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBQCdASoUACQAPtVYp0yoJSOiMAqpABqJZwC7ACHe2zCWoISn+AwdwN/XlK+obAhgAP7nh/qgSdlpJ8Pcvi/qX0fjiMriS4dR1OrZLpkWlff4zDaFUsvJuTjKEhcFrEwzn5SxyPByLAD1OehM3RkDiSAAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "light/7-success-mobile-750-a5626ad81a.avif"
+          "path": "light/7-success-mobile-750-55113e51f4.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "light/7-success-mobile-1080-b8def6b80a.avif"
+          "path": "light/7-success-mobile-1080-3e884d35af.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "light/7-success-mobile-1440-4347b2b12f.avif"
+          "path": "light/7-success-mobile-1440-7c0704aeae.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "light/7-success-mobile-750-45bc88c520.webp"
+          "path": "light/7-success-mobile-750-7d9ae01532.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "light/7-success-mobile-1080-4bbf82fbaf.webp"
+          "path": "light/7-success-mobile-1080-ddb4132ece.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "light/7-success-mobile-1440-8bcc39b8e8.webp"
+          "path": "light/7-success-mobile-1440-cb70fc37ef.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "light/7-success-mobile-750-81455933b5.jpg"
+          "path": "light/7-success-mobile-750-ebfffd3472.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "light/7-success-mobile-1080-06e239a805.jpg"
+          "path": "light/7-success-mobile-1080-0dc0367d0d.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "light/7-success-mobile-1440-a13cfffac9.jpg"
+          "path": "light/7-success-mobile-1440-5ec9a85305.jpg"
         }
       ]
     },
@@ -896,53 +896,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#180808",
-      "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPt1cp00opSOiMAgBEBuJZwCdACHcflef9M6J2JAA/iaY6hrEYOJRQjRRv5mmHMALVsF2xdPajT4PaEMyAAA=",
+      "dominantColour": "#888888",
+      "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAsAPt1ep00opSOiMAgBEBuJYwCdABuBQWp2H+wkAAD9RYFwfVEwuElxKPqNLWCNrftNomw9aLssNjWofXiLpwmAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "dark/1-signin-pc-1280-b78c654599.avif"
+          "path": "dark/1-signin-pc-1280-2adc8de7ad.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "dark/1-signin-pc-1920-1c7ad36eb2.avif"
+          "path": "dark/1-signin-pc-1920-e36406d0b7.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "dark/1-signin-pc-2560-4580a14e15.avif"
+          "path": "dark/1-signin-pc-2560-92548eb0db.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "dark/1-signin-pc-1280-a4dc3c5d4f.webp"
+          "path": "dark/1-signin-pc-1280-7837ff7422.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "dark/1-signin-pc-1920-e337879019.webp"
+          "path": "dark/1-signin-pc-1920-56be294844.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "dark/1-signin-pc-2560-1405f5e186.webp"
+          "path": "dark/1-signin-pc-2560-ba8843c2b8.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "dark/1-signin-pc-1280-b53d1fef1b.jpg"
+          "path": "dark/1-signin-pc-1280-2e3f17e9e3.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "dark/1-signin-pc-1920-359f3e34b7.jpg"
+          "path": "dark/1-signin-pc-1920-6ea5efc6c9.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "dark/1-signin-pc-2560-ba81610925.jpg"
+          "path": "dark/1-signin-pc-2560-7fe294e91e.jpg"
         }
       ]
     },
@@ -959,53 +959,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#888888",
-      "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAsAPt1ep00opSOiMAgBEBuJYwCdABuBQWp2H+wkAAD9RYFwfVEwuElxKPqNLWCNrftNomw9aLssNjWofXiLpwmAAA==",
+      "dominantColour": "#989888",
+      "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwBACdASoUACQAPt1mp00or6OiMBqoAfAbiWcAyrQ+RVOtnEFkwSZC3toulYA8AP7Zzlf6Y8whnAmLb4NXg8z4mM8DxkKdgb1ntfvI2lMuv+MvtX0BsP3+czWa4twHL0rgAAAA",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "dark/1-signin-mobile-750-a2da68c2c5.avif"
+          "path": "dark/1-signin-mobile-750-ea1e3f7d97.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "dark/1-signin-mobile-1080-fa2cf3e7df.avif"
+          "path": "dark/1-signin-mobile-1080-bf73362233.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "dark/1-signin-mobile-1440-51b468b77c.avif"
+          "path": "dark/1-signin-mobile-1440-8f3be1add4.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "dark/1-signin-mobile-750-ce1201527a.webp"
+          "path": "dark/1-signin-mobile-750-44741029bd.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "dark/1-signin-mobile-1080-832867fe7f.webp"
+          "path": "dark/1-signin-mobile-1080-df5d2fcc44.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "dark/1-signin-mobile-1440-039be417f1.webp"
+          "path": "dark/1-signin-mobile-1440-f7921e6937.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "dark/1-signin-mobile-750-9fde2bd01c.jpg"
+          "path": "dark/1-signin-mobile-750-38d3e78421.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "dark/1-signin-mobile-1080-f8a409afff.jpg"
+          "path": "dark/1-signin-mobile-1080-bc8e382537.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "dark/1-signin-mobile-1440-0fb9d6ea48.jpg"
+          "path": "dark/1-signin-mobile-1440-babbb27fce.jpg"
         }
       ]
     },
@@ -1022,53 +1022,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#989898",
-      "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAAsAPt1epkyopSOiMAgBEBuJQBOgBDswEKd+ZYwA/IEnCGtHJ7n45wGmfIPM4xarvy4fbBuqcW/AAAA=",
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCw7BuCNh5kk4Q6JUAA+mDSUYW4lcUGIciMc9HraEQosDJgujlbffwAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "dark/2-dashboard-pc-1280-ce3b241138.avif"
+          "path": "dark/2-dashboard-pc-1280-e180d89b80.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "dark/2-dashboard-pc-1920-48eaf1c5f3.avif"
+          "path": "dark/2-dashboard-pc-1920-3a3dd14ccd.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "dark/2-dashboard-pc-2560-e03e729a34.avif"
+          "path": "dark/2-dashboard-pc-2560-8e58b743e1.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "dark/2-dashboard-pc-1280-f6102fba27.webp"
+          "path": "dark/2-dashboard-pc-1280-bfc8014a5c.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "dark/2-dashboard-pc-1920-a66c9f4862.webp"
+          "path": "dark/2-dashboard-pc-1920-b6f588033c.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "dark/2-dashboard-pc-2560-1146a73753.webp"
+          "path": "dark/2-dashboard-pc-2560-2a533ef7b7.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "dark/2-dashboard-pc-1280-eeaa74b9bf.jpg"
+          "path": "dark/2-dashboard-pc-1280-468f90d11b.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "dark/2-dashboard-pc-1920-58605fc89a.jpg"
+          "path": "dark/2-dashboard-pc-1920-976cb342e5.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "dark/2-dashboard-pc-2560-c36ef6251a.jpg"
+          "path": "dark/2-dashboard-pc-2560-a00d3fd632.jpg"
         }
       ]
     },
@@ -1086,52 +1086,52 @@
         0.62
       ],
       "dominantColour": "#788898",
-      "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoUACQAPt1ipk2opaMmKqwBEBuJZQC+SE5hAycrojyrMNOhQAD+ue3tWA350qZ2QQ/cOQ1fIQNe1UaFS0ApFww/Bph6DDGBltwQ2zJsqvATvp+r5hxeZYpIdyL/Gqt8q/vGnQwAAAA=",
+      "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoUACQAPt1co00ovKMiMBqqq5AbiWcAxcg96M46/YQTY9TGR2LCmYAA/quZaV7zohkWmrIx5jx+HVk5VtSrTYAygJmUayXJW3MoRBu8JPVNMTUzzHKPYAAA",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "dark/2-dashboard-mobile-750-625130ec20.avif"
+          "path": "dark/2-dashboard-mobile-750-852f42d762.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "dark/2-dashboard-mobile-1080-b01d2078ad.avif"
+          "path": "dark/2-dashboard-mobile-1080-b4a3b4a557.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "dark/2-dashboard-mobile-1440-c834d49182.avif"
+          "path": "dark/2-dashboard-mobile-1440-200fd5a540.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "dark/2-dashboard-mobile-750-50f20fc8fb.webp"
+          "path": "dark/2-dashboard-mobile-750-598bb0c1b6.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "dark/2-dashboard-mobile-1080-17251f63bc.webp"
+          "path": "dark/2-dashboard-mobile-1080-9f1d611c26.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "dark/2-dashboard-mobile-1440-8c661e3d31.webp"
+          "path": "dark/2-dashboard-mobile-1440-e7fd1de078.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "dark/2-dashboard-mobile-750-e498cbd51c.jpg"
+          "path": "dark/2-dashboard-mobile-750-a9838fd90d.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "dark/2-dashboard-mobile-1080-d2b007527d.jpg"
+          "path": "dark/2-dashboard-mobile-1080-cba6251b54.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "dark/2-dashboard-mobile-1440-3b711e488c.jpg"
+          "path": "dark/2-dashboard-mobile-1440-03c91b3109.jpg"
         }
       ]
     },
@@ -1148,53 +1148,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#989898",
-      "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoUACQAPtlcoUy7pSMiMAqrcBsJZwDDrCu/JSoOM5fNWRXT/4KbkAD+0AcYVTMOsbAsTHT+WNWRQ+/tvhdD3w9ORr/xo3G71twAzr7jUL0ZH9cvqR5MKAYeS3/2gAAA",
+      "dominantColour": "#788888",
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCdMoADDQrt/guNG5sgAPmgjLqMDTeagF9bVK5Pct6zsqDI6lHpHeUnMgAA",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "dark/3-route-pc-1280-52313a1a4e.avif"
+          "path": "dark/3-route-pc-1280-1bd1220d87.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "dark/3-route-pc-1920-093c53c2b5.avif"
+          "path": "dark/3-route-pc-1920-8ef50c0851.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "dark/3-route-pc-2560-16cecbce07.avif"
+          "path": "dark/3-route-pc-2560-1d8d5b46c8.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "dark/3-route-pc-1280-6e007253c9.webp"
+          "path": "dark/3-route-pc-1280-e2385ea877.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "dark/3-route-pc-1920-41f143e185.webp"
+          "path": "dark/3-route-pc-1920-b298f988b9.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "dark/3-route-pc-2560-385841755b.webp"
+          "path": "dark/3-route-pc-2560-2b0e16d04f.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "dark/3-route-pc-1280-99fa270e9f.jpg"
+          "path": "dark/3-route-pc-1280-dbf0dcef59.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "dark/3-route-pc-1920-ceefb7eb2a.jpg"
+          "path": "dark/3-route-pc-1920-cd0550e306.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "dark/3-route-pc-2560-d9107f44a0.jpg"
+          "path": "dark/3-route-pc-2560-c48d9ed8df.jpg"
         }
       ]
     },
@@ -1211,53 +1211,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#382818",
-      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwBACdASoUAAsAPt1apkyopSOiMAgBEBuJZQCdMoADVSsCqV7PPHZvFeAA+4yRaSj8y7x6UD4DiTYSNEbqNMPl8Cq4A1TIr/GygAAA",
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQBQCdASoUACQAPt1kp0yopiOiMBVaqRAbiWcAwoAhSuq0Cut1GxEZcTpsjXYXc7i0MJM44ADtBXk9CuiqhgTS0wkgL2er47TKGT8g3zDFQ1acoSv7TWyA9Cyqx0/eyqFD6tjrm97HvwAA",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "dark/3-route-mobile-750-fb89573e9f.avif"
+          "path": "dark/3-route-mobile-750-60c715f3ee.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "dark/3-route-mobile-1080-b2b9e48694.avif"
+          "path": "dark/3-route-mobile-1080-9f6e48ebf5.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "dark/3-route-mobile-1440-f2cc4e241d.avif"
+          "path": "dark/3-route-mobile-1440-6782a4d7dc.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "dark/3-route-mobile-750-d9887f57dc.webp"
+          "path": "dark/3-route-mobile-750-3b814730be.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "dark/3-route-mobile-1080-e56f984a6c.webp"
+          "path": "dark/3-route-mobile-1080-4b57ee9d4a.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "dark/3-route-mobile-1440-ac901bde86.webp"
+          "path": "dark/3-route-mobile-1440-bc165da709.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "dark/3-route-mobile-750-c6eb094d6d.jpg"
+          "path": "dark/3-route-mobile-750-4281809c82.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "dark/3-route-mobile-1080-d8ff34014c.jpg"
+          "path": "dark/3-route-mobile-1080-c54cb685bc.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "dark/3-route-mobile-1440-a909a40d8a.jpg"
+          "path": "dark/3-route-mobile-1440-bf8a17bd79.jpg"
         }
       ]
     },
@@ -1274,53 +1274,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#788898",
-      "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBQCdASoUACQAPt1apkyopSOiMBVdURAbiWVmQFUy3IEmi9DvEg+bU7RsFLwlwYGnJ+rGoAD+yuE9yfv/OMz/jatmBucJNKL3MwKALSa/L19wv5WM7PoBB59Qy7ct23dZ9DLVGOtHingT+xZL7BaslPytSup7tynscLmfCJaQrcoAAAA=",
+      "dominantColour": "#080808",
+      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJZQCdAB58EqjLE+b74gAA/q0gtCTbqEx48XbCuPQzS6jitSf2Y9Od1PClNZCkDRN9T4ESrfoAAA==",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "dark/4-documents-pc-1280-592de274b1.avif"
+          "path": "dark/4-documents-pc-1280-a9b6778034.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "dark/4-documents-pc-1920-9beb3de061.avif"
+          "path": "dark/4-documents-pc-1920-92eab8df57.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "dark/4-documents-pc-2560-a92bc8a6d6.avif"
+          "path": "dark/4-documents-pc-2560-98a34bf534.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "dark/4-documents-pc-1280-1ba64a5cbc.webp"
+          "path": "dark/4-documents-pc-1280-393ed56f41.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "dark/4-documents-pc-1920-da545bfd12.webp"
+          "path": "dark/4-documents-pc-1920-9486746e99.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "dark/4-documents-pc-2560-2e3cc557bc.webp"
+          "path": "dark/4-documents-pc-2560-d832c03b73.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "dark/4-documents-pc-1280-9aa9c5a33a.jpg"
+          "path": "dark/4-documents-pc-1280-ec5cd42a2b.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "dark/4-documents-pc-1920-a1b999dffb.jpg"
+          "path": "dark/4-documents-pc-1920-3139332237.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "dark/4-documents-pc-2560-fc38837d40.jpg"
+          "path": "dark/4-documents-pc-2560-1f3cf6e1e8.jpg"
         }
       ]
     },
@@ -1337,53 +1337,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#080808",
-      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJZQCdAB58EqjLE+b74gAA/q0gtCTbqEx48XbCuPQzS6jitSf2Y9Od1PClNZCkDRN9T4ESrfoAAA==",
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBQCdASoUACQAPt1apkyopSOiMBVdURAbiWVmQFUy3IEmi9DvEg+bU7RsFLwlwYGnJ+rGoAD+yuE9yfv/OMz/jatmBucJNKL3MwKALSa/L19wv5WM7PoBB59Qy7ct23dZ9DLVGOtHingT+xZL7BaslPytSup7tynscLmfCJaQrcoAAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "dark/4-documents-mobile-750-44df472a37.avif"
+          "path": "dark/4-documents-mobile-750-436bae9b0b.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "dark/4-documents-mobile-1080-b51b934bc1.avif"
+          "path": "dark/4-documents-mobile-1080-df01d031f6.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "dark/4-documents-mobile-1440-10320b15ee.avif"
+          "path": "dark/4-documents-mobile-1440-507d84e97b.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "dark/4-documents-mobile-750-780041ffbb.webp"
+          "path": "dark/4-documents-mobile-750-f7a4f7f7c0.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "dark/4-documents-mobile-1080-86acb7368a.webp"
+          "path": "dark/4-documents-mobile-1080-cf3a54ae5e.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "dark/4-documents-mobile-1440-8bc90ffbe6.webp"
+          "path": "dark/4-documents-mobile-1440-f6f7e3bb9f.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "dark/4-documents-mobile-750-66663faa90.jpg"
+          "path": "dark/4-documents-mobile-750-a8e8806a2c.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "dark/4-documents-mobile-1080-f7f434fbd9.jpg"
+          "path": "dark/4-documents-mobile-1080-00b625a33a.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "dark/4-documents-mobile-1440-2439830d19.jpg"
+          "path": "dark/4-documents-mobile-1440-0b95baa1d2.jpg"
         }
       ]
     },
@@ -1400,53 +1400,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#989888",
-      "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwBACdASoUACQAPt1mp00or6OiMBqoAfAbiWcAyrQ+RVOtnEFkwSZC3toulYA8AP7Zzlf6Y8whnAmLb4NXg8z4mM8DxkKdgb1ntfvI2lMuv+MvtX0BsP3+czWa4twHL0rgAAAA",
+      "dominantColour": "#180808",
+      "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPt1cp00opSOiMAgBEBuJZwCdACHcflef9M6J2JAA/iaY6hrEYOJRQjRRv5mmHMALVsF2xdPajT4PaEMyAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "dark/5-checkin-pc-1280-42f281b125.avif"
+          "path": "dark/5-checkin-pc-1280-b78c654599.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "dark/5-checkin-pc-1920-c968c42a81.avif"
+          "path": "dark/5-checkin-pc-1920-1c7ad36eb2.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "dark/5-checkin-pc-2560-16afa37d97.avif"
+          "path": "dark/5-checkin-pc-2560-4580a14e15.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "dark/5-checkin-pc-1280-5c486a4e01.webp"
+          "path": "dark/5-checkin-pc-1280-a4dc3c5d4f.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "dark/5-checkin-pc-1920-8488618842.webp"
+          "path": "dark/5-checkin-pc-1920-e337879019.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "dark/5-checkin-pc-2560-5a524fdc23.webp"
+          "path": "dark/5-checkin-pc-2560-1405f5e186.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "dark/5-checkin-pc-1280-5c93a15d1f.jpg"
+          "path": "dark/5-checkin-pc-1280-b53d1fef1b.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "dark/5-checkin-pc-1920-e79c495205.jpg"
+          "path": "dark/5-checkin-pc-1920-359f3e34b7.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "dark/5-checkin-pc-2560-4bd1b6af96.jpg"
+          "path": "dark/5-checkin-pc-2560-ba81610925.jpg"
         }
       ]
     },
@@ -1464,52 +1464,52 @@
         0.62
       ],
       "dominantColour": "#788898",
-      "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoUACQAPt1co00ovKMiMBqqq5AbiWcAxcg96M46/YQTY9TGR2LCmYAA/quZaV7zohkWmrIx5jx+HVk5VtSrTYAygJmUayXJW3MoRBu8JPVNMTUzzHKPYAAA",
+      "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoUACQAPt1ipk2opaMmKqwBEBuJZQC+SE5hAycrojyrMNOhQAD+ue3tWA350qZ2QQ/cOQ1fIQNe1UaFS0ApFww/Bph6DDGBltwQ2zJsqvATvp+r5hxeZYpIdyL/Gqt8q/vGnQwAAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "dark/5-checkin-mobile-750-852f42d762.avif"
+          "path": "dark/5-checkin-mobile-750-625130ec20.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "dark/5-checkin-mobile-1080-b4a3b4a557.avif"
+          "path": "dark/5-checkin-mobile-1080-b01d2078ad.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "dark/5-checkin-mobile-1440-200fd5a540.avif"
+          "path": "dark/5-checkin-mobile-1440-c834d49182.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "dark/5-checkin-mobile-750-598bb0c1b6.webp"
+          "path": "dark/5-checkin-mobile-750-50f20fc8fb.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "dark/5-checkin-mobile-1080-9f1d611c26.webp"
+          "path": "dark/5-checkin-mobile-1080-17251f63bc.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "dark/5-checkin-mobile-1440-e7fd1de078.webp"
+          "path": "dark/5-checkin-mobile-1440-8c661e3d31.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "dark/5-checkin-mobile-750-a9838fd90d.jpg"
+          "path": "dark/5-checkin-mobile-750-e498cbd51c.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "dark/5-checkin-mobile-1080-cba6251b54.jpg"
+          "path": "dark/5-checkin-mobile-1080-d2b007527d.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "dark/5-checkin-mobile-1440-03c91b3109.jpg"
+          "path": "dark/5-checkin-mobile-1440-3b711e488c.jpg"
         }
       ]
     },
@@ -1526,53 +1526,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#788898",
-      "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCw7BuCNh5kk4Q6JUAA+mDSUYW4lcUGIciMc9HraEQosDJgujlbffwAAA==",
+      "dominantColour": "#989898",
+      "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAAsAPt1epkyopSOiMAgBEBuJQBOgBDswEKd+ZYwA/IEnCGtHJ7n45wGmfIPM4xarvy4fbBuqcW/AAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "dark/6-empty-pc-1280-e180d89b80.avif"
+          "path": "dark/6-empty-pc-1280-ce3b241138.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "dark/6-empty-pc-1920-3a3dd14ccd.avif"
+          "path": "dark/6-empty-pc-1920-48eaf1c5f3.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "dark/6-empty-pc-2560-8e58b743e1.avif"
+          "path": "dark/6-empty-pc-2560-e03e729a34.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "dark/6-empty-pc-1280-bfc8014a5c.webp"
+          "path": "dark/6-empty-pc-1280-f6102fba27.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "dark/6-empty-pc-1920-b6f588033c.webp"
+          "path": "dark/6-empty-pc-1920-a66c9f4862.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "dark/6-empty-pc-2560-2a533ef7b7.webp"
+          "path": "dark/6-empty-pc-2560-1146a73753.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "dark/6-empty-pc-1280-468f90d11b.jpg"
+          "path": "dark/6-empty-pc-1280-eeaa74b9bf.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "dark/6-empty-pc-1920-976cb342e5.jpg"
+          "path": "dark/6-empty-pc-1920-58605fc89a.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "dark/6-empty-pc-2560-a00d3fd632.jpg"
+          "path": "dark/6-empty-pc-2560-c36ef6251a.jpg"
         }
       ]
     },
@@ -1652,53 +1652,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#788888",
-      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCdMoADDQrt/guNG5sgAPmgjLqMDTeagF9bVK5Pct6zsqDI6lHpHeUnMgAA",
+      "dominantColour": "#382818",
+      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwBACdASoUAAsAPt1apkyopSOiMAgBEBuJZQCdMoADVSsCqV7PPHZvFeAA+4yRaSj8y7x6UD4DiTYSNEbqNMPl8Cq4A1TIr/GygAAA",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "dark/7-success-pc-1280-1bd1220d87.avif"
+          "path": "dark/7-success-pc-1280-7170709a1b.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "dark/7-success-pc-1920-8ef50c0851.avif"
+          "path": "dark/7-success-pc-1920-8e59d70a56.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "dark/7-success-pc-2560-1d8d5b46c8.avif"
+          "path": "dark/7-success-pc-2560-5df8367eaa.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "dark/7-success-pc-1280-e2385ea877.webp"
+          "path": "dark/7-success-pc-1280-29a111549a.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "dark/7-success-pc-1920-b298f988b9.webp"
+          "path": "dark/7-success-pc-1920-16a2c91667.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "dark/7-success-pc-2560-2b0e16d04f.webp"
+          "path": "dark/7-success-pc-2560-53365fa153.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "dark/7-success-pc-1280-dbf0dcef59.jpg"
+          "path": "dark/7-success-pc-1280-248a4381c7.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "dark/7-success-pc-1920-cd0550e306.jpg"
+          "path": "dark/7-success-pc-1920-dc05408eca.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "dark/7-success-pc-2560-c48d9ed8df.jpg"
+          "path": "dark/7-success-pc-2560-b839f08c0a.jpg"
         }
       ]
     },
@@ -1715,53 +1715,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#788898",
-      "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQBQCdASoUACQAPt1kp0yopiOiMBVaqRAbiWcAwoAhSuq0Cut1GxEZcTpsjXYXc7i0MJM44ADtBXk9CuiqhgTS0wkgL2er47TKGT8g3zDFQ1acoSv7TWyA9Cyqx0/eyqFD6tjrm97HvwAA",
+      "dominantColour": "#989898",
+      "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoUACQAPtlcoUy7pSMiMAqrcBsJZwDDrCu/JSoOM5fNWRXT/4KbkAD+0AcYVTMOsbAsTHT+WNWRQ+/tvhdD3w9ORr/xo3G71twAzr7jUL0ZH9cvqR5MKAYeS3/2gAAA",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "dark/7-success-mobile-750-60c715f3ee.avif"
+          "path": "dark/7-success-mobile-750-95260d952d.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "dark/7-success-mobile-1080-9f6e48ebf5.avif"
+          "path": "dark/7-success-mobile-1080-70ceac7fc6.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "dark/7-success-mobile-1440-6782a4d7dc.avif"
+          "path": "dark/7-success-mobile-1440-71752fd89f.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "dark/7-success-mobile-750-3b814730be.webp"
+          "path": "dark/7-success-mobile-750-ad5b1587be.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "dark/7-success-mobile-1080-4b57ee9d4a.webp"
+          "path": "dark/7-success-mobile-1080-17c8147986.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "dark/7-success-mobile-1440-bc165da709.webp"
+          "path": "dark/7-success-mobile-1440-9ae9e8c05a.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "dark/7-success-mobile-750-4281809c82.jpg"
+          "path": "dark/7-success-mobile-750-3a66a9c872.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "dark/7-success-mobile-1080-c54cb685bc.jpg"
+          "path": "dark/7-success-mobile-1080-fd71a4871b.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "dark/7-success-mobile-1440-bf8a17bd79.jpg"
+          "path": "dark/7-success-mobile-1440-431d02b861.jpg"
         }
       ]
     },
@@ -1778,53 +1778,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#281818",
-      "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJZwCdACHXHcsT81xN+DAAy0RW6U26ErZFL3CNtsNcuNMOYAY6flzDTRXOZMrCwAA=",
+      "dominantColour": "#788898",
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJQBOl4AA6JMEOVKpuAADeMt1LIEJc2YNqrBwgjF+KCOlxfha9s/Cin6C2AAAA",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "cocoa/1-signin-pc-1280-310e013135.avif"
+          "path": "cocoa/1-signin-pc-1280-f5507a110c.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "cocoa/1-signin-pc-1920-3ca0625ec0.avif"
+          "path": "cocoa/1-signin-pc-1920-0670e87b2a.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "cocoa/1-signin-pc-2560-9997ab7a0d.avif"
+          "path": "cocoa/1-signin-pc-2560-0b1d70ad29.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "cocoa/1-signin-pc-1280-50ca67a9df.webp"
+          "path": "cocoa/1-signin-pc-1280-baf5d79ea5.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "cocoa/1-signin-pc-1920-5e33e2e9bd.webp"
+          "path": "cocoa/1-signin-pc-1920-b90633ca01.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "cocoa/1-signin-pc-2560-4465715ab7.webp"
+          "path": "cocoa/1-signin-pc-2560-3901eeed30.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "cocoa/1-signin-pc-1280-37b962e5d5.jpg"
+          "path": "cocoa/1-signin-pc-1280-679eb40315.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "cocoa/1-signin-pc-1920-423167a5fe.jpg"
+          "path": "cocoa/1-signin-pc-1920-357e01a4d6.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "cocoa/1-signin-pc-2560-9853b8ffc9.jpg"
+          "path": "cocoa/1-signin-pc-2560-1da057ec46.jpg"
         }
       ]
     },
@@ -1841,53 +1841,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#788898",
-      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJQBOl4AA6JMEOVKpuAADeMt1LIEJc2YNqrBwgjF+KCOlxfha9s/Cin6C2AAAA",
+      "dominantColour": "#b8b8b8",
+      "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBQCdASoUACQAPt1kqE4otKOiMBVYApAbiWcAxNg1xg+XwGoFZ4yB5w75iBy9l7BugAD+7caf9bFMMNZhg2xOI7v1Yfn1z/CN9IuTsq8/ie1nuTXPtvAmsLyIE0wEWLdhQmdyWsnjbFxaG+d+h4cJQAA=",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "cocoa/1-signin-mobile-750-55a1049255.avif"
+          "path": "cocoa/1-signin-mobile-750-6fe6068f49.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "cocoa/1-signin-mobile-1080-b3ab443883.avif"
+          "path": "cocoa/1-signin-mobile-1080-0708d3271f.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "cocoa/1-signin-mobile-1440-d71e108263.avif"
+          "path": "cocoa/1-signin-mobile-1440-fa49e27b23.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "cocoa/1-signin-mobile-750-612dfe70f5.webp"
+          "path": "cocoa/1-signin-mobile-750-eff36749d3.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "cocoa/1-signin-mobile-1080-7d5da8cd27.webp"
+          "path": "cocoa/1-signin-mobile-1080-9082b2c9b9.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "cocoa/1-signin-mobile-1440-eb264238d9.webp"
+          "path": "cocoa/1-signin-mobile-1440-a5fec53ed5.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "cocoa/1-signin-mobile-750-82a839423d.jpg"
+          "path": "cocoa/1-signin-mobile-750-5b88c56877.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "cocoa/1-signin-mobile-1080-9a2113edef.jpg"
+          "path": "cocoa/1-signin-mobile-1080-ef694fb111.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "cocoa/1-signin-mobile-1440-b8e5f44898.jpg"
+          "path": "cocoa/1-signin-mobile-1440-97cfd70f6f.jpg"
         }
       ]
     },
@@ -1904,53 +1904,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#b8b8b8",
-      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJQBOgBDuHILcm15mYAP7UqXC1iWQQ4CALYgjSKwBOlZyZ3SoPOHSEM0qY0gAA",
+      "dominantColour": "#98a8b8",
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCdACHZqhT1bdN6J4AA/H+59e184phwi/YefgHnrndwBOd3V9lric1eU0AA",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "cocoa/2-dashboard-pc-1280-5f2f696800.avif"
+          "path": "cocoa/2-dashboard-pc-1280-b47d1366c0.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "cocoa/2-dashboard-pc-1920-369d20df13.avif"
+          "path": "cocoa/2-dashboard-pc-1920-3dfcfe6bf2.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "cocoa/2-dashboard-pc-2560-420bbc31f5.avif"
+          "path": "cocoa/2-dashboard-pc-2560-f08e6a3cda.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "cocoa/2-dashboard-pc-1280-918c295c9b.webp"
+          "path": "cocoa/2-dashboard-pc-1280-1d086b3938.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "cocoa/2-dashboard-pc-1920-1b6e5cae2e.webp"
+          "path": "cocoa/2-dashboard-pc-1920-cf79bf898d.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "cocoa/2-dashboard-pc-2560-7d4b99fcfd.webp"
+          "path": "cocoa/2-dashboard-pc-2560-2713aefb12.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "cocoa/2-dashboard-pc-1280-8f5fcad426.jpg"
+          "path": "cocoa/2-dashboard-pc-1280-61f7c65905.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "cocoa/2-dashboard-pc-1920-faa37d49e5.jpg"
+          "path": "cocoa/2-dashboard-pc-1920-0fce929500.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "cocoa/2-dashboard-pc-2560-d400625590.jpg"
+          "path": "cocoa/2-dashboard-pc-2560-9033fe093d.jpg"
         }
       ]
     },
@@ -1967,53 +1967,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#98a8b8",
-      "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBQCdASoUACQAPt1epk4opSMiMBVaqRAbiWUAqSfaxV1FN3X0ub9g4uI8Kfi9aduAAAD+64BvasBvzriu1nJIb/q7xTBChw1YopRV9yKd4+ke1idgwuY7s+GVVjMQ8ettXAVNG+kmcfzcnHrqXTW2kLQQAGCIAAA=",
+      "dominantColour": "#281818",
+      "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBQCdASoUACQAPtlco0y/pSMisAqr8BsJZwC4qCvcGi3KZnSZzg9GvaqxGKCLPA2ogAD+6lYHnXedvDX9SsGLiScRXct6/IANs0EjQvbi7P6Yy/h3ZrexpiD1rX51MtmF4tMAAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "cocoa/2-dashboard-mobile-750-195de56a4d.avif"
+          "path": "cocoa/2-dashboard-mobile-750-ccd891344e.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "cocoa/2-dashboard-mobile-1080-65aec3db72.avif"
+          "path": "cocoa/2-dashboard-mobile-1080-6fe23c895c.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "cocoa/2-dashboard-mobile-1440-52b902d788.avif"
+          "path": "cocoa/2-dashboard-mobile-1440-85dbe612e4.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "cocoa/2-dashboard-mobile-750-9ec8f65c4c.webp"
+          "path": "cocoa/2-dashboard-mobile-750-0701f8e7f7.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "cocoa/2-dashboard-mobile-1080-d0ed35d892.webp"
+          "path": "cocoa/2-dashboard-mobile-1080-bf536034c5.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "cocoa/2-dashboard-mobile-1440-ad448006a0.webp"
+          "path": "cocoa/2-dashboard-mobile-1440-753ff862b4.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "cocoa/2-dashboard-mobile-750-36426cded0.jpg"
+          "path": "cocoa/2-dashboard-mobile-750-94d3b4be0c.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "cocoa/2-dashboard-mobile-1080-a2c3a6ff54.jpg"
+          "path": "cocoa/2-dashboard-mobile-1080-97d66d8163.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "cocoa/2-dashboard-mobile-1440-dedee3dcc5.jpg"
+          "path": "cocoa/2-dashboard-mobile-1440-96cc3566b3.jpg"
         }
       ]
     },
@@ -2030,53 +2030,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#d8c8b8",
-      "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoUACQAPtlYpUyoJSOiMAqpABsJZwC4MDAebwjSVeejLlsgsKWAAP7sZdXAS2BdGy+CdgfVn5ghR/H6hjE2Xu73hQBMoHsecxgN3eHQbAoI/uOe8RzSZFNBp1bwjCf+aCE7VMeLi5I6gAAA",
+      "dominantColour": "#a8a8a8",
+      "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJYwCw7B8wdIbxA9lkg3MgAPcm5XDQQYbkrkaRqKDo+zYY8524uDv2aoGX+LaJvvRsvQJrdAA=",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "cocoa/3-route-pc-1280-23147a2234.avif"
+          "path": "cocoa/3-route-pc-1280-6b76266ac5.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "cocoa/3-route-pc-1920-da48fd3b3f.avif"
+          "path": "cocoa/3-route-pc-1920-7b584de385.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "cocoa/3-route-pc-2560-7d90aeeb19.avif"
+          "path": "cocoa/3-route-pc-2560-f00a808130.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "cocoa/3-route-pc-1280-3810125f66.webp"
+          "path": "cocoa/3-route-pc-1280-7e22fba432.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "cocoa/3-route-pc-1920-78987f87d4.webp"
+          "path": "cocoa/3-route-pc-1920-6cb77e9a47.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "cocoa/3-route-pc-2560-5c3be3f2df.webp"
+          "path": "cocoa/3-route-pc-2560-6fba61edf6.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "cocoa/3-route-pc-1280-3b48963dcc.jpg"
+          "path": "cocoa/3-route-pc-1280-824bc79024.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "cocoa/3-route-pc-1920-428e27934f.jpg"
+          "path": "cocoa/3-route-pc-1920-4a08f735e6.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "cocoa/3-route-pc-2560-cf1945ecf1.jpg"
+          "path": "cocoa/3-route-pc-2560-71cbefaacb.jpg"
         }
       ]
     },
@@ -2093,53 +2093,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#483828",
-      "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoUAAsAPt1epkyopSOiMAgBEBuJZQCdMoADgsm+UTcSVNSV1mQAAPjeQcJsbale5ss7uez9QhtaCYfTkKFIlJbOPH26HLQixrKKE6AA",
+      "dominantColour": "#98a8b8",
+      "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBQCdASoUACQAPtVcqEyoJaQiMAqpABqJZQDIXCHe2h+jmlu4LMNQ7Xp+IJhpfYMlmgAA/d19bDLKYqnS03lSr8nmEhZVtuJdkKQFfLdyOikc552fX2Fq4NTWxnF9+1BJgjhKFAakAAAA",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "cocoa/3-route-mobile-750-85fef9eed1.avif"
+          "path": "cocoa/3-route-mobile-750-cf63515352.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "cocoa/3-route-mobile-1080-5f067a5887.avif"
+          "path": "cocoa/3-route-mobile-1080-a8a8feaa8a.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "cocoa/3-route-mobile-1440-cbab823ea1.avif"
+          "path": "cocoa/3-route-mobile-1440-48973f644a.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "cocoa/3-route-mobile-750-5238fcef21.webp"
+          "path": "cocoa/3-route-mobile-750-5469f083f0.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "cocoa/3-route-mobile-1080-5e8492e3b9.webp"
+          "path": "cocoa/3-route-mobile-1080-748360de63.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "cocoa/3-route-mobile-1440-b7c9dd8970.webp"
+          "path": "cocoa/3-route-mobile-1440-d50e10c6ad.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "cocoa/3-route-mobile-750-df0d1ea49d.jpg"
+          "path": "cocoa/3-route-mobile-750-e18a1a1248.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "cocoa/3-route-mobile-1080-32f44c016e.jpg"
+          "path": "cocoa/3-route-mobile-1080-a8cd5ed276.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "cocoa/3-route-mobile-1440-234c9a23c5.jpg"
+          "path": "cocoa/3-route-mobile-1440-517a0ac1d8.jpg"
         }
       ]
     },
@@ -2156,53 +2156,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#98a8b8",
-      "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBQCdASoUACQAPt1Wp02opCOiMBVdURAbiWUAwNxdbWFGUHtkyUqFMrLqmiHdxWXxqtS4PxIAAP7Fb6MiYPeCLRYwuKC8DCIxShh4VDb5Py51D7EsjAqSGfSwynE21eRBTUNkZ6Xum2NUGvuDGmY9g7XeRGwkGRTk0pKZ7oq7/DVsWuT6Jcr5v//t5IAAAAA=",
+      "dominantColour": "#080808",
+      "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAAsAPt1eqE0opSQiMAgBEBuJZQCdACHZp1t1nY+sAAD8L3v6nNnzUZUH236rMtG3k6ofpAsOTGxIomMAvC9eIAEazJYbmMpLh2HaAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "cocoa/4-documents-pc-1280-97427778c4.avif"
+          "path": "cocoa/4-documents-pc-1280-8c8ac99956.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "cocoa/4-documents-pc-1920-7474a4b7c5.avif"
+          "path": "cocoa/4-documents-pc-1920-a4308a6934.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "cocoa/4-documents-pc-2560-66fff4254f.avif"
+          "path": "cocoa/4-documents-pc-2560-b3a955b8d5.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "cocoa/4-documents-pc-1280-ed11dcfab3.webp"
+          "path": "cocoa/4-documents-pc-1280-7a26f7e2fa.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "cocoa/4-documents-pc-1920-58054794d4.webp"
+          "path": "cocoa/4-documents-pc-1920-4111ad559a.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "cocoa/4-documents-pc-2560-7342e0dd84.webp"
+          "path": "cocoa/4-documents-pc-2560-c757613b4b.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "cocoa/4-documents-pc-1280-774874cb5f.jpg"
+          "path": "cocoa/4-documents-pc-1280-33a79bcc0b.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "cocoa/4-documents-pc-1920-6f3b9560ab.jpg"
+          "path": "cocoa/4-documents-pc-1920-f8ef7b5da9.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "cocoa/4-documents-pc-2560-ff092382c2.jpg"
+          "path": "cocoa/4-documents-pc-2560-a9dc1a5698.jpg"
         }
       ]
     },
@@ -2219,53 +2219,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#080808",
-      "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAAsAPt1eqE0opSQiMAgBEBuJZQCdACHZp1t1nY+sAAD8L3v6nNnzUZUH236rMtG3k6ofpAsOTGxIomMAvC9eIAEazJYbmMpLh2HaAAA=",
+      "dominantColour": "#98a8b8",
+      "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBQCdASoUACQAPt1Wp02opCOiMBVdURAbiWUAwNxdbWFGUHtkyUqFMrLqmiHdxWXxqtS4PxIAAP7Fb6MiYPeCLRYwuKC8DCIxShh4VDb5Py51D7EsjAqSGfSwynE21eRBTUNkZ6Xum2NUGvuDGmY9g7XeRGwkGRTk0pKZ7oq7/DVsWuT6Jcr5v//t5IAAAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "cocoa/4-documents-mobile-750-40f85c1465.avif"
+          "path": "cocoa/4-documents-mobile-750-94ceee9de5.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "cocoa/4-documents-mobile-1080-fab86ee619.avif"
+          "path": "cocoa/4-documents-mobile-1080-6e7b84cb74.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "cocoa/4-documents-mobile-1440-3b0e5a15cf.avif"
+          "path": "cocoa/4-documents-mobile-1440-244fa66060.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "cocoa/4-documents-mobile-750-1c0adb8f62.webp"
+          "path": "cocoa/4-documents-mobile-750-95955cc76c.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "cocoa/4-documents-mobile-1080-61afc44c05.webp"
+          "path": "cocoa/4-documents-mobile-1080-502769f155.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "cocoa/4-documents-mobile-1440-1a1b8d8c39.webp"
+          "path": "cocoa/4-documents-mobile-1440-ff418fb9de.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "cocoa/4-documents-mobile-750-3d98760f6b.jpg"
+          "path": "cocoa/4-documents-mobile-750-0c082237c3.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "cocoa/4-documents-mobile-1080-c0c7450914.jpg"
+          "path": "cocoa/4-documents-mobile-1080-1b9329d82e.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "cocoa/4-documents-mobile-1440-9a608cc835.jpg"
+          "path": "cocoa/4-documents-mobile-1440-0ecd486a6d.jpg"
         }
       ]
     },
@@ -2282,53 +2282,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#b8b8b8",
-      "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBQCdASoUACQAPt1kqE4otKOiMBVYApAbiWcAxNg1xg+XwGoFZ4yB5w75iBy9l7BugAD+7caf9bFMMNZhg2xOI7v1Yfn1z/CN9IuTsq8/ie1nuTXPtvAmsLyIE0wEWLdhQmdyWsnjbFxaG+d+h4cJQAA=",
+      "dominantColour": "#281818",
+      "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJZwCdACHXHcsT81xN+DAAy0RW6U26ErZFL3CNtsNcuNMOYAY6flzDTRXOZMrCwAA=",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "cocoa/5-checkin-pc-1280-7e2c9f9a4d.avif"
+          "path": "cocoa/5-checkin-pc-1280-310e013135.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "cocoa/5-checkin-pc-1920-b8f76d1b25.avif"
+          "path": "cocoa/5-checkin-pc-1920-3ca0625ec0.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "cocoa/5-checkin-pc-2560-161088d075.avif"
+          "path": "cocoa/5-checkin-pc-2560-9997ab7a0d.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "cocoa/5-checkin-pc-1280-0a8f4e8b38.webp"
+          "path": "cocoa/5-checkin-pc-1280-50ca67a9df.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "cocoa/5-checkin-pc-1920-0e13a7000d.webp"
+          "path": "cocoa/5-checkin-pc-1920-5e33e2e9bd.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "cocoa/5-checkin-pc-2560-085dc3569b.webp"
+          "path": "cocoa/5-checkin-pc-2560-4465715ab7.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "cocoa/5-checkin-pc-1280-87f5cf1580.jpg"
+          "path": "cocoa/5-checkin-pc-1280-37b962e5d5.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "cocoa/5-checkin-pc-1920-9fcbe5fde5.jpg"
+          "path": "cocoa/5-checkin-pc-1920-423167a5fe.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "cocoa/5-checkin-pc-2560-1032d766eb.jpg"
+          "path": "cocoa/5-checkin-pc-2560-9853b8ffc9.jpg"
         }
       ]
     },
@@ -2345,53 +2345,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#281818",
-      "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBQCdASoUACQAPtlco0y/pSMisAqr8BsJZwC4qCvcGi3KZnSZzg9GvaqxGKCLPA2ogAD+6lYHnXedvDX9SsGLiScRXct6/IANs0EjQvbi7P6Yy/h3ZrexpiD1rX51MtmF4tMAAAA=",
+      "dominantColour": "#98a8b8",
+      "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBQCdASoUACQAPt1epk4opSMiMBVaqRAbiWUAqSfaxV1FN3X0ub9g4uI8Kfi9aduAAAD+64BvasBvzriu1nJIb/q7xTBChw1YopRV9yKd4+ke1idgwuY7s+GVVjMQ8ettXAVNG+kmcfzcnHrqXTW2kLQQAGCIAAA=",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "cocoa/5-checkin-mobile-750-ccd891344e.avif"
+          "path": "cocoa/5-checkin-mobile-750-195de56a4d.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "cocoa/5-checkin-mobile-1080-6fe23c895c.avif"
+          "path": "cocoa/5-checkin-mobile-1080-65aec3db72.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "cocoa/5-checkin-mobile-1440-85dbe612e4.avif"
+          "path": "cocoa/5-checkin-mobile-1440-52b902d788.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "cocoa/5-checkin-mobile-750-0701f8e7f7.webp"
+          "path": "cocoa/5-checkin-mobile-750-9ec8f65c4c.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "cocoa/5-checkin-mobile-1080-bf536034c5.webp"
+          "path": "cocoa/5-checkin-mobile-1080-d0ed35d892.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "cocoa/5-checkin-mobile-1440-753ff862b4.webp"
+          "path": "cocoa/5-checkin-mobile-1440-ad448006a0.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "cocoa/5-checkin-mobile-750-94d3b4be0c.jpg"
+          "path": "cocoa/5-checkin-mobile-750-36426cded0.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "cocoa/5-checkin-mobile-1080-97d66d8163.jpg"
+          "path": "cocoa/5-checkin-mobile-1080-a2c3a6ff54.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "cocoa/5-checkin-mobile-1440-96cc3566b3.jpg"
+          "path": "cocoa/5-checkin-mobile-1440-dedee3dcc5.jpg"
         }
       ]
     },
@@ -2408,53 +2408,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#98a8b8",
-      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJYwCdACHZqhT1bdN6J4AA/H+59e184phwi/YefgHnrndwBOd3V9lric1eU0AA",
+      "dominantColour": "#b8b8b8",
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJQBOgBDuHILcm15mYAP7UqXC1iWQQ4CALYgjSKwBOlZyZ3SoPOHSEM0qY0gAA",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "cocoa/6-empty-pc-1280-b47d1366c0.avif"
+          "path": "cocoa/6-empty-pc-1280-5f2f696800.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "cocoa/6-empty-pc-1920-3dfcfe6bf2.avif"
+          "path": "cocoa/6-empty-pc-1920-369d20df13.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "cocoa/6-empty-pc-2560-f08e6a3cda.avif"
+          "path": "cocoa/6-empty-pc-2560-420bbc31f5.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "cocoa/6-empty-pc-1280-1d086b3938.webp"
+          "path": "cocoa/6-empty-pc-1280-918c295c9b.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "cocoa/6-empty-pc-1920-cf79bf898d.webp"
+          "path": "cocoa/6-empty-pc-1920-1b6e5cae2e.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "cocoa/6-empty-pc-2560-2713aefb12.webp"
+          "path": "cocoa/6-empty-pc-2560-7d4b99fcfd.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "cocoa/6-empty-pc-1280-61f7c65905.jpg"
+          "path": "cocoa/6-empty-pc-1280-8f5fcad426.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "cocoa/6-empty-pc-1920-0fce929500.jpg"
+          "path": "cocoa/6-empty-pc-1920-faa37d49e5.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "cocoa/6-empty-pc-2560-9033fe093d.jpg"
+          "path": "cocoa/6-empty-pc-2560-d400625590.jpg"
         }
       ]
     },
@@ -2534,53 +2534,53 @@
         0.8,
         0.65
       ],
-      "dominantColour": "#a8a8a8",
-      "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJYwCw7B8wdIbxA9lkg3MgAPcm5XDQQYbkrkaRqKDo+zYY8524uDv2aoGX+LaJvvRsvQJrdAA=",
+      "dominantColour": "#483828",
+      "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoUAAsAPt1epkyopSOiMAgBEBuJZQCdMoADgsm+UTcSVNSV1mQAAPjeQcJsbale5ss7uez9QhtaCYfTkKFIlJbOPH26HLQixrKKE6AA",
       "variants": [
         {
           "format": "avif",
           "width": 1280,
-          "path": "cocoa/7-success-pc-1280-6b76266ac5.avif"
+          "path": "cocoa/7-success-pc-1280-16a067d9e0.avif"
         },
         {
           "format": "avif",
           "width": 1920,
-          "path": "cocoa/7-success-pc-1920-7b584de385.avif"
+          "path": "cocoa/7-success-pc-1920-312af318f0.avif"
         },
         {
           "format": "avif",
           "width": 2560,
-          "path": "cocoa/7-success-pc-2560-f00a808130.avif"
+          "path": "cocoa/7-success-pc-2560-882d8b00db.avif"
         },
         {
           "format": "webp",
           "width": 1280,
-          "path": "cocoa/7-success-pc-1280-7e22fba432.webp"
+          "path": "cocoa/7-success-pc-1280-5de1f06d53.webp"
         },
         {
           "format": "webp",
           "width": 1920,
-          "path": "cocoa/7-success-pc-1920-6cb77e9a47.webp"
+          "path": "cocoa/7-success-pc-1920-fa2d4f592e.webp"
         },
         {
           "format": "webp",
           "width": 2560,
-          "path": "cocoa/7-success-pc-2560-6fba61edf6.webp"
+          "path": "cocoa/7-success-pc-2560-2e1bd8c48a.webp"
         },
         {
           "format": "jpg",
           "width": 1280,
-          "path": "cocoa/7-success-pc-1280-824bc79024.jpg"
+          "path": "cocoa/7-success-pc-1280-0b9b39ef07.jpg"
         },
         {
           "format": "jpg",
           "width": 1920,
-          "path": "cocoa/7-success-pc-1920-4a08f735e6.jpg"
+          "path": "cocoa/7-success-pc-1920-e0478a7f44.jpg"
         },
         {
           "format": "jpg",
           "width": 2560,
-          "path": "cocoa/7-success-pc-2560-71cbefaacb.jpg"
+          "path": "cocoa/7-success-pc-2560-fd40673350.jpg"
         }
       ]
     },
@@ -2597,53 +2597,53 @@
         0.5,
         0.62
       ],
-      "dominantColour": "#98a8b8",
-      "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBQCdASoUACQAPtVcqEyoJaQiMAqpABqJZQDIXCHe2h+jmlu4LMNQ7Xp+IJhpfYMlmgAA/d19bDLKYqnS03lSr8nmEhZVtuJdkKQFfLdyOikc552fX2Fq4NTWxnF9+1BJgjhKFAakAAAA",
+      "dominantColour": "#d8c8b8",
+      "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoUACQAPtlYpUyoJSOiMAqpABsJZwC4MDAebwjSVeejLlsgsKWAAP7sZdXAS2BdGy+CdgfVn5ghR/H6hjE2Xu73hQBMoHsecxgN3eHQbAoI/uOe8RzSZFNBp1bwjCf+aCE7VMeLi5I6gAAA",
       "variants": [
         {
           "format": "avif",
           "width": 750,
-          "path": "cocoa/7-success-mobile-750-cf63515352.avif"
+          "path": "cocoa/7-success-mobile-750-f65bdae209.avif"
         },
         {
           "format": "avif",
           "width": 1080,
-          "path": "cocoa/7-success-mobile-1080-a8a8feaa8a.avif"
+          "path": "cocoa/7-success-mobile-1080-2dc808fcf4.avif"
         },
         {
           "format": "avif",
           "width": 1440,
-          "path": "cocoa/7-success-mobile-1440-48973f644a.avif"
+          "path": "cocoa/7-success-mobile-1440-e9eb024ca9.avif"
         },
         {
           "format": "webp",
           "width": 750,
-          "path": "cocoa/7-success-mobile-750-5469f083f0.webp"
+          "path": "cocoa/7-success-mobile-750-6016e73b7a.webp"
         },
         {
           "format": "webp",
           "width": 1080,
-          "path": "cocoa/7-success-mobile-1080-748360de63.webp"
+          "path": "cocoa/7-success-mobile-1080-154719e31a.webp"
         },
         {
           "format": "webp",
           "width": 1440,
-          "path": "cocoa/7-success-mobile-1440-d50e10c6ad.webp"
+          "path": "cocoa/7-success-mobile-1440-1ad03030d5.webp"
         },
         {
           "format": "jpg",
           "width": 750,
-          "path": "cocoa/7-success-mobile-750-e18a1a1248.jpg"
+          "path": "cocoa/7-success-mobile-750-2585093354.jpg"
         },
         {
           "format": "jpg",
           "width": 1080,
-          "path": "cocoa/7-success-mobile-1080-a8cd5ed276.jpg"
+          "path": "cocoa/7-success-mobile-1080-124f6ac3fc.jpg"
         },
         {
           "format": "jpg",
           "width": 1440,
-          "path": "cocoa/7-success-mobile-1440-517a0ac1d8.jpg"
+          "path": "cocoa/7-success-mobile-1440-2fef93746b.jpg"
         }
       ]
     }
