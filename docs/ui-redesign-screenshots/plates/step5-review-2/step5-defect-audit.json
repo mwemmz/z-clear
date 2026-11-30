@@ -1,0 +1,244 @@
+{
+  "round": "step5-defects",
+  "scenarios": 6,
+  "failures": 0,
+  "note": "Playwright DOM audit against the dev harness. All data is synthetic.",
+  "rows": [
+    {
+      "id": "case-agent-light",
+      "role": "agent_staff",
+      "theme": "light",
+      "target": "/#/cases/00000000-0000-4000-8000-000000000101/overview",
+      "width": 1366,
+      "height": 768,
+      "waitFor": "[data-testid=\"case-overview\"]",
+      "kind": "case",
+      "roleAccent": "#0969da",
+      "demo": {
+        "fontSize": "22px",
+        "minHeight": "44px",
+        "width": 94,
+        "height": 44
+      },
+      "visibleStatusPills": ["In transit"],
+      "headerPills": 1,
+      "visibleCurrentStageLabels": 0,
+      "clippedLabels": [],
+      "overview": {
+        "present": true,
+        "facts": ["Goods", "Route", "Recorded value", "Expected arrival"],
+        "people": "People on this caseImporterKafue Metals Ltd (sample)Clearing agentYou · Clearing agentDriverAssigned to this case",
+        "ring": true,
+        "clock": true
+      },
+      "stageCaption": null,
+      "exactDate": true,
+      "relativeTime": true,
+      "uuidFragments": [],
+      "internalCopy": [],
+      "timelineMeta": [
+        "29 Nov 2026, 16:08 · 20 hours ago · You",
+        "30 Nov 2026, 00:08 · 12 hours ago · You",
+        "30 Nov 2026, 07:08 · 5 hours ago · You",
+        "30 Nov 2026, 11:23 · 45 minutes ago · You"
+      ],
+      "hasReadyStrip": false,
+      "failures": []
+    },
+    {
+      "id": "case-agent-cocoa",
+      "role": "agent_staff",
+      "theme": "cocoa",
+      "target": "/#/cases/00000000-0000-4000-8000-000000000101/overview",
+      "width": 1366,
+      "height": 768,
+      "waitFor": "[data-testid=\"case-overview\"]",
+      "kind": "case",
+      "roleAccent": "#4a3024",
+      "demo": {
+        "fontSize": "22px",
+        "minHeight": "44px",
+        "width": 94,
+        "height": 44
+      },
+      "visibleStatusPills": ["In transit"],
+      "headerPills": 1,
+      "visibleCurrentStageLabels": 0,
+      "clippedLabels": [],
+      "overview": {
+        "present": true,
+        "facts": ["Goods", "Route", "Recorded value", "Expected arrival"],
+        "people": "People on this caseImporterKafue Metals Ltd (sample)Clearing agentYou · Clearing agentDriverAssigned to this case",
+        "ring": true,
+        "clock": true
+      },
+      "stageCaption": null,
+      "exactDate": true,
+      "relativeTime": true,
+      "uuidFragments": [],
+      "internalCopy": [],
+      "timelineMeta": [
+        "29 Nov 2026, 16:08 · 20 hours ago · You",
+        "30 Nov 2026, 00:08 · 12 hours ago · You",
+        "30 Nov 2026, 07:08 · 5 hours ago · You",
+        "30 Nov 2026, 11:23 · 45 minutes ago · You"
+      ],
+      "hasReadyStrip": false,
+      "failures": []
+    },
+    {
+      "id": "case-importer-mobile",
+      "role": "client_viewer",
+      "theme": "light",
+      "target": "/#/cases/00000000-0000-4000-8000-000000000101/overview",
+      "width": 390,
+      "height": 844,
+      "waitFor": "[data-testid=\"case-overview\"]",
+      "kind": "case",
+      "roleAccent": "#1a7f37",
+      "demo": {
+        "fontSize": "22px",
+        "minHeight": "44px",
+        "width": 94,
+        "height": 44
+      },
+      "visibleStatusPills": ["In transit"],
+      "headerPills": 1,
+      "visibleCurrentStageLabels": 0,
+      "clippedLabels": [],
+      "overview": {
+        "present": true,
+        "facts": ["Goods", "Route", "Recorded value", "Expected arrival"],
+        "people": "People on this caseImporterKafue Metals Ltd (sample)Clearing agentAppointed to this caseDriverAssigned to this case",
+        "ring": true,
+        "clock": true
+      },
+      "stageCaption": null,
+      "exactDate": true,
+      "relativeTime": true,
+      "uuidFragments": [],
+      "internalCopy": [],
+      "timelineMeta": [
+        "29 Nov 2026, 16:08 · 20 hours ago · Clearing agent",
+        "30 Nov 2026, 00:08 · 12 hours ago · Clearing agent",
+        "30 Nov 2026, 07:08 · 5 hours ago · Clearing agent",
+        "30 Nov 2026, 11:23 · 45 minutes ago · Clearing agent"
+      ],
+      "hasReadyStrip": false,
+      "failures": []
+    },
+    {
+      "id": "case-agent-activity",
+      "role": "agent_staff",
+      "theme": "light",
+      "target": "/#/cases/00000000-0000-4000-8000-000000000101/activity",
+      "width": 1366,
+      "height": 768,
+      "waitFor": "#case-panel-activity .timeline",
+      "kind": "activity",
+      "roleAccent": "#0969da",
+      "demo": {
+        "fontSize": "22px",
+        "minHeight": "44px",
+        "width": 94,
+        "height": 44
+      },
+      "visibleStatusPills": ["In transit"],
+      "headerPills": 1,
+      "visibleCurrentStageLabels": 0,
+      "clippedLabels": [],
+      "overview": {
+        "present": true,
+        "facts": ["Goods", "Route", "Recorded value", "Expected arrival"],
+        "people": "People on this caseImporterKafue Metals Ltd (sample)Clearing agentYou · Clearing agentDriverAssigned to this case",
+        "ring": true,
+        "clock": true
+      },
+      "stageCaption": null,
+      "exactDate": true,
+      "relativeTime": true,
+      "uuidFragments": [],
+      "internalCopy": [],
+      "timelineMeta": [
+        "29 Nov 2026, 16:08 · 20 hours ago · You",
+        "30 Nov 2026, 00:08 · 12 hours ago · You",
+        "30 Nov 2026, 07:08 · 5 hours ago · You",
+        "30 Nov 2026, 11:23 · 45 minutes ago · You"
+      ],
+      "hasReadyStrip": false,
+      "failures": []
+    },
+    {
+      "id": "importer-home-mobile",
+      "role": "client_viewer",
+      "theme": "light",
+      "target": "/#/",
+      "width": 390,
+      "height": 844,
+      "waitFor": "[data-testid=\"importer-home\"]",
+      "kind": "home",
+      "roleAccent": "#1a7f37",
+      "demo": {
+        "fontSize": "22px",
+        "minHeight": "44px",
+        "width": 94,
+        "height": 44
+      },
+      "visibleStatusPills": ["In transit"],
+      "headerPills": 0,
+      "visibleCurrentStageLabels": 0,
+      "clippedLabels": [],
+      "overview": {
+        "present": false,
+        "facts": [],
+        "people": "",
+        "ring": false,
+        "clock": false
+      },
+      "stageCaption": "Updated 45 minutes ago",
+      "exactDate": false,
+      "relativeTime": true,
+      "uuidFragments": [],
+      "internalCopy": [],
+      "timelineMeta": [],
+      "hasReadyStrip": false,
+      "failures": []
+    },
+    {
+      "id": "admin-home-accent",
+      "role": "platform_admin",
+      "theme": "light",
+      "target": "/#/",
+      "width": 1366,
+      "height": 768,
+      "waitFor": ".shell__content",
+      "kind": "home",
+      "roleAccent": "#cf222e",
+      "demo": {
+        "fontSize": "22px",
+        "minHeight": "44px",
+        "width": 94,
+        "height": 44
+      },
+      "visibleStatusPills": [],
+      "headerPills": 0,
+      "visibleCurrentStageLabels": 0,
+      "clippedLabels": [],
+      "overview": {
+        "present": false,
+        "facts": [],
+        "people": "",
+        "ring": false,
+        "clock": false
+      },
+      "stageCaption": null,
+      "exactDate": false,
+      "relativeTime": false,
+      "uuidFragments": [],
+      "internalCopy": [],
+      "timelineMeta": [],
+      "hasReadyStrip": false,
+      "failures": []
+    }
+  ]
+}
