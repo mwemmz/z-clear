@@ -1,0 +1,549 @@
+{
+  "round": "photo-final",
+  "scenarios": 9,
+  "failures": 0,
+  "note": "Playwright + axe-core against the dev harness. All data is synthetic.",
+  "rows": [
+    {
+      "id": "pc-case-light-1366",
+      "kind": "pc-case",
+      "role": "agent_staff",
+      "theme": "light",
+      "target": "/#/cases/00000000-0000-4000-8000-000000000101",
+      "width": 1366,
+      "height": 768,
+      "waitFor": "[data-testid=\"case-overview\"]",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "plate": {
+        "present": true,
+        "ariaHidden": "true",
+        "photo": "full",
+        "intensity": "hero",
+        "band": "hero",
+        "box": {
+          "left": 0,
+          "top": 0,
+          "right": 1366,
+          "bottom": 338,
+          "width": 1366,
+          "height": 338,
+          "radius": "0px",
+          "position": "fixed"
+        }
+      },
+      "scrim": {
+        "tokens": {
+          "textzone": 0.67,
+          "subject": 0.16
+        },
+        "background": "linear-gradient(90deg, color(srgb 0.964706 0.972549 0.980392 / 0.67) 0%, color(srgb 0.964706 0.972549 0.980392 / 0.67) 55%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 70%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 100%)"
+      },
+      "content": {
+        "left": 395,
+        "top": 80,
+        "right": 1219,
+        "bottom": 1303,
+        "width": 824,
+        "height": 1223,
+        "radius": "0px",
+        "position": "static"
+      },
+      "panelRight": 955,
+      "freeRatio": 0.32,
+      "subjectPanelRatio": 0.085,
+      "overlap": "-40px",
+      "sheet": null,
+      "nav": null,
+      "contrast": [],
+      "reasons": []
+    },
+    {
+      "id": "pc-case-light-1920",
+      "kind": "pc-case",
+      "role": "agent_staff",
+      "theme": "light",
+      "target": "/#/cases/00000000-0000-4000-8000-000000000101",
+      "width": 1920,
+      "height": 1080,
+      "waitFor": "[data-testid=\"case-overview\"]",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "plate": {
+        "present": true,
+        "ariaHidden": "true",
+        "photo": "full",
+        "intensity": "hero",
+        "band": "hero",
+        "box": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 460,
+          "width": 1920,
+          "height": 460,
+          "radius": "0px",
+          "position": "fixed"
+        }
+      },
+      "scrim": {
+        "tokens": {
+          "textzone": 0.67,
+          "subject": 0.16
+        },
+        "background": "linear-gradient(90deg, color(srgb 0.964706 0.972549 0.980392 / 0.67) 0%, color(srgb 0.964706 0.972549 0.980392 / 0.67) 55%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 70%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 100%)"
+      },
+      "content": {
+        "left": 672,
+        "top": 80,
+        "right": 1496,
+        "bottom": 1303,
+        "width": 824,
+        "height": 1223,
+        "radius": "0px",
+        "position": "static"
+      },
+      "panelRight": 1232,
+      "freeRatio": 0.32,
+      "subjectPanelRatio": 0.085,
+      "overlap": "-40px",
+      "sheet": null,
+      "nav": null,
+      "contrast": [],
+      "reasons": []
+    },
+    {
+      "id": "pc-case-cocoa-1366",
+      "kind": "pc-case",
+      "role": "agent_staff",
+      "theme": "cocoa",
+      "target": "/#/cases/00000000-0000-4000-8000-000000000101",
+      "width": 1366,
+      "height": 768,
+      "waitFor": "[data-testid=\"case-overview\"]",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "plate": {
+        "present": true,
+        "ariaHidden": "true",
+        "photo": "full",
+        "intensity": "hero",
+        "band": "hero",
+        "box": {
+          "left": 0,
+          "top": 0,
+          "right": 1366,
+          "bottom": 338,
+          "width": 1366,
+          "height": 338,
+          "radius": "0px",
+          "position": "fixed"
+        }
+      },
+      "scrim": {
+        "tokens": {
+          "textzone": 0.67,
+          "subject": 0.16
+        },
+        "background": "linear-gradient(90deg, color(srgb 0.964706 0.933333 0.87451 / 0.67) 0%, color(srgb 0.964706 0.933333 0.87451 / 0.67) 55%, color(srgb 0.964706 0.933333 0.87451 / 0.16) 70%, color(srgb 0.964706 0.933333 0.87451 / 0.16) 100%)"
+      },
+      "content": {
+        "left": 395,
+        "top": 80,
+        "right": 1219,
+        "bottom": 1303,
+        "width": 824,
+        "height": 1223,
+        "radius": "0px",
+        "position": "static"
+      },
+      "panelRight": 955,
+      "freeRatio": 0.32,
+      "subjectPanelRatio": 0.085,
+      "overlap": "-40px",
+      "sheet": null,
+      "nav": null,
+      "contrast": [],
+      "reasons": []
+    },
+    {
+      "id": "pc-case-dark-1366",
+      "kind": "pc-case",
+      "role": "agent_staff",
+      "theme": "dark",
+      "target": "/#/cases/00000000-0000-4000-8000-000000000101",
+      "width": 1366,
+      "height": 768,
+      "waitFor": "[data-testid=\"case-overview\"]",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "plate": {
+        "present": true,
+        "ariaHidden": "true",
+        "photo": "full",
+        "intensity": "hero",
+        "band": "hero",
+        "box": {
+          "left": 0,
+          "top": 0,
+          "right": 1366,
+          "bottom": 338,
+          "width": 1366,
+          "height": 338,
+          "radius": "0px",
+          "position": "fixed"
+        }
+      },
+      "scrim": {
+        "tokens": {
+          "textzone": 0.67,
+          "subject": 0.16
+        },
+        "background": "linear-gradient(90deg, color(srgb 0.0509804 0.0666667 0.0901961 / 0.67) 0%, color(srgb 0.0509804 0.0666667 0.0901961 / 0.67) 55%, color(srgb 0.0509804 0.0666667 0.0901961 / 0.16) 70%, color(srgb 0.0509804 0.0666667 0.0901961 / 0.16) 100%)"
+      },
+      "content": {
+        "left": 395,
+        "top": 80,
+        "right": 1219,
+        "bottom": 1303,
+        "width": 824,
+        "height": 1223,
+        "radius": "0px",
+        "position": "static"
+      },
+      "panelRight": 955,
+      "freeRatio": 0.32,
+      "subjectPanelRatio": 0.085,
+      "overlap": "-40px",
+      "sheet": null,
+      "nav": null,
+      "contrast": [],
+      "reasons": []
+    },
+    {
+      "id": "mobile-home-light",
+      "kind": "mobile-home",
+      "role": "client_viewer",
+      "theme": "light",
+      "target": "/#/",
+      "width": 390,
+      "height": 844,
+      "waitFor": "[data-testid=\"importer-home\"]",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "plate": {
+        "present": true,
+        "ariaHidden": "true",
+        "photo": "full",
+        "intensity": "hero",
+        "band": "hero",
+        "box": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 371,
+          "width": 390,
+          "height": 371,
+          "radius": "0px",
+          "position": "fixed"
+        }
+      },
+      "scrim": {
+        "tokens": {
+          "textzone": 0.67,
+          "subject": 0.16
+        },
+        "background": "linear-gradient(color(srgb 0.964706 0.972549 0.980392 / 0.67) 0%, color(srgb 0.964706 0.972549 0.980392 / 0.67) 35%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 50%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 80%, color(srgb 0.964706 0.972549 0.980392 / 0.67) 85%, color(srgb 0.964706 0.972549 0.980392 / 0.67) 100%)"
+      },
+      "content": {
+        "left": 12,
+        "top": 72,
+        "right": 378,
+        "bottom": 966,
+        "width": 366,
+        "height": 894,
+        "radius": "0px",
+        "position": "static"
+      },
+      "panelRight": null,
+      "freeRatio": null,
+      "subjectPanelRatio": 0,
+      "overlap": null,
+      "sheet": null,
+      "nav": {
+        "left": 16,
+        "top": 743,
+        "right": 374,
+        "bottom": 832,
+        "width": 358,
+        "height": 89,
+        "radius": "999px",
+        "position": "fixed"
+      },
+      "contrast": [],
+      "reasons": []
+    },
+    {
+      "id": "mobile-sheet-light",
+      "kind": "mobile-sheet",
+      "role": "client_viewer",
+      "theme": "light",
+      "target": "/#/cases",
+      "width": 390,
+      "height": 844,
+      "click": "Quick view",
+      "waitFor": ".page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "plate": {
+        "present": true,
+        "ariaHidden": "true",
+        "photo": "full",
+        "intensity": "dense",
+        "band": "strip",
+        "box": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 176,
+          "width": 390,
+          "height": 176,
+          "radius": "0px",
+          "position": "fixed"
+        }
+      },
+      "scrim": {
+        "tokens": {
+          "textzone": 0.67,
+          "subject": 0.16
+        },
+        "background": "linear-gradient(color(srgb 0.964706 0.972549 0.980392 / 0.67) 0%, color(srgb 0.964706 0.972549 0.980392 / 0.67) 35%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 50%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 80%, color(srgb 0.964706 0.972549 0.980392 / 0.67) 85%, color(srgb 0.964706 0.972549 0.980392 / 0.67) 100%)"
+      },
+      "content": {
+        "left": 12,
+        "top": 72,
+        "right": 378,
+        "bottom": 639,
+        "width": 366,
+        "height": 567,
+        "radius": "0px",
+        "position": "static"
+      },
+      "panelRight": null,
+      "freeRatio": null,
+      "subjectPanelRatio": 0,
+      "overlap": null,
+      "sheet": {
+        "left": 18,
+        "top": 371,
+        "right": 372,
+        "bottom": 987,
+        "width": 354,
+        "height": 616,
+        "radius": "28px",
+        "position": "fixed"
+      },
+      "nav": {
+        "left": 16,
+        "top": 743,
+        "right": 374,
+        "bottom": 832,
+        "width": 358,
+        "height": 89,
+        "radius": "999px",
+        "position": "fixed"
+      },
+      "contrast": [],
+      "reasons": []
+    },
+    {
+      "id": "mobile-home-cocoa",
+      "kind": "mobile-home",
+      "role": "client_viewer",
+      "theme": "cocoa",
+      "target": "/#/",
+      "width": 390,
+      "height": 844,
+      "waitFor": "[data-testid=\"importer-home\"]",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "plate": {
+        "present": true,
+        "ariaHidden": "true",
+        "photo": "full",
+        "intensity": "hero",
+        "band": "hero",
+        "box": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 371,
+          "width": 390,
+          "height": 371,
+          "radius": "0px",
+          "position": "fixed"
+        }
+      },
+      "scrim": {
+        "tokens": {
+          "textzone": 0.67,
+          "subject": 0.16
+        },
+        "background": "linear-gradient(color(srgb 0.964706 0.933333 0.87451 / 0.67) 0%, color(srgb 0.964706 0.933333 0.87451 / 0.67) 35%, color(srgb 0.964706 0.933333 0.87451 / 0.16) 50%, color(srgb 0.964706 0.933333 0.87451 / 0.16) 80%, color(srgb 0.964706 0.933333 0.87451 / 0.67) 85%, color(srgb 0.964706 0.933333 0.87451 / 0.67) 100%)"
+      },
+      "content": {
+        "left": 12,
+        "top": 72,
+        "right": 378,
+        "bottom": 966,
+        "width": 366,
+        "height": 894,
+        "radius": "0px",
+        "position": "static"
+      },
+      "panelRight": null,
+      "freeRatio": null,
+      "subjectPanelRatio": 0,
+      "overlap": null,
+      "sheet": null,
+      "nav": {
+        "left": 16,
+        "top": 743,
+        "right": 374,
+        "bottom": 832,
+        "width": 358,
+        "height": 89,
+        "radius": "999px",
+        "position": "fixed"
+      },
+      "contrast": [],
+      "reasons": []
+    },
+    {
+      "id": "mobile-home-dark",
+      "kind": "mobile-home",
+      "role": "client_viewer",
+      "theme": "dark",
+      "target": "/#/",
+      "width": 390,
+      "height": 844,
+      "waitFor": "[data-testid=\"importer-home\"]",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "plate": {
+        "present": true,
+        "ariaHidden": "true",
+        "photo": "full",
+        "intensity": "hero",
+        "band": "hero",
+        "box": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 371,
+          "width": 390,
+          "height": 371,
+          "radius": "0px",
+          "position": "fixed"
+        }
+      },
+      "scrim": {
+        "tokens": {
+          "textzone": 0.67,
+          "subject": 0.16
+        },
+        "background": "linear-gradient(color(srgb 0.0509804 0.0666667 0.0901961 / 0.67) 0%, color(srgb 0.0509804 0.0666667 0.0901961 / 0.67) 35%, color(srgb 0.0509804 0.0666667 0.0901961 / 0.16) 50%, color(srgb 0.0509804 0.0666667 0.0901961 / 0.16) 80%, color(srgb 0.0509804 0.0666667 0.0901961 / 0.67) 85%, color(srgb 0.0509804 0.0666667 0.0901961 / 0.67) 100%)"
+      },
+      "content": {
+        "left": 12,
+        "top": 72,
+        "right": 378,
+        "bottom": 966,
+        "width": 366,
+        "height": 894,
+        "radius": "0px",
+        "position": "static"
+      },
+      "panelRight": null,
+      "freeRatio": null,
+      "subjectPanelRatio": 0,
+      "overlap": null,
+      "sheet": null,
+      "nav": {
+        "left": 16,
+        "top": 743,
+        "right": 374,
+        "bottom": 832,
+        "width": 358,
+        "height": 89,
+        "radius": "999px",
+        "position": "fixed"
+      },
+      "contrast": [],
+      "reasons": []
+    },
+    {
+      "id": "signin-light",
+      "kind": "signin",
+      "role": "",
+      "theme": "light",
+      "target": "/#/sign-in",
+      "width": 1366,
+      "height": 768,
+      "waitFor": ".login-brand h1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "plate": {
+        "present": true,
+        "ariaHidden": "true",
+        "photo": "full",
+        "intensity": "hero",
+        "band": "hero",
+        "box": {
+          "left": 0,
+          "top": 0,
+          "right": 1366,
+          "bottom": 338,
+          "width": 1366,
+          "height": 338,
+          "radius": "0px",
+          "position": "fixed"
+        }
+      },
+      "scrim": {
+        "tokens": {
+          "textzone": 0.67,
+          "subject": 0.16
+        },
+        "background": "linear-gradient(90deg, color(srgb 0.964706 0.972549 0.980392 / 0.67) 0%, color(srgb 0.964706 0.972549 0.980392 / 0.67) 55%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 70%, color(srgb 0.964706 0.972549 0.980392 / 0.16) 100%)"
+      },
+      "content": null,
+      "panelRight": null,
+      "freeRatio": null,
+      "subjectPanelRatio": null,
+      "overlap": null,
+      "sheet": null,
+      "nav": null,
+      "contrast": [],
+      "reasons": []
+    }
+  ]
+}
