@@ -44,30 +44,76 @@ body {
   transition: opacity var(--dur-press, 200ms) var(--ease-out, ease);
 }
 
+/*
+ * Directional scrim: copy gets a strong local wash; the photographic subject
+ * gets only a light wash. PC fades left-to-right so the right-hand cockpit
+ * stays readable without hiding the corridor. Mobile keeps the top and bottom
+ * bands strong for the header, sheet and pill nav, with a light middle.
+ */
 .plate-layer__scrim {
   background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--plate-scrim-top) calc(var(--plate-scrim-strength) * 100%), transparent)
+    90deg,
+    color-mix(in srgb, var(--plate-scrim-top) calc(var(--plate-scrim-textzone) * 100%), transparent)
       0%,
+    color-mix(in srgb, var(--plate-scrim-top) calc(var(--plate-scrim-textzone) * 100%), transparent)
+      55%,
     color-mix(
         in srgb,
-        var(--plate-scrim-bottom) calc(var(--plate-scrim-strength) * 100%),
+        var(--plate-scrim-bottom) calc(var(--plate-scrim-subject) * 100%),
+        transparent
+      )
+      70%,
+    color-mix(
+        in srgb,
+        var(--plate-scrim-bottom) calc(var(--plate-scrim-subject) * 100%),
         transparent
       )
       100%
   );
 }
 
-.plate-layer[data-intensity='hero'] {
-  --plate-scrim-strength: var(--plate-scrim-hero);
-}
-
-.plate-layer[data-intensity='ambient'] {
-  --plate-scrim-strength: var(--plate-scrim-ambient);
-}
-
-.plate-layer[data-intensity='dense'] {
-  --plate-scrim-strength: var(--plate-scrim-dense);
+@media (max-width: 47.99rem) {
+  .plate-layer__scrim {
+    background: linear-gradient(
+      180deg,
+      color-mix(
+          in srgb,
+          var(--plate-scrim-top) calc(var(--plate-scrim-textzone) * 100%),
+          transparent
+        )
+        0%,
+      color-mix(
+          in srgb,
+          var(--plate-scrim-top) calc(var(--plate-scrim-textzone) * 100%),
+          transparent
+        )
+        35%,
+      color-mix(
+          in srgb,
+          var(--plate-scrim-bottom) calc(var(--plate-scrim-subject) * 100%),
+          transparent
+        )
+        50%,
+      color-mix(
+          in srgb,
+          var(--plate-scrim-bottom) calc(var(--plate-scrim-subject) * 100%),
+          transparent
+        )
+        80%,
+      color-mix(
+          in srgb,
+          var(--plate-scrim-top) calc(var(--plate-scrim-textzone) * 100%),
+          transparent
+        )
+        85%,
+      color-mix(
+          in srgb,
+          var(--plate-scrim-top) calc(var(--plate-scrim-textzone) * 100%),
+          transparent
+        )
+        100%
+    );
+  }
 }
 
 .plate-layer[data-photo='dim'] .plate-layer__image {
@@ -111,7 +157,11 @@ body {
   border: none;
   border-radius: 999px;
   box-shadow: none;
-  background: color-mix(in srgb, var(--plate-scrim-top) 88%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--plate-scrim-top) calc(var(--plate-scrim-textzone) * 100%),
+    transparent
+  );
   color: var(--text-on-plate);
   font-size: 13px;
   font-weight: 600;

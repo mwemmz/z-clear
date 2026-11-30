@@ -65,8 +65,11 @@ supplied files, so no provider or model name is claimed here.
 - `BackgroundPlate` is mounted once inside `AppRoutes` so it covers sign-in
   and the authenticated shell. It uses `picture`/`srcset` for AVIF → WebP →
   JPEG, `object-fit: cover`, the manifest focal point, a blurred placeholder
-  underneath and a theme scrim above. The first route plate is preloaded;
-  swaps are lazy. A load error or Photo Off falls back to the token gradient.
+  underneath and one directional scrim above. On PC the scrim is strongest
+  across the left 0–55% and fades to the light subject wash by 70%; on mobile
+  it is strongest across the top 35% and bottom 15%, with a light middle. The
+  first route plate is preloaded; swaps are lazy. A load error or Photo Off
+  falls back to the token gradient.
 - Theme switching swaps plate sources without a flash; opacity transitions are
   removed under `prefers-reduced-motion`.
 - Plate layer uses `html` background so it is not hidden by an opaque `body`.
@@ -103,13 +106,15 @@ ambient down to dense. Reduced motion removes transitions.
 
 ## Contrast automation
 
-`pnpm plates:contrast` composites the scrim and panel opacity over each plate
-zone's p05/p95 luminance, checks body/muted/link/chip at 4.5:1, icons at 3:1
-and the sign-in display headline at 7:1, and writes
-`docs/plate-contrast-report.md`. It fails CI and records suggested minimums in
-the full manifest. Current result: **213 regions, 0 failures**; the cocoa
-headline needs `--text-on-plate: #1f1610` and the dark hero text zone needs a
-0.67 scrim to clear 7:1 over the graded sky.
+`pnpm plates:contrast` composites the strong end of `--plate-scrim-textzone`
+and the panel opacity over each plate zone's p05/p95 luminance, checks
+body/muted/link/chip at 4.5:1, icons at 3:1 and the sign-in display headline
+at 7:1, and writes `docs/plate-contrast-report.md`. It fails CI and records
+suggested minimums in the full manifest. `--plate-scrim-subject` is the light
+end of the gradient and is checked separately by `pnpm plates:check`. Current
+result: **213 regions, 0 failures**; the cocoa headline needs
+`--text-on-plate: #1f1610` and the dark text zone needs a 0.67 scrim to clear
+7:1 over the graded sky. Uniform 0.74–0.92 scrims have been removed.
 
 ## Browser audit
 

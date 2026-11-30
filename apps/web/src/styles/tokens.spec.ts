@@ -107,10 +107,8 @@ describe('semantic colour tokens', () => {
     for (const name of [
       'plate-scrim-top',
       'plate-scrim-bottom',
-      'plate-scrim-hero',
-      'plate-scrim-ambient',
-      'plate-scrim-dense',
-      'plate-scrim-strength',
+      'plate-scrim-textzone',
+      'plate-scrim-subject',
       'glass-bg',
       'glass-border',
       'glass-shadow',
@@ -120,6 +118,16 @@ describe('semantic colour tokens', () => {
       'focus-ring-outer',
     ]) {
       expect(tokens[name], `${theme} is missing --${name}`).toBeDefined();
+    }
+    expect(Number(tokens['plate-scrim-textzone'])).toBeLessThanOrEqual(0.7);
+    expect(Number(tokens['plate-scrim-subject'])).toBeLessThanOrEqual(0.2);
+    for (const removed of [
+      'plate-scrim-hero',
+      'plate-scrim-ambient',
+      'plate-scrim-dense',
+      'plate-scrim-strength',
+    ]) {
+      expect(tokens, `${theme} still defines --${removed}`).not.toHaveProperty(removed);
     }
     expect(tokens['glass-bg']).toContain('color-mix');
     expect(tokens['glass-bg']).toContain('--surface');
@@ -140,6 +148,25 @@ describe('semantic colour tokens', () => {
     expect(platesCss).toMatch(/backdrop-filter:\s*blur\(14px\)/);
     expect(platesCss).toMatch(/html\s*\{[\s\S]*?background:\s*var\(--bg\)/);
     expect(baseCss).toMatch(/body\s*\{[\s\S]*?background:\s*transparent/);
+  });
+
+  it('uses directional text-zone and subject-zone scrims', () => {
+    const blocks = [...platesDeclarations.matchAll(/\.plate-layer__scrim\s*\{([\s\S]*?)\}/g)].map(
+      (match) => match[1] ?? '',
+    );
+    const scrim = blocks.find((block) => block.includes('--plate-scrim-textzone')) ?? '';
+    expect(scrim).toContain('--plate-scrim-subject');
+    expect(scrim).toMatch(/90deg/);
+    expect(scrim).toMatch(/55%/);
+    expect(scrim).toMatch(/70%/);
+
+    const mobile = blocks.find((block) => block.includes('180deg')) ?? '';
+    expect(mobile).toMatch(/180deg/);
+    expect(mobile).toMatch(/35%/);
+    expect(mobile).toMatch(/85%/);
+    expect(platesDeclarations).toMatch(/@media\s*\(max-width:\s*47\.99rem\)/);
+    expect(platesDeclarations).not.toMatch(/@media\s*\(max-width:\s*720px\)/);
+    expect(platesDeclarations).not.toMatch(/plate-scrim-(hero|ambient|dense|strength)/);
   });
 
   it('keeps raw colour values inside the token file', () => {

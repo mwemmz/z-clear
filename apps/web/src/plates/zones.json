@@ -1,5 +1,5 @@
 {
-  "$comment": "Declared text regions for the automated plate contrast check. Every entry composites a theme scrim and panel over the named plate zone before checking text colours.",
+  "$comment": "Declared text regions for the automated plate contrast check. Every entry composites the strong end of the directional text-zone scrim and the panel over the named plate zone before checking text colours.",
   "textRoles": {
     "text": { "token": "text", "threshold": 4.5 },
     "text-muted": { "token": "text-muted", "threshold": 4.5 },

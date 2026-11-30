@@ -36,14 +36,13 @@
   --scrim: rgba(31, 35, 40, 0.5);
   --skeleton: #eaeef2;
 
-  /* Photographic plate foundation. Opacity numbers are also read by the
-     contrast checker, so they stay here beside the colour tokens. */
+  /* Photographic plate foundation. The text-zone colour is used wherever
+     copy sits; the subject-zone colour is the light end of the directional
+     gradient. Both strengths are read by the contrast checker. */
   --plate-scrim-top: #f6f8fa;
   --plate-scrim-bottom: #f6f8fa;
-  --plate-scrim-hero: 0.52;
-  --plate-scrim-ambient: 0.74;
-  --plate-scrim-dense: 0.9;
-  --plate-scrim-strength: var(--plate-scrim-hero);
+  --plate-scrim-textzone: 0.67;
+  --plate-scrim-subject: 0.16;
   --plate-fallback: linear-gradient(160deg, #f6f8fa 0%, #ddf4ff 100%);
   --glass-bg: color-mix(in srgb, var(--surface) 90%, transparent);
   --glass-bg-strong: color-mix(in srgb, var(--surface) 94%, transparent);
@@ -89,10 +88,8 @@
 
   --plate-scrim-top: #0d1117;
   --plate-scrim-bottom: #0d1117;
-  --plate-scrim-hero: 0.67;
-  --plate-scrim-ambient: 0.78;
-  --plate-scrim-dense: 0.92;
-  --plate-scrim-strength: var(--plate-scrim-hero);
+  --plate-scrim-textzone: 0.67;
+  --plate-scrim-subject: 0.16;
   --plate-fallback: linear-gradient(160deg, #0d1117 0%, #21262d 100%);
   --glass-bg: color-mix(in srgb, var(--surface) 92%, transparent);
   --glass-bg-strong: color-mix(in srgb, var(--surface) 96%, transparent);
@@ -138,10 +135,8 @@
 
   --plate-scrim-top: #f6eedf;
   --plate-scrim-bottom: #f6eedf;
-  --plate-scrim-hero: 0.54;
-  --plate-scrim-ambient: 0.76;
-  --plate-scrim-dense: 0.9;
-  --plate-scrim-strength: var(--plate-scrim-hero);
+  --plate-scrim-textzone: 0.67;
+  --plate-scrim-subject: 0.16;
   --plate-fallback: linear-gradient(160deg, #f6eedf 0%, #efe3ce 100%);
   --glass-bg: color-mix(in srgb, var(--surface) 92%, transparent);
   --glass-bg-strong: color-mix(in srgb, var(--surface) 96%, transparent);

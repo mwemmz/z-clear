@@ -2,8 +2,9 @@
  * Automated worst-case contrast check for text placed over photographic plates.
  *
  * For every plate, theme, viewport class and declared text region, composite
- * the theme scrim and the panel opacity over the plate's p05/p95 luminance in
- * that zone, then check text, muted text, link, chip, icon and display colours.
+ * the directional text-zone scrim and the panel opacity over the plate's
+ * p05/p95 luminance in that zone, then check text, muted text, link, chip,
+ * icon and display colours.
  *
  * Usage: node scripts/check-plate-contrast.mjs
  * Writes docs/plate-contrast-report.md and records any suggested minimum in
@@ -125,8 +126,10 @@ function checkRow(
   const panel = surfaceFor(theme, region.surface);
   const opacity = panelOverride ?? panel?.opacity ?? 0;
   const panelColour = panel?.colour ?? tokenColour(theme, 'surface');
-  const scrimStrength = scrimOverride ?? tokenNumber(theme, `plate-scrim-${region.intensity}`);
-  const scrims = [tokenColour(theme, 'plate-scrim-top'), tokenColour(theme, 'plate-scrim-bottom')];
+  const scrimStrength = scrimOverride ?? tokenNumber(theme, 'plate-scrim-textzone');
+  // Declared text regions always sit in the strong part of the directional
+  // gradient; the light subject wash is measured separately by plates:check.
+  const scrims = [tokenColour(theme, 'plate-scrim-top')];
   const luminances = [plate.zoneLuminance[region.zone].p05, plate.zoneLuminance[region.zone].p95];
   let worst = Number.POSITIVE_INFINITY;
   let required = 0;
@@ -173,7 +176,7 @@ function suggestMinimum(theme, plate, region, zones, textRoles) {
     }
   }
   for (
-    let strength = tokenNumber(theme, `plate-scrim-${region.intensity}`);
+    let strength = tokenNumber(theme, 'plate-scrim-textzone');
     strength <= 1.0001;
     strength += 0.01
   ) {
@@ -241,8 +244,9 @@ const lines = [
   '# Plate contrast report',
   '',
   'Worst-case contrast for every declared text region over every generated plate.',
-  'Backgrounds are composited from the plate zone p05/p95 luminance, the theme',
-  'scrim, and the panel opacity. Body, small text, links and chips require 4.5:1;',
+  'Backgrounds are composited from the plate zone p05/p95 luminance, the strong',
+  'end of the directional text-zone scrim, and the panel opacity. Body, small',
+  'text, links and chips require 4.5:1;',
   'icons and UI glyphs require 3:1; the single sign-in display headline requires 7:1.',
   '',
   `Checked **${rows.length} rows** across ${Object.keys(manifest.plates).length} plates. ` +
