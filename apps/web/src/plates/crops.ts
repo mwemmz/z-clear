@@ -36,15 +36,20 @@ export function getCrop(
   width: number,
   viewportClass: ViewportClass = 'pc',
 ): CropVariant | undefined {
-  const crop = cropsManifest.crops.find(
-    (entry) =>
-      entry.scene === scene && entry.name === name && entry.viewportClass === viewportClass,
-  );
+  const crop =
+    cropsManifest.crops.find(
+      (entry) =>
+        entry.scene === scene && entry.name === name && entry.viewportClass === viewportClass,
+    ) ?? cropsManifest.crops.find((entry) => entry.scene === scene && entry.name === name);
   if (!crop) return undefined;
   const candidates = crop.variants
     .filter((variant) => variant.aspect === aspect)
     .sort((a, b) => a.width - b.width);
   return candidates.find((variant) => variant.width >= width) ?? candidates.at(-1);
+}
+
+export function listCrops(): CropEntry[] {
+  return cropsManifest.crops;
 }
 
 export function cropSrcSet(
@@ -53,10 +58,11 @@ export function cropSrcSet(
   aspect: CropAspect,
   viewportClass: ViewportClass = 'pc',
 ): { avif: string; webp: string; jpg: string } | null {
-  const crop = cropsManifest.crops.find(
-    (entry) =>
-      entry.scene === scene && entry.name === name && entry.viewportClass === viewportClass,
-  );
+  const crop =
+    cropsManifest.crops.find(
+      (entry) =>
+        entry.scene === scene && entry.name === name && entry.viewportClass === viewportClass,
+    ) ?? cropsManifest.crops.find((entry) => entry.scene === scene && entry.name === name);
   if (!crop) return null;
   const byFormat = (format: CropVariant['format']) =>
     crop.variants
