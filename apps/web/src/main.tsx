@@ -4,6 +4,7 @@ import { App } from './App';
 import './index.css';
 import './styles/fonts.css';
 import './styles/photo-compositions.css';
+import './styles/accessibility.css';
 
 const container = document.getElementById('root');
 if (!container) {
