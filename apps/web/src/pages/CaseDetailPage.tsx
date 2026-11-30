@@ -15,6 +15,8 @@ import { PaymentCapture } from '../PaymentCapture';
 import { StageAction } from '../StageAction';
 import { ValuationQuery } from '../ValuationQuery';
 import { Button, PageHeader, StageTrack, StatePanel, StatusPill } from '../ui';
+import { BandAndSheet } from '../photo/BandAndSheet';
+import { cropForStage } from '../config/photoStory';
 
 const TABS = ['overview', 'documents', 'review', 'payments', 'activity'] as const;
 type Tab = (typeof TABS)[number];
@@ -155,19 +157,27 @@ export function CaseDetailPage() {
         }
       />
 
-      <div className="case-header">
-        <div>
-          <h2 id="case-heading" className="sr-only">
-            Case {shipment.reference}
-          </h2>
-          <StageTrack stage={stage} showStageLabel={false} />
-        </div>
-        <span data-testid="case-stage">
-          <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
-            {SHIPMENT_STATUS_LABELS[stage]}
-          </StatusPill>
-        </span>
-      </div>
+      <BandAndSheet
+        photo={cropForStage(stage)}
+        band={
+          <div className="case-header">
+            <div>
+              <h2 id="case-heading" className="sr-only">
+                Case {shipment.reference}
+              </h2>
+              <StageTrack stage={stage} showStageLabel={false} />
+            </div>
+            <span data-testid="case-stage">
+              <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
+                {SHIPMENT_STATUS_LABELS[stage]}
+              </StatusPill>
+            </span>
+          </div>
+        }
+        className="case-header-band"
+      >
+        <div />
+      </BandAndSheet>
 
       <nav className="case-tabs" aria-label="Case sections">
         {TABS.map((name) => (
