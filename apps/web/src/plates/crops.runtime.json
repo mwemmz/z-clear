@@ -420,6 +420,24 @@
           "format": "jpg",
           "width": 640,
           "path": "7-success/crop-pc-open-road-16x9-640-539e5c9a0c.jpg"
+        },
+        {
+          "aspect": "21:9",
+          "format": "avif",
+          "width": 640,
+          "path": "7-success/crop-pc-open-road-21x9-640-a3221e7780.avif"
+        },
+        {
+          "aspect": "21:9",
+          "format": "webp",
+          "width": 640,
+          "path": "7-success/crop-pc-open-road-21x9-640-07871d1361.webp"
+        },
+        {
+          "aspect": "21:9",
+          "format": "jpg",
+          "width": 640,
+          "path": "7-success/crop-pc-open-road-21x9-640-41e9fc5da3.jpg"
         }
       ]
     },
@@ -447,6 +465,60 @@
           "format": "jpg",
           "width": 320,
           "path": "7-success/crop-mobile-open-road-3x2-320-8851e7ca7c.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "6-empty",
+      "viewportClass": "mobile",
+      "name": "mist-gate",
+      "focus": [0.8, 0.6],
+      "zoom": 2.2,
+      "variants": [
+        {
+          "aspect": "3:2",
+          "format": "avif",
+          "width": 320,
+          "path": "6-empty/crop-mobile-mist-gate-3x2-320-a6b6efd685.avif"
+        },
+        {
+          "aspect": "3:2",
+          "format": "webp",
+          "width": 320,
+          "path": "6-empty/crop-mobile-mist-gate-3x2-320-47d677c61e.webp"
+        },
+        {
+          "aspect": "3:2",
+          "format": "jpg",
+          "width": 320,
+          "path": "6-empty/crop-mobile-mist-gate-3x2-320-9da218f9e6.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "2-dashboard",
+      "viewportClass": "pc",
+      "name": "queue",
+      "focus": [0.75, 0.55],
+      "zoom": 2.2,
+      "variants": [
+        {
+          "aspect": "1:1",
+          "format": "avif",
+          "width": 320,
+          "path": "2-dashboard/crop-pc-queue-1x1-320-57cfb0a8c5.avif"
+        },
+        {
+          "aspect": "1:1",
+          "format": "webp",
+          "width": 320,
+          "path": "2-dashboard/crop-pc-queue-1x1-320-1d9a04908d.webp"
+        },
+        {
+          "aspect": "1:1",
+          "format": "jpg",
+          "width": 320,
+          "path": "2-dashboard/crop-pc-queue-1x1-320-197c503319.jpg"
         }
       ]
     }

@@ -120,7 +120,7 @@
       "name": "open-road",
       "focus": [0.55, 0.55],
       "zoom": 2,
-      "aspects": ["16:9"],
+      "aspects": ["16:9", "21:9"],
       "widths": [640]
     },
     {
@@ -130,6 +130,24 @@
       "focus": [0.5, 0.55],
       "zoom": 2,
       "aspects": ["3:2"],
+      "widths": [320]
+    },
+    {
+      "scene": "6-empty",
+      "viewportClass": "mobile",
+      "name": "mist-gate",
+      "focus": [0.8, 0.6],
+      "zoom": 2.2,
+      "aspects": ["3:2"],
+      "widths": [320]
+    },
+    {
+      "scene": "2-dashboard",
+      "viewportClass": "pc",
+      "name": "queue",
+      "focus": [0.75, 0.55],
+      "zoom": 2.2,
+      "aspects": ["1:1"],
       "widths": [320]
     }
   ]
