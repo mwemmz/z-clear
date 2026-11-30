@@ -53,5 +53,7 @@ const AGENT_COVER_CROPS: PhotoStoryEntry[] = [
 ];
 
 export function cropForAgent(agentId: string): PhotoStoryEntry {
-  return AGENT_COVER_CROPS[agentCoverIndex(agentId, AGENT_COVER_CROPS.length)] ?? AGENT_COVER_CROPS[0]!;
+  return (
+    AGENT_COVER_CROPS[agentCoverIndex(agentId, AGENT_COVER_CROPS.length)] ?? AGENT_COVER_CROPS[0]!
+  );
 }

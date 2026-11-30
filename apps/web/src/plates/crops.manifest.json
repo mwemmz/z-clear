@@ -3,33 +3,13 @@
   "version": 1,
   "generator": "scripts/build-plates.mjs",
   "aspects": {
-    "16:9": [
-      16,
-      9
-    ],
-    "4:3": [
-      4,
-      3
-    ],
-    "1:1": [
-      1,
-      1
-    ],
-    "3:2": [
-      3,
-      2
-    ],
-    "21:9": [
-      21,
-      9
-    ]
+    "16:9": [16, 9],
+    "4:3": [4, 3],
+    "1:1": [1, 1],
+    "3:2": [3, 2],
+    "21:9": [21, 9]
   },
-  "widths": [
-    320,
-    640,
-    960,
-    1280
-  ],
+  "widths": [320, 640, 960, 1280],
   "budgetsBytes": {
     "320": 40960,
     "640": 40960,
@@ -41,10 +21,7 @@
       "scene": "1-signin",
       "viewportClass": "pc",
       "name": "gate",
-      "focus": [
-        0.62,
-        0.68
-      ],
+      "focus": [0.62, 0.68],
       "zoom": 2.4,
       "source": "design/plates-src/originals/Trucks_waiting_at_border_post_05aab967_2K.jpg",
       "sourceSha256": "2ce155499f2187d637ef963accc3e8b8f8d35d7b3ef67204c62ea25f626d2a11",
@@ -79,10 +56,7 @@
       "scene": "1-signin",
       "viewportClass": "mobile",
       "name": "gate",
-      "focus": [
-        0.5,
-        0.58
-      ],
+      "focus": [0.5, 0.58],
       "zoom": 2,
       "source": "design/plates-src/originals/Trucks_at_border_post_78bd884d_2K.jpg",
       "sourceSha256": "33b40d622b6ae1a2f2a3587ff3c7d4d2e77b8c19dbf50cb36b954fa5f10b63da",
@@ -117,10 +91,7 @@
       "scene": "2-dashboard",
       "viewportClass": "pc",
       "name": "queue",
-      "focus": [
-        0.75,
-        0.55
-      ],
+      "focus": [0.75, 0.55],
       "zoom": 2.2,
       "source": "design/plates-src/originals/Trucks_queue_at_border_corridor_aa39d32f_2K.jpg",
       "sourceSha256": "315af5d64c8f9fa9c66251dc69dd0b2c87475351bcec0f68ce2d7f41eafda3cb",
@@ -179,10 +150,7 @@
       "scene": "2-dashboard",
       "viewportClass": "mobile",
       "name": "queue",
-      "focus": [
-        0.55,
-        0.62
-      ],
+      "focus": [0.55, 0.62],
       "zoom": 2,
       "source": "design/plates-src/originals/Trucks_waiting_at_border_post_d28ed9c0_2K.jpg",
       "sourceSha256": "a2be177fb1b4cd47bfc74f172e7ebe1d7f544b9a357536865eb686eedd5211a8",
@@ -217,10 +185,7 @@
       "scene": "3-route",
       "viewportClass": "pc",
       "name": "yard",
-      "focus": [
-        0.72,
-        0.62
-      ],
+      "focus": [0.72, 0.62],
       "zoom": 1.8,
       "source": "design/plates-src/originals/Trucks_crossing_savannah_corridor_bad19fc8_2K.jpg",
       "sourceSha256": "aab56996da5f1bd170e7afb0358255bcd9356fd42f3b8e75e0c2f1e9533ef035",
@@ -279,10 +244,7 @@
       "scene": "3-route",
       "viewportClass": "mobile",
       "name": "corridor",
-      "focus": [
-        0.5,
-        0.55
-      ],
+      "focus": [0.5, 0.55],
       "zoom": 1.8,
       "source": "design/plates-src/originals/Trucks_crossing_Southern_African…_9f706372_2K.jpg",
       "sourceSha256": "797520bf9e141732578bb7e7c6a3f08b00e4aed72ca64f6a9d21d06ba1402445",
@@ -317,10 +279,7 @@
       "scene": "4-documents",
       "viewportClass": "pc",
       "name": "desk",
-      "focus": [
-        0.62,
-        0.82
-      ],
+      "focus": [0.62, 0.82],
       "zoom": 2.2,
       "source": "design/plates-src/originals/Trucks_at_border_customs_corridor_ec241055_2K.jpg",
       "sourceSha256": "c0cd9f737e3e68c651f4462fbabfad84ffa5f31b3887d112b69aad74345cbf90",
@@ -379,10 +338,7 @@
       "scene": "4-documents",
       "viewportClass": "mobile",
       "name": "desk",
-      "focus": [
-        0.75,
-        0.85
-      ],
+      "focus": [0.75, 0.85],
       "zoom": 2.2,
       "source": "design/plates-src/originals/Trucks_at_customs_corridor_4ae7ff62_2K.jpg",
       "sourceSha256": "7461758421ffa67858ace14c7db7e2b9da15536174e7d42c6240477dc597315c",
@@ -417,10 +373,7 @@
       "scene": "5-checkin",
       "viewportClass": "pc",
       "name": "dusk-trucks",
-      "focus": [
-        0.78,
-        0.62
-      ],
+      "focus": [0.78, 0.62],
       "zoom": 2.2,
       "source": "design/plates-src/originals/Truck_at_border_post_dusk_1223a5c5_2K.jpg",
       "sourceSha256": "25591e66d90f722f02c88057e079cd92ed196a77acc5f06981459615eff4ad57",
@@ -479,10 +432,7 @@
       "scene": "5-checkin",
       "viewportClass": "mobile",
       "name": "road-truck",
-      "focus": [
-        0.5,
-        0.62
-      ],
+      "focus": [0.5, 0.62],
       "zoom": 2,
       "source": "design/plates-src/originals/Trucks_on_customs_corridor_road_478d2919_2K.jpg",
       "sourceSha256": "ebd800885f2f1a6d5bc55537fd5a3f5e1b756d395f0e433c55123ad70dd10df7",
@@ -517,10 +467,7 @@
       "scene": "6-empty",
       "viewportClass": "pc",
       "name": "mist-gate",
-      "focus": [
-        0.8,
-        0.6
-      ],
+      "focus": [0.8, 0.6],
       "zoom": 2.2,
       "source": "design/plates-src/originals/Trucks_at_border_post_corridor_3a4ba91e_2K.jpg",
       "sourceSha256": "b2d05a1715fcbcd11476a1d4b7b99bc9f4bbdb354e1597babfebe360d82afcaa",
@@ -579,10 +526,7 @@
       "scene": "7-success",
       "viewportClass": "pc",
       "name": "open-road",
-      "focus": [
-        0.55,
-        0.55
-      ],
+      "focus": [0.55, 0.55],
       "zoom": 2,
       "source": "design/plates-src/originals/Truck_heading_down_open_road_dafbf760_2K.jpg",
       "sourceSha256": "eb6edfd1626373e3f1fadf83d376dc83ba81998efe3d110629e1d1845118c0be",
@@ -617,10 +561,7 @@
       "scene": "7-success",
       "viewportClass": "mobile",
       "name": "open-road",
-      "focus": [
-        0.5,
-        0.55
-      ],
+      "focus": [0.5, 0.55],
       "zoom": 2,
       "source": "design/plates-src/originals/Truck_heading_down_open_road_ca7a7eff_2K.jpg",
       "sourceSha256": "7c5b3113a1d333cb8992a5c97246a24355291a41cb18dd19261ace423b3c8aaf",
