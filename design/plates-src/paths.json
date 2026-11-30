@@ -1,4 +1,15 @@
 ﻿{
   "version": 1,
-  "routes": []
+  "routes": [
+    {
+      "id": "default-corridor",
+      "points": [
+        { "x": 40, "y": 160, "label": "Origin" },
+        { "x": 120, "y": 120 },
+        { "x": 200, "y": 100 },
+        { "x": 280, "y": 130 },
+        { "x": 360, "y": 60, "label": "Destination" }
+      ]
+    }
+  ]
 }
