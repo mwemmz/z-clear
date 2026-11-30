@@ -1,0 +1,83 @@
+/* Accessibility and preference rules for photo-led redesign. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --scrim: rgba(0, 0, 0, 0.72);
+    --glass-opacity: 1;
+    --glass-opacity-strong: 1;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-opacity: 1;
+    --glass-opacity-strong: 1;
+    --glass-bg: var(--surface);
+    --glass-bg-strong: var(--surface);
+  }
+}
+
+@media (forced-colors: active) {
+  .photo-figure img,
+  .split-hero__media,
+  .band-sheet__band,
+  .strip-solid__strip,
+  .photo-strip__media {
+    forced-color-adjust: none;
+  }
+}
+
+/* Photo off: hide photo layers */
+[data-photo='off'] .photo-figure,
+[data-photo='off'] .split-hero__media,
+[data-photo='off'] .band-sheet__band,
+[data-photo='off'] .strip-solid__strip,
+[data-photo='off'] .photo-strip__media {
+  display: none;
+}
+
+/* Save-Data: reduce image quality by preferring smaller variants */
+@media (prefers-reduced-data: reduce) {
+  .photo-figure img {
+    image-rendering: auto;
+  }
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--focus-ring-outer, #2f6a94);
+  outline-offset: 2px;
+}
+
+/* Minimum tap target */
+button,
+a,
+[role='button'],
+input,
+select,
+textarea {
+  min-height: var(--size-tap, 44px);
+  min-width: var(--size-tap, 44px);
+}
+
+/* 360px viewport support */
+@media (max-width: 360px) {
+  .shell__body {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  .bottom-nav {
+    padding: var(--space-2);
+  }
+}
