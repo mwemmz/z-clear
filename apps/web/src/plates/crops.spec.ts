@@ -32,7 +32,8 @@ describe('photo crops', () => {
       return;
     }
     expect(variant?.path).toContain('1-signin/crop-pc-gate-16x9-640-');
-    expect(cropSrcSet('1-signin', 'gate', '16:9', 'pc')?.avif).toContain('.avif 320w');
+    const avif = cropSrcSet('1-signin', 'gate', '16:9', 'pc')?.avif ?? '';
+    expect(avif).toContain('.avif 640w');
   });
 
   it('keeps crop variants within configured budgets when built', () => {

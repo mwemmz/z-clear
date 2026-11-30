@@ -17,7 +17,7 @@ const initial = cropsConfig.crops as unknown as CropDef[];
 
 export function PlateEditor() {
   const [crops, setCrops] = useState<CropDef[]>(initial);
-  const [paths, setPaths] = useState(pathsConfig);
+  const [paths] = useState(pathsConfig);
   const [selected, setSelected] = useState(0);
   const crop = crops[selected] ?? crops[0];
   const original = useMemo(() => {
