@@ -31,9 +31,7 @@ describe('photo crops', () => {
     for (const crop of cropsConfig.crops) {
       const found = manifest.crops.find(
         (m) =>
-          m.scene === crop.scene &&
-          m.viewportClass === crop.viewportClass &&
-          m.name === crop.name,
+          m.scene === crop.scene && m.viewportClass === crop.viewportClass && m.name === crop.name,
       );
       expect(found, `${crop.scene}/${crop.viewportClass}/${crop.name}`).toBeDefined();
       expect(found?.focus).toHaveLength(2);
