@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import cropsConfig from '../../../../design/plates-src/crops.json';
 import sourceMap from '../../../../design/plates-src/source-map.json';
 import pathsConfig from '../../../../design/plates-src/paths.json';
+import manifestData from '../plates/crops.manifest.json';
 
 type CropDef = {
   scene: string;
@@ -20,6 +21,24 @@ export function PlateEditor() {
   const [paths] = useState(pathsConfig);
   const [selected, setSelected] = useState(0);
   const crop = crops[selected] ?? crops[0];
+  const manifestCrop = useMemo(() => {
+    if (!crop) return undefined;
+    const m = manifestData as unknown as {
+      crops: Array<{
+        scene: string;
+        viewportClass: string;
+        name: string;
+        variants: Array<{ width: number; bytes: number; aspect: string; format: string }>;
+      }>;
+      totalBytes?: number;
+    };
+    return m.crops.find(
+      (entry) =>
+        entry.scene === crop.scene &&
+        entry.viewportClass === crop.viewportClass &&
+        entry.name === crop.name,
+    );
+  }, [crop]);
   const original = useMemo(() => {
     if (!crop) return '';
     const scene = sourceMap.scenes.find(
@@ -57,7 +76,11 @@ export function PlateEditor() {
   return (
     <main style={{ padding: 24, fontFamily: 'system-ui, sans-serif' }}>
       <h1>Plate crop editor</h1>
-      <p>Dev-only. Click the photo to set focal point, adjust zoom, then download crops.json.</p>
+      <p style={{ maxWidth: 760 }}>
+        Dev-only. Click the photo to set the focal point, adjust zoom, then download{' '}
+        <code>crops.json</code>. Use this to author the Step 1 crop library; generated assets stay
+        under per-width budgets and total crop weight stays below 1.2 MB.
+      </p>
       <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: 24 }}>
         <div>
           <label>
@@ -89,6 +112,12 @@ export function PlateEditor() {
           <p>
             Focus: {crop.focus[0].toFixed(3)}, {crop.focus[1].toFixed(3)}
           </p>
+          <p style={{ fontSize: 12, color: '#444' }}>
+            Variants: {manifestCrop?.variants.length ?? 0} ·{' '}
+            {manifestCrop
+              ? `${(manifestCrop.variants.reduce((sum, v) => sum + v.bytes, 0) / 1024).toFixed(1)} KB`
+              : 'not built'}
+          </p>
           <button type="button" onClick={() => download('crops.json', { ...cropsConfig, crops })}>
             Download crops.json
           </button>
@@ -100,8 +129,9 @@ export function PlateEditor() {
             Download paths.json
           </button>
           <p style={{ fontSize: 12, marginTop: 12 }}>
-            Paths are scaffolded for Step 5; edit <code>paths.json</code> after downloading if
-            needed.
+            Total crop weight:{' '}
+            {(((manifestData as { totalBytes?: number }).totalBytes ?? 0) / 1024).toFixed(1)} KB /
+            1228.8 KB. Paths are scaffolded for Step 5.
           </p>
         </div>
         <div>
