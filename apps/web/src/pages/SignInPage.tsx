@@ -2,6 +2,8 @@ import { Button, ThemeSwitcher } from '../ui';
 import { GUIDE_ROLES } from '../app/guide-roles';
 import { SAMPLE_ROLE_LABELS, SAMPLE_ROLES, type SampleRole } from '../api';
 import { useWorkspace } from '../app/WorkspaceContext';
+import { SplitHero } from '../photo/SplitHero';
+import { cropForRole } from '../config/photoStory';
 
 /** Sign-in is the only screen without the persistent shell. */
 export function SignInPage() {
@@ -34,8 +36,9 @@ export function SignInPage() {
         </p>
       ) : null}
 
-      <section className="login-panel" aria-label="Sign in to Z Clear">
-        <div className="card login-panel__form">
+      <SplitHero photo={cropForRole('client_viewer')} className="login-hero">
+        <section className="login-panel" aria-label="Sign in to Z Clear">
+          <div className="card login-panel__form">
           <h2 id="signin-heading">Sign in</h2>
           <form className="login" onSubmit={(event) => void login(event)}>
             <label htmlFor="email">Email</label>
@@ -103,6 +106,7 @@ export function SignInPage() {
           </p>
         </aside>
       </section>
+      </SplitHero>
     </main>
   );
 }
