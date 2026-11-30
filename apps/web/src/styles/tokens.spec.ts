@@ -138,6 +138,8 @@ describe('semantic colour tokens', () => {
     expect(platesCss).toMatch(/@media\s*\(prefers-reduced-motion: reduce\)/);
     expect(platesCss).toMatch(/@supports\s*\(backdrop-filter/);
     expect(platesCss).toMatch(/backdrop-filter:\s*blur\(14px\)/);
+    expect(platesCss).toMatch(/html\s*\{[\s\S]*?background:\s*var\(--bg\)/);
+    expect(baseCss).toMatch(/body\s*\{[\s\S]*?background:\s*transparent/);
   });
 
   it('keeps raw colour values inside the token file', () => {

@@ -105,6 +105,7 @@ const inspect = () =>
       textOnPhoto,
       focusStyle,
       theme: document.documentElement.getAttribute('data-theme'),
+      bodyBackground: getComputedStyle(document.body).backgroundColor,
       blur: document.documentElement.getAttribute('data-plate-blur'),
     };
   });
@@ -158,6 +159,8 @@ for (const screen of selectedScreens) {
         if (photo === 'off' && structure.scrimVisible) reasons.push('scrim shown with Photo Off');
         if (photo !== 'off' && !structure.pictureVisible) reasons.push('picture missing');
         if (photo !== 'off' && !structure.scrimVisible) reasons.push('scrim missing');
+        if (photo !== 'off' && structure.bodyBackground !== 'rgba(0, 0, 0, 0)')
+          reasons.push('body background hides plate');
         if (structure.theme !== theme)
           reasons.push(`theme is ${structure.theme}, expected ${theme}`);
         const focus = structure.focusStyle;

@@ -7,7 +7,8 @@ html {
 }
 
 body {
-  background: var(--bg);
+  /* The plate layer paints above the html background but behind body content. */
+  background: transparent;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--text-base);

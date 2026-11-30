@@ -108,7 +108,9 @@ checks that the plate is `aria-hidden`, that Photo Off hides both picture and
 scrim, that the double focus ring is present, and that visible text has a panel
 ancestor. Evidence is written to
 `docs/ui-redesign-screenshots/plates/after/`. This is a dev-only harness and
-does not add a production route. Latest run: **135 scenarios, 0 failures**.
+does not add a production route. It also checks that the computed `body`
+background stays transparent; an opaque `body` background hides the fixed
+negative-z-index plate. Latest run: **135 scenarios, 0 failures**.
 
 `node scripts/lighthouse-plates.mjs` runs mobile Lighthouse audits against the
 production build and writes reports to `docs/lighthouse/`. Lighthouse numbers
