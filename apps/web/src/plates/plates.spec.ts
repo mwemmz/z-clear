@@ -109,7 +109,10 @@ describe('plate manifest', () => {
       plates: Record<
         string,
         {
-          zoneLuminance: Record<string, { mean: number; p05: number; p95: number }>;
+          zoneLuminance: Record<
+            string,
+            { mean: number; p05: number; p95: number; rmsContrast: number }
+          >;
           largestServedBytes: number;
         }
       >;
@@ -126,6 +129,38 @@ describe('plate manifest', () => {
       for (const zone of zones) {
         expect(zone.mean).toBeGreaterThanOrEqual(0);
         expect(zone.p95).toBeGreaterThanOrEqual(zone.p05);
+      }
+    }
+  });
+
+  it('records subject-zone RMS contrast and keeps every graded plate visible', () => {
+    const full = fullManifestData as unknown as {
+      plates: Record<
+        string,
+        {
+          subjectZone: {
+            original: { rmsContrast: number };
+            graded: { mean: number; p05: number; p95: number; rmsContrast: number };
+            visibility: Record<
+              string,
+              { scrim: number; visibleRms: number; ratio: number; threshold: number; pass: boolean }
+            >;
+          };
+        }
+      >;
+    };
+    for (const key of Object.keys(platesManifest.plates)) {
+      const subject = full.plates[key]!.subjectZone;
+      expect(subject.graded.rmsContrast).toBeGreaterThan(0);
+      expect(subject.original.rmsContrast).toBeGreaterThan(0);
+      for (const intensity of ['hero', 'ambient', 'dense']) {
+        const visibility = subject.visibility[intensity]!;
+        expect(visibility.visibleRms).toBeCloseTo(
+          subject.graded.rmsContrast * (1 - visibility.scrim),
+          2,
+        );
+        expect(visibility.pass).toBe(true);
+        expect(visibility.ratio).toBeGreaterThanOrEqual(visibility.threshold);
       }
     }
   });

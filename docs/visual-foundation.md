@@ -34,15 +34,23 @@ supplied files, so no provider or model name is claimed here.
 - It writes `apps/web/src/plates/plates.manifest.json` (full, CI-facing) and
   `apps/web/src/plates/plates.runtime.json` (slim, bundled into the client).
   The full manifest records sources, width lists, a ~20px blurred data-URI
-  placeholder, dominant colour, mean/p05/p95 luminance for each declared zone,
-  focal point, recommended scrim strength, and per-variant bytes.
+  placeholder, dominant colour, mean/p05/p95/RMS luminance for each declared
+  zone, subject-zone original-vs-graded visibility ratios, focal point, subject
+  scrim strengths, and per-variant bytes.
 - Missing originals produce a calm token-gradient placeholder instead of a
   broken build; provenance is marked in the manifest.
 - Largest served variant budgets: **300 KB PC** at 2560w and **150 KB mobile**
   at 1440w. Builds fail rather than silently exceed them.
+- Grades are explicit and versioned in the manifest: light is a 12% exposure
+  lift with slightly cool/teal glazes and lower contrast; dark is a 10%
+  reduction with deep-blue shadows and protected highlights; cocoa stays within
+  1% of the original with warm and pale-blue lifts so the powder-blue sky
+  survives. No grade may erase the photographic subject.
 - `pnpm plates:check` verifies source mapping completeness, orientation
-  (PC aspect ratio ≥1.5, mobile ≤0.65), variants and budgets against the
-  manifest without re-encoding. Both commands run in CI.
+  (PC aspect ratio ≥1.5, mobile ≤0.65), subject-zone visibility, variants and
+  budgets against the manifest without re-encoding. Both commands run in CI and
+  write `docs/plate-visibility-report.md`. Worst case: hero 0.662, ambient
+  0.558, dense 0.438 of original RMS, all above their gates.
 - `pnpm plates:contact` writes `docs/plate-contact-sheet.jpg`, a labelled
   review sheet of every theme, scene and viewport class.
 
@@ -100,7 +108,8 @@ zone's p05/p95 luminance, checks body/muted/link/chip at 4.5:1, icons at 3:1
 and the sign-in display headline at 7:1, and writes
 `docs/plate-contrast-report.md`. It fails CI and records suggested minimums in
 the full manifest. Current result: **213 regions, 0 failures**; the cocoa
-headline needed `--text-on-plate: #1f1610` to clear 7:1.
+headline needs `--text-on-plate: #1f1610` and the dark hero text zone needs a
+0.67 scrim to clear 7:1 over the graded sky.
 
 ## Browser audit
 

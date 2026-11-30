@@ -89,7 +89,7 @@
 
   --plate-scrim-top: #0d1117;
   --plate-scrim-bottom: #0d1117;
-  --plate-scrim-hero: 0.58;
+  --plate-scrim-hero: 0.67;
   --plate-scrim-ambient: 0.78;
   --plate-scrim-dense: 0.92;
   --plate-scrim-strength: var(--plate-scrim-hero);
