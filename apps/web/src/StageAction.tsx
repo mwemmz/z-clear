@@ -51,7 +51,7 @@ export function StageAction({ token, shipment, canUpdate, onUpdated }: Props) {
         stage,
         ...(hold
           ? { holdReason: hold, note: hold }
-          : { note: `Manual record: ${SHIPMENT_STATUS_LABELS[stage]}` }),
+          : { note: `Stage recorded: ${SHIPMENT_STATUS_LABELS[stage]}` }),
       });
       setSuccess(true);
       await onUpdated();
@@ -72,7 +72,7 @@ export function StageAction({ token, shipment, canUpdate, onUpdated }: Props) {
         <span className="badge">One tap</span>
       </div>
       <p className="hint">
-        This saves the agency’s own manual record. It does not submit anything to ZRA.
+        This saves your agency’s own case record. It does not submit anything to ZRA.
       </p>
 
       {error && (
@@ -99,7 +99,7 @@ export function StageAction({ token, shipment, canUpdate, onUpdated }: Props) {
           >
             <ArrowRight size={20} aria-hidden="true" />
             {shipment.stage === 'on_hold'
-              ? 'Resume manual record'
+              ? 'Resume case record'
               : `Mark ${SHIPMENT_STATUS_LABELS[nextStage]}`}
           </Button>
           {shipment.stage !== 'on_hold' && (

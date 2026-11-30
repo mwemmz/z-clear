@@ -365,7 +365,7 @@ function stubApi(
           },
         ],
         notice:
-          'Stages are your agency’s manual record. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release.',
+          'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release.',
       });
     }
     if (url.endsWith('/api/v1/cases/s1/checklist')) {
@@ -539,8 +539,26 @@ describe('App', () => {
     expect(await screen.findByTestId('case-reference')).toHaveTextContent('ZC-1001');
     expect(screen.getByTestId('case-client')).toHaveTextContent('Example Imports Ltd');
     expect(screen.getByTestId('case-route')).toHaveTextContent('Dar es Salaam → Lusaka');
-    expect(screen.getByTestId('case-goods')).toHaveTextContent('goods: Maize');
+    expect(screen.getByTestId('case-goods')).toHaveTextContent('Maize, 40 bags');
     expect(screen.getByTestId('case-stage')).toHaveTextContent('Duty paid');
+  });
+
+  it('shows a visual overview with one stage chip and a human timestamp', async () => {
+    stubApi();
+    render(<App />);
+    await signIn();
+
+    const overview = await screen.findByTestId('case-overview');
+    expect(overview).toHaveTextContent(/Updated \d{2} Nov 2026, \d{2}:\d{2}/);
+    expect(overview).toHaveTextContent('Recorded value');
+    expect(overview).toHaveTextContent('Expected arrival');
+    expect(overview).toHaveTextContent('People on this case');
+    expect(overview.querySelector('.case-overview__ring')).toBeInTheDocument();
+    expect(overview).not.toHaveTextContent('Last case update');
+    expect(document.querySelector('.stage-track__caption')).toBeNull();
+
+    const caseHeader = screen.getByTestId('case-stage').closest('.case-header') as HTMLElement;
+    expect(caseHeader.querySelectorAll('.status-pill')).toHaveLength(1);
   });
 
   it('shows real outbox outcomes and states that the SMS mock sends nothing', async () => {
@@ -647,6 +665,20 @@ describe('App', () => {
     expect(screen.getByTestId('guidance-notice')).toHaveTextContent(/guidance only/);
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/guidance'),
+      expect.any(Object),
+    );
+  });
+
+  it('loads detailed case data when the app starts on a deep link', async () => {
+    const fetchMock = stubApi();
+    sessionStorage.setItem('zclear_demo_token', 'demo-token');
+    window.location.hash = '#/cases/s1/overview';
+
+    render(<App />);
+
+    expect(await screen.findByTestId('case-goods')).toHaveTextContent('Maize, 40 bags');
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/shipments/s1'),
       expect.any(Object),
     );
   });
@@ -897,7 +929,7 @@ describe('App', () => {
     expect(findings).toHaveTextContent('Draft: 9998887776');
     expect(findings).toHaveTextContent('Record: 1001111222');
     expect(screen.getByTestId('review-approval-r1')).toHaveTextContent('staff@example.com');
-    expect(screen.getByTestId('review-approval-r1')).toHaveTextContent('rev 3');
+    expect(screen.getByTestId('review-approval-r1')).toHaveTextContent('Revision 3');
   });
 
   it('does not show the staff review inbox to an importer', async () => {
@@ -939,7 +971,9 @@ describe('App', () => {
     ) as HTMLElement;
     expect(within(timeline).getByText('Draft sent')).toBeInTheDocument();
     expect(within(timeline).getByText('Submitted to customs')).toBeInTheDocument();
-    expect(within(timeline).getByText(/Read-only timeline/)).toBeInTheDocument();
+    expect(within(timeline).getByText(/Read-only stage history/)).toBeInTheDocument();
+    expect(within(timeline).getByText(/You/)).toBeInTheDocument();
+    expect(within(timeline).queryByText(/[0-9a-f]{8}-[0-9a-f]{4}/)).not.toBeInTheDocument();
     expect(screen.queryByText('Audit log')).not.toBeInTheDocument();
   });
 
@@ -1230,7 +1264,7 @@ describe('App', () => {
 
     await waitFor(() => expect(screen.getByTestId('case-stage')).toHaveTextContent('Delivered'));
     expect(screen.getAllByText('Delivered').length).toBeGreaterThan(1);
-    expect(screen.getByText(/Manual record: Delivered/)).toBeInTheDocument();
+    expect(screen.getByText(/Stage recorded: Delivered/)).toBeInTheDocument();
   });
 
   it('jumps from the sample case sheet to the real case sections', async () => {
@@ -1347,7 +1381,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Reset sample data' }));
 
     await waitFor(() => expect(screen.getByTestId('case-stage')).toHaveTextContent('In transit'));
-    expect(screen.queryByText(/Manual record: Delivered/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Stage recorded: Delivered/)).not.toBeInTheDocument();
   });
 
   it('clears an expired session and returns to the sign-in choice', async () => {

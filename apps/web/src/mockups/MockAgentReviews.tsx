@@ -48,7 +48,7 @@ export function MockAgentReviews() {
             <div>
               <strong>{review.reference}</strong>
               <span className="mock-list__sub">
-                {review.client} · rev {review.revision}
+                {review.client} · Revision {review.revision}
               </span>
             </div>
             <div className="mock-list__meta">

@@ -10,12 +10,14 @@ import {
 interface Props {
   stage: ShipmentStatus;
   updatedLabel?: string;
+  /** Pages with a visible status chip hide the duplicate rail label. */
+  showStageLabel?: boolean;
 }
 
 const ADVANCE_MS = 280;
 
 /** The one orchestrated motion moment: progress advances when a stage changes. */
-export function StageTrack({ stage, updatedLabel }: Props) {
+export function StageTrack({ stage, updatedLabel, showStageLabel = true }: Props) {
   const stageIndex = stageProgress(stage);
   const progress = Math.max(stageIndex, 0);
   const ratio = stageIndex < 0 ? 0 : progress / (SHIPMENT_STAGES.length - 1);
@@ -35,6 +37,7 @@ export function StageTrack({ stage, updatedLabel }: Props) {
       className="stage-track"
       data-animate={animate || undefined}
       data-held={stage === 'on_hold' || undefined}
+      data-hide-label={showStageLabel ? undefined : true}
       style={{ '--stage-ratio': ratio } as CSSProperties}
       aria-label={`Current stage: ${SHIPMENT_STATUS_LABELS[stage]}`}
     >
@@ -69,17 +72,18 @@ export function StageTrack({ stage, updatedLabel }: Props) {
           );
         })}
       </ol>
-      <p className="stage-track__caption">
-        {stage === 'on_hold' ? (
-          <>
-            <WarningCircle size={16} aria-hidden="true" /> On hold · last recorded stage needs
-            attention
-          </>
-        ) : (
-          SHIPMENT_STATUS_LABELS[stage]
-        )}
-        {updatedLabel ? <span> · {updatedLabel}</span> : null}
-      </p>
+      {(stage === 'on_hold' || updatedLabel) && (
+        <p className="stage-track__caption">
+          {stage === 'on_hold' ? (
+            <>
+              <WarningCircle size={16} aria-hidden="true" /> On hold · last recorded stage needs
+              attention
+            </>
+          ) : (
+            <>Updated {updatedLabel}</>
+          )}
+        </p>
+      )}
     </div>
   );
 }

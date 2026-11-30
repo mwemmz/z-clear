@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { SHIPMENT_STATUS_LABELS } from '@zclear/shared';
 import { api, messageOf, type ShipmentDetail } from './api';
+import { formatDateTime } from './presentation';
 
 interface DriverCheckInProps {
   token: string;
@@ -45,7 +46,8 @@ export function DriverCheckIn({ token, shipment, onCheckedIn }: DriverCheckInPro
     <section className="card workflow" aria-labelledby="driver-checkin-heading">
       <h2 id="driver-checkin-heading">Driver check-in</h2>
       <p className="hint">
-        Manual record only. There is no live border feed, no ASYCUDA update and no stage change.
+        Your agency records this check-in. There is no live border feed or ASYCUDA update, and the
+        case stage does not change.
       </p>
       <dl className="workflow__facts">
         <dt>Shipment</dt>
@@ -95,9 +97,9 @@ export function DriverCheckIn({ token, shipment, onCheckedIn }: DriverCheckInPro
         <ul className="timeline" aria-label="Recorded check-ins">
           {checkIns.map((event) => (
             <li className="timeline__item" key={event.id}>
-              <span className="timeline__stage">Manual check-in</span>
+              <span className="timeline__stage">Check-in recorded</span>
               <span className="timeline__meta">
-                {new Date(event.createdAt).toLocaleString()} · {event.note ?? 'No note'}
+                {formatDateTime(event.createdAt) ?? 'Time not recorded'} · {event.note ?? 'No note'}
               </span>
             </li>
           ))}

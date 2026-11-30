@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 const css = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
 const layoutCss = readFileSync(resolve(process.cwd(), 'src/styles/photo-layout.css'), 'utf8');
 const indexCss = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8');
+const componentsCss = readFileSync(resolve(process.cwd(), 'src/styles/components.css'), 'utf8');
 const declarations = layoutCss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 function token(name: string): string | undefined {
@@ -62,6 +63,22 @@ describe('photo-first layout', () => {
     expect(declarations).toMatch(/background:\s*var\(--solid-bg\)/);
     expect(declarations).toMatch(/border-radius:\s*var\(--radius-pill\)/);
     expect(declarations).toMatch(/max-width:\s*var\(--plate-nav-max\)/);
+  });
+
+  it('keeps the demo tag readable and avoids clipped stage labels', () => {
+    expect(token('demo-tag-size')).toBe('22px');
+    const stageLabel = componentsCss.match(/\.stage-track__label\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(stageLabel).not.toContain('text-overflow');
+    expect(stageLabel).toContain('white-space: normal');
+    expect(declarations).toMatch(/data-hide-label/);
+  });
+
+  it('adds role accents and the visual case overview', () => {
+    expect(declarations).toMatch(/\[data-role='client_viewer'\]/);
+    expect(declarations).toMatch(/--role-accent:\s*var\(--primary\)/);
+    expect(declarations).toMatch(/\.case-overview__facts/);
+    expect(declarations).toMatch(/\.case-overview__ring/);
+    expect(declarations).toMatch(/\.case-overview__fact--clock/);
   });
 
   it('loads the photo-first rules after the legacy cascade', () => {

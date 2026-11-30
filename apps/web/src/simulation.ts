@@ -843,7 +843,7 @@ export const sampleApi = {
         missingMandatory: checklist.missingMandatory.length,
       }),
       notice:
-        'Stages are your agency’s manual record. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release.',
+        'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release.',
     });
   },
 

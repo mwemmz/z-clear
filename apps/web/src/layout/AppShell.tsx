@@ -12,7 +12,10 @@ export function AppShell() {
   const phone = usePhoneLayout();
 
   return (
-    <main className={`shell shell--with-rail${user?.role === 'driver' ? ' shell--driver' : ''}`}>
+    <main
+      className={`shell shell--with-rail${user?.role === 'driver' ? ' shell--driver' : ''}`}
+      data-role={user?.role}
+    >
       <a className="skip-link" href="#case-content">
         Skip to case details
       </a>

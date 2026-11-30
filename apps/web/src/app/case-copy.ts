@@ -1,4 +1,4 @@
-import type { ShipmentStatus } from '@zclear/shared';
+import { CURRENCIES, formatMoney, type ShipmentStatus } from '@zclear/shared';
 
 /** Plain-language goods summary; never dumps the raw consignment JSON. */
 export function goodsSummary(consignment: Record<string, unknown>): string {
@@ -14,7 +14,7 @@ export function goodsSummary(consignment: Record<string, unknown>): string {
   const goods = value('goods') ?? value('description');
   if (typeof goods === 'string') {
     const quantity = value('quantity');
-    return typeof quantity === 'string' ? `goods: ${goods}, ${quantity}` : `goods: ${goods}`;
+    return typeof quantity === 'string' ? `${goods}, ${quantity}` : goods;
   }
   if (goods && typeof goods === 'object' && !Array.isArray(goods)) {
     const record = goods as Record<string, unknown>;
@@ -33,6 +33,38 @@ export function goodsSummary(consignment: Record<string, unknown>): string {
   return Object.keys(consignment).length === 0
     ? 'No goods summary recorded'
     : 'Goods details recorded';
+}
+
+/**
+ * The importer's own recorded value, not a customs assessment. The data may be
+ * the typed case schema or an older loose record, so read both defensively.
+ */
+export function recordedValue(consignment: Record<string, unknown>): string {
+  const nested = (key: string): Record<string, unknown> | undefined => {
+    const candidate = consignment[key];
+    return candidate && typeof candidate === 'object' && !Array.isArray(candidate)
+      ? (candidate as Record<string, unknown>)
+      : undefined;
+  };
+  const source =
+    nested('goods') ??
+    nested('vehicle') ??
+    (consignment.valueMinor !== undefined ? consignment : undefined);
+  if (!source) return 'Not recorded';
+
+  const amountMinor = source.valueMinor ?? source.purchasePriceMinor ?? consignment.valueMinor;
+  const currency = source.currency ?? consignment.currency ?? 'ZMW';
+  if (typeof amountMinor !== 'number' || !Number.isInteger(amountMinor) || amountMinor < 0) {
+    return 'Not recorded';
+  }
+  if (typeof currency !== 'string') return 'Not recorded';
+  if (CURRENCIES.includes(currency as (typeof CURRENCIES)[number])) {
+    return formatMoney({ amountMinor, currency: currency as (typeof CURRENCIES)[number] });
+  }
+  return `${currency} ${new Intl.NumberFormat('en-ZM', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amountMinor / 100)}`;
 }
 
 export const IMPORTER_STEPS = [

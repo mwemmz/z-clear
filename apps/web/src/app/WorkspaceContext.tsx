@@ -127,8 +127,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         if (!createdCaseRef.current) {
           setShipments(list);
           // A driver has no case id in /check-in, but still needs the assigned
-          // case file for the manual form. Other roles keep the URL authoritative.
-          setSelectedId(profile.role === 'driver' ? (list[0]?.id ?? null) : null);
+          // case file for the manual form. Other roles keep the URL authoritative,
+          // including on a fresh deep link or reload.
+          const deepLinkId = /^#\/cases\/([^/]+)/.exec(window.location.hash)?.[1] ?? null;
+          setSelectedId(profile.role === 'driver' ? (list[0]?.id ?? null) : deepLinkId);
         }
         setError(null);
         if (openFirstRoleRef.current) {

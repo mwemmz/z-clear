@@ -135,7 +135,7 @@ function ScreenPreview({ screen, state }: { screen: PreviewScreen; state?: State
             { label: 'Stage records', value: '1', hint: 'In the selected case' },
             { label: 'Review drafts', value: 'Open', hint: 'In the case file' },
           ]}
-          activity={[{ label: 'In transit', meta: 'Today · manual record' }]}
+          activity={[{ label: 'In transit', meta: 'Today · recorded by your agency' }]}
           actions={[
             { label: 'Open case queue', primary: true, onClick: () => undefined },
             { label: 'Status and limits', onClick: () => undefined },

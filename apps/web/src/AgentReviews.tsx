@@ -60,7 +60,7 @@ function ReviewRow({ review, reference, clientName, token, onChanged }: ReviewRo
       <div>
         <strong>{reference}</strong>
         <span className="review-list__sub">
-          {clientName} · rev {review.revision}
+          {clientName} · Revision {review.revision}
         </span>
       </div>
       <div className="review-list__meta">
@@ -86,7 +86,7 @@ function ReviewRow({ review, reference, clientName, token, onChanged }: ReviewRo
       {review.state === 'approved' && (
         <p className="review-list__approval" data-testid={`review-approval-${review.id}`}>
           Approved by {review.approvedBy ?? 'an agency user'} ·{' '}
-          {updatedLabelFor(review.approvedAt ?? undefined) ?? 'time not recorded'} · rev{' '}
+          {updatedLabelFor(review.approvedAt ?? undefined) ?? 'time not recorded'} · Revision{' '}
           {review.revision}
         </p>
       )}
@@ -183,7 +183,7 @@ export function AgentReviews({ token, shipments, onChanged }: AgentReviewsProps)
     <section className="card workflow" aria-labelledby="review-inbox-heading">
       <h2 id="review-inbox-heading">Review inbox</h2>
       <p className="hint">
-        Live GET /reviews data for this tenant. Approval always binds to the exact revision shown.
+        Review drafts for this agency. Approval always binds to the exact revision shown.
       </p>
       {error && (
         <StatePanel
@@ -209,7 +209,7 @@ export function AgentReviews({ token, shipments, onChanged }: AgentReviewsProps)
                 key={review.id}
                 review={review}
                 token={token}
-                reference={shipment?.reference ?? review.shipmentId.slice(0, 8)}
+                reference={shipment?.reference ?? 'Case not in this list'}
                 clientName={shipment?.clientName ?? 'Case not in this list'}
                 onChanged={async () => {
                   await reload();

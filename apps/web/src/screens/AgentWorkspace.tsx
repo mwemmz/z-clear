@@ -64,7 +64,8 @@ export function AgentWorkspace({
             </span>
           </div>
           <p className="workspace-boundary">
-            Stages are manual records. Customs assessment and release stay in ASYCUDA World.
+            Stages are recorded by your agency. Customs assessment and release stay in ASYCUDA
+            World.
           </p>
           <ThemeSwitcher compact />
         </aside>

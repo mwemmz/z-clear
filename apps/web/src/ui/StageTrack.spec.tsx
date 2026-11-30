@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StageTrack } from './StageTrack';
 
@@ -14,7 +14,15 @@ describe('StageTrack', () => {
       'aria-label',
       'Current stage: Submitted to customs',
     );
-    expect(screen.getByText(/2h ago/)).toBeInTheDocument();
+    const caption = container.querySelector('.stage-track__caption');
+    expect(caption).toHaveTextContent('Updated 2h ago');
+    expect(caption).not.toHaveTextContent('Submitted to customs');
+    expect(container.querySelector('.stage-track')).not.toHaveAttribute('data-hide-label');
+  });
+
+  it('hides the duplicate rail label when the page already shows a status chip', () => {
+    const { container } = render(<StageTrack stage="in_transit" showStageLabel={false} />);
+    expect(container.querySelector('.stage-track')).toHaveAttribute('data-hide-label');
   });
 
   it('animates only after a stage change', () => {

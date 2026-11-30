@@ -26,7 +26,7 @@ const LABELS = [
 
 const LIMITS = [
   'Customs assessment and release happen in ASYCUDA World. This app never submits to ZRA.',
-  'Stage updates are manual records. There is no live ZRA status feed.',
+  'Stage updates are recorded by your agency. There is no live ZRA status feed.',
   'No duty, VAT or fee amount is calculated or verified here. Any figure shown is an agency record.',
   'Loyalty and referrals are read-only structure with no configured rules.',
   'The SMS channel is a mock that records a skipped outcome and sends nothing.',

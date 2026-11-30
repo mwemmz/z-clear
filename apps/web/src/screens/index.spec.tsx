@@ -32,11 +32,13 @@ describe('redesigned role screens', () => {
     document.documentElement.removeAttribute('data-theme');
   });
 
-  it('gives the importer one current case and one primary action', () => {
+  it('gives the importer one current case, one status chip and one primary action', () => {
     const onOpenCase = vi.fn();
-    render(<ImporterHome {...importerProps} onOpenCase={onOpenCase} />);
+    const { container } = render(<ImporterHome {...importerProps} onOpenCase={onOpenCase} />);
 
     expect(screen.getByTestId('importer-home')).toBeInTheDocument();
+    expect(container.querySelectorAll('.status-pill')).toHaveLength(1);
+    expect(screen.queryByText('Recorded stage')).not.toBeInTheDocument();
     expect(screen.getByText('ZCLR-2041')).toBeInTheDocument();
     expect(screen.getByText('ZCLR-2038')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Open case' }));

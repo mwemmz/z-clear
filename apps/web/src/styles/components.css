@@ -141,10 +141,10 @@
   color: var(--text-muted);
   display: none;
   font-size: var(--text-xs);
+  hyphens: auto;
   line-height: var(--leading-tight);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
   width: 100%;
 }
 

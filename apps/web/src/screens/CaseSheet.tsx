@@ -17,8 +17,7 @@ const TABS = ['Info', 'Documents', 'Review', 'Payments'] as const;
 const EXIT_MS = 120;
 
 const TAB_NOTES: Record<Exclude<Tab, 'Info'>, string> = {
-  Documents:
-    'Document readiness is not included in this case feed. Check the checklist in the case file.',
+  Documents: 'Document readiness is not included here. Check the checklist in the case file.',
   Review: 'Review questions and answers are in the case file. Open the review draft there.',
   Payments: 'Invoices and off-platform payment records are in the case file below.',
 };
@@ -188,7 +187,7 @@ export function CaseSheet({
             <strong>Document readiness</strong>
             <p className="recent-cases__meta">
               {documentsTotal === 0
-                ? 'Document counts are not in the case feed.'
+                ? 'Document counts are not shown in this case sheet.'
                 : 'Readiness from the case checklist.'}
             </p>
           </div>

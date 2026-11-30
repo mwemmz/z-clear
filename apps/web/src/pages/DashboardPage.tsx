@@ -2,7 +2,7 @@ import { SHIPMENT_STATUS_LABELS } from '@zclear/shared';
 import { useNavigate } from 'react-router-dom';
 import { goodsSummary, importerStepIndex } from '../app/case-copy';
 import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
-import { updatedLabelFor } from '../updatedLabel';
+import { formatDateTime, relativeTimeFor } from '../presentation';
 import { DriverCheckIn } from '../DriverCheckIn';
 import { RoleHome } from '../RoleHome';
 import { ImporterHome } from '../screens';
@@ -61,7 +61,7 @@ export function DashboardPage() {
           reference={current.reference}
           clientName={current.clientName}
           stage={current.stage}
-          updatedLabel={updatedLabelFor(current.updatedAt)}
+          updatedLabel={relativeTimeFor(current.updatedAt)}
           actionText={`${action.label} · ${action.detail}`}
           recentCases={shipments
             .filter((item) => item.id !== current.id)
@@ -96,7 +96,7 @@ export function DashboardPage() {
   const action = current ? actionFor(current) : null;
   const recentActivity = (detail?.events ?? []).map((event) => ({
     label: SHIPMENT_STATUS_LABELS[event.toStage],
-    meta: `${new Date(event.createdAt).toLocaleString()} · manual record`,
+    meta: `${formatDateTime(event.createdAt) ?? 'Time not recorded'} · agency record`,
   }));
 
   return (

@@ -1,8 +1,10 @@
 import { SHIPMENT_STATUS_LABELS } from '@zclear/shared';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { goodsSummary } from '../app/case-copy';
-import { STAFF_ROLES, useWorkspace } from '../app/WorkspaceContext';
-import { updatedLabelFor } from '../updatedLabel';
+import { goodsSummary, recordedValue } from '../app/case-copy';
+import { STAFF_ROLES, roleLabel, useWorkspace } from '../app/WorkspaceContext';
+import { api } from '../api';
+import { actorLabel, formatDateTime, relativeTimeFor } from '../presentation';
 import { AgentReviews } from '../AgentReviews';
 import { CaseStatus } from '../CaseStatus';
 import { Checklist } from '../Checklist';
@@ -19,6 +21,70 @@ type Tab = (typeof TABS)[number];
 
 function tabOf(value: string | undefined): Tab {
   return TABS.includes(value as Tab) ? (value as Tab) : 'overview';
+}
+
+interface DocumentRingProps {
+  token: string;
+  caseId: string;
+  enabled: boolean;
+  onOpen: () => void;
+}
+
+/** A visual readiness ring; staff and drivers never trigger the importer-only lookup. */
+function DocumentRing({ token, caseId, enabled, onOpen }: DocumentRingProps) {
+  const [counts, setCounts] = useState<{ ready: number; total: number } | null>(null);
+
+  useEffect(() => {
+    if (!enabled) {
+      setCounts(null);
+      return;
+    }
+    let active = true;
+    api
+      .getChecklist(token, caseId)
+      .then((checklist) => {
+        if (!active) return;
+        setCounts({
+          ready: checklist.rules.length - checklist.missingMandatory.length,
+          total: checklist.rules.length,
+        });
+      })
+      .catch(() => {
+        if (active) setCounts(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [token, caseId, enabled]);
+
+  const ratio = counts && counts.total > 0 ? counts.ready / counts.total : 0;
+  const label = counts
+    ? `${counts.ready} of ${counts.total} checklist items ready`
+    : 'Checklist count not available';
+
+  return (
+    <div className="case-overview__documents">
+      <span className="eyebrow">Documents</span>
+      <div className="case-overview__ring-row">
+        <span
+          className="case-overview__ring"
+          style={{ '--readiness': ratio } as CSSProperties}
+          role="img"
+          aria-label={label}
+        >
+          <span>{counts ? `${counts.ready}/${counts.total}` : '—'}</span>
+        </span>
+        <div>
+          <strong>
+            {counts ? `${counts.ready} of ${counts.total} ready` : 'Checklist not loaded'}
+          </strong>
+          <Button variant="ghost" onClick={onOpen}>
+            Open checklist
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 /** One case, one header action, five task tabs. Panels stay mounted so a tab
@@ -64,6 +130,12 @@ export function CaseDetailPage() {
   // control; a header button would duplicate it.
   const headerAction = action.target === `case-${tab}` ? null : action;
   const stage = shipment.stage;
+  const updatedAt = formatDateTime(shipment.updatedAt);
+  const updatedAgo = relativeTimeFor(shipment.updatedAt);
+  const route =
+    shipment.origin && shipment.destination
+      ? `${shipment.origin} → ${shipment.destination}`
+      : 'Route not recorded';
 
   return (
     <section
@@ -73,14 +145,7 @@ export function CaseDetailPage() {
     >
       <PageHeader
         title={shipment.reference}
-        description={`${shipment.clientName} · ${SHIPMENT_STATUS_LABELS[stage]} · manual record`}
-        badges={
-          isImporter
-            ? [{ label: 'Simulated' }]
-            : isStaff
-              ? [{ label: 'Manual record' }, { label: 'Simulated' }]
-              : []
-        }
+        description={shipment.clientName}
         actions={
           headerAction ? (
             <Button variant="primary" onClick={() => openTarget(headerAction.target)}>
@@ -95,11 +160,13 @@ export function CaseDetailPage() {
           <h2 id="case-heading" className="sr-only">
             Case {shipment.reference}
           </h2>
-          <StageTrack stage={stage} updatedLabel={updatedLabelFor(shipment.updatedAt)} />
+          <StageTrack stage={stage} showStageLabel={false} />
         </div>
-        <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
-          {SHIPMENT_STATUS_LABELS[stage]}
-        </StatusPill>
+        <span data-testid="case-stage">
+          <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
+            {SHIPMENT_STATUS_LABELS[stage]}
+          </StatusPill>
+        </span>
       </div>
 
       <nav className="case-tabs" aria-label="Case sections">
@@ -125,30 +192,85 @@ export function CaseDetailPage() {
           role="tabpanel"
           aria-labelledby="case-heading"
         >
-          <div className="card">
-            <h2>Case file</h2>
-            <dl className="case">
-              <dt>Reference</dt>
-              <dd data-testid="case-reference">{detail?.reference ?? shipment.reference}</dd>
-              <dt>Client</dt>
-              <dd data-testid="case-client">{shipment.clientName}</dd>
-              <dt>Route</dt>
-              <dd data-testid="case-route">
-                {shipment.origin && shipment.destination
-                  ? `${shipment.origin} → ${shipment.destination}`
-                  : 'Route not recorded'}
-              </dd>
-              <dt>Goods</dt>
-              <dd data-testid="case-goods">{goodsSummary(shipment.consignment)}</dd>
-              <dt>Current stage</dt>
-              <dd data-testid="case-stage">{SHIPMENT_STATUS_LABELS[stage]}</dd>
-            </dl>
+          <article className="case-overview" data-testid="case-overview">
+            <header className="case-overview__head">
+              <div>
+                <span className="eyebrow">Case overview</span>
+                <h2 data-testid="case-reference">{detail?.reference ?? shipment.reference}</h2>
+                <p className="case-overview__client" data-testid="case-client">
+                  {shipment.clientName}
+                </p>
+              </div>
+              <span className="case-overview__updated">
+                Updated {updatedAt ?? 'not recorded'}
+                {updatedAgo ? ` · ${updatedAgo}` : ''}
+              </span>
+            </header>
+
+            <div className="case-overview__facts">
+              <div className="case-overview__fact">
+                <span>Goods</span>
+                <strong data-testid="case-goods">{goodsSummary(shipment.consignment)}</strong>
+              </div>
+              <div className="case-overview__fact">
+                <span>Route</span>
+                <strong data-testid="case-route">{route}</strong>
+              </div>
+              <div className="case-overview__fact">
+                <span>Recorded value</span>
+                <strong>{recordedValue(shipment.consignment)}</strong>
+                <small>Your recorded value, not a customs assessment.</small>
+              </div>
+              <div className="case-overview__fact case-overview__fact--clock">
+                <span>Expected arrival</span>
+                <strong>Not recorded</strong>
+                <small>Recorded by the case team.</small>
+              </div>
+            </div>
+
+            <div className="case-overview__people">
+              <span className="eyebrow">People on this case</span>
+              <ul>
+                <li>
+                  <strong>Importer</strong>
+                  <span>{shipment.clientName}</span>
+                </li>
+                <li>
+                  <strong>Clearing agent</strong>
+                  <span>
+                    {shipment.assignedAgentId
+                      ? shipment.assignedAgentId === user.id
+                        ? `You · ${roleLabel(user.role)}`
+                        : 'Appointed to this case'
+                      : 'Not appointed'}
+                  </span>
+                </li>
+                <li>
+                  <strong>Driver</strong>
+                  <span>
+                    {shipment.driverUserId
+                      ? shipment.driverUserId === user.id
+                        ? `You · ${roleLabel(user.role)}`
+                        : 'Assigned to this case'
+                      : 'Not recorded'}
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <DocumentRing
+              token={token}
+              caseId={shipment.id}
+              enabled={isImporter}
+              onOpen={() => navigate(`/cases/${shipment.id}/documents`)}
+            />
+
             {shipment.holdReason ? (
               <p className="hold" data-testid="case-hold">
                 On hold: {shipment.holdReason}
               </p>
             ) : null}
-          </div>
+          </article>
 
           {isStaff && token ? (
             <div id="case-stage" className="case-section-target">
@@ -184,8 +306,8 @@ export function CaseDetailPage() {
           ) : (
             <StatePanel
               variant="empty"
-              title="No document panel for this role"
-              message="Document checklists are shown in the importer workspace."
+              title="Documents are managed by the importer"
+              message="Open the importer workspace to see the case checklist."
             />
           )}
         </section>
@@ -227,8 +349,8 @@ export function CaseDetailPage() {
           {isDriver ? (
             <StatePanel
               variant="empty"
-              title="No review panel for this role"
-              message="Reviews stay with the importer and the clearing agency."
+              title="Reviews stay with the case team"
+              message="The importer and clearing agency handle review questions."
             />
           ) : null}
         </section>
@@ -242,8 +364,8 @@ export function CaseDetailPage() {
           {isDriver ? (
             <StatePanel
               variant="empty"
-              title="No invoices for this role"
-              message="Invoices and payment records stay with the agency and importer."
+              title="Invoices are not part of the driver workspace"
+              message="Payment records stay with the agency and importer."
             />
           ) : token ? (
             <div id="case-payments">
@@ -266,8 +388,8 @@ export function CaseDetailPage() {
           <div className="card">
             <h2 id="timeline-heading">Stage history</h2>
             <p className="hint">
-              Read-only timeline from the shipment event log. Manual agency records; not a ZRA
-              status feed.
+              Read-only stage history recorded by the agency. Customs decisions stay in ASYCUDA
+              World.
             </p>
             {detail?.events.length ? (
               <ol className="timeline">
@@ -275,8 +397,13 @@ export function CaseDetailPage() {
                   <li key={event.id} className="timeline__item">
                     <span className="timeline__stage">{SHIPMENT_STATUS_LABELS[event.toStage]}</span>
                     <span className="timeline__meta">
-                      {new Date(event.createdAt).toLocaleString()} ·{' '}
-                      {event.actorUserId ? `by ${event.actorUserId.slice(0, 8)}` : 'by system'}
+                      {formatDateTime(event.createdAt) ?? 'Time not recorded'} ·{' '}
+                      {relativeTimeFor(event.createdAt) ?? 'time not recorded'} ·{' '}
+                      {actorLabel(event.actorUserId, {
+                        currentUserId: user.id,
+                        assignedAgentId: shipment.assignedAgentId,
+                        driverUserId: shipment.driverUserId,
+                      })}
                     </span>
                     {event.note ? <p className="timeline__note">{event.note}</p> : null}
                   </li>

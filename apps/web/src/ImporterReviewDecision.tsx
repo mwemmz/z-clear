@@ -195,7 +195,7 @@ export function ImporterReviewDecision({ token, caseId, onChanged }: Props) {
         field="Agent draft note"
         draftValue={review.message ?? 'No note recorded'}
         sourceValue="Your case record"
-        message="Confirm that the draft matches what you gave your agent. This is an internal check, not a declaration."
+        message="Confirm that the draft matches what you gave your agent. This is your agency review, not a declaration."
         findings={review.draftFindings}
         stale={review.isStale}
         onQuery={() => void act('query')}

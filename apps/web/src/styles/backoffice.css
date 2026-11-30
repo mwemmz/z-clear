@@ -74,15 +74,20 @@
 }
 
 .demo-tag > summary {
+  align-items: center;
   background: var(--accent-fill);
   border-radius: var(--radius-pill);
   color: var(--on-accent-fill);
   cursor: pointer;
-  font-size: var(--text-xs);
+  display: inline-flex;
+  font-size: var(--demo-tag-size);
   font-weight: 650;
+  justify-content: center;
+  line-height: 1;
   list-style: none;
   min-height: var(--size-tap);
-  padding: var(--space-1) var(--space-3);
+  min-width: 4.5rem;
+  padding: var(--space-1) var(--space-4);
 }
 
 .demo-tag > summary::-webkit-details-marker {

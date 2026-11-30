@@ -72,7 +72,7 @@ export function ImporterHome({
         <div className="home__greeting">
           <div>
             <h2>Your case today</h2>
-            <p>One case file. Every stage change is a manual record, not a ZRA status feed.</p>
+            <p>One case file. Your agency records each stage; there is no live ZRA status feed.</p>
           </div>
           <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
             {SHIPMENT_STATUS_LABELS[stage]}
@@ -85,20 +85,13 @@ export function ImporterHome({
               <span className="eyebrow">Current case</span>
               <span className="current-case__id">{reference}</span>
             </div>
-            <StatusPill tone={stage === 'on_hold' ? 'warning' : 'neutral'}>
-              Manual record
-            </StatusPill>
           </div>
           <p className="current-case__client">{clientName}</p>
-          <StageTrack stage={stage} updatedLabel={updatedLabel} />
+          <StageTrack stage={stage} updatedLabel={updatedLabel} showStageLabel={false} />
           <div className="case-facts">
             <div>
-              <span>Stage source</span>
-              <strong>Manual record</strong>
-            </div>
-            <div>
-              <span>Last update</span>
-              <strong>{updatedLabel ?? 'Not recorded'}</strong>
+              <span>Recorded by</span>
+              <strong>Your clearing agency</strong>
             </div>
             <div>
               <span>Customs system</span>
@@ -120,21 +113,6 @@ export function ImporterHome({
             <span>{actionText}</span>
           </div>
           <p className="provenance">Check the case file before acting. No live ZRA feed.</p>
-        </section>
-
-        <section className="readiness-strip" aria-label="Case readiness">
-          <div>
-            <span>Recorded stage</span>
-            <strong>{SHIPMENT_STATUS_LABELS[stage]}</strong>
-          </div>
-          <div>
-            <span>Last manual update</span>
-            <strong>{updatedLabel ?? 'Not recorded'}</strong>
-          </div>
-          <div>
-            <span>Customs system</span>
-            <strong>ASYCUDA World</strong>
-          </div>
         </section>
 
         {children}

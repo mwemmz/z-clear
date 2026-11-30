@@ -2,12 +2,12 @@
 export function DemoTag({ sample }: { sample: boolean }) {
   if (!sample) return null;
   return (
-    <details className="demo-tag">
+    <details className="demo-tag" data-testid="demo-tag">
       <summary aria-label="About this demo workspace">Demo</summary>
       <div className="demo-tag__panel">
         <p>
-          This workspace is simulated. Case stages are manual records and messages are recorded
-          without delivery.
+          This workspace is simulated. Case stages are recorded by your agency and messages are
+          recorded without delivery.
         </p>
         <p>Nothing here files a declaration, assesses duty or contacts ZRA or ASYCUDA World.</p>
       </div>

@@ -59,3 +59,168 @@
     padding: var(--space-2);
   }
 }
+
+/* A page-level status chip is the single visible stage label. */
+.stage-track[data-hide-label] .stage-track__step[data-state='current'] .stage-track__label {
+  display: none;
+}
+
+/* Role identity is an accent, not another badge. Existing semantic colours keep
+   the contrast gates intact in light, dark and cocoa themes. */
+.shell {
+  --role-accent: var(--primary);
+}
+
+.shell[data-role='client_viewer'] {
+  --role-accent: var(--success);
+}
+
+.shell[data-role='driver'] {
+  --role-accent: var(--warning);
+}
+
+.shell[data-role='platform_admin'] {
+  --role-accent: var(--danger);
+}
+
+.shell[data-role] .app-mark {
+  border-color: var(--role-accent);
+  color: var(--role-accent);
+}
+
+.shell[data-role] .case-tabs button[aria-selected='true'] {
+  box-shadow: inset 0 -2px var(--role-accent);
+}
+
+.shell[data-role] .case-overview {
+  border-left-color: var(--role-accent);
+}
+
+/* Visual case overview: facts, people, document ring and arrival clock. */
+.case-overview {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--glass-shadow);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.case-overview__head {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.case-overview__head h2 {
+  font-size: var(--text-display);
+  margin: 0;
+}
+
+.case-overview__client,
+.case-overview__updated {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin: var(--space-1) 0 0;
+}
+
+.case-overview__facts,
+.case-overview__people ul {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.case-overview__fact,
+.case-overview__people li {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+}
+
+.case-overview__fact > span,
+.case-overview__people strong {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.case-overview__fact strong,
+.case-overview__people span {
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.case-overview__fact small {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.case-overview__fact--clock {
+  border-left-color: var(--role-accent);
+}
+
+.case-overview__ring-row {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.case-overview__ring {
+  align-items: center;
+  --readiness: 0;
+  background: conic-gradient(var(--role-accent) calc(var(--readiness) * 1turn), var(--border) 0);
+  border-radius: 50%;
+  display: flex;
+  flex: none;
+  height: 56px;
+  justify-content: center;
+  position: relative;
+  width: 56px;
+}
+
+.case-overview__ring::before {
+  background: var(--surface-raised);
+  border-radius: 50%;
+  content: '';
+  inset: 5px;
+  position: absolute;
+}
+
+.case-overview__ring > span {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  position: relative;
+  z-index: 1;
+}
+
+.case-overview__ring-row strong {
+  display: block;
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 47.99rem) {
+  .case-overview {
+    padding: var(--space-4);
+  }
+
+  .case-overview__head {
+    display: grid;
+  }
+}
+
+@media (max-width: 30rem) {
+  .case-overview__facts,
+  .case-overview__people ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
