@@ -16,6 +16,7 @@ import { StageAction } from '../StageAction';
 import { ValuationQuery } from '../ValuationQuery';
 import { Button, PageHeader, StageTrack, StatePanel, StatusPill } from '../ui';
 import { BandAndSheet } from '../photo/BandAndSheet';
+import { RouteIllustration } from '../photo/RouteIllustration';
 import { cropForStage } from '../config/photoStory';
 
 const TABS = ['overview', 'documents', 'review', 'payments', 'activity'] as const;
@@ -236,6 +237,19 @@ export function CaseDetailPage() {
                 <strong>Not recorded</strong>
                 <small>Recorded by the case team.</small>
               </div>
+            </div>
+
+            <div className="case-overview__route" aria-hidden="true">
+              <RouteIllustration
+                route={[
+                  { x: 40, y: 160, label: shipment.origin ?? 'Origin' },
+                  { x: 120, y: 120 },
+                  { x: 200, y: 100 },
+                  { x: 280, y: 130 },
+                  { x: 360, y: 60, label: shipment.destination ?? 'Destination' },
+                ]}
+                progress={stage === 'delivered' ? 1 : stage === 'in_transit' ? 0.6 : 0.3}
+              />
             </div>
 
             <div className="case-overview__people">

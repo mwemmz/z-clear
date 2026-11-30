@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { SHIPMENT_STATUS_LABELS, type ShipmentStatus } from '@zclear/shared';
 import { Button, StageTrack, StatePanel, StatusPill, type StateVariant } from '../ui';
 import { BandAndSheet } from '../photo/BandAndSheet';
+import { StripAndSolid } from '../photo/StripAndSolid';
 import { cropForStage } from '../config/photoStory';
 
 export interface RecentCase {
@@ -116,8 +117,15 @@ export function ImporterHome({
 
       {children}
 
-      <section className="home__recent" aria-labelledby="recent-cases-heading">
-        <h2 id="recent-cases-heading">Recent cases</h2>
+      <StripAndSolid
+        photo={cropForStage(recentCases[0]?.stage ?? stage)}
+        strip={
+          <h2 id="recent-cases-heading" style={{ margin: 0, fontSize: 'var(--text-title)' }}>
+            Recent cases
+          </h2>
+        }
+        className="home__recent"
+      >
         {recentCases.length === 0 ? (
           <p className="empty">No older cases yet. Your new case will appear here.</p>
         ) : (
@@ -132,7 +140,7 @@ export function ImporterHome({
             ))}
           </ul>
         )}
-      </section>
+      </StripAndSolid>
     </>
   );
 
