@@ -759,6 +759,7 @@ async function main() {
       aspects: cropsConfig.aspects,
       widths: cropsConfig.widths,
       budgetsBytes: cropsConfig.budgetsBytes,
+      totalBytes: cropResult.totalBytes,
       crops: cropResult.crops,
     };
     writeFileSync(cropsManifestPath, `${JSON.stringify(cropsManifest, null, 2)}\n`);
