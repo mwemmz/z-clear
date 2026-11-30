@@ -24,10 +24,21 @@ const originalDir = path.join(sourceDir, 'originals');
 const publicDir = path.join(root, 'apps', 'web', 'public', 'backgrounds');
 const manifestPath = path.join(root, 'apps', 'web', 'src', 'plates', 'plates.manifest.json');
 const runtimeManifestPath = path.join(root, 'apps', 'web', 'src', 'plates', 'plates.runtime.json');
+const cropsManifestPath = path.join(root, 'apps', 'web', 'src', 'plates', 'crops.manifest.json');
+const cropsRuntimeManifestPath = path.join(
+  root,
+  'apps',
+  'web',
+  'src',
+  'plates',
+  'crops.runtime.json',
+);
 const tokensPath = path.join(root, 'apps', 'web', 'src', 'styles', 'tokens.css');
 const sourceMapPath = path.join(sourceDir, 'source-map.json');
+const cropsPath = path.join(sourceDir, 'crops.json');
 const visibilityReportPath = path.join(root, 'docs', 'plate-visibility-report.md');
 const checkOnly = process.argv.includes('--check');
+const cropsOnly = process.argv.includes('--crops-only');
 const manifestVersion = 1;
 
 const themes = ['light', 'dark', 'cocoa'];
@@ -45,7 +56,8 @@ const scenes = [
  * The source map is the reviewed pairing of pixels to scene and viewport.
  * It replaces the earlier filename-only guess recorded in ORIGINS.md.
  */
-const sourceMap = JSON.parse(readFileSync(sourceMapPath, 'utf8'));
+const readJson = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+const sourceMap = readJson(sourceMapPath);
 const originals = Object.fromEntries(
   sourceMap.scenes.map((entry) => [entry.scene, { pc: entry.pc.file, mobile: entry.mobile.file }]),
 );
@@ -126,10 +138,61 @@ const classes = {
 };
 
 const qualities = {
-  avif: [56, 48, 40, 34],
-  webp: [80, 72, 64, 58],
-  jpg: [72, 64, 56, 48, 42],
+  avif: [56, 48, 40, 34, 28, 24, 20],
+  webp: [80, 72, 64, 58, 52, 46, 40, 34],
+  jpg: [72, 64, 56, 48, 42, 36, 30],
 };
+
+const cropsConfig = existsSync(cropsPath)
+  ? readJson(cropsPath)
+  : { version: 1, aspects: {}, widths: [], budgetsBytes: {}, crops: [] };
+
+function cropBudget(width) {
+  const value = cropsConfig.budgetsBytes?.[String(width)];
+  return typeof value === 'number' ? value : Number.MAX_SAFE_INTEGER;
+}
+
+function cropBox(focus, zoom, aspect, width, height) {
+  const [aw, ah] = aspect;
+  const baseW = Math.min(width, (height * aw) / ah);
+  const baseH = baseW / (aw / ah);
+  const cropW = clamp(baseW / Math.max(zoom, 1), 1, width);
+  const cropH = clamp(baseH / Math.max(zoom, 1), 1, height);
+  const left = clamp(focus[0] * width - cropW / 2, 0, width - cropW);
+  const top = clamp(focus[1] * height - cropH / 2, 0, height - cropH);
+  return {
+    left: Math.round(left),
+    top: Math.round(top),
+    width: Math.round(cropW),
+    height: Math.round(cropH),
+  };
+}
+
+function validateCrops() {
+  const errors = [];
+  const sceneSet = new Set(scenes);
+  const aspectNames = new Set(Object.keys(cropsConfig.aspects ?? {}));
+  for (const crop of cropsConfig.crops ?? []) {
+    if (!sceneSet.has(crop.scene)) errors.push(`unknown crop scene ${crop.scene}`);
+    if (crop.viewportClass !== 'pc' && crop.viewportClass !== 'mobile') {
+      errors.push(`invalid crop viewport ${crop.scene}/${crop.name}`);
+    }
+    if (!crop.name || !/^[a-z0-9-]+$/.test(crop.name)) {
+      errors.push(`invalid crop name ${crop.scene}/${crop.name}`);
+    }
+    if (!Array.isArray(crop.focus) || crop.focus.length !== 2) {
+      errors.push(`invalid focus ${crop.scene}/${crop.name}`);
+    }
+    if (!(crop.zoom > 0)) errors.push(`invalid zoom ${crop.scene}/${crop.name}`);
+  }
+  for (const required of ['16:9', '4:3', '1:1', '3:2', '21:9']) {
+    if (!aspectNames.has(required)) errors.push(`missing crop aspect ${required}`);
+  }
+  if (!Array.isArray(cropsConfig.widths) || cropsConfig.widths.length === 0) {
+    errors.push('crops.json must define widths');
+  }
+  if (errors.length > 0) throw new Error(`Invalid crops config:\n- ${errors.join('\n- ')}`);
+}
 
 function posix(value) {
   return value.split(path.sep).join('/');
@@ -350,7 +413,7 @@ function subjectVisibility(originalZone, gradedZone, viewportClass) {
   return visibility;
 }
 
-async function encodeVariant(file, width, format, budget) {
+async function encodeVariant(file, width, format, budget, crop, label) {
   const options = {
     avif: (quality) => ({ quality, effort: 3 }),
     webp: (quality) => ({ quality, effort: 4 }),
@@ -358,17 +421,135 @@ async function encodeVariant(file, width, format, budget) {
   };
   const method = format === 'jpg' ? 'jpeg' : format;
   for (const quality of qualities[format]) {
-    const pipeline = sharp(file).resize({ width, withoutEnlargement: false });
+    let pipeline = sharp(file);
+    if (crop) pipeline = pipeline.extract(crop);
+    pipeline = pipeline.resize({ width, withoutEnlargement: false });
     const buffer = await pipeline[method](options[format](quality)).toBuffer();
     if (buffer.length <= budget) return { buffer, quality, bytes: buffer.length };
   }
-  const last = await sharp(file)
+  let pipeline = sharp(file);
+  if (crop) pipeline = pipeline.extract(crop);
+  const last = await pipeline
     .resize({ width, withoutEnlargement: false })
     [method](options[format](qualities[format].at(-1)))
     .toBuffer();
   throw new Error(
-    `${format} at ${width}px is ${last.length} bytes, over the ${budget}-byte budget even at minimum quality`,
+    `${label ?? 'variant'} ${format} at ${width}px is ${last.length} bytes, over the ${budget}-byte budget even at minimum quality`,
   );
+}
+
+async function buildCrop(crop) {
+  const originalName = originals[crop.scene]?.[crop.viewportClass];
+  const originalFile = originalName ? path.join(originalDir, originalName) : null;
+  if (!originalFile || !existsSync(originalFile)) {
+    throw new Error(`Missing original for crop ${crop.scene}/${crop.name}/${crop.viewportClass}`);
+  }
+  const { width: sourceWidth, height: sourceHeight } = await sharp(originalFile).metadata();
+  const aspectEntries = Object.entries(cropsConfig.aspects ?? {});
+  const variants = [];
+  const cropAspects =
+    Array.isArray(crop.aspects) && crop.aspects.length > 0
+      ? crop.aspects
+      : aspectEntries.map(([name]) => name);
+  const cropWidths =
+    Array.isArray(crop.widths) && crop.widths.length > 0 ? crop.widths : (cropsConfig.widths ?? []);
+  for (const aspectName of cropAspects) {
+    const ratio = cropsConfig.aspects?.[aspectName];
+    if (!ratio) throw new Error(`Unknown aspect ${aspectName} for ${crop.scene}/${crop.name}`);
+    const box = cropBox(crop.focus, crop.zoom, ratio, sourceWidth, sourceHeight);
+    for (const width of cropWidths) {
+      const budget = cropBudget(width);
+      for (const format of ['avif', 'webp', 'jpg']) {
+        const encoded = await encodeVariant(
+          originalFile,
+          width,
+          format,
+          budget,
+          box,
+          `${crop.scene}/${crop.viewportClass}/${crop.name}/${aspectName}`,
+        );
+        const extension = format === 'jpg' ? 'jpg' : format;
+        const hash = sha256(encoded.buffer).slice(0, 10);
+        const relative = `${crop.scene}/crop-${crop.viewportClass}-${crop.name}-${aspectName.replace(':', 'x')}-${width}-${hash}.${extension}`;
+        const output = path.join(publicDir, relative);
+        if (!checkOnly) {
+          mkdirSync(path.dirname(output), { recursive: true });
+          writeFileSync(output, encoded.buffer);
+        }
+        variants.push({
+          aspect: aspectName,
+          format,
+          width,
+          quality: encoded.quality,
+          bytes: encoded.bytes,
+          path: posix(relative),
+        });
+      }
+    }
+  }
+  return {
+    scene: crop.scene,
+    viewportClass: crop.viewportClass,
+    name: crop.name,
+    focus: crop.focus,
+    zoom: crop.zoom,
+    source: posix(path.join('design', 'plates-src', 'originals', originalName)),
+    sourceSha256: sha256(readFileSync(originalFile)),
+    variants,
+  };
+}
+
+async function buildCrops() {
+  validateCrops();
+  const crops = [];
+  for (const crop of cropsConfig.crops ?? []) crops.push(await buildCrop(crop));
+  const totalBytes = crops.reduce(
+    (sum, crop) => sum + crop.variants.reduce((inner, variant) => inner + variant.bytes, 0),
+    0,
+  );
+  return { crops, totalBytes };
+}
+
+function runtimeCropsManifest(cropsManifest) {
+  return {
+    version: cropsManifest.version,
+    aspects: cropsManifest.aspects,
+    widths: cropsManifest.widths,
+    crops: cropsManifest.crops.map((crop) => ({
+      scene: crop.scene,
+      viewportClass: crop.viewportClass,
+      name: crop.name,
+      focus: crop.focus,
+      zoom: crop.zoom,
+      variants: crop.variants.map(({ aspect, format, width, path }) => ({
+        aspect,
+        format,
+        width,
+        path,
+      })),
+    })),
+  };
+}
+
+async function verifyCropsManifest(cropsManifest) {
+  validateCrops();
+  if (cropsManifest.version !== cropsConfig.version)
+    throw new Error('Crop manifest version mismatch');
+  let totalBytes = 0;
+  for (const crop of cropsManifest.crops ?? []) {
+    for (const variant of crop.variants ?? []) {
+      const file = path.join(root, 'apps', 'web', 'public', 'backgrounds', variant.path);
+      if (!existsSync(file)) throw new Error(`Missing crop variant: ${variant.path}`);
+      const bytes = readFileSync(file).length;
+      if (bytes !== variant.bytes) throw new Error(`Crop variant size changed: ${variant.path}`);
+      const budget = cropBudget(variant.width);
+      if (bytes > budget) throw new Error(`Crop budget exceeded: ${variant.path}`);
+      totalBytes += bytes;
+    }
+  }
+  if (totalBytes > 1.2 * 1024 * 1024) {
+    throw new Error(`Crop total weight ${totalBytes} exceeds 1.2 MB budget`);
+  }
 }
 
 async function buildPlate(theme, scene, viewportClass) {
@@ -541,13 +722,52 @@ function writeVisibilityReport(manifest) {
 
 async function main() {
   if (checkOnly) {
+    if (cropsOnly) {
+      if (!existsSync(cropsManifestPath))
+        throw new Error('Crop manifest missing; run pnpm plates:build');
+      const cropsManifest = JSON.parse(readFileSync(cropsManifestPath, 'utf8'));
+      await verifyCropsManifest(cropsManifest);
+      console.log(`Checked ${cropsManifest.crops.length} crops.`);
+      return;
+    }
     if (!existsSync(manifestPath)) throw new Error('Manifest missing; run pnpm plates:build');
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
     await verifyManifest(manifest);
     writeVisibilityReport(manifest);
+    if (existsSync(cropsManifestPath)) {
+      const cropsManifest = JSON.parse(readFileSync(cropsManifestPath, 'utf8'));
+      await verifyCropsManifest(cropsManifest);
+      console.log(
+        `Checked ${Object.keys(manifest.plates).length} plates and ${cropsManifest.crops.length} crops. Report: ${posix(path.relative(root, visibilityReportPath))}`,
+      );
+      return;
+    }
     console.log(
       `Checked ${Object.keys(manifest.plates).length} plates; orientation, subject visibility, variants and budgets are valid. Report: ${posix(path.relative(root, visibilityReportPath))}`,
     );
+    return;
+  }
+
+  if (cropsOnly) {
+    await validateOriginalSources();
+    const cropResult = await buildCrops();
+    const cropsManifest = {
+      $comment:
+        'Z Clear photo crops. Derived from the same AI-generated corridor originals; decorative only, never live imagery or ZRA/ASYCUDA data.',
+      version: cropsConfig.version,
+      generator: 'scripts/build-plates.mjs',
+      aspects: cropsConfig.aspects,
+      widths: cropsConfig.widths,
+      budgetsBytes: cropsConfig.budgetsBytes,
+      crops: cropResult.crops,
+    };
+    writeFileSync(cropsManifestPath, `${JSON.stringify(cropsManifest, null, 2)}\n`);
+    writeFileSync(
+      cropsRuntimeManifestPath,
+      `${JSON.stringify(runtimeCropsManifest(cropsManifest), null, 2)}\n`,
+    );
+    await verifyCropsManifest(cropsManifest);
+    console.log(`Built ${cropResult.crops.length} crops (${cropResult.totalBytes} bytes).`);
     return;
   }
 
@@ -622,9 +842,28 @@ async function main() {
   );
   await verifyManifest(manifest);
   writeVisibilityReport(manifest);
+
+  const cropResult = await buildCrops();
+  const cropsManifest = {
+    $comment:
+      'Z Clear photo crops. Derived from the same AI-generated corridor originals; decorative only, never live imagery or ZRA/ASYCUDA data.',
+    version: cropsConfig.version,
+    generator: 'scripts/build-plates.mjs',
+    aspects: cropsConfig.aspects,
+    widths: cropsConfig.widths,
+    budgetsBytes: cropsConfig.budgetsBytes,
+    crops: cropResult.crops,
+  };
+  writeFileSync(cropsManifestPath, `${JSON.stringify(cropsManifest, null, 2)}\n`);
+  writeFileSync(
+    cropsRuntimeManifestPath,
+    `${JSON.stringify(runtimeCropsManifest(cropsManifest), null, 2)}\n`,
+  );
+  await verifyCropsManifest(cropsManifest);
+
   const totals = Object.values(plates).map((plate) => plate.largestServedBytes);
   console.log(
-    `Built ${plates && Object.keys(plates).length} plates. Largest served variant: ${Math.max(...totals)} bytes. Manifest: ${posix(path.relative(root, manifestPath))}`,
+    `Built ${Object.keys(plates).length} plates and ${cropResult.crops.length} crops (${cropResult.totalBytes} crop bytes). Largest plate: ${Math.max(...totals)} bytes. Manifest: ${posix(path.relative(root, manifestPath))}`,
   );
 }
 

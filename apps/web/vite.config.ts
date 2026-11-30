@@ -12,7 +12,20 @@ function devScreenshotHarness(): Plugin {
       const pages = new Map([
         ['/theme-shot.html', './dev/theme-shot.html'],
         ['/role-shot.html', './dev/role-shot.html'],
+        ['/plate-editor.html', './dev/plate-editor.html'],
       ]);
+      server.middlewares.use('/design/plates-src/originals', (request, response, next) => {
+        const name = decodeURIComponent((request.url ?? '').replace(/^\//, ''));
+        const file = fileURLToPath(
+          new URL(`../design/plates-src/originals/${name}`, import.meta.url),
+        );
+        try {
+          response.setHeader('Content-Type', 'image/jpeg');
+          response.end(readFileSync(file));
+        } catch {
+          next();
+        }
+      });
       for (const [route, file] of pages) {
         const html = readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8');
         server.middlewares.use(route, (_request, response) => {

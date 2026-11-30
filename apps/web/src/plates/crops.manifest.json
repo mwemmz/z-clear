@@ -1,0 +1,375 @@
+{
+  "$comment": "Z Clear photo crops. Derived from the same AI-generated corridor originals; decorative only, never live imagery or ZRA/ASYCUDA data.",
+  "version": 1,
+  "generator": "scripts/build-plates.mjs",
+  "aspects": {
+    "16:9": [16, 9],
+    "4:3": [4, 3],
+    "1:1": [1, 1],
+    "3:2": [3, 2],
+    "21:9": [21, 9]
+  },
+  "widths": [320, 640, 960, 1280],
+  "budgetsBytes": {
+    "320": 40960,
+    "640": 40960,
+    "960": 92160,
+    "1280": 92160
+  },
+  "crops": [
+    {
+      "scene": "1-signin",
+      "viewportClass": "pc",
+      "name": "gate",
+      "focus": [0.62, 0.68],
+      "zoom": 2.4,
+      "source": "design/plates-src/originals/Trucks_waiting_at_border_post_05aab967_2K.jpg",
+      "sourceSha256": "2ce155499f2187d637ef963accc3e8b8f8d35d7b3ef67204c62ea25f626d2a11",
+      "variants": [
+        {
+          "aspect": "16:9",
+          "format": "avif",
+          "width": 320,
+          "quality": 56,
+          "bytes": 7407,
+          "path": "1-signin/crop-pc-gate-16x9-320-ed9613c31e.avif"
+        },
+        {
+          "aspect": "16:9",
+          "format": "webp",
+          "width": 320,
+          "quality": 80,
+          "bytes": 12526,
+          "path": "1-signin/crop-pc-gate-16x9-320-2b37435c6b.webp"
+        },
+        {
+          "aspect": "16:9",
+          "format": "jpg",
+          "width": 320,
+          "quality": 72,
+          "bytes": 10098,
+          "path": "1-signin/crop-pc-gate-16x9-320-9720e4abb3.jpg"
+        },
+        {
+          "aspect": "16:9",
+          "format": "avif",
+          "width": 640,
+          "quality": 56,
+          "bytes": 23408,
+          "path": "1-signin/crop-pc-gate-16x9-640-f00e1783ad.avif"
+        },
+        {
+          "aspect": "16:9",
+          "format": "webp",
+          "width": 640,
+          "quality": 72,
+          "bytes": 33690,
+          "path": "1-signin/crop-pc-gate-16x9-640-1e4c56d65d.webp"
+        },
+        {
+          "aspect": "16:9",
+          "format": "jpg",
+          "width": 640,
+          "quality": 72,
+          "bytes": 32837,
+          "path": "1-signin/crop-pc-gate-16x9-640-b631d0204c.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "2-dashboard",
+      "viewportClass": "pc",
+      "name": "queue",
+      "focus": [0.75, 0.55],
+      "zoom": 2.2,
+      "source": "design/plates-src/originals/Trucks_queue_at_border_corridor_aa39d32f_2K.jpg",
+      "sourceSha256": "315af5d64c8f9fa9c66251dc69dd0b2c87475351bcec0f68ce2d7f41eafda3cb",
+      "variants": [
+        {
+          "aspect": "16:9",
+          "format": "avif",
+          "width": 320,
+          "quality": 56,
+          "bytes": 6188,
+          "path": "2-dashboard/crop-pc-queue-16x9-320-4c11b6585d.avif"
+        },
+        {
+          "aspect": "16:9",
+          "format": "webp",
+          "width": 320,
+          "quality": 80,
+          "bytes": 9400,
+          "path": "2-dashboard/crop-pc-queue-16x9-320-d82c3fd878.webp"
+        },
+        {
+          "aspect": "16:9",
+          "format": "jpg",
+          "width": 320,
+          "quality": 72,
+          "bytes": 8314,
+          "path": "2-dashboard/crop-pc-queue-16x9-320-022d9f3bd9.jpg"
+        },
+        {
+          "aspect": "16:9",
+          "format": "avif",
+          "width": 640,
+          "quality": 56,
+          "bytes": 18079,
+          "path": "2-dashboard/crop-pc-queue-16x9-640-a064cc43ff.avif"
+        },
+        {
+          "aspect": "16:9",
+          "format": "webp",
+          "width": 640,
+          "quality": 80,
+          "bytes": 29632,
+          "path": "2-dashboard/crop-pc-queue-16x9-640-b8ca04e914.webp"
+        },
+        {
+          "aspect": "16:9",
+          "format": "jpg",
+          "width": 640,
+          "quality": 72,
+          "bytes": 26033,
+          "path": "2-dashboard/crop-pc-queue-16x9-640-3ecf33208a.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "3-route",
+      "viewportClass": "pc",
+      "name": "yard",
+      "focus": [0.72, 0.62],
+      "zoom": 1.8,
+      "source": "design/plates-src/originals/Trucks_crossing_savannah_corridor_bad19fc8_2K.jpg",
+      "sourceSha256": "aab56996da5f1bd170e7afb0358255bcd9356fd42f3b8e75e0c2f1e9533ef035",
+      "variants": [
+        {
+          "aspect": "16:9",
+          "format": "avif",
+          "width": 320,
+          "quality": 56,
+          "bytes": 7897,
+          "path": "3-route/crop-pc-yard-16x9-320-f67b7ed2b5.avif"
+        },
+        {
+          "aspect": "16:9",
+          "format": "webp",
+          "width": 320,
+          "quality": 80,
+          "bytes": 12960,
+          "path": "3-route/crop-pc-yard-16x9-320-af79321f7c.webp"
+        },
+        {
+          "aspect": "16:9",
+          "format": "jpg",
+          "width": 320,
+          "quality": 72,
+          "bytes": 10882,
+          "path": "3-route/crop-pc-yard-16x9-320-3cb6bfe948.jpg"
+        },
+        {
+          "aspect": "16:9",
+          "format": "avif",
+          "width": 640,
+          "quality": 56,
+          "bytes": 23794,
+          "path": "3-route/crop-pc-yard-16x9-640-13154b5bab.avif"
+        },
+        {
+          "aspect": "16:9",
+          "format": "webp",
+          "width": 640,
+          "quality": 80,
+          "bytes": 39072,
+          "path": "3-route/crop-pc-yard-16x9-640-efd5557593.webp"
+        },
+        {
+          "aspect": "16:9",
+          "format": "jpg",
+          "width": 640,
+          "quality": 72,
+          "bytes": 34052,
+          "path": "3-route/crop-pc-yard-16x9-640-97f136ab46.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "4-documents",
+      "viewportClass": "pc",
+      "name": "desk",
+      "focus": [0.62, 0.82],
+      "zoom": 2.2,
+      "source": "design/plates-src/originals/Trucks_at_border_customs_corridor_ec241055_2K.jpg",
+      "sourceSha256": "c0cd9f737e3e68c651f4462fbabfad84ffa5f31b3887d112b69aad74345cbf90",
+      "variants": [
+        {
+          "aspect": "4:3",
+          "format": "avif",
+          "width": 320,
+          "quality": 56,
+          "bytes": 5625,
+          "path": "4-documents/crop-pc-desk-4x3-320-e71663eaba.avif"
+        },
+        {
+          "aspect": "4:3",
+          "format": "webp",
+          "width": 320,
+          "quality": 80,
+          "bytes": 8840,
+          "path": "4-documents/crop-pc-desk-4x3-320-ade835e697.webp"
+        },
+        {
+          "aspect": "4:3",
+          "format": "jpg",
+          "width": 320,
+          "quality": 72,
+          "bytes": 8129,
+          "path": "4-documents/crop-pc-desk-4x3-320-c4048e1232.jpg"
+        },
+        {
+          "aspect": "4:3",
+          "format": "avif",
+          "width": 640,
+          "quality": 56,
+          "bytes": 22017,
+          "path": "4-documents/crop-pc-desk-4x3-640-f1b8e0cf45.avif"
+        },
+        {
+          "aspect": "4:3",
+          "format": "webp",
+          "width": 640,
+          "quality": 80,
+          "bytes": 36500,
+          "path": "4-documents/crop-pc-desk-4x3-640-0390b2a70a.webp"
+        },
+        {
+          "aspect": "4:3",
+          "format": "jpg",
+          "width": 640,
+          "quality": 72,
+          "bytes": 28997,
+          "path": "4-documents/crop-pc-desk-4x3-640-423cae6f70.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "5-checkin",
+      "viewportClass": "pc",
+      "name": "dusk-trucks",
+      "focus": [0.78, 0.62],
+      "zoom": 2.2,
+      "source": "design/plates-src/originals/Truck_at_border_post_dusk_1223a5c5_2K.jpg",
+      "sourceSha256": "25591e66d90f722f02c88057e079cd92ed196a77acc5f06981459615eff4ad57",
+      "variants": [
+        {
+          "aspect": "16:9",
+          "format": "avif",
+          "width": 320,
+          "quality": 56,
+          "bytes": 5575,
+          "path": "5-checkin/crop-pc-dusk-trucks-16x9-320-4a56ca4ce7.avif"
+        },
+        {
+          "aspect": "16:9",
+          "format": "webp",
+          "width": 320,
+          "quality": 80,
+          "bytes": 7980,
+          "path": "5-checkin/crop-pc-dusk-trucks-16x9-320-69e0c12c54.webp"
+        },
+        {
+          "aspect": "16:9",
+          "format": "jpg",
+          "width": 320,
+          "quality": 72,
+          "bytes": 7607,
+          "path": "5-checkin/crop-pc-dusk-trucks-16x9-320-410ab837b2.jpg"
+        },
+        {
+          "aspect": "16:9",
+          "format": "avif",
+          "width": 640,
+          "quality": 56,
+          "bytes": 16388,
+          "path": "5-checkin/crop-pc-dusk-trucks-16x9-640-d5a3556795.avif"
+        },
+        {
+          "aspect": "16:9",
+          "format": "webp",
+          "width": 640,
+          "quality": 80,
+          "bytes": 24004,
+          "path": "5-checkin/crop-pc-dusk-trucks-16x9-640-31d941ab10.webp"
+        },
+        {
+          "aspect": "16:9",
+          "format": "jpg",
+          "width": 640,
+          "quality": 72,
+          "bytes": 24400,
+          "path": "5-checkin/crop-pc-dusk-trucks-16x9-640-fbfe68127c.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "7-success",
+      "viewportClass": "pc",
+      "name": "open-road",
+      "focus": [0.55, 0.55],
+      "zoom": 2,
+      "source": "design/plates-src/originals/Truck_heading_down_open_road_dafbf760_2K.jpg",
+      "sourceSha256": "eb6edfd1626373e3f1fadf83d376dc83ba81998efe3d110629e1d1845118c0be",
+      "variants": [
+        {
+          "aspect": "21:9",
+          "format": "avif",
+          "width": 640,
+          "quality": 56,
+          "bytes": 13286,
+          "path": "7-success/crop-pc-open-road-21x9-640-a3221e7780.avif"
+        },
+        {
+          "aspect": "21:9",
+          "format": "webp",
+          "width": 640,
+          "quality": 80,
+          "bytes": 19430,
+          "path": "7-success/crop-pc-open-road-21x9-640-07871d1361.webp"
+        },
+        {
+          "aspect": "21:9",
+          "format": "jpg",
+          "width": 640,
+          "quality": 72,
+          "bytes": 17140,
+          "path": "7-success/crop-pc-open-road-21x9-640-41e9fc5da3.jpg"
+        },
+        {
+          "aspect": "21:9",
+          "format": "avif",
+          "width": 960,
+          "quality": 56,
+          "bytes": 27006,
+          "path": "7-success/crop-pc-open-road-21x9-960-4543a3bb82.avif"
+        },
+        {
+          "aspect": "21:9",
+          "format": "webp",
+          "width": 960,
+          "quality": 80,
+          "bytes": 40736,
+          "path": "7-success/crop-pc-open-road-21x9-960-6a7db5727b.webp"
+        },
+        {
+          "aspect": "21:9",
+          "format": "jpg",
+          "width": 960,
+          "quality": 72,
+          "bytes": 33781,
+          "path": "7-success/crop-pc-open-road-21x9-960-6e34aaa428.jpg"
+        }
+      ]
+    }
+  ]
+}
