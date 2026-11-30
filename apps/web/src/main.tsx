@@ -10,10 +10,19 @@ if (!container) {
 
 const root = createRoot(container);
 const params = new URLSearchParams(window.location.search);
-const isDesignRoute =
-  import.meta.env.DEV && window.location.pathname.replace(/\/$/, '') === '/design';
+const devPath = import.meta.env.DEV ? window.location.pathname.replace(/\/$/, '') : '';
+const isDesignRoute = devPath === '/design';
+const isPlateEditorRoute = devPath === '/design/plate-editor';
 
-if (isDesignRoute) {
+if (isPlateEditorRoute) {
+  void import('./dev/PlateEditor').then(({ PlateEditor }) => {
+    root.render(
+      <StrictMode>
+        <PlateEditor />
+      </StrictMode>,
+    );
+  });
+} else if (isDesignRoute) {
   // The gallery is dev-only and stays out of the production bundle.
   void import('./design/DesignGallery').then(({ DesignGallery }) => {
     root.render(
