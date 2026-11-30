@@ -141,7 +141,9 @@ describe('semantic colour tokens', () => {
   it('keeps the plate layer decorative and session-safe', () => {
     expect(platesCss).toMatch(/aria-hidden|decorative/i);
     expect(platesDeclarations).not.toMatch(/background-attachment\s*:\s*fixed/);
-    expect(platesCss).toMatch(/height:\s*100dvh/);
+    expect(platesCss).toMatch(/height:\s*var\(--plate-band-hero\)/);
+    expect(platesCss).toMatch(/data-band='compact'[\s\S]*?--plate-band-compact/);
+    expect(platesCss).toMatch(/data-band='strip'[\s\S]*?--plate-band-strip/);
     expect(platesCss).toMatch(/@media\s*\(forced-colors: active\),\s*print/);
     expect(platesCss).toMatch(/@media\s*\(prefers-reduced-motion: reduce\)/);
     expect(platesCss).toMatch(/@supports\s*\(backdrop-filter/);

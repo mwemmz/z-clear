@@ -34,6 +34,7 @@ describe('BackgroundPlate', () => {
     const layer = screen.getByTestId('background-plate');
     expect(layer).toHaveAttribute('aria-hidden', 'true');
     expect(layer).toHaveAttribute('data-intensity', 'hero');
+    expect(layer).toHaveAttribute('data-band', 'hero');
     expect(layer.querySelector('picture')).not.toBeNull();
     expect(layer.querySelector('img')).toHaveAttribute('alt', '');
   });

@@ -56,12 +56,12 @@ supplied files, so no provider or model name is claimed here.
 
 ## Runtime system
 
-- `apps/web/src/plates/plates.ts` maps route, role and state to a scene and
-  intensity. Importer home and sign-in are hero; staff home is ambient; case
-  detail is hero with an ambient document tab; driver check-in is hero;
-  Cases/Payments/Settings/Admin/Requirements/Guidance use `2-dashboard` dense
-  with solid panels. `setPlateState()` allows one-screen empty/success
-  overrides (`6-empty`, `7-success`).
+- `apps/web/src/plates/plates.ts` maps route, role and state to a scene,
+  intensity and band. Importer home, sign-in, driver check-in and every case
+  tab use a corridor plate; case payments/settings use a 160px compact band;
+  dense back-office routes use a 176px dashboard strip with solid panels;
+  global settings uses the compact band. `setPlateState()` allows one-screen
+  empty/success overrides (`6-empty`, `7-success`).
 - `BackgroundPlate` is mounted once inside `AppRoutes` so it covers sign-in
   and the authenticated shell. It uses `picture`/`srcset` for AVIF → WebP →
   JPEG, `object-fit: cover`, the manifest focal point, a blurred placeholder
@@ -73,6 +73,19 @@ supplied files, so no provider or model name is claimed here.
 - Theme switching swaps plate sources without a flash; opacity transitions are
   removed under `prefers-reduced-motion`.
 - Plate layer uses `html` background so it is not hidden by an opaque `body`.
+
+## Photo-first layout
+
+`styles/photo-layout.css` is imported last so it resolves the legacy
+shell/rail cascade. The photo owns a top band: `clamp(280px, 44vh, 460px)` for
+hero/ambient routes, `160px` for compact payments/settings, and `176px` for
+dense strips. On phones the hero band is `44vh`.
+
+Case work is capped at a `560px` cockpit inside a `1120px` content shell,
+leaving roughly 35% of the wide layout panel-free. The active case panel lifts
+`40px` into the band. At `>=80rem` the navigation rail floats `16px` from the
+viewport edges and is `232px` wide. On phones, the case sheet is solid from
+`44vh` with `28px` top corners and the bottom navigation becomes a pill.
 
 ## Surfaces and focus
 

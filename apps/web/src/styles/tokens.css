@@ -166,6 +166,20 @@
   --radius-pill: 999px;
   --size-tap: 44px;
   --size-icon: 20px;
+
+  /* Photo-first geometry. The photo owns a band; UI panels overlap it. */
+  --plate-band-hero: clamp(280px, 44vh, 460px);
+  --plate-band-hero-mobile: 44vh;
+  --plate-band-compact: 160px;
+  --plate-band-strip: 176px;
+  --plate-rail-inset: 16px;
+  --plate-rail-width: 232px;
+  --plate-content-max: 1120px;
+  --plate-cockpit-max: 560px;
+  --plate-panel-overlap: 40px;
+  --plate-sheet-start: 44vh;
+  --plate-sheet-radius: 28px;
+  --plate-nav-max: 28rem;
   --text-xs: 13px;
   --text-sm: 15px;
   --text-base: 15px;

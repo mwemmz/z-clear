@@ -1,0 +1,61 @@
+/*
+ * Photo-first geometry. Loaded after the legacy cascade so it resolves the
+ * old shell/rail conflicts without rewriting those files. Every value is a
+ * token; this file only arranges layers and surfaces.
+ */
+
+.shell__body {
+  max-width: var(--plate-content-max);
+}
+
+/* Case work sits in a 560px cockpit, leaving ~35% of the content free. */
+.case-page > * {
+  width: 100%;
+  max-width: var(--plate-cockpit-max);
+}
+
+/* The active panel lifts into the photo band by one overlap step. */
+.case-page .case-panels {
+  margin-top: calc(var(--plate-panel-overlap) * -1);
+}
+
+@media (min-width: 80rem) {
+  /* The rail is fixed, so it no longer occupies a grid track. */
+  .shell--with-rail .shell__body,
+  .shell__body {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: calc(var(--plate-rail-inset) + var(--plate-rail-width) + var(--space-6));
+  }
+
+  .app-rail {
+    align-self: stretch;
+    position: fixed;
+    top: var(--plate-rail-inset);
+    left: var(--plate-rail-inset);
+    bottom: var(--plate-rail-inset);
+    width: var(--plate-rail-width);
+    min-height: 0;
+    max-height: none;
+    z-index: 20;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .case-sheet {
+    top: var(--plate-sheet-start);
+    bottom: 0;
+    max-height: none;
+    border-radius: var(--plate-sheet-radius) var(--plate-sheet-radius) 0 0;
+    background: var(--solid-bg);
+    padding-bottom: calc(var(--size-tap) + var(--space-6));
+  }
+
+  .bottom-nav {
+    bottom: var(--space-3);
+    width: calc(100% - var(--space-4) - var(--space-4));
+    max-width: var(--plate-nav-max);
+    border-radius: var(--radius-pill);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-2);
+  }
+}

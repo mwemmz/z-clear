@@ -14,12 +14,20 @@ body {
 
 .plate-layer {
   position: fixed;
-  inset: 0;
-  height: 100dvh;
+  inset: 0 0 auto;
+  height: var(--plate-band-hero);
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   background: var(--plate-fallback);
+}
+
+.plate-layer[data-band='compact'] {
+  height: var(--plate-band-compact);
+}
+
+.plate-layer[data-band='strip'] {
+  height: var(--plate-band-strip);
 }
 
 .plate-layer__placeholder,
@@ -73,6 +81,10 @@ body {
 }
 
 @media (max-width: 47.99rem) {
+  .plate-layer[data-band='hero'] {
+    height: var(--plate-band-hero-mobile);
+  }
+
   .plate-layer__scrim {
     background: linear-gradient(
       180deg,

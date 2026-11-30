@@ -21,11 +21,13 @@ export const PLATE_SCENES = [
 ] as const;
 export const VIEWPORT_CLASSES = ['pc', 'mobile'] as const;
 export const PLATE_INTENSITIES = ['hero', 'ambient', 'dense'] as const;
+export const PLATE_BANDS = ['hero', 'compact', 'strip'] as const;
 export const PLATE_FORMATS = ['avif', 'webp', 'jpg'] as const;
 
 export type PlateScene = (typeof PLATE_SCENES)[number];
 export type ViewportClass = (typeof VIEWPORT_CLASSES)[number];
 export type PlateIntensity = (typeof PLATE_INTENSITIES)[number];
+export type PlateBand = (typeof PLATE_BANDS)[number];
 export type PlateFormat = (typeof PLATE_FORMATS)[number];
 
 export interface PlateVariant {
@@ -58,6 +60,8 @@ export const platesManifest = manifestData as unknown as PlatesManifest;
 export interface PlateSelection {
   scene: PlateScene;
   intensity: PlateIntensity;
+  /** How much vertical space the photo owns; independent of text intensity. */
+  band: PlateBand;
 }
 
 export type PlateState = 'none' | 'empty' | 'success';
@@ -84,8 +88,8 @@ export function getPlate(
 }
 
 /**
- * One plate per authenticated route. Dense back-office screens deliberately
- * fall back to `2-dashboard` with a solid surface; they never get a hero image.
+ * One plate per authenticated route. Case tabs stay on the corridor scenes;
+ * dense back-office screens use a short dashboard strip with solid panels.
  */
 export function selectPlate(
   pathname: string,
@@ -95,34 +99,37 @@ export function selectPlate(
 ): PlateSelection {
   const path = pathname.replace(/\/+$/, '') || '/';
 
-  if (state === 'empty') return { scene: '6-empty', intensity: 'ambient' };
-  if (state === 'success') return { scene: '7-success', intensity: 'hero' };
+  if (state === 'empty') return { scene: '6-empty', intensity: 'ambient', band: 'hero' };
+  if (state === 'success') return { scene: '7-success', intensity: 'hero', band: 'hero' };
 
-  if (path === '/sign-in') return { scene: '1-signin', intensity: 'hero' };
-  if (path === '/check-in') return { scene: '5-checkin', intensity: 'hero' };
+  if (path === '/sign-in') return { scene: '1-signin', intensity: 'hero', band: 'hero' };
+  if (path === '/check-in') return { scene: '5-checkin', intensity: 'hero', band: 'hero' };
 
   if (path.startsWith('/cases/')) {
     const segments = path.split('/');
     const tab = segments[3];
-    // Payment and admin-style tabs are text-heavy: solid panels, no hero.
+    // Every case tab stays on a corridor plate. Text-heavy tabs keep a short
+    // photo band and solid panels rather than dropping back to the dashboard.
     if (tab === 'payments' || tab === 'settings') {
-      return { scene: '2-dashboard', intensity: 'dense' };
+      return { scene: '4-documents', intensity: 'hero', band: 'compact' };
     }
-    if (tab === 'documents') return { scene: '4-documents', intensity: 'ambient' };
-    if (tab) return { scene: '3-route', intensity: 'ambient' };
-    return { scene: '3-route', intensity: 'hero' };
+    if (tab === 'documents') return { scene: '4-documents', intensity: 'hero', band: 'hero' };
+    if (tab) return { scene: '3-route', intensity: 'hero', band: 'hero' };
+    return { scene: '3-route', intensity: 'hero', band: 'hero' };
   }
 
   if (path === '/') {
     // Importers get a hero moment on their one-case home. Staff see an ambient
-    // plate; platform administration stays dense with solid panels.
-    if (role === 'client_viewer') return { scene: '2-dashboard', intensity: 'hero' };
-    if (role === 'platform_admin') return { scene: '2-dashboard', intensity: 'dense' };
-    return { scene: '2-dashboard', intensity: 'ambient' };
+    // plate; platform administration keeps a dense strip with solid panels.
+    if (role === 'client_viewer') return { scene: '2-dashboard', intensity: 'hero', band: 'hero' };
+    if (role === 'platform_admin') {
+      return { scene: '2-dashboard', intensity: 'dense', band: 'strip' };
+    }
+    return { scene: '2-dashboard', intensity: 'ambient', band: 'hero' };
   }
 
-  if (path === '/demo') return { scene: '2-dashboard', intensity: 'dense' };
-  return { scene: '2-dashboard', intensity: 'dense' };
+  if (path === '/settings') return { scene: '2-dashboard', intensity: 'hero', band: 'compact' };
+  return { scene: '2-dashboard', intensity: 'dense', band: 'strip' };
 }
 
 export function variantsFor(plate: Plate, format: PlateFormat): PlateVariant[] {

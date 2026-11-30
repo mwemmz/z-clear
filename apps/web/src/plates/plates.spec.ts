@@ -191,44 +191,67 @@ describe('selectPlate', () => {
     expect(selectPlate('/sign-in', undefined, false)).toEqual({
       scene: '1-signin',
       intensity: 'hero',
+      band: 'hero',
     });
   });
 
-  it('gives importers a hero home and staff an ambient home', () => {
+  it('gives importers a hero home, staff an ambient home and admin a strip', () => {
     expect(selectPlate('/', 'client_viewer', true)).toEqual({
       scene: '2-dashboard',
       intensity: 'hero',
+      band: 'hero',
     });
     expect(selectPlate('/', 'agent_staff', false)).toEqual({
       scene: '2-dashboard',
       intensity: 'ambient',
+      band: 'hero',
     });
     expect(selectPlate('/', 'platform_admin', false)).toEqual({
       scene: '2-dashboard',
       intensity: 'dense',
+      band: 'strip',
     });
   });
 
-  it('uses route-specific scenes for case detail, documents and driver check-in', () => {
+  it('keeps every case tab on a corridor plate with the right band', () => {
     expect(selectPlate('/cases/abc', 'agent_staff', false)).toEqual({
       scene: '3-route',
       intensity: 'hero',
+      band: 'hero',
     });
     expect(selectPlate('/cases/abc/documents', 'client_viewer', true)).toEqual({
       scene: '4-documents',
-      intensity: 'ambient',
+      intensity: 'hero',
+      band: 'hero',
+    });
+    expect(selectPlate('/cases/abc/review', 'agent_staff', false)).toEqual({
+      scene: '3-route',
+      intensity: 'hero',
+      band: 'hero',
+    });
+    expect(selectPlate('/cases/abc/activity', 'agent_staff', false)).toEqual({
+      scene: '3-route',
+      intensity: 'hero',
+      band: 'hero',
     });
     expect(selectPlate('/cases/abc/payments', 'agent_staff', false)).toEqual({
-      scene: '2-dashboard',
-      intensity: 'dense',
+      scene: '4-documents',
+      intensity: 'hero',
+      band: 'compact',
+    });
+    expect(selectPlate('/cases/abc/settings', 'agent_staff', false)).toEqual({
+      scene: '4-documents',
+      intensity: 'hero',
+      band: 'compact',
     });
     expect(selectPlate('/check-in', 'driver', true)).toEqual({
       scene: '5-checkin',
       intensity: 'hero',
+      band: 'hero',
     });
   });
 
-  it('keeps dense back-office screens on the dashboard plate with no hero', () => {
+  it('keeps dense back-office screens on a 176px dashboard strip', () => {
     for (const path of [
       '/cases',
       '/agents',
@@ -236,15 +259,20 @@ describe('selectPlate', () => {
       '/requirements',
       '/guidance',
       '/notifications',
-      '/settings',
       '/status',
       '/demo',
     ]) {
       expect(selectPlate(path, 'platform_admin', false)).toEqual({
         scene: '2-dashboard',
         intensity: 'dense',
+        band: 'strip',
       });
     }
+    expect(selectPlate('/settings', 'platform_admin', false)).toEqual({
+      scene: '2-dashboard',
+      intensity: 'hero',
+      band: 'compact',
+    });
   });
 
   it('lets explicit empty and success states override the route', () => {

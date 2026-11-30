@@ -146,6 +146,7 @@ export function BackgroundPlate() {
       className="plate-layer"
       aria-hidden="true"
       data-intensity={intensity ?? 'off'}
+      data-band={selection.band}
       data-photo={photoSetting}
       data-testid="background-plate"
     >
