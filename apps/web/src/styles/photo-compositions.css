@@ -1,0 +1,102 @@
+/* Photo-led composition layouts. Loaded after photo-layout.css. */
+.split-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.split-hero__media {
+  min-height: var(--plate-band-hero-mobile);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+  background: var(--plate-fallback);
+}
+
+.split-hero__media .photo-figure,
+.split-hero__media .photo-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.split-hero__panel {
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .split-hero {
+    grid-template-columns: minmax(280px, 42%) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .split-hero__media {
+    min-height: var(--plate-band-hero);
+  }
+}
+
+.band-sheet__band {
+  position: relative;
+  min-height: var(--plate-band-hero-mobile);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+  background: var(--plate-fallback);
+}
+
+.band-sheet__media {
+  position: absolute;
+  inset: 0;
+}
+
+.band-sheet__media .photo-figure,
+.band-sheet__media .photo-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.band-sheet__band-content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-4);
+}
+
+.band-sheet__sheet {
+  margin-top: var(--plate-panel-overlap);
+  padding: var(--space-4);
+  background: var(--surface);
+  border-radius: var(--plate-sheet-radius) var(--plate-sheet-radius) 0 0;
+}
+
+.strip-solid__strip {
+  position: relative;
+  min-height: var(--plate-band-strip);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+  background: var(--plate-fallback);
+}
+
+.strip-solid__strip .photo-figure,
+.strip-solid__strip .photo-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.strip-solid__strip-content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-3);
+}
+
+.strip-solid__body {
+  padding: var(--space-4);
+  background: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-hero,
+  .band-sheet,
+  .strip-solid {
+    transition: none;
+  }
+}
