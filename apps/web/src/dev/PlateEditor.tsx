@@ -90,11 +90,16 @@ export function PlateEditor() {
           <button type="button" onClick={() => download('crops.json', { ...cropsConfig, crops })}>
             Download crops.json
           </button>
-          <button type="button" onClick={() => download('paths.json', paths)} style={{ marginLeft: 8 }}>
+          <button
+            type="button"
+            onClick={() => download('paths.json', paths)}
+            style={{ marginLeft: 8 }}
+          >
             Download paths.json
           </button>
           <p style={{ fontSize: 12, marginTop: 12 }}>
-            Paths are scaffolded for Step 5; edit <code>paths.json</code> after downloading if needed.
+            Paths are scaffolded for Step 5; edit <code>paths.json</code> after downloading if
+            needed.
           </p>
         </div>
         <div>
