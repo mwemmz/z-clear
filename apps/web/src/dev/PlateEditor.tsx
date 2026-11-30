@@ -9,9 +9,11 @@ type CropDef = {
   name: string;
   focus: [number, number];
   zoom: number;
+  aspects?: string[];
+  widths?: number[];
 };
 
-const initial = cropsConfig.crops as CropDef[];
+const initial = cropsConfig.crops as unknown as CropDef[];
 
 export function PlateEditor() {
   const [crops, setCrops] = useState<CropDef[]>(initial);
