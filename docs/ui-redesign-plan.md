@@ -139,3 +139,18 @@ The back-office restructure was measured separately from `af0c6ed`: JS rose from
 `+17.87 kB` gzip. Before/after screenshots and two critique passes for every
 role, theme and both viewports are in `docs/backoffice-screenshots`.
 
+## Photographic foundation rebuild (Nov 2026)
+
+The UI was rebuilt around AI-generated corridor photographs as the hero, with
+the product UI layered on `photo -> scrim -> panel`. The work was split into
+source pairing, graded derivatives, directional scrims, photo-first geometry,
+defect cleanup and final verification. No API contract changed. Real,
+Simulated, Mock and Roadmap labels remain explicit; `photos/` was not touched.
+
+Final gates are recorded in
+[`docs/photo-redesign-verification.md`](photo-redesign-verification.md): 213
+contrast regions, 42 plate visibility/budget checks, a 135-scenario screenshot
+matrix with zero axe violations, nine focused geometry scenarios, and `+0.43 kB`
+gzip of added JS against the pre-rebuild baseline. Owner visual sign-off of the
+final screenshots remains open.
+

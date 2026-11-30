@@ -131,22 +131,33 @@ result: **213 regions, 0 failures**; the cocoa headline needs
 
 ## Browser audit
 
-`node scripts/audit-plates-playwright.mjs after` runs while the Vite dev server
-is up. It visits sign-in, importer, agent, admin and driver across all three
-themes, Photo Full/Dim/Off and the required `1366x768`, `1920x1080` and
+`node scripts/audit-plates-playwright.mjs <round>` runs while the Vite dev
+server is up. It visits sign-in, importer, agent, admin and driver across all
+three themes, Photo Full/Dim/Off and the required `1366x768`, `1920x1080` and
 `390x844` viewports. For each case it saves a screenshot, runs axe-core, and
 checks that the plate is `aria-hidden`, that Photo Off hides both picture and
 scrim, that the double focus ring is present, and that visible text has a panel
-ancestor. Evidence is written to
-`docs/ui-redesign-screenshots/plates/after/`. This is a dev-only harness and
+ancestor. The final round is `pnpm plates:matrix`, writing to
+`docs/ui-redesign-screenshots/plates/final/`. This is a dev-only harness and
 does not add a production route. It also checks that the computed `body`
 background stays transparent; an opaque `body` background hides the fixed
-negative-z-index plate. Latest run: **135 scenarios, 0 failures**.
+negative-z-index plate. Latest run: **135 scenarios, 0 failures, 0 axe
+violations**.
+
+`pnpm plates:geometry` runs a focused Playwright probe against the same harness.
+It checks the 0.67/0.16 scrim tokens and their directional stops, the PC
+subject/panel-free zone, the declared `-40px` case-panel overlap, mobile
+hero/compact/strip band heights, the `44vh` sheet with `28px` corners, the pill
+nav position and axe colour contrast. Latest run: **9 scenarios, 0 failures**.
+
+`pnpm plates:report` combines the plate, contrast, browser and bundle evidence
+into `docs/photo-redesign-verification.md` and fails if any gate regresses.
+`pnpm plates:verify` runs the full chain after a production build.
 
 `node scripts/lighthouse-plates.mjs` runs mobile Lighthouse audits against the
 production build and writes reports to `docs/lighthouse/`. Lighthouse numbers
 are **not recorded yet**: the CLI install was too slow on this host, so
 `lighthouse` is not a committed dependency and the harness is not part of CI.
 Install it locally before running the script. The production bundle at this
-commit is 624,339 bytes JS / 58,935 bytes CSS raw and 185,282 bytes gzipped in
-total.
+commit is `627.98 kB` JS raw / `176.04 kB` gzip: `+0.43 kB` gzip against the
+pre-rebuild baseline, well inside the `~15 kB` budget.

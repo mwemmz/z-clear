@@ -1,0 +1,7 @@
+{
+  "note": "Production web bundle recorded before the photographic rebuild. Vite reports decimal kB; values are stored in kB.",
+  "jsRawKb": 624.34,
+  "jsGzipKb": 175.61,
+  "cssRawKb": 58.94,
+  "cssGzipKb": 10.31
+}
