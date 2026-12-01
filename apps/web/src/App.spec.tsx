@@ -411,7 +411,7 @@ function stubApi(
 async function signIn(): Promise<void> {
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'agent@example.com' } });
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'demo-password' } });
-  fireEvent.click(screen.getAllByRole('button', { name: 'Sign in' })[1]);
+  fireEvent.click(screen.getAllByRole('button', { name: 'Sign in' })[1]!);
   // The auth call and the follow-up profile/case load are asynchronous. Tests
   // must not race the shell by acting while the form is still submitting.
   await waitFor(() =>
