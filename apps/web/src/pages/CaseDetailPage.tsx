@@ -15,7 +15,7 @@ import { PaymentCapture } from '../PaymentCapture';
 import { StageAction } from '../StageAction';
 import { ValuationQuery } from '../ValuationQuery';
 import { Button, PageHeader, StageTrack, StatePanel, StatusPill } from '../ui';
-import { BandAndSheet } from '../photo/BandAndSheet';
+import { Frame } from '../photo/Frame';
 import { RouteIllustration } from '../photo/RouteIllustration';
 import { cropForStage } from '../config/photoStory';
 
@@ -158,29 +158,35 @@ export function CaseDetailPage() {
         }
       />
 
-      <BandAndSheet
+      <Frame
         photo={cropForStage(stage)}
-        band={
-          <div className="case-header">
-            <div>
+        stageVariant="medium"
+        cockpit={
+          <div className="case-cockpit">
+            <div className="case-cockpit__head">
               <h2 id="case-heading" className="sr-only">
                 Case {shipment.reference}
               </h2>
-              <StageTrack stage={stage} showStageLabel={false} />
+              <span className="case-cockpit__ref">{shipment.reference}</span>
+              <span className="case-cockpit__client">{shipment.clientName}</span>
             </div>
-            <span data-testid="case-stage">
-              <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
-                {SHIPMENT_STATUS_LABELS[stage]}
-              </StatusPill>
-            </span>
+            <div className="case-cockpit__stage">
+              <StageTrack stage={stage} showStageLabel={false} />
+              <span data-testid="case-stage">
+                <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
+                  {SHIPMENT_STATUS_LABELS[stage]}
+                </StatusPill>
+              </span>
+            </div>
+            {headerAction ? (
+              <Button variant="primary" onClick={() => openTarget(headerAction.target)}>
+                {headerAction.label}
+              </Button>
+            ) : null}
           </div>
         }
-        className="case-header-band"
       >
-        <div />
-      </BandAndSheet>
-
-      <nav className="case-tabs" aria-label="Case sections">
+        <nav className="case-tabs" aria-label="Case sections">
         {TABS.map((name) => (
           <button
             key={name}
@@ -438,6 +444,7 @@ export function CaseDetailPage() {
           </div>
         </section>
       </div>
+      </Frame>
     </section>
   );
 }
