@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  agentCoverIndex,
-  cropForAgent,
-  cropForRole,
-  cropForStage,
-} from './photoStory';
+import { agentCoverIndex, cropForAgent, cropForRole, cropForStage } from './photoStory';
 
 describe('photo story', () => {
   it('maps every shipment status to a crop', () => {

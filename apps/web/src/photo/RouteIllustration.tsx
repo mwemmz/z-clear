@@ -64,7 +64,9 @@ export function RouteIllustration({ route, className, progress = 0 }: Props) {
             cx={point.x}
             cy={point.y}
             r="4"
-            fill={i === 0 || i === route.length - 1 ? 'var(--accent, #2f6a94)' : 'var(--surface, #fff)'}
+            fill={
+              i === 0 || i === route.length - 1 ? 'var(--accent, #2f6a94)' : 'var(--surface, #fff)'
+            }
             stroke="var(--accent, #2f6a94)"
             strokeWidth="2"
           />
