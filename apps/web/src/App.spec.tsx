@@ -411,7 +411,7 @@ function stubApi(
 async function signIn(): Promise<void> {
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'agent@example.com' } });
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'demo-password' } });
-  fireEvent.click(screen.getAllByRole('button', { name: 'Sign in' })[1]!);
+  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
   // The auth call and the follow-up profile/case load are asynchronous. Tests
   // must not race the shell by acting while the form is still submitting.
   await waitFor(() =>
@@ -474,15 +474,35 @@ describe('App', () => {
   it('shows the sign-in form when no token is present', () => {
     stubApi();
     const { container } = render(<App />);
-    expect(screen.getByRole('heading', { name: 'Z Clear' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Your cargo journey, in clear view.' }),
+    ).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
     expect(screen.queryByTestId('role-badge')).not.toBeInTheDocument();
-    // Sign-in uses a single card with two tabs.
+    // The sign-in card keeps the demo option nearby without a redundant tab.
     expect(container.querySelector('.shell--login')).toBeInTheDocument();
     expect(container.querySelector('.login-single-card')).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: 'Sign in' })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: 'Sign in' })).toHaveLength(1);
     expect(screen.getByRole('button', { name: 'Try a demo' })).toBeInTheDocument();
+  });
+
+  it('shows the homepage image beside the account panel and switches to demo mode', () => {
+    stubApi();
+    render(<App />);
+
+    expect(
+      screen.getByRole('img', { name: 'Cargo trucks lined up at a border checkpoint' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Account access' })).toBeInTheDocument();
+
+    const demoButton = screen.getByRole('button', { name: 'Try a demo' });
+    fireEvent.click(demoButton);
+
+    expect(screen.getByRole('button', { name: 'Back to sign in' })).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel')).toHaveClass('login-mode--demo');
+    fireEvent.click(screen.getByRole('button', { name: 'Back to sign in' }));
+    expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
   });
 
   it('shows a four-role sign-in guide without embedding credentials', () => {
@@ -495,6 +515,19 @@ describe('App', () => {
     expect(screen.getAllByText('Platform admin').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Driver').length).toBeGreaterThan(0);
     expect(document.body.textContent).not.toContain('@');
+  });
+
+  it('reveals additional sample roles from the demo disclosure', () => {
+    stubApi();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
+
+    const disclosure = screen.getByText('More sample roles').closest('details');
+    expect(disclosure).not.toHaveAttribute('open');
+    fireEvent.click(screen.getByText('More sample roles'));
+
+    expect(disclosure).toHaveAttribute('open');
+    expect(screen.getByTestId('sample-login-agency_owner')).toBeVisible();
   });
 
   it('opens the sample workspace when a login role card is tapped', async () => {
