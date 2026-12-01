@@ -16,6 +16,18 @@ interface Props {
 
 const ADVANCE_MS = 280;
 
+/** Short labels for the stage track to avoid mid-word wrapping. */
+const SHORT_STAGE_LABELS: Record<ShipmentStatus, string> = {
+  docs_received: 'Docs',
+  submitted: 'Submitted',
+  duty_assessed: 'Duty assessed',
+  duty_paid: 'Duty paid',
+  released: 'Released',
+  in_transit: 'In transit',
+  delivered: 'Delivered',
+  on_hold: 'On hold',
+};
+
 /** The one orchestrated motion moment: progress advances when a stage changes. */
 export function StageTrack({ stage, updatedLabel, showStageLabel = true }: Props) {
   const stageIndex = stageProgress(stage);
@@ -67,7 +79,9 @@ export function StageTrack({ stage, updatedLabel, showStageLabel = true }: Props
                   <WarningCircle size={16} weight="bold" />
                 ) : null}
               </span>
-              <span className="stage-track__label">{SHIPMENT_STATUS_LABELS[step]}</span>
+              <span className="stage-track__label" title={SHIPMENT_STATUS_LABELS[step]}>
+                {SHORT_STAGE_LABELS[step]}
+              </span>
             </li>
           );
         })}
