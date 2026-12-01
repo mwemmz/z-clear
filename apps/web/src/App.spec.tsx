@@ -478,10 +478,11 @@ describe('App', () => {
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
     expect(screen.queryByTestId('role-badge')).not.toBeInTheDocument();
-    // Both panels are layout hooks for the equal-size, mobile-first login cards.
+    // Sign-in uses a single card with two tabs.
     expect(container.querySelector('.shell--login')).toBeInTheDocument();
-    expect(container.querySelector('.login-panel__form')).toBeInTheDocument();
-    expect(container.querySelector('.login-panel__guide')).toBeInTheDocument();
+    expect(container.querySelector('.login-single-card')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Sign in' })).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'Try a demo' })).toBeInTheDocument();
   });
 
   it('shows a four-role sign-in guide without embedding credentials', () => {
