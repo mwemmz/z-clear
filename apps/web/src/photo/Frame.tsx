@@ -1,0 +1,60 @@
+import { type ReactNode } from 'react';
+import type { PhotoStoryEntry } from '../config/photoStory';
+import { PhotoFigure } from './PhotoFigure';
+
+type StageVariant = 'tall' | 'medium' | 'strip';
+
+interface Props {
+  /** The page's single photographic stage. */
+  photo: PhotoStoryEntry;
+  /** Stage height variant. */
+  stageVariant?: StageVariant;
+  /** Cockpit content rendered inside the stage (title, chip, stage track, action). */
+  cockpit?: ReactNode;
+  /** Sheet content — the main page body on a solid surface. */
+  children: ReactNode;
+  /** Optional aside rendered in the sheet grid. */
+  aside?: ReactNode;
+  className?: string;
+  photoAlt?: string;
+}
+
+const STAGE_HEIGHT: Record<StageVariant, string> = {
+  tall: 'clamp(320px, 50vh, 520px)',
+  medium: 'clamp(200px, 32vh, 320px)',
+  strip: '176px',
+};
+
+export function Frame({
+  photo,
+  stageVariant = 'tall',
+  cockpit,
+  children,
+  aside,
+  className,
+  photoAlt = '',
+}: Props) {
+  return (
+    <div className={['frame', className].filter(Boolean).join(' ')}>
+      <div
+        className="frame__stage"
+        style={{ minHeight: STAGE_HEIGHT[stageVariant] }}
+        aria-hidden={photoAlt === '' ? true : undefined}
+      >
+        <PhotoFigure
+          scene={photo.scene}
+          name={photo.crop}
+          aspect={photo.aspect}
+          viewportClass={photo.viewportClass}
+          alt={photoAlt}
+          loading="eager"
+        />
+        {cockpit ? <div className="frame__cockpit">{cockpit}</div> : null}
+      </div>
+      <div className={`frame__sheet${aside ? ' frame__sheet--with-aside' : ''}`}>
+        <div className="frame__main">{children}</div>
+        {aside ? <aside className="frame__aside">{aside}</aside> : null}
+      </div>
+    </div>
+  );
+}
