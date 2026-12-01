@@ -411,7 +411,7 @@ function stubApi(
 async function signIn(): Promise<void> {
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'agent@example.com' } });
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'demo-password' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+  fireEvent.click(screen.getAllByRole('button', { name: 'Sign in' })[1]);
   // The auth call and the follow-up profile/case load are asynchronous. Tests
   // must not race the shell by acting while the form is still submitting.
   await waitFor(() =>
@@ -488,7 +488,8 @@ describe('App', () => {
   it('shows a four-role sign-in guide without embedding credentials', () => {
     stubApi();
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Four demo roles' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
+    expect(screen.getByRole('heading', { name: 'Try a demo role' })).toBeInTheDocument();
     expect(screen.getAllByText('Clearing agent').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Importer / client').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Platform admin').length).toBeGreaterThan(0);
@@ -499,6 +500,7 @@ describe('App', () => {
   it('opens the sample workspace when a login role card is tapped', async () => {
     const fetchMock = stubApi();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('guide-login-agent_staff'));
 
     expect(await screen.findByTestId('role-badge')).toHaveTextContent('Clearing agent');
@@ -510,6 +512,7 @@ describe('App', () => {
   it('closes the Demo tools drawer on Escape', async () => {
     stubApi();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('guide-login-agent_staff'));
     await openDemoTools();
 
@@ -842,6 +845,7 @@ describe('App', () => {
   it('explains that sample roles do not manage live requirements', async () => {
     const fetchMock = stubApi();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('guide-login-platform_admin'));
     await screen.findByTestId('role-badge');
     await goTo('/requirements');
@@ -1246,6 +1250,7 @@ describe('App', () => {
   it('opens a fully usable sample workspace without credentials or network calls', async () => {
     const fetchMock = stubApi();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('sample-login-agent_staff'));
     await openDemoTools();
 
@@ -1258,6 +1263,7 @@ describe('App', () => {
   it('records a one-tap manual stage change in the sample workspace', async () => {
     stubApi();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('sample-login-agent_staff'));
 
     expect(await screen.findByTestId('case-stage')).toHaveTextContent('In transit');
@@ -1272,6 +1278,7 @@ describe('App', () => {
     stubApi();
     setPhoneViewport();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
     await waitFor(() => expect(window.location.hash).toMatch(/\/cases\/[^/]+/));
 
@@ -1299,6 +1306,7 @@ describe('App', () => {
   it('lets an importer approve a live review draft in the sample workspace', async () => {
     stubApi();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
     await selectCaseTab('Review');
 
@@ -1345,6 +1353,7 @@ describe('App', () => {
   it('carries an importer query into the staff inbox when the sample role switches', async () => {
     stubApi();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
     await selectCaseTab('Review');
 
@@ -1372,6 +1381,7 @@ describe('App', () => {
   it('restores the seeded sample case when sample data is reset', async () => {
     stubApi();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('sample-login-agent_staff'));
 
     expect(await screen.findByTestId('case-stage')).toHaveTextContent('In transit');
@@ -1548,6 +1558,7 @@ describe('App', () => {
     const fetchMock = stubApi();
     setPhoneViewport();
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('guide-login-driver'));
     expect(await screen.findByTestId('role-badge')).toHaveTextContent('Driver');
 
