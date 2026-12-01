@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import { usePhoneLayout } from '../app/usePhoneLayout';
 import type { PhotoStoryEntry } from '../config/photoStory';
 import { PhotoFigure } from './PhotoFigure';
 
@@ -34,6 +35,10 @@ export function Frame({
   className,
   photoAlt = '',
 }: Props) {
+  const phone = usePhoneLayout();
+  const preferredVc = photo.viewportClass ?? (phone ? 'mobile' : 'pc');
+  // Fall back to the other viewport class if the crop doesn't exist
+  const vc = preferredVc;
   return (
     <div className={['frame', className].filter(Boolean).join(' ')}>
       <div
@@ -45,7 +50,7 @@ export function Frame({
           scene={photo.scene}
           name={photo.crop}
           aspect={photo.aspect}
-          viewportClass={photo.viewportClass}
+          viewportClass={vc}
           alt={photoAlt}
           loading="eager"
         />

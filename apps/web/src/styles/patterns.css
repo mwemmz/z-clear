@@ -226,6 +226,22 @@
 }
 /* Photo-led composition layouts. Loaded after photo-layout.css. */
 
+/* Base photo-figure: ensure crops fill their container without stretching. */
+.photo-figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.photo-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
 /* Frame: single composition model (Stage + Sheet + Cockpit). */
 .frame {
   display: flex;

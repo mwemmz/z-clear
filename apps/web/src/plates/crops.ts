@@ -42,8 +42,11 @@ export function getCrop(
         entry.scene === scene && entry.name === name && entry.viewportClass === viewportClass,
     ) ?? cropsManifest.crops.find((entry) => entry.scene === scene && entry.name === name);
   if (!crop) return undefined;
+  const availableAspect = crop.variants.some((v) => v.aspect === aspect)
+    ? aspect
+    : (crop.variants[0]?.aspect ?? aspect);
   const candidates = crop.variants
-    .filter((variant) => variant.aspect === aspect)
+    .filter((variant) => variant.aspect === availableAspect)
     .sort((a, b) => a.width - b.width);
   return candidates.find((variant) => variant.width >= width) ?? candidates.at(-1);
 }
@@ -64,9 +67,13 @@ export function cropSrcSet(
         entry.scene === scene && entry.name === name && entry.viewportClass === viewportClass,
     ) ?? cropsManifest.crops.find((entry) => entry.scene === scene && entry.name === name);
   if (!crop) return null;
+  // Fall back to any available aspect if the requested one doesn't exist
+  const availableAspect = crop.variants.some((v) => v.aspect === aspect)
+    ? aspect
+    : (crop.variants[0]?.aspect ?? aspect);
   const byFormat = (format: CropVariant['format']) =>
     crop.variants
-      .filter((variant) => variant.aspect === aspect && variant.format === format)
+      .filter((variant) => variant.aspect === availableAspect && variant.format === format)
       .sort((a, b) => a.width - b.width)
       .map((variant) => `/backgrounds/${variant.path} ${variant.width}w`)
       .join(', ');
