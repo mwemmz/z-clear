@@ -15,7 +15,7 @@ const STAGE_CROPS: Record<ShipmentStatus, PhotoStoryEntry> = {
   duty_assessed: { scene: '3-route', crop: 'yard', aspect: '16:9' },
   duty_paid: { scene: '5-checkin', crop: 'dusk-trucks', aspect: '16:9' },
   released: { scene: '3-route', crop: 'yard', aspect: '16:9' },
-  in_transit: { scene: '3-route', crop: 'corridor', aspect: '3:2', viewportClass: 'mobile' },
+  in_transit: { scene: '3-route', crop: 'yard', aspect: '16:9' },
   delivered: { scene: '7-success', crop: 'open-road', aspect: '16:9' },
   on_hold: { scene: '2-dashboard', crop: 'queue', aspect: '16:9' },
 };
