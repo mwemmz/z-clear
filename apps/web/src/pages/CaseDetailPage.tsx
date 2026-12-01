@@ -206,7 +206,6 @@ export function CaseDetailPage() {
           <article className="case-overview" data-testid="case-overview">
             <header className="case-overview__head">
               <div>
-                <span className="eyebrow">Case overview</span>
                 <h2 data-testid="case-reference">{detail?.reference ?? shipment.reference}</h2>
                 <p className="case-overview__client" data-testid="case-client">
                   {shipment.clientName}
