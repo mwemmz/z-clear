@@ -162,6 +162,28 @@
 }
 
 :root {
+  --port-canvas: #f2ede6;
+  --port-paper: #fffcf8;
+  --port-ink: #261d24;
+  --port-muted: #6c5e67;
+  --port-divider: #ded5ca;
+  --port-panel: #ede5dc;
+  --port-rail: #211923;
+  --port-rail-active: #392c39;
+  --port-rail-text: #d7c9d1;
+  --port-orange: #fd8056;
+  --port-orange-ink: #481b0f;
+  --port-coral-ink: #9b331f;
+  --port-review: #f7dfd5;
+  --port-review-ink: #8d321e;
+  --port-positive: #e3ede2;
+  --port-positive-ink: #33533f;
+  --port-hold: #f7eacb;
+  --port-hold-ink: #705011;
+  --port-hero: #2b2028;
+  --port-hero-ink: #fff6ee;
+  --port-hero-muted: #e7dad5;
+  --port-selected: #f3ebe5;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -207,4 +229,32 @@
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme='dark'] {
+  --port-canvas: #17131b;
+  --port-paper: #241d27;
+  --port-ink: #fff6ee;
+  --port-muted: #d0bdca;
+  --port-divider: #51434e;
+  --port-panel: #382d39;
+  --port-rail: #1c151e;
+  --port-coral-ink: #ffab8e;
+  --port-review: #543126;
+  --port-review-ink: #ffc1ac;
+  --port-positive: #283f33;
+  --port-positive-ink: #c1e5cc;
+  --port-hold: #4b391e;
+  --port-hold-ink: #f8d38a;
+  --port-selected: #3d303d;
+}
+
+[data-theme='cocoa'] {
+  --port-canvas: #f4ead9;
+  --port-paper: #fff8ed;
+  --port-ink: #392820;
+  --port-muted: #6d5346;
+  --port-divider: #dbcbb7;
+  --port-panel: #eee0cd;
+  --port-selected: #f5e4d5;
 }

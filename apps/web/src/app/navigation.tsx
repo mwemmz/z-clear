@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react';
 import {
+  IconChecklist,
+  IconLayoutDashboard,
+  IconPackages,
+  IconSettings,
+} from '@tabler/icons-react';
+import {
   Bell,
   Cards,
   CheckCircle,
@@ -97,6 +103,34 @@ export function phoneItemsFor(role: string | undefined): NavItem[] {
   const items = navItemsFor(role);
   if (role === 'driver') return items;
   return items.slice(0, 5);
+}
+
+export function portLinkNavItems(pathname: string, currentId?: string, phone = false) {
+  const caseId = /^\/cases\/([^/]+)/.exec(pathname)?.[1] ?? currentId;
+  const casePath = caseId ? `/cases/${caseId}` : '/cases';
+  const reviewActive = /\/review\/?$/.test(pathname);
+  const items = [
+    {
+      label: phone ? 'Desk' : 'Clearance desk',
+      path: '/',
+      active: pathname === '/',
+      Icon: IconLayoutDashboard,
+    },
+    {
+      label: phone ? 'Cases' : 'Case file',
+      path: phone ? '/cases' : casePath,
+      active: pathname !== '/' && !reviewActive,
+      Icon: IconPackages,
+    },
+    {
+      label: phone ? 'Review' : 'Draft review',
+      path: caseId ? `${casePath}/review` : '/reviews',
+      active: reviewActive,
+      Icon: IconChecklist,
+    },
+  ];
+  if (phone) items.push({ label: 'Account', path: '/settings', active: false, Icon: IconSettings });
+  return items;
 }
 
 export function isCurrentNav(pathname: string, item: NavItem): boolean {

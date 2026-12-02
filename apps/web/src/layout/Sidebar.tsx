@@ -1,13 +1,44 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { isCurrentNav, navItemsFor } from '../app/navigation';
+import { isCurrentNav, navItemsFor, portLinkNavItems } from '../app/navigation';
 import { useWorkspace } from '../app/WorkspaceContext';
+import { UserMenu } from './UserMenu';
 
 /** Flat, quiet primary navigation. No borders between items, one active fill. */
-export function Sidebar() {
-  const { user, signOut } = useWorkspace();
+export function Sidebar({ portLink = false }: { portLink?: boolean }) {
+  const { user, signOut, current } = useWorkspace();
   const navigate = useNavigate();
   const location = useLocation();
   const items = navItemsFor(user?.role);
+
+  if (portLink) {
+    const links = portLinkNavItems(location.pathname, current?.id);
+    return (
+      <aside
+        className="app-rail portlink-rail"
+        data-testid="app-rail"
+        aria-label="Primary navigation"
+      >
+        <div className="portlink-rail__brand">
+          <strong>PortLink</strong>
+          <span>Clearing workspace</span>
+        </div>
+        <nav className="app-rail__nav" aria-label="Workspace sections">
+          {links.map(({ label, path, active, Icon }) => (
+            <button
+              key={label}
+              type="button"
+              aria-current={active ? 'page' : undefined}
+              onClick={() => navigate(path)}
+            >
+              <Icon size={20} stroke={1.65} aria-hidden="true" />
+              <span className="app-rail__label">{label}</span>
+            </button>
+          ))}
+        </nav>
+        <UserMenu rail />
+      </aside>
+    );
+  }
 
   return (
     <aside className="app-rail" data-testid="app-rail" aria-label="Primary navigation">

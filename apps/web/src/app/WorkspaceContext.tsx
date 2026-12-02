@@ -74,7 +74,7 @@ interface WorkspaceValue {
   refreshCase: (remount?: boolean) => Promise<void>;
   createCase: (shipment: ShipmentSummary) => void;
   selectCase: (id: string) => void;
-  openTarget: (target: NextActionTarget) => void;
+  openTarget: (target: NextActionTarget, shipmentId?: string) => void;
   actionFor: (item: ShipmentSummary) => NextAction;
   handleCheckedIn: () => Promise<void>;
   handleAppointed: (result: AppointmentResult) => void;
@@ -111,6 +111,9 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
 
   const sampleRole = sampleRoleFromToken(token);
   const current = shipments.find((item) => item.id === selectedId) ?? shipments[0] ?? null;
+  const isAgencyDashboard =
+    location.pathname === '/' && (user?.role === 'agent_staff' || user?.role === 'agency_owner');
+  const detailId = isAgencyDashboard ? current?.id : selectedId;
 
   useEffect(() => {
     if (!token) {
@@ -172,7 +175,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   }, [location.pathname, selectedId]);
 
   useEffect(() => {
-    if (!token || !selectedId) {
+    if (!token || !detailId) {
       setDetail(null);
       return;
     }
@@ -182,7 +185,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     void (async () => {
       try {
-        const result = await api.getShipment(token, selectedId);
+        const result = await api.getShipment(token, detailId);
         if (!cancelled) {
           setDetail(result);
           setError(null);
@@ -194,7 +197,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [token, selectedId]);
+  }, [token, detailId]);
 
   const login = useCallback(async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -307,8 +310,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   );
 
   const openTarget = useCallback(
-    (target: NextActionTarget) => {
-      const id = current?.id;
+    (target: NextActionTarget, shipmentId = current?.id) => {
       if (target === 'agents') {
         navigate('/agents');
         return;
@@ -318,7 +320,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         return;
       }
       const tab = target.replace('case-', '');
-      navigate(id ? caseLink(id, tab) : '/cases');
+      navigate(shipmentId ? caseLink(shipmentId, tab) : '/cases');
     },
     [current?.id, navigate],
   );

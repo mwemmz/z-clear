@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { usePhoneLayout } from '../app/usePhoneLayout';
 import { useWorkspace } from '../app/WorkspaceContext';
+import { usesPortLinkLayout } from '../app/portlink';
 import { initialTheme, THEME_CHANGE_EVENT, type Theme } from '../theme';
 import {
   fallbackSrc,
@@ -102,8 +103,9 @@ export function BackgroundPlate() {
   );
   const viewportClass = phone ? 'mobile' : 'pc';
   const plate = getPlate(theme, selection.scene, viewportClass);
+  const portLink = usesPortLinkLayout(user?.role, pathname);
   const intensity: PlateIntensity | null =
-    photoSetting === 'off'
+    portLink || photoSetting === 'off'
       ? null
       : photoSetting === 'dim'
         ? dimIntensity(selection.intensity)
@@ -140,6 +142,8 @@ export function BackgroundPlate() {
     document.documentElement.setAttribute('data-plate-blur', allowBlur ? 'on' : 'off');
     return () => document.documentElement.removeAttribute('data-plate-blur');
   }, [photoSetting]);
+
+  if (portLink) return null;
 
   return (
     <div

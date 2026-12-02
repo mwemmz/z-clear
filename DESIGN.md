@@ -177,6 +177,17 @@ per row; case detail uses Overview, Documents, Review, Payments and Activity
 tabs. From 768–1279px the sidebar collapses to icons. Below 768px list and
 detail are separate hash routes and one bottom bar replaces the sidebar.
 
+The PortLink layouts for clearing agents and agency owners use a plum rail, warm
+paper surfaces, and orange primary actions. The Clearance desk puts the current
+case beside the queue. The case file pairs a freight profile with the next
+action, route and documents. Draft review compares the case record and review
+values returned by the API. The phone layout stacks the current case and queue
+above a four-item dock. Manrope and IBM Plex Mono are served locally.
+
+The two illustrated freight images in `apps/web/public/portlink` come from the
+approved [PortLink Figma file](https://www.figma.com/design/MMhzPDGbZrkRRKO7q7LKrN).
+The photo setting controls their visibility.
+
 Spacing uses a 4px base rhythm: 4, 8, 12, 16, 20, 24, 32 and 48px. Rows are
 separated by 1px borders rather than nested cards. Body copy is 14–15px with
 13px compact labels. Demo tools, sample reset and role switching sit in a

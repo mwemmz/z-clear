@@ -100,6 +100,12 @@ export interface ShipmentDetail extends ShipmentSummary {
   events: ShipmentEventSummary[];
 }
 
+export interface ShipmentDocumentView {
+  id: string;
+  label: string;
+  status: string;
+}
+
 export interface LoginResponse {
   accessToken: string;
   user: UserProfile;
@@ -406,6 +412,23 @@ export const api = {
           method: 'POST',
           body: JSON.stringify(input),
         }),
+    );
+  },
+
+  async listShipmentDocuments(token: string, shipmentId: string): Promise<ShipmentDocumentView[]> {
+    return sampleOnly(
+      token,
+      async (role, userId) => {
+        await sampleApi.getShipment(role, userId, shipmentId);
+        return [];
+      },
+      async () => {
+        const result = await request<{ documents: ShipmentDocumentView[] }>(
+          `/shipments/${encodeURIComponent(shipmentId)}/documents`,
+          token,
+        );
+        return result.documents;
+      },
     );
   },
 

@@ -4,7 +4,14 @@ import { describe, expect, it } from 'vitest';
 
 const SRC = resolve(process.cwd(), 'src');
 const ALLOWED_SIZES = new Set([16, 20, 24]);
-const TABLER_ALLOWED_FILES = new Set(['AgentWorkspace.tsx']);
+const TABLER_ALLOWED_FILES = new Set([
+  'AgentWorkspace.tsx',
+  'navigation.tsx',
+  'Topbar.tsx',
+  'AgencyDashboard.tsx',
+  'PortLinkCase.tsx',
+  'PortLinkDraftReview.tsx',
+]);
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -30,7 +37,7 @@ describe('icon contract', () => {
     }
   });
 
-  it('limits Tabler icons to logistics gaps', () => {
+  it('limits Tabler icons to logistics gaps and the PortLink Figma screens', () => {
     for (const file of files) {
       const source = readFileSync(file, 'utf8');
       if (!source.includes('@tabler/icons-react')) continue;

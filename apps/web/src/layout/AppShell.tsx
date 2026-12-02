@@ -1,6 +1,8 @@
-import { Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { usePhoneLayout } from '../app/usePhoneLayout';
 import { useWorkspace } from '../app/WorkspaceContext';
+import { usesPortLinkLayout } from '../app/portlink';
 import { DemoToolsDrawer } from './DemoToolsDrawer';
 import { PhoneNav } from './PhoneNav';
 import { Sidebar } from './Sidebar';
@@ -10,19 +12,25 @@ import { Topbar } from './Topbar';
 export function AppShell() {
   const { user, error, appointmentNotice, dismissAppointmentNotice } = useWorkspace();
   const phone = usePhoneLayout();
+  const { pathname } = useLocation();
+  const portLink = usesPortLinkLayout(user?.role, pathname);
+
+  useEffect(() => {
+    if (portLink) document.documentElement.scrollTop = 0;
+  }, [pathname, portLink]);
 
   return (
     <main
-      className={`shell shell--with-rail${user?.role === 'driver' ? ' shell--driver' : ''}`}
+      className={`shell shell--with-rail${user?.role === 'driver' ? ' shell--driver' : ''}${portLink ? ' portlink-shell' : ''}`}
       data-role={user?.role}
     >
       <a className="skip-link" href="#case-content">
         Skip to case details
       </a>
-      <Topbar />
+      <Topbar portLink={portLink} phone={phone} />
 
       <div className="shell__body">
-        {!phone && <Sidebar />}
+        {!phone && <Sidebar portLink={portLink} />}
         <div className="shell__content" id="case-content" tabIndex={-1}>
           {error ? (
             <p className="alert" role="alert">
@@ -42,7 +50,7 @@ export function AppShell() {
       </div>
 
       <DemoToolsDrawer />
-      {phone && <PhoneNav />}
+      {phone && <PhoneNav portLink={portLink} />}
     </main>
   );
 }

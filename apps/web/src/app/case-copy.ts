@@ -1,7 +1,10 @@
 import { CURRENCIES, formatMoney, type ShipmentStatus } from '@zclear/shared';
 
 /** Plain-language goods summary; never dumps the raw consignment JSON. */
-export function goodsSummary(consignment: Record<string, unknown>): string {
+export function goodsSummary(
+  consignment: Record<string, unknown>,
+  { includeRoute = true }: { includeRoute?: boolean } = {},
+): string {
   const value = (key: string): unknown => consignment[key];
   if (consignment.caseKind === 'vehicle') {
     const vehicle = value('vehicle');
@@ -25,7 +28,11 @@ export function goodsSummary(consignment: Record<string, unknown>): string {
     } else if (typeof record.quantity !== 'undefined') {
       parts.push(String(record.quantity));
     }
-    if (typeof record.origin === 'string' && typeof record.portOfEntry === 'string') {
+    if (
+      includeRoute &&
+      typeof record.origin === 'string' &&
+      typeof record.portOfEntry === 'string'
+    ) {
       parts.push(`${record.origin} → ${record.portOfEntry}`);
     }
     return parts.length > 0 ? parts.join(', ') : 'Goods details recorded';

@@ -8,6 +8,7 @@ import { DriverCheckIn } from '../DriverCheckIn';
 import { RoleHome } from '../RoleHome';
 import { ImporterHome } from '../screens';
 import { Button, ImporterProgress, StatePanel } from '../ui';
+import { AgencyDashboard } from './AgencyDashboard';
 import {
   CargoBayPreview,
   CorridorMapCard,
@@ -17,7 +18,7 @@ import {
 
 /** One dashboard per audience, with compact counts and a single next action. */
 export function DashboardPage() {
-  const { user, current, detail, shipments, busy, token, actionFor, openTarget, handleCheckedIn } =
+  const { user, current, detail, shipments, busy, token, actionFor, handleCheckedIn } =
     useWorkspace();
   const navigate = useNavigate();
 
@@ -84,7 +85,7 @@ export function DashboardPage() {
     );
   }
 
-  if (shipments.length === 0) {
+  if (!current) {
     return (
       <StatePanel
         variant="empty"
@@ -99,9 +100,9 @@ export function DashboardPage() {
     );
   }
 
-  const isAdmin = user.role === 'platform_admin';
-  const action = current ? actionFor(current) : null;
-  const trailer = current ? trailerMetricsForStage(current.stage) : null;
+  if (user.role !== 'platform_admin') return <AgencyDashboard current={current} />;
+
+  const trailer = trailerMetricsForStage(current.stage);
   const recentActivity = (detail?.events ?? []).map((event) => ({
     label: SHIPMENT_STATUS_LABELS[event.toStage],
     meta: `${formatDateTime(event.createdAt) ?? 'Time not recorded'} · agency record`,
@@ -109,29 +110,27 @@ export function DashboardPage() {
 
   return (
     <RoleHome
-      eyebrow={isAdmin ? 'Platform workspace' : 'Agency workspace'}
-      heading={isAdmin ? 'Operations overview' : 'Your workspace'}
+      eyebrow="Platform workspace"
+      heading="Operations overview"
       description="Manual case records, reviews and stage history for this account."
       photo={cropForRole(user.role)}
       visualHero={
-        current && trailer ? (
-          <div style={{ display: 'grid', gap: 'var(--space-4)', marginTop: 'var(--space-3)' }}>
-            <TruckHeroVisual
-              reference={current.reference}
+        <div style={{ display: 'grid', gap: 'var(--space-4)', marginTop: 'var(--space-3)' }}>
+          <TruckHeroVisual
+            reference={current.reference}
+            stage={current.stage}
+            compartments={trailer.compartments}
+            progressPct={trailer.progressPct}
+          />
+          <div className="visual-bento">
+            <CorridorMapCard stage={current.stage} />
+            <CargoBayPreview
               stage={current.stage}
-              compartments={trailer.compartments}
-              progressPct={trailer.progressPct}
+              title="Active corridor"
+              caption={`${current.clientName} · ${goodsSummary(current.consignment)}`}
             />
-            <div className="visual-bento">
-              <CorridorMapCard stage={current.stage} />
-              <CargoBayPreview
-                stage={current.stage}
-                title="Active corridor"
-                caption={`${current.clientName} · ${goodsSummary(current.consignment)}`}
-              />
-            </div>
           </div>
-        ) : null
+        </div>
       }
       tiles={[
         {
@@ -144,13 +143,13 @@ export function DashboardPage() {
           label: 'Stage records',
           value: String(detail?.events.length ?? 0),
           hint: 'In the selected case',
-          onClick: () => current && navigate(`/cases/${current.id}/activity`),
+          onClick: () => navigate(`/cases/${current.id}/activity`),
         },
         {
           label: 'Review drafts',
           value: 'Open',
           hint: 'In the case file',
-          onClick: () => current && navigate(`/cases/${current.id}/review`),
+          onClick: () => navigate(`/cases/${current.id}/review`),
         },
       ]}
       activity={recentActivity}
@@ -164,24 +163,12 @@ export function DashboardPage() {
           label: 'Status and limits',
           onClick: () => navigate('/status'),
         },
-        ...(isAdmin ? [] : [{ label: 'Guidance', onClick: () => navigate('/guidance') }]),
       ]}
     >
-      {!isAdmin && action ? (
-        <section className="card needs-action" aria-labelledby="needs-action-heading">
-          <span className="eyebrow">Needs your action</span>
-          <h2 id="needs-action-heading">{action.detail}</h2>
-          <Button variant="primary" onClick={() => openTarget(action.target)}>
-            {action.label}
-          </Button>
-        </section>
-      ) : null}
-      {current ? (
-        <p className="hint">
-          Current case: {current.reference} · {roleLabel(user.role)} ·{' '}
-          {goodsSummary(current.consignment)}
-        </p>
-      ) : null}
+      <p className="hint">
+        Current case: {current.reference} · {roleLabel(user.role)} ·{' '}
+        {goodsSummary(current.consignment)}
+      </p>
     </RoleHome>
   );
 }

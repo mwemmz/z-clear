@@ -580,22 +580,23 @@ describe('App', () => {
     expect(screen.getByTestId('case-stage')).toHaveTextContent('Duty paid');
   });
 
-  it('shows a visual overview with one stage chip and a human timestamp', async () => {
+  it('shows the designed case overview with one stage chip and a recorded timestamp', async () => {
     stubApi();
     render(<App />);
     await signIn();
 
     const overview = await screen.findByTestId('case-overview');
-    expect(overview).toHaveTextContent(/Updated \d{2} Nov 2026, \d{2}:\d{2}/);
+    expect(overview).toHaveTextContent(/Last case update\d{2} Nov 2026, \d{2}:\d{2}/);
     expect(overview).toHaveTextContent('Recorded value');
-    expect(overview).toHaveTextContent('Expected arrival');
-    expect(overview).toHaveTextContent('People on this case');
-    expect(overview.querySelector('.case-overview__ring')).toBeInTheDocument();
-    expect(overview).not.toHaveTextContent('Last case update');
+    expect(overview).toHaveTextContent('Recorded route');
+    expect(overview).toHaveTextContent('Clearing agent');
+    expect(
+      within(overview).getByRole('region', { name: 'Case documents preview' }),
+    ).toBeInTheDocument();
     expect(document.querySelector('.stage-track__caption')).toBeNull();
 
     const caseHeader = screen.getByTestId('case-stage').closest('.case-header') as HTMLElement;
-    expect(caseHeader.querySelectorAll('.status-pill')).toHaveLength(1);
+    expect(caseHeader.querySelectorAll('.portlink-badge')).toHaveLength(1);
   });
 
   it('shows real outbox outcomes and states that the SMS mock sends nothing', async () => {
@@ -963,6 +964,7 @@ describe('App', () => {
     render(<App />);
     await signIn();
 
+    await selectCaseTab('Review');
     const findings = await screen.findByTestId('review-findings-r1');
     expect(findings).toHaveTextContent('Draft: 9998887776');
     expect(findings).toHaveTextContent('Record: 1001111222');
@@ -1502,20 +1504,39 @@ describe('App', () => {
     expect(screen.queryByText('Needs your action')).not.toBeInTheDocument();
   });
 
-  it('puts the agent action card before tiles on the home screen', async () => {
+  it('leads the agency dashboard with the current case and its next action', async () => {
     stubApi({ role: 'agent_staff' });
     render(<App />);
     await signIn();
 
     const rail = await screen.findByTestId('app-rail');
-    fireEvent.click(within(rail).getByRole('button', { name: 'Dashboard' }));
+    fireEvent.click(within(rail).getByRole('button', { name: 'Clearance desk' }));
 
-    const action = await screen.findByText('Needs your action');
-    const firstTile = await screen.findAllByTestId('home-tile');
+    const currentCase = await screen.findByRole('region', { name: 'Current case' });
+    expect(within(currentCase).getByRole('link', { name: 'Open case file' })).toHaveAttribute(
+      'href',
+      '#/cases/s1',
+    );
+    const action = within(currentCase).getByRole('button', { name: 'Record payment' });
+    const shortcuts = screen.getByRole('navigation', { name: 'Case shortcuts' });
+    const firstTile = within(shortcuts).getByRole('link', { name: /Open cases/ });
     expect(
-      action.compareDocumentPosition(firstTile[0] as HTMLElement) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
+      action.compareDocumentPosition(firstTile) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+
+    fireEvent.click(action);
+    await waitFor(() => expect(window.location.hash).toBe('#/cases/s1/payments'));
+  });
+
+  it('loads the current case activity when the agency dashboard is opened directly', async () => {
+    stubApi({ role: 'agent_staff' });
+    sessionStorage.setItem('zclear_demo_token', 'demo-token');
+    window.location.hash = '#/';
+
+    render(<App />);
+
+    const activity = await screen.findByTestId('recent-activity');
+    expect(within(activity).getByText('Submitted to customs')).toBeInTheDocument();
   });
 
   it('gives a driver one check-in page with no dashboard tiles', async () => {
@@ -1544,13 +1565,14 @@ describe('App', () => {
     expect(await screen.findByTestId('case-reference')).toHaveTextContent('ZC-1001');
   });
 
-  it('uses the shared rail to open profile for staff', async () => {
+  it('uses the account menu in the PortLink rail to open profile for staff', async () => {
     stubApi();
     render(<App />);
     await signIn();
 
     const rail = await screen.findByTestId('app-rail');
-    fireEvent.click(within(rail).getByRole('button', { name: 'Settings' }));
+    fireEvent.click(within(rail).getByLabelText(/Open account menu/));
+    fireEvent.click(within(rail).getByRole('button', { name: 'Account' }));
 
     expect(await screen.findByTestId('profile-panel')).toBeInTheDocument();
     expect(screen.queryByTestId('agent-workspace')).not.toBeInTheDocument();
