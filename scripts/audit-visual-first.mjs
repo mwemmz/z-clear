@@ -31,7 +31,8 @@ const shots = [
   { name: 'case-detail-documents', role: 'agent_staff', target: `/#/cases/${CASE}/documents` },
   { name: 'case-detail-review', role: 'client_viewer', target: `/#/cases/${CASE}/review` },
   { name: 'reviews', role: 'agent_staff', target: '/#/reviews' },
-  { name: 'agents', role: 'agency_owner', target: '/#/agents' },
+  // The directory is importer-only; another role is redirected home.
+  { name: 'agents', role: 'client_viewer', target: '/#/agents' },
   { name: 'requirements', role: 'agent_staff', target: '/#/requirements' },
   { name: 'guidance', role: 'agent_staff', target: '/#/guidance' },
   { name: 'notifications', role: 'agent_staff', target: '/#/notifications' },
