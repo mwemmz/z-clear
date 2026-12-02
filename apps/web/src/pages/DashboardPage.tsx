@@ -2,11 +2,18 @@ import { SHIPMENT_STATUS_LABELS } from '@zclear/shared';
 import { useNavigate } from 'react-router-dom';
 import { goodsSummary, importerStepIndex } from '../app/case-copy';
 import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
+import { cropForRole } from '../config/photoStory';
 import { formatDateTime, relativeTimeFor } from '../presentation';
 import { DriverCheckIn } from '../DriverCheckIn';
 import { RoleHome } from '../RoleHome';
 import { ImporterHome } from '../screens';
 import { Button, ImporterProgress, StatePanel } from '../ui';
+import {
+  CargoBayPreview,
+  CorridorMapCard,
+  TruckHeroVisual,
+  trailerMetricsForStage,
+} from '../visuals/LogisticsVisuals';
 
 /** One dashboard per audience, with compact counts and a single next action. */
 export function DashboardPage() {
@@ -94,6 +101,7 @@ export function DashboardPage() {
 
   const isAdmin = user.role === 'platform_admin';
   const action = current ? actionFor(current) : null;
+  const trailer = current ? trailerMetricsForStage(current.stage) : null;
   const recentActivity = (detail?.events ?? []).map((event) => ({
     label: SHIPMENT_STATUS_LABELS[event.toStage],
     meta: `${formatDateTime(event.createdAt) ?? 'Time not recorded'} · agency record`,
@@ -104,6 +112,27 @@ export function DashboardPage() {
       eyebrow={isAdmin ? 'Platform workspace' : 'Agency workspace'}
       heading={isAdmin ? 'Operations overview' : 'Your workspace'}
       description="Manual case records, reviews and stage history for this account."
+      photo={cropForRole(user.role)}
+      visualHero={
+        current && trailer ? (
+          <div style={{ display: 'grid', gap: 'var(--space-4)', marginTop: 'var(--space-3)' }}>
+            <TruckHeroVisual
+              reference={current.reference}
+              stage={current.stage}
+              compartments={trailer.compartments}
+              progressPct={trailer.progressPct}
+            />
+            <div className="visual-bento">
+              <CorridorMapCard stage={current.stage} />
+              <CargoBayPreview
+                stage={current.stage}
+                title="Active corridor"
+                caption={`${current.clientName} · ${goodsSummary(current.consignment)}`}
+              />
+            </div>
+          </div>
+        ) : null
+      }
       tiles={[
         {
           label: 'Cases',

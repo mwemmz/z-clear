@@ -2,9 +2,17 @@ import { Cards, House, Plus, UserCircle, UsersThree } from '@phosphor-icons/reac
 import type { ReactNode } from 'react';
 import { SHIPMENT_STATUS_LABELS, type ShipmentStatus } from '@zclear/shared';
 import { Button, StageTrack, StatePanel, StatusPill, type StateVariant } from '../ui';
-import { BandAndSheet } from '../photo/BandAndSheet';
-import { StripAndSolid } from '../photo/StripAndSolid';
+import { Frame } from '../photo/Frame';
 import { cropForStage } from '../config/photoStory';
+import {
+  CargoBayPreview,
+  CorridorMapCard,
+  IsometricDeliveryTruck,
+  IsometricParcel,
+  TruckHeroVisual,
+  VehicleThumb,
+  trailerMetricsForStage,
+} from '../visuals/LogisticsVisuals';
 
 export interface RecentCase {
   id: string;
@@ -34,7 +42,7 @@ interface Props {
   children?: ReactNode;
 }
 
-/** Importer console: one case, one dominant action, and a quiet case index. */
+/** Importer console: visual-first Frame stage, 3D quick actions, and live trailer breakdown. */
 export function ImporterHome({
   reference,
   clientName,
@@ -65,83 +73,30 @@ export function ImporterHome({
     );
   }
 
-  const band = (
-    <article className="card card--current current-case home__current">
+  const trailer = trailerMetricsForStage(stage);
+
+  const cockpit = (
+    <article className="current-case home__current">
       <div className="current-case__header">
         <div>
           <span className="eyebrow">Current case</span>
           <span className="current-case__id">{reference}</span>
         </div>
+        <StatusPill
+          tone={stage === 'on_hold' ? 'warning' : stage === 'delivered' ? 'success' : 'info'}
+        >
+          {SHIPMENT_STATUS_LABELS[stage]}
+        </StatusPill>
       </div>
       <p className="current-case__client">{clientName}</p>
       <StageTrack stage={stage} updatedLabel={updatedLabel} showStageLabel={false} />
-      <div className="case-facts">
-        <div>
-          <span>Recorded by</span>
-          <strong>Your clearing agency</strong>
-        </div>
-        <div>
-          <span>Customs system</span>
-          <strong>ASYCUDA World</strong>
-        </div>
-      </div>
       <div className="current-case__footer">
-        <span className="provenance">Nothing here is submitted to ZRA by this app.</span>
+        <span className="provenance">Manual agency record · ASYCUDA World</span>
         <Button variant="primary" onClick={onOpenCase}>
           Open case
         </Button>
       </div>
     </article>
-  );
-
-  const sheet = (
-    <>
-      <div className="home__greeting">
-        <div>
-          <h2>Your case today</h2>
-          <p>One case file. Your agency records each stage; there is no live ZRA status feed.</p>
-        </div>
-        <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
-          {SHIPMENT_STATUS_LABELS[stage]}
-        </StatusPill>
-      </div>
-
-      <section className="action-strip home__action" aria-label="Action needed">
-        <span className="action-strip__label">Next action</span>
-        <div className="action-strip__text">
-          <strong>Action needed</strong>
-          <span>{actionText}</span>
-        </div>
-        <p className="provenance">Check the case file before acting. No live ZRA feed.</p>
-      </section>
-
-      {children}
-
-      <StripAndSolid
-        photo={cropForStage(recentCases[0]?.stage ?? stage)}
-        strip={
-          <h2 id="recent-cases-heading" style={{ margin: 0, fontSize: 'var(--text-title)' }}>
-            Recent cases
-          </h2>
-        }
-        className="home__recent"
-      >
-        {recentCases.length === 0 ? (
-          <p className="empty">No older cases yet. Your new case will appear here.</p>
-        ) : (
-          <ul className="recent-cases">
-            {recentCases.map((item) => (
-              <li key={item.id}>
-                <button type="button" onClick={() => onSelectCase(item.id)}>
-                  <span className="recent-cases__ref">{item.reference}</span>
-                  <span className="recent-cases__meta">{SHIPMENT_STATUS_LABELS[item.stage]}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </StripAndSolid>
-    </>
   );
 
   return (
@@ -150,9 +105,94 @@ export function ImporterHome({
       data-testid="importer-home"
       aria-label="Importer home"
     >
-      <BandAndSheet photo={cropForStage(stage)} band={band} className="home__band-sheet">
-        {sheet}
-      </BandAndSheet>
+      <Frame
+        photo={cropForStage(stage)}
+        stageVariant="medium"
+        className="page-frame"
+        cockpit={cockpit}
+      >
+        <div className="quick-vis-grid">
+          <button type="button" className="quick-vis-card" onClick={onNewCase}>
+            <span>
+              <strong className="quick-vis-card__title">New case</strong>
+              <span className="quick-vis-card__sub">Start clearance file</span>
+            </span>
+            <IsometricDeliveryTruck className="quick-vis" />
+          </button>
+          <button type="button" className="quick-vis-card" onClick={onOpenCase}>
+            <span>
+              <strong className="quick-vis-card__title">Track case</strong>
+              <span className="quick-vis-card__sub">Stages &amp; documents</span>
+            </span>
+            <IsometricParcel className="quick-vis" />
+          </button>
+        </div>
+
+        <TruckHeroVisual
+          reference={`Trailer · ${reference}`}
+          stage={stage}
+          compartments={trailer.compartments}
+          progressPct={trailer.progressPct}
+        />
+
+        <div className="home__greeting" style={{ marginTop: 'var(--space-4)' }}>
+          <div>
+            <h2>Your case today</h2>
+            <p>One case file. Your agency records each stage; there is no live ZRA status feed.</p>
+          </div>
+        </div>
+
+        <section className="action-strip home__action" aria-label="Action needed">
+          <span className="action-strip__label">Next action</span>
+          <div className="action-strip__text">
+            <strong>Action needed</strong>
+            <span>{actionText}</span>
+          </div>
+          <p className="provenance">Check the case file before acting. No live ZRA feed.</p>
+        </section>
+
+        <div className="visual-bento" style={{ marginTop: 'var(--space-4)' }}>
+          <CorridorMapCard stage={stage} darkSheet />
+          <CargoBayPreview stage={stage} title="Corridor record" caption={clientName} />
+        </div>
+
+        {children}
+
+        <div className="home__recent" style={{ marginTop: 'var(--space-5)' }}>
+          <h2
+            id="recent-cases-heading"
+            style={{ marginBottom: 'var(--space-3)', fontSize: 'var(--text-title)' }}
+          >
+            Recent cases
+          </h2>
+          {recentCases.length === 0 ? (
+            <p className="empty">No older cases yet. Your new case will appear here.</p>
+          ) : (
+            <div className="visual-case-grid">
+              {recentCases.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="visual-case-card"
+                  onClick={() => onSelectCase(item.id)}
+                >
+                  <div className="visual-case-card__top">
+                    <span className="visual-case-card__ref">{item.reference}</span>
+                    <span className="recent-cases__meta">{SHIPMENT_STATUS_LABELS[item.stage]}</span>
+                  </div>
+                  <div className="visual-case-card__vehicle">
+                    <VehicleThumb
+                      kind={
+                        item.stage === 'delivered' || item.stage === 'in_transit' ? 'van' : 'semi'
+                      }
+                    />
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </Frame>
 
       {!hideNavigation && (
         <nav className="bottom-nav" aria-label="Importer navigation">

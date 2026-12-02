@@ -41,19 +41,17 @@ export function Frame({
   const vc = preferredVc;
   return (
     <div className={['frame', className].filter(Boolean).join(' ')}>
-      <div
-        className="frame__stage"
-        style={{ minHeight: STAGE_HEIGHT[stageVariant] }}
-        aria-hidden={photoAlt === '' ? true : undefined}
-      >
-        <PhotoFigure
-          scene={photo.scene}
-          name={photo.crop}
-          aspect={photo.aspect}
-          viewportClass={vc}
-          alt={photoAlt}
-          loading="eager"
-        />
+      <div className="frame__stage" style={{ minHeight: STAGE_HEIGHT[stageVariant] }}>
+        <div className="frame__photo" aria-hidden={photoAlt === '' ? true : undefined}>
+          <PhotoFigure
+            scene={photo.scene}
+            name={photo.crop}
+            aspect={photo.aspect}
+            viewportClass={vc}
+            alt={photoAlt}
+            loading="eager"
+          />
+        </div>
         {cockpit ? <div className="frame__cockpit">{cockpit}</div> : null}
       </div>
       <div className={`frame__sheet${aside ? ' frame__sheet--with-aside' : ''}`}>

@@ -1,0 +1,603 @@
+/*
+ * Visual-first logistics & customs UI layer.
+ * Builds every screen around bespoke 3D/fleet visuals, corridor maps, and
+ * Frame stage-and-sheet geometry matching SignInPage and the reference mocks.
+ */
+
+/* Elevated floating shell surfaces (Logistica / Tracking / COMART) */
+.app-rail {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-raised);
+  padding: var(--space-3);
+}
+
+.app-rail__nav button {
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition:
+    background var(--dur-press) var(--ease-out),
+    color var(--dur-press) var(--ease-out);
+}
+
+.app-rail__nav button[aria-current='page'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.shell__header.topbar {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 47.99rem) {
+  /* Dark charcoal floating pill bottom nav (COMART Image 1) */
+  .bottom-nav {
+    background: var(--charcoal);
+    border: 1px solid color-mix(in srgb, var(--charcoal-text) 14%, transparent);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-overlay);
+    color: var(--charcoal-text);
+  }
+
+  .bottom-nav__item {
+    color: color-mix(in srgb, var(--charcoal-text) 72%, transparent);
+    border-radius: var(--radius-pill);
+  }
+
+  .bottom-nav__item[aria-current='page'] {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}
+
+/* Visual-first page Frame overrides so authenticated pages feel seamless */
+.page-frame {
+  min-height: auto;
+}
+
+.page-frame .frame__stage {
+  border-radius: 24px;
+  box-shadow: var(--shadow-raised);
+}
+
+.page-frame .frame__cockpit {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-radius: 20px;
+  box-shadow: var(--shadow-overlay);
+  max-width: 680px;
+}
+
+.page-frame .frame__sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--plate-sheet-radius);
+  box-shadow: var(--shadow-raised);
+  margin-top: calc(var(--space-6) * -1);
+  padding: var(--space-5);
+}
+
+.page-frame--compact .frame__stage {
+  min-height: 152px;
+}
+
+/* Quick action visual cards (COMART 2-column 3D action tiles) */
+.quick-vis-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: var(--space-4);
+}
+
+.quick-vis-card {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-raised);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 92px;
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    border-color var(--dur-press) var(--ease-out);
+}
+
+.quick-vis-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.quick-vis-card__title {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+.quick-vis-card__sub {
+  color: var(--text-muted);
+  display: block;
+  font-size: var(--text-xs);
+  margin-top: 2px;
+}
+
+.quick-vis {
+  border-radius: 12px;
+  height: 68px;
+  object-fit: contain;
+  width: 82px;
+  flex: none;
+}
+
+.vis-img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+[data-theme='light'] .vis-img,
+[data-theme='cocoa'] .vis-img {
+  mix-blend-mode: multiply;
+}
+
+/* Hero Semi-Truck with interactive trailer load/stage breakdown (Logistica Image 2) */
+.truck-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-raised);
+  overflow: hidden;
+  padding: var(--space-3);
+}
+
+.truck-hero__stage {
+  position: relative;
+}
+
+.truck-hero__img {
+  border-radius: 16px;
+  display: block;
+  max-height: 280px;
+  object-fit: cover;
+  object-position: left center;
+  width: 100%;
+}
+
+.truck-hero__trailer {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-raised);
+  display: grid;
+  gap: var(--space-2);
+  overflow: hidden;
+  padding: var(--space-3);
+}
+
+@media (min-width: 52rem) {
+  .truck-hero__trailer {
+    bottom: 24%;
+    left: 31%;
+    position: absolute;
+    right: 6%;
+    top: 14%;
+    align-content: center;
+  }
+}
+
+@media (max-width: 51.99rem) {
+  .truck-hero__trailer {
+    margin-top: var(--space-2);
+  }
+}
+
+.truck-hero__trailer-bar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.truck-hero__ref {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.truck-hero__pct {
+  background: var(--accent-fill);
+  border-radius: var(--radius-pill);
+  color: var(--on-accent-fill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 2px var(--space-2);
+}
+
+.truck-hero__fill {
+  background: var(--primary);
+  border-radius: var(--radius-pill);
+  height: 6px;
+  transition: width var(--dur-enter) var(--ease-out);
+}
+
+.truck-hero__compartments {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+
+.truck-hero__slot {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+}
+
+.truck-hero__slot--active {
+  background: var(--accent-fill);
+  border-color: var(--primary);
+}
+
+.truck-hero__slot--done {
+  background: var(--success-fill);
+  border-color: var(--success);
+}
+
+.truck-hero__slot-label {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.truck-hero__slot-metric {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.truck-hero__axles {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+  justify-content: flex-end;
+  padding-top: var(--space-1);
+}
+
+.truck-hero__wheel {
+  background: var(--charcoal);
+  border: 3px solid var(--border);
+  border-radius: 50%;
+  display: inline-block;
+  height: 18px;
+  width: 18px;
+}
+
+.truck-hero__status-tag {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* Visual Bento Grid for Map + Cargo Bay + Case Details */
+.visual-bento {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.corridor-map {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-raised);
+  overflow: hidden;
+}
+
+.corridor-map--dark {
+  background: var(--charcoal);
+  border-color: var(--charcoal-surface);
+  color: var(--charcoal-text);
+}
+
+.corridor-map__canvas {
+  min-height: 164px;
+  position: relative;
+}
+
+.corridor-map__bg {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+.corridor-map__svg {
+  display: block;
+  height: 164px;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.corridor-map__badges {
+  bottom: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  left: var(--space-3);
+  position: absolute;
+  right: var(--space-3);
+  z-index: 2;
+}
+
+.corridor-map__chip {
+  align-items: center;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  display: inline-flex;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  gap: var(--space-1);
+  padding: 4px var(--space-2);
+}
+
+.corridor-map__chip--accent {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.corridor-map__footer {
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  padding: var(--space-2) var(--space-3);
+}
+
+.corridor-map--dark .corridor-map__footer {
+  border-top-color: var(--charcoal-surface);
+  color: color-mix(in srgb, var(--charcoal-text) 78%, transparent);
+}
+
+/* Cargo bay photographic preview card (Logistica Camera / Tracking Photo Reports) */
+.cargo-bay-card {
+  border-radius: 20px;
+  box-shadow: var(--shadow-raised);
+  overflow: hidden;
+  position: relative;
+}
+
+.cargo-bay-card__media {
+  min-height: 196px;
+  position: relative;
+}
+
+.cargo-bay-card__img {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+.cargo-bay-card__overlay {
+  align-items: flex-end;
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    color-mix(in srgb, var(--charcoal) 82%, transparent) 100%
+  );
+  color: var(--charcoal-text);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  inset: 0;
+  justify-content: space-between;
+  padding: var(--space-3);
+  position: absolute;
+}
+
+.cargo-bay-card__pill {
+  align-items: center;
+  background: color-mix(in srgb, var(--charcoal) 84%, transparent);
+  border: 1px solid color-mix(in srgb, var(--charcoal-text) 20%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--charcoal-text);
+  display: inline-flex;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  gap: var(--space-1);
+  padding: 4px var(--space-2);
+}
+
+.cargo-bay-card__caption {
+  font-size: var(--text-xs);
+  opacity: 0.9;
+}
+
+/* Fleet / Case Visual Card Grid (Tracking Image 3) */
+.visual-case-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-bottom: var(--space-4);
+}
+
+.visual-case-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-raised);
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  text-align: left;
+  transition:
+    border-color var(--dur-press) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.visual-case-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.visual-case-card--selected {
+  border: 2px solid var(--primary);
+}
+
+.visual-case-card__top {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.visual-case-card__ref {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.visual-case-card__client {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  margin: 0;
+}
+
+.visual-case-card__vehicle {
+  background: var(--surface-2);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.vis-vehicle-thumb {
+  height: 60px;
+  width: auto;
+}
+
+.visual-case-card__footer {
+  align-items: center;
+  display: flex;
+  font-size: var(--text-xs);
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+/* Stage banner with 3D illustration for secondary pages */
+.visual-stage-banner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: space-between;
+}
+
+.visual-stage-banner__copy {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 520px;
+}
+
+.visual-stage-banner__art {
+  border-radius: 14px;
+  height: 84px;
+  object-fit: contain;
+  width: 96px;
+  flex: none;
+}
+
+/* Dark tracking detail card (COMART Image 1 right phone sheet) */
+.tracking-dark-sheet {
+  background: var(--charcoal);
+  border-radius: 24px;
+  color: var(--charcoal-text);
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.tracking-dark-sheet__head {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.tracking-dark-sheet__id {
+  font-family: var(--font-mono);
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+
+.tracking-dark-sheet__meta {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.tracking-dark-sheet__label {
+  color: color-mix(in srgb, var(--charcoal-text) 65%, transparent);
+  display: block;
+  font-size: var(--text-xs);
+}
+
+.tracking-dark-sheet__val {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Pill filters (Logistica & Tracking) */
+.pill-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.pill-filter {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  min-height: 34px;
+  padding: 4px var(--space-3);
+}
+
+.pill-filter--active {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--charcoal-text);
+}
+
+/* View mode toggle for Cases */
+.cases-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
