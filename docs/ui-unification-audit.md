@@ -136,3 +136,20 @@ Baseline: `master` at `a84b754` (post photo-led redesign). Date: 2026-12-01.
 | E (CSS consolidation) | Partial | Merged ui-rescue + photo CSS; 9 CSS files (down from 12); forbidden-patterns test added |
 | F (Automated checks) | Partial | forbidden-patterns.spec.ts (5 tests); no stylelint yet |
 | G (Finish) | Not started | Impeccable polish/quieter/harden/adapt not run |
+## Visual-first pass (December 2026)
+
+The partial phases below were superseded by a single visual-first pass that
+gives every authenticated route the sign-in composition (photo stage, floating
+sheet, cockpit) plus bespoke isometric logistics art. See
+`docs/visual-first-unification.md` for the architecture, the token work and
+the two verification scripts.
+
+| Phase | Status | Notes |
+|---|---|---|
+| B (Design language) | Done | Sign-in palette moved into --login-* tokens; one composition primitive |
+| C (Composition model) | Done | Frame + VisualPageFrame used by every console route |
+| D (Fix specific screens) | Done | 16 screens migrated to the stage/sheet/cockpit layout |
+| E (CSS consolidation) | Done | visual-first.css added; sign-in hex removed from screens.css |
+| F (Automated checks) | Done | forbidden-patterns + 64-shot audit + geometry probe |
+| G (Finish) | Partial | Human review of the captured shots still outstanding |
+
