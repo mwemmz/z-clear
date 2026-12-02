@@ -22,7 +22,6 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
   platform_admin: [
     { label: 'Dashboard', path: '/', icon: <House size={20} />, match: '/' },
     { label: 'Cases', path: '/cases', icon: <Cards size={20} />, match: '/cases' },
-    { label: 'Agents', path: '/agents', icon: <UsersThree size={20} />, match: '/agents' },
     {
       label: 'Requirements',
       path: '/requirements',

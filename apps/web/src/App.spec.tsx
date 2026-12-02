@@ -1213,6 +1213,21 @@ describe('App', () => {
     expect(screen.getByTestId('agent-licence-a1')).toHaveTextContent('Simulated, pending ZRA API');
   });
 
+  it('keeps the agency directory importer-only and never probes it as an admin', async () => {
+    const fetchMock = stubApi({ role: 'platform_admin' });
+    render(<App />);
+    await signIn();
+    await screen.findByTestId('case-reference');
+
+    window.location.hash = '#/agents';
+    // RoleGuard sends the admin home rather than firing a guaranteed 403.
+    await waitFor(() => expect(window.location.hash).toBe('#/'));
+    expect(await screen.findByTestId('role-home')).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(([input]) => String(input).endsWith('/api/v1/agent-profiles')),
+    ).toBe(false);
+  });
+
   it('shows one real agent directory on the phone and no mock controls', async () => {
     stubApi({ role: 'client_viewer' });
     setPhoneViewport();
@@ -1430,21 +1445,41 @@ describe('App', () => {
 
   it('clears an expired session and returns to the sign-in choice', async () => {
     sessionStorage.setItem('zclear_demo_token', 'expired-token');
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async (input: RequestInfo | URL) => {
-        if (String(input).endsWith('/api/v1/auth/me')) {
-          return jsonResponse({ error: { message: 'Session expired' } }, 401);
-        }
-        return jsonResponse([]);
-      }),
-    );
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      if (String(input).endsWith('/api/v1/auth/me')) {
+        return jsonResponse({ error: { message: 'Session expired' } }, 401);
+      }
+      return jsonResponse([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
 
     render(<App />);
 
     expect(await screen.findByLabelText('Email')).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent(/Session expired/);
     expect(sessionStorage.getItem('zclear_demo_token')).toBeNull();
+  });
+
+  it('does not fetch a deep-linked case before the session probe succeeds', async () => {
+    sessionStorage.setItem('zclear_demo_token', 'expired-token');
+    window.location.hash = '#/cases/s1/overview';
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      if (String(input).endsWith('/api/v1/auth/me')) {
+        return jsonResponse({ error: { message: 'Session expired' } }, 401);
+      }
+      return jsonResponse([]);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<App />);
+
+    expect(await screen.findByLabelText('Email')).toBeInTheDocument();
+    // The case request used to fire alongside the session probe, producing a
+    // second 401 and racing the session-clear message.
+    const detailCalls = fetchMock.mock.calls.filter(([input]) =>
+      String(input).includes('/api/v1/shipments/'),
+    );
+    expect(detailCalls).toHaveLength(0);
   });
 
   it('navigates from one phone bottom bar without a hamburger drawer', async () => {

@@ -16,7 +16,7 @@ import { SettingsPage } from '../pages/SettingsPage';
 import { SignInPage } from '../pages/SignInPage';
 import { StatusPage } from '../pages/StatusPage';
 import { StatePanel } from '../ui';
-import { ADMIN_ROLES, STAFF_ROLES, useWorkspace } from './WorkspaceContext';
+import { STAFF_ROLES, useWorkspace } from './WorkspaceContext';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { token, user, loading } = useWorkspace();
@@ -74,7 +74,9 @@ export function AppRoutes() {
         <Route
           path="agents"
           element={
-            <RoleGuard allow={[...ADMIN_ROLES, 'client_viewer']}>
+            // `agent_directory:read` belongs to importers only; admins who land
+            // here would otherwise trigger a guaranteed 403.
+            <RoleGuard allow={['client_viewer']}>
               <AgentsPage />
             </RoleGuard>
           }

@@ -65,6 +65,9 @@ here never means access to another tenant's or another importer's row.
 
 ## Decisions worth repeating
 
+- The `/agents` screen is importer-only. `platform_admin` and agency roles are
+  redirected home rather than calling `/agent-profiles`, which they are denied;
+  a redirect beats a guaranteed `403` in the console.
 - Importers can **query** a review but never send, revise or approve it.
   `POST /reviews/:id/approve` requires `review:approve`, so an importer receives
   `403`. The importer-facing "Approve" control exists only in the credential-free

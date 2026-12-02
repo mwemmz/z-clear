@@ -172,7 +172,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   }, [location.pathname, selectedId]);
 
   useEffect(() => {
-    if (!token || !selectedId) {
+    // Wait for the session probe to confirm the token. A deep link arrives
+    // before `/auth/me` resolves, so fetching the case first would fire a
+    // guaranteed 401 with an expired token and race the session-clear error.
+    if (!token || !user || !selectedId) {
       setDetail(null);
       return;
     }
@@ -194,7 +197,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [token, selectedId]);
+  }, [token, user, selectedId]);
 
   const login = useCallback(async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
