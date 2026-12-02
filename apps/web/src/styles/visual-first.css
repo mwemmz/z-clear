@@ -5,6 +5,53 @@
  */
 
 /* Elevated floating shell surfaces (Logistica / Tracking / COMART) */
+@media (min-width: 80rem) {
+  .shell--with-rail .shell__body,
+  .shell__body {
+    max-width: none;
+    padding-left: calc(var(--plate-rail-inset) + var(--plate-rail-width) + var(--space-6));
+    padding-right: var(--space-6);
+  }
+
+  .app-rail {
+    top: 76px;
+    bottom: var(--space-4);
+  }
+}
+
+.case-page > * {
+  max-width: none;
+}
+
+.case-page .case-panels {
+  margin-top: var(--space-3);
+}
+
+.case-tabs {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  padding: 4px;
+}
+
+.case-tabs button {
+  border-radius: var(--radius-pill);
+  border: 0;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 4px var(--space-4);
+}
+
+.case-tabs button[aria-selected='true'] {
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+  color: var(--primary);
+}
+
 .app-rail {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -63,13 +110,56 @@
 .page-frame .frame__stage {
   border-radius: 24px;
   box-shadow: var(--shadow-raised);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-5) var(--space-5) calc(var(--space-6) + var(--space-4));
 }
 
 .page-frame .frame__cockpit {
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   border-radius: 20px;
   box-shadow: var(--shadow-overlay);
-  max-width: 680px;
+  bottom: auto;
+  inset: auto;
+  left: auto;
+  max-width: none;
+  position: relative;
+  right: auto;
+}
+
+@media (min-width: 80rem) {
+  .page-frame .frame__cockpit {
+    bottom: auto;
+    left: auto;
+    right: auto;
+  }
+}
+
+.case-cockpit {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.case-cockpit__head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.case-cockpit__stage {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.case-cockpit__stage .stage-track {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .page-frame .frame__sheet {
