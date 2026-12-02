@@ -15,7 +15,7 @@ export function RequirementsPage() {
   return (
     <section className="page" aria-label="Requirements">
       <VisualPageFrame
-        eyebrow="Checklist rules"
+        eyebrow="Agency rules"
         title="Requirements"
         description="Agency-owned checklist rules. Confirm each with ZRA before treating it as official."
         art="docs"

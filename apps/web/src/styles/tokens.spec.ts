@@ -4,6 +4,10 @@ import { describe, expect, it } from 'vitest';
 
 const css = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
 const baseCss = readFileSync(resolve(process.cwd(), 'src/styles/base.css'), 'utf8');
+const accessibilityCss = readFileSync(
+  resolve(process.cwd(), 'src/styles/accessibility.css'),
+  'utf8',
+);
 const componentsCss = readFileSync(resolve(process.cwd(), 'src/styles/components.css'), 'utf8');
 const platesCss = readFileSync(resolve(process.cwd(), 'src/styles/plates.css'), 'utf8');
 const platesDeclarations = platesCss.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -99,7 +103,7 @@ describe('semantic colour tokens', () => {
     expect(baseCss).toMatch(/@media \(hover: hover\) and \(pointer: fine\)/);
     expect(componentsCss).toMatch(/\.zc-button\[data-loading\]/);
     expect(componentsCss).toMatch(/\.zc-button\[data-success\]/);
-    expect(baseCss).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+    expect(accessibilityCss).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
   });
 
   it.each(themes)('%s defines every plate, glass and focus-ring token', (theme) => {

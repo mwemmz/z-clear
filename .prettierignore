@@ -6,4 +6,7 @@ pnpm-lock.yaml
 *.md
 apps/web/src/plates/plates.manifest.json
 apps/web/src/plates/plates.runtime.json
+apps/web/src/plates/crops.manifest.json
+apps/web/src/plates/crops.runtime.json
+design/plates-src/crops.json
 apps/web/public/backgrounds

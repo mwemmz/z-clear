@@ -172,9 +172,45 @@
   --space-12: 48px;
   --radius-control: 6px;
   --radius-surface: 8px;
+  --radius-card: 16px;
   --radius-pill: 999px;
   --size-tap: 44px;
   --size-icon: 20px;
+
+  /*
+   * Sign-in world. The entry screen is a fixed deep-teal scene over the
+   * corridor photograph, independent of the three console themes, so its
+   * palette is declared once here rather than inline in the screen CSS.
+   */
+  --login-canvas: #0b2e33;
+  --login-on: #ffffff;
+  --login-on-90: rgba(255, 255, 255, 0.9);
+  --login-on-86: rgba(255, 255, 255, 0.86);
+  --login-accent: #b8e3e9;
+  --login-ink-muted: #4f7c82;
+  --login-ink-body: #393b15;
+  --login-scrim-42: rgba(11, 46, 51, 0.42);
+  --login-scrim-16: rgba(11, 46, 51, 0.16);
+  --login-scrim-12: rgba(11, 46, 51, 0.12);
+  --login-scrim-50: rgba(11, 46, 51, 0.5);
+  --login-card: rgba(255, 255, 255, 0.94);
+  --login-card-border: rgba(255, 255, 255, 0.76);
+  --login-card-shadow: 0 18px 48px rgba(11, 46, 51, 0.16);
+  --login-subtle: rgba(11, 46, 51, 0.4);
+  --login-chip-border: rgba(184, 227, 233, 0.56);
+  --login-tint: rgba(184, 227, 233, 0.12);
+  --login-hint: rgba(184, 227, 233, 0.64);
+  --login-hint-border: rgba(79, 124, 130, 0.5);
+  --login-note: rgba(184, 227, 233, 0.62);
+  --login-note-border: rgba(79, 124, 130, 0.42);
+  --login-field: rgba(255, 255, 255, 0.92);
+  --login-field-border: rgba(79, 124, 130, 0.7);
+  --login-soft: rgba(255, 255, 255, 0.56);
+  --login-soft-strong: rgba(255, 255, 255, 0.7);
+  --login-soft-border: rgba(79, 124, 130, 0.45);
+  --login-rule: rgba(79, 124, 130, 0.35);
+  --login-hover: rgba(184, 227, 233, 0.82);
+  --login-hover-border: #4f7c82;
 
   /* Photo-first geometry. The photo owns a band; UI panels overlap it. */
   --plate-band-hero: clamp(280px, 44vh, 460px);

@@ -594,7 +594,7 @@ describe('App', () => {
     expect(overview).not.toHaveTextContent('Last case update');
     expect(document.querySelector('.stage-track__caption')).toBeNull();
 
-    const caseHeader = screen.getByTestId('case-stage').closest('.case-header') as HTMLElement;
+    const caseHeader = screen.getByTestId('case-stage').closest('.case-cockpit') as HTMLElement;
     expect(caseHeader.querySelectorAll('.status-pill')).toHaveLength(1);
   });
 

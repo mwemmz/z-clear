@@ -7,9 +7,7 @@ describe('StageTrack', () => {
 
   it('marks the current stage and names it for assistive technology', () => {
     const { container } = render(<StageTrack stage="submitted" updatedLabel="2h ago" />);
-    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent(
-      'Submitted',
-    );
+    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent('Submitted');
     expect(container.querySelector('.stage-track')).toHaveAttribute(
       'aria-label',
       'Current stage: Submitted to customs',

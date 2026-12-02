@@ -74,7 +74,9 @@ describe('forbidden patterns (UI unification)', () => {
   });
 
   it('at most 4 z-index layers', () => {
-    const allContent = readCssFiles().map((f) => f.content).join('\n');
+    const allContent = readCssFiles()
+      .map((f) => f.content)
+      .join('\n');
     const zValues = new Set(
       (allContent.match(/z-index:\s*(\d+)/g) || []).map((z) => z.replace('z-index:', '').trim()),
     );

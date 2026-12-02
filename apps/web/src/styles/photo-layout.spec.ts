@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const css = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
-const layoutCss = readFileSync(resolve(process.cwd(), 'src/styles/photo-layout.css'), 'utf8');
+const layoutCss = readFileSync(resolve(process.cwd(), 'src/styles/patterns.css'), 'utf8');
 const indexCss = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8');
 const componentsCss = readFileSync(resolve(process.cwd(), 'src/styles/components.css'), 'utf8');
 const declarations = layoutCss.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -86,6 +86,8 @@ describe('photo-first layout', () => {
       .split('\n')
       .map((line) => line.trim())
       .filter(Boolean);
-    expect(imports.at(-1)).toBe("@import './styles/photo-layout.css';");
+    const patternsIndex = imports.indexOf("@import './styles/patterns.css';");
+    expect(patternsIndex).toBeGreaterThan(imports.indexOf("@import './styles/backoffice.css';"));
+    expect(imports.at(-1)).toBe("@import './styles/accessibility.css';");
   });
 });
