@@ -1351,20 +1351,22 @@ describe('App', () => {
     );
   });
 
-  it('lets an importer approve a live review draft in the sample workspace', async () => {
+  it('lets an importer approve their review in the sample workspace', async () => {
     stubApi();
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
     await selectCaseTab('Review');
 
-    expect(await screen.findByRole('button', { name: 'Approve this draft' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'Approve this revision' }),
+    ).toBeInTheDocument();
     expect(screen.getByTestId('review-screen')).toHaveTextContent('Review draft');
-    fireEvent.click(screen.getByRole('button', { name: 'Approve this draft' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Approve this revision' }));
 
     expect(await screen.findByText('Review complete')).toBeInTheDocument();
     expect(screen.getByText(/agency still handles the manual handoff/)).toBeInTheDocument();
-    expect(screen.getByTestId('review-approval')).toHaveTextContent('sample-agent@example.com');
+    expect(screen.getByTestId('review-approval')).toHaveTextContent('importer@sample.invalid');
     expect(screen.getByTestId('review-approval')).toHaveTextContent('Revision 3');
   });
 
@@ -1375,7 +1377,7 @@ describe('App', () => {
     await selectCaseTab('Review');
 
     expect(await screen.findByText('A newer draft is available')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Approve this draft' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Approve this revision' })).toBeDisabled();
 
     const countReviews = () =>
       fetchMock.mock.calls.filter(([url]) => String(url).includes('/reviews?limit=50')).length;
@@ -1409,7 +1411,7 @@ describe('App', () => {
     fireEvent.change(screen.getByLabelText('Question for your agent'), {
       target: { value: 'Please check the sample value.' },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Query this draft' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ask a question about this revision' }));
 
     expect(await screen.findByText(/Question recorded on revision/)).toBeInTheDocument();
     await openDemoTools();

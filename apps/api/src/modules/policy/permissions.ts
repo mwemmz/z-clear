@@ -143,10 +143,12 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'file:read',
     'quote:read',
     'invoice:read',
-    // Importers read their assigned shipments' reviews and can query them,
-    // but never send, revise or approve.
+    // Importers read, query and approve reviews for the one shipment assigned
+    // to them. ReviewsService scopes approval to the assigned importer and the
+    // current revision; importers still cannot send or revise.
     'review:read',
     'review:query',
+    'review:approve',
     'compliance:read',
     'notification:read',
     'points:read',

@@ -147,8 +147,10 @@ describe('redesigned role screens', () => {
     expect(screen.getByTestId('review-refresh')).toHaveTextContent('Refresh review');
     fireEvent.click(screen.getByTestId('review-refresh'));
     expect(onRefresh).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('button', { name: 'Approve this draft' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Query this draft' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Approve this revision' })).toBeDisabled();
+    expect(
+      screen.getByRole('button', { name: 'Ask a question about this revision' }),
+    ).toBeDisabled();
   });
 
   it('shows the flagged draft value beside the importer-record value', () => {

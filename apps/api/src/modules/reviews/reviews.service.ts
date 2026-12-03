@@ -433,21 +433,46 @@ export class ReviewsService {
   }
 
   /**
-   * Approves the exact revision addressed by the call. Three distinct
-   * failures: the revision was superseded (someone revised since), the
-   * revision is not in a state that can be approved, or the shipment was
-   * materially edited after the revision was raised (freshness mismatch), so
-   * a fresh review is required first.
+   * Approves the exact revision addressed by the call. Importers may approve
+   * only the current revision of the shipment assigned to them; staff keep
+   * tenant-wide approval. Four distinct failures: the caller is not the
+   * assigned importer, the revision was superseded (someone revised since), the
+   * revision is not in a state that can be approved (including a blocked
+   * draft), or the shipment was materially edited after the revision was
+   * raised (freshness mismatch), so a fresh review is required first.
    */
   async approve(
     tenantId: string,
-    actorUserId: string,
+    viewer: ViewerContext,
     id: string,
     meta: RequestMeta,
   ): Promise<ImporterReviewSummary> {
     return this.db.withTenant(tenantId, async (trx) => {
       const row = await this.findRow(trx, id);
+      if (viewer.role === 'client_viewer') {
+        const assigned = await trx
+          .selectFrom('shipments')
+          .select('id')
+          .where('id', '=', row.shipment_id)
+          .where('importer_user_id', '=', viewer.userId)
+          .executeTakeFirst();
+        if (!assigned) throw ApiError.notFound('Review not found');
+      }
       this.assertTransition(row, 'approve');
+
+      // Approval always binds to the newest revision: an older revision has
+      // been superseded by a correction even if its state looks approvable.
+      const latest = await this.latestRow(trx, row.shipment_id);
+      if (!latest || latest.id !== row.id) {
+        throw ApiError.conflict(
+          'This revision was superseded; approve the current revision instead',
+        );
+      }
+      if (row.draft_blocked) {
+        throw ApiError.conflict(
+          'This revision still has a blocking draft finding; correct and re-send it before approval',
+        );
+      }
       if (row.baseline_freshness !== row.shipment_freshness) {
         throw ApiError.conflict(
           'The shipment changed after this review was raised; revise the review before approving',
@@ -459,7 +484,7 @@ export class ReviewsService {
         .set({
           state: 'approved',
           approved_at: new Date(),
-          approved_by: actorUserId,
+          approved_by: viewer.userId,
           updated_at: new Date(),
         })
         .where('id', '=', row.id)
@@ -468,7 +493,7 @@ export class ReviewsService {
       await this.recordPoints(
         trx,
         tenantId,
-        actorUserId,
+        viewer.userId,
         row.shipment_id,
         row.id,
         'review_approved',
@@ -476,11 +501,15 @@ export class ReviewsService {
 
       await this.audit.recordInTransaction(trx, {
         tenantId,
-        actorUserId,
+        actorUserId: viewer.userId,
         action: 'review.approved',
         entityType: 'importer_review',
         entityId: row.id,
-        metadata: { shipmentId: row.shipment_id, revision: row.revision },
+        metadata: {
+          shipmentId: row.shipment_id,
+          revision: row.revision,
+          actorRole: viewer.role,
+        },
         ip: meta.ip,
         userAgent: meta.userAgent,
       });

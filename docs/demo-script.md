@@ -41,11 +41,13 @@ details. This is a real, tenant-scoped API call with an audit entry."
 "The agent corrects the quantity and raises a new revision. Material edits bump
 review freshness, so a stale approval is rejected. This is real."
 
-**[2:45-3:15 — agency staff approve. Show the real approval response.]**
+**[2:45-3:15 — importer approves. Show the real approval response.]**
 
-"Agency staff approve the exact revision using the staff credential; an importer
-cannot approve and receives a 403. This is real: one append-only points entry is
-written per earned event. No approval is transmitted to ASYCUDA World."
+"The importer approves the current revision of their own assigned case. The API
+scopes approval to that importer, rejects a superseded revision, a stale baseline
+or a blocking draft finding with a 409, and records the importer as the audited
+actor. Agency staff can approve too. This is real: one append-only points entry
+is written per earned event. No approval is transmitted to ASYCUDA World."
 
 **[3:15-4:00 — points ledger; mention the API extras.]**
 

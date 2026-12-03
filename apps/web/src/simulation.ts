@@ -660,13 +660,14 @@ export const sampleApi = {
   },
 
   approveReview(role: SampleRole, userId: string, reviewId: string): Promise<AgentReviewSummary> {
+    requireRole(role, ['client_viewer', 'agency_owner', 'agent_staff', 'platform_admin']);
     const review = findReview(reviewId);
     findVisibleShipment(role, userId, review.shipmentId);
     transition(review, 'approve', {
       state: 'approved',
       query: null,
       approvedAt: new Date().toISOString(),
-      approvedBy: 'sample-agent@example.com',
+      approvedBy: sampleUser(role).email,
     });
     notify('review.approved', `Sample review ${review.revision} approved`);
     return Promise.resolve(reviewSummaryOf(review));

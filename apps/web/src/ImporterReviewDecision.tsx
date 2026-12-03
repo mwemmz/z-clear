@@ -64,7 +64,9 @@ export function ImporterReviewDecision({ token, caseId, onChanged }: Props) {
         setMessage('');
       } else {
         await api.approveReview(token, review.id);
-        setConfirmation('Draft approved. The agency still records and files the handoff manually.');
+        setConfirmation(
+          'Revision approved. The agency still records and files the handoff manually.',
+        );
       }
       await onChanged();
       const refreshed = await api.listReviews(token, caseId);

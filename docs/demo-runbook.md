@@ -82,9 +82,12 @@ Follow this order; the spoken lines are in `docs/demo-script.md`.
 4. **Importer queries (real API).** `POST /api/v1/reviews/:id/query`.
 5. **Agent corrects (real API).** `POST /api/v1/reviews/:id/revise`, then send
    again. Material edits bump review freshness; stale approvals are rejected.
-6. **Agency staff approve (real API).** Use the staff/admin credential for
-   `POST /api/v1/reviews/:id/approve`; an importer credential returns `403`.
-   One append-only points entry is written per earned event.
+6. **Importer approves (real API).** Use the importer credential for
+   `POST /api/v1/reviews/:id/approve`: the service allows only the assigned
+   importer, the current revision, a clear draft check and a fresh baseline
+   (`409` otherwise), and audits the importer as actor. The staff/admin
+   credential can approve too. One append-only points entry is written per
+   earned event.
 7. **Points ledger (real, API only).** Show the review points ledger outcome;
    there is no live Clear Points UI yet. The directory card showing the rating
    line is a static mock-up in the dev gallery only. Say "this screen is a
@@ -113,9 +116,10 @@ endpoint, so the stage timeline is shown instead.
 - Quotes, invoices, recorded payments and per-tenant invoice numbering in the
   API. VAT is config, flagged `NEEDS_VERIFICATION`. Invoices have an
   authenticated PDF snapshot download (`GET /api/v1/invoices/:id/pdf`).
-- Importer review: agency send → importer query → agency revise/approve,
+- Importer review: agency send → importer query/approve → agency revise,
   deterministic draft check, stale-approval rejection, append-only points
-  ledger. Importers hold `review:query`, not `review:approve`.
+  ledger. Importers hold `review:query` and `review:approve` for their own
+  assigned case only; staff keep tenant-wide approval.
 - One-way handoff artifact: `POST /api/v1/shipments/:id/handoff-export` returns
   versioned JSON for an agent to key into ASYCUDA World by hand, with an audit
   entry. It is not a submission and there is no live link.

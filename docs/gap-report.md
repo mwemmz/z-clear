@@ -37,18 +37,20 @@ way until explicitly approved.
 
 - **Works (Real):** browse the published agent directory and appoint with
   explicit consent; type their own case; read their own personalised checklist;
-  read plain-language case status and valuation; query a review; read scoped
-  notifications, quotes and invoices. Draft-versus-record finding values and
-  the approver's display-safe identity, time and revision are now shown on the
-  live review screen when present (**Real**, Phase 1).
-- **Does not work:** live approval. `client_viewer` has `review:read` and
-  `review:query` but not `review:approve`; `POST /reviews/:id/approve` returns
-  `403` (`reviews.e2e.spec.ts`). The "Approve" button in
-  `ImporterReviewDecision.tsx` is functional only under a sample token
-  (**Simulated**).
-- **Next:** keep the live button disabled for this role or label it as sample
-  only; never grant `review:approve` to fix a UI mismatch. Agency staff/admin
-  own approval.
+  read plain-language case status and valuation; query and approve a review for
+  their own assigned case; read scoped notifications, quotes and invoices.
+  Draft-versus-record finding values and the approver's display-safe identity,
+  time and revision are shown on the live review screen when present
+  (**Real**, Phase 1).
+- **Approval scope:** `client_viewer` holds `review:read`, `review:query` and
+  `review:approve`. `ReviewsService.approve` limits an importer to the shipment
+  where `importer_user_id` matches their user and returns `404` otherwise; it
+  approves only the current revision, returns `409` for a stale baseline or a
+  blocking draft finding, and records the importer as the audited actor. Agency
+  staff and admins keep tenant-wide approval. Importers still cannot send or
+  revise.
+- **Next:** keep the live button aligned with the service rules; a blocked or
+  stale revision stays non-approvable rather than silently overriding the check.
 
 ### Agency agent (`agent_staff` / `agency_owner`)
 

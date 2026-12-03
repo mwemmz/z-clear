@@ -218,13 +218,24 @@ describe('importer reviews (e2e)', () => {
 
     const approved = await server()
       .post(`/api/v1/reviews/${sentAgain.body.id as string}/approve`)
-      .set('Authorization', `Bearer ${staffToken}`)
+      .set('Authorization', `Bearer ${importerToken}`)
       .expect(200);
     expect(approved.body).toMatchObject({
       revision: 2,
       state: 'approved',
-      approvedBy: staffAEmail,
+      approvedBy: importerAEmail,
     });
+
+    // The importer is the audited approver, not an anonymous UI action.
+    const auditRows = await db.withTenant(tenantA, (trx) =>
+      trx
+        .selectFrom('audit_logs')
+        .select(['actor_user_id', 'action'])
+        .where('entity_id', '=', sentAgain.body.id as string)
+        .where('action', '=', 'review.approved')
+        .execute(),
+    );
+    expect(auditRows).toEqual([{ actor_user_id: importerA, action: 'review.approved' }]);
 
     // One ledger entry per qualifying event: two sends (rev 1, rev 2), one approval.
     const points = await db.withTenant(tenantA, (trx) =>
@@ -249,6 +260,99 @@ describe('importer reviews (e2e)', () => {
           .execute(),
       ),
     ).rejects.toThrow(/append-only/);
+  });
+
+  it('lets only the assigned importer approve the current, unblocked revision', async () => {
+    const staffToken = await tokenFor(staffAEmail);
+    const ownerToken = await tokenFor(ownerAEmail);
+    const importerToken = await tokenFor(importerAEmail);
+    const otherImporterToken = await tokenFor(otherImporterAEmail);
+
+    // Another importer in the same tenant cannot approve, even with the
+    // permission, because the shipment is not assigned to them.
+    const shipment = await assignedShipment(staffToken);
+    const sent = await server()
+      .post(`/api/v1/shipments/${shipment.id}/review/send`)
+      .set('Authorization', `Bearer ${staffToken}`)
+      .send({ message: 'Assigned importer may approve this revision.' })
+      .expect(200);
+    await server()
+      .post(`/api/v1/reviews/${sent.body.id as string}/approve`)
+      .set('Authorization', `Bearer ${otherImporterToken}`)
+      .expect(404);
+
+    const approved = await server()
+      .post(`/api/v1/reviews/${sent.body.id as string}/approve`)
+      .set('Authorization', `Bearer ${importerToken}`)
+      .expect(200);
+    expect(approved.body).toMatchObject({
+      state: 'approved',
+      revision: 1,
+      approvedBy: importerAEmail,
+    });
+
+    // Approved is final.
+    await server()
+      .post(`/api/v1/reviews/${sent.body.id as string}/approve`)
+      .set('Authorization', `Bearer ${importerToken}`)
+      .expect(409);
+
+    // Staff keep approval for the tenant's other cases.
+    const staffShipment = await assignedShipment(staffToken);
+    const staffSent = await server()
+      .post(`/api/v1/shipments/${staffShipment.id}/review/send`)
+      .set('Authorization', `Bearer ${staffToken}`)
+      .send({ message: 'Staff approval still works.' })
+      .expect(200);
+    const staffApproved = await server()
+      .post(`/api/v1/reviews/${staffSent.body.id as string}/approve`)
+      .set('Authorization', `Bearer ${staffToken}`)
+      .expect(200);
+    expect(staffApproved.body.approvedBy).toBe(staffAEmail);
+
+    // A stale revision returns 409 for the importer, not a silent approval.
+    const staleShipment = await assignedShipment(staffToken);
+    const staleSent = await server()
+      .post(`/api/v1/shipments/${staleShipment.id}/review/send`)
+      .set('Authorization', `Bearer ${staffToken}`)
+      .send({ message: 'Will go stale.' })
+      .expect(200);
+    await server()
+      .patch(`/api/v1/shipments/${staleShipment.id}`)
+      .set('Authorization', `Bearer ${ownerToken}`)
+      .send({ destination: 'Kitwe' })
+      .expect(200);
+    const stale = await server()
+      .post(`/api/v1/reviews/${staleSent.body.id as string}/approve`)
+      .set('Authorization', `Bearer ${importerToken}`)
+      .expect(409);
+    expect(stale.body.error.message).toMatch(/changed after this review was raised/i);
+
+    // A blocking draft finding keeps the revision a draft: even if a row is
+    // forced into an approvable state, the blocking guard still refuses.
+    const blockedShipment = await assignedShipment(staffToken, { clientContact: null });
+    const blocked = await server()
+      .post(`/api/v1/shipments/${blockedShipment.id}/review/send`)
+      .set('Authorization', `Bearer ${staffToken}`)
+      .send({ message: 'Missing importer contact.' })
+      .expect(200);
+    expect(blocked.body.state).toBe('draft');
+    await server()
+      .post(`/api/v1/reviews/${blocked.body.id as string}/approve`)
+      .set('Authorization', `Bearer ${importerToken}`)
+      .expect(409);
+    await db.withTenant(tenantA, (trx) =>
+      trx
+        .updateTable('importer_reviews')
+        .set({ state: 'in_review', draft_blocked: true })
+        .where('id', '=', blocked.body.id as string)
+        .execute(),
+    );
+    const blocking = await server()
+      .post(`/api/v1/reviews/${blocked.body.id as string}/approve`)
+      .set('Authorization', `Bearer ${importerToken}`)
+      .expect(409);
+    expect(blocking.body.error.message).toMatch(/blocking draft finding/i);
   });
 
   it('blocks a send with a blocking draft finding and keeps the revision a draft', async () => {
@@ -350,7 +454,8 @@ describe('importer reviews (e2e)', () => {
     const importerToken = await tokenFor(importerAEmail);
     const shipment = await assignedShipment(staffToken);
 
-    // Importer cannot send, revise or approve.
+    // Importer cannot send or revise. Approval is covered by its own test:
+    // it is granted only for the importer's assigned, current revision.
     await server()
       .post(`/api/v1/shipments/${shipment.id}/review/send`)
       .set('Authorization', `Bearer ${importerToken}`)
@@ -362,10 +467,6 @@ describe('importer reviews (e2e)', () => {
       .set('Authorization', `Bearer ${staffToken}`)
       .send({ message: 'Details for your review.' })
       .expect(200);
-    await server()
-      .post(`/api/v1/reviews/${sent.body.id as string}/approve`)
-      .set('Authorization', `Bearer ${importerToken}`)
-      .expect(403);
     await server()
       .post(`/api/v1/reviews/${sent.body.id as string}/revise`)
       .set('Authorization', `Bearer ${importerToken}`)
@@ -479,6 +580,10 @@ describe('importer reviews (e2e)', () => {
       .post(`/api/v1/reviews/${sent.body.id as string}/query`)
       .set('Authorization', `Bearer ${otherImporterToken}`)
       .send({ message: 'sneaky' })
+      .expect(404);
+    await server()
+      .post(`/api/v1/reviews/${sent.body.id as string}/approve`)
+      .set('Authorization', `Bearer ${otherImporterToken}`)
       .expect(404);
 
     // The assigned importer sees it.

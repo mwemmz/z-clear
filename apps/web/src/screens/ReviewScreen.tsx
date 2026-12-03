@@ -105,14 +105,18 @@ export function ReviewScreen({
       </div>
 
       <div className="review-actions">
-        <Button onClick={onQuery} disabled={stale || queryDisabled} aria-label="Query this draft">
-          <WarningCircle size={20} aria-hidden="true" /> Query
+        <Button
+          onClick={onQuery}
+          disabled={stale || queryDisabled}
+          aria-label="Ask a question about this revision"
+        >
+          <WarningCircle size={20} aria-hidden="true" /> Ask a question
         </Button>
         <Button
           variant="primary"
           onClick={onApprove}
           disabled={stale || approveDisabled}
-          aria-label="Approve this draft"
+          aria-label="Approve this revision"
         >
           <CheckCircle size={20} aria-hidden="true" /> Approve
         </Button>
