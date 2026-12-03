@@ -129,6 +129,7 @@ export function selectPlate(
   }
 
   if (path === '/settings') return { scene: '2-dashboard', intensity: 'hero', band: 'compact' };
+  if (path === '/rewards') return { scene: '2-dashboard', intensity: 'dense', band: 'strip' };
   return { scene: '2-dashboard', intensity: 'dense', band: 'strip' };
 }
 

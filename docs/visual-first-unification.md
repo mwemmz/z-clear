@@ -45,7 +45,7 @@ The sign-in palette used to be inline hex in `screens.css`. It now lives as
 Two scripts make the result checkable without eyeballing screenshots.
 
 ```powershell
-# 16 screens x 2 themes x 2 viewports = 64 captures + objective checks
+# 17 screens x 2 themes x 2 viewports = 68 captures + objective checks
 node scripts/audit-visual-first.mjs round1
 
 # Confirms each authenticated route has one .frame, a cockpit and a 24px sheet overlap
@@ -57,8 +57,8 @@ horizontally by more than 2px, renders fewer than 40 characters of text, or
 logs a console/page error. Output goes to
 `docs/ui-redesign-screenshots/visual-first/<round>/`.
 
-Latest run: **64/64 clean** — no horizontal overflow, no console errors, all
-16 screens render real content in light and dark, at 1440x900 and 390x844.
+Latest run: **68/68 clean** — no horizontal overflow, no console errors, all
+17 screens render real content in light and dark, at 1440x900 and 390x844.
 `scripts/probe-frame-geometry.mjs` reports exactly one `.frame`, one cockpit
 and a 24px overlap on every authenticated route at both widths.
 

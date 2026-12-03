@@ -1,4 +1,4 @@
-# Z Clear - where we are vs where we need to go
+# Portlink - where we are vs where we need to go
 
 Baseline: `origin/master` at `7c30511` (Phase 4 billing, importer review,
 Phase 5 handoff/PDF/notifications/requirements/ClamAV slices, importer
@@ -32,7 +32,7 @@ document may be described as integrated with ZRA or ASYCUDA World.
 | Manual invoice payment capture | **Real** | `PaymentCapture.tsx` over `GET /invoices` and `POST /invoices/:id/payments`; off-platform observation only, no provider or money movement; importer-scoped billing reads; `docs/api/invoice-payment.json` |
 | Compliance assistant + illustrative estimator | **Real, estimator refuses by default** | Agency-owned prompts with provenance; only external `VERIFIED` rules produce a figure, `SAMPLE` mode labelled do-not-pay-or-file; `docs/ai-safety.md` |
 | Credential-free Sample workspace: four login role cards, five synthetic roles, in-memory cases, one-tap stage changes, review query/approve/revise, payments and reset | **Simulated** | `apps/web/src/simulation.ts`, `api.ts` sample-token routing, `app/WorkspaceContext.tsx`; no network requests, state persists across role switches, all records labelled sample |
-| Points/referrals structure: versioned config tables, append-only ledger/records, three read-only endpoints, side panel reached from Profile → Status and limits | **Real, inert** | `1738300000000_loyalty.js`, `apps/api/src/modules/loyalty`, `packages/shared/src/loyalty.ts`, `LoyaltyPanel.tsx`, `StatusAndLimits.tsx`, `docs/api/loyalty.json`; no rules, values, rewards or incentives are supplied |
+| Points/referrals structure: versioned config tables, append-only ledger/records, three read-only endpoints, a first-class Points & referrals page reached from navigation, a home card, and the same panel from Profile → Status and limits | **Real, inert** | `1738300000000_loyalty.js`, `apps/api/src/modules/loyalty`, `packages/shared/src/loyalty.ts`, `LoyaltyPanel.tsx`, `LoyaltyContent.tsx`, `RewardsPage.tsx`, `ProgrammeCard.tsx`, `StatusAndLimits.tsx`, `docs/api/loyalty.json`; no rules, values, rewards or incentives are supplied |
 | Eight static labelled screens behind the account-menu Demo tools drawer, plus one dev-gallery-only agent-directory mock | **Mock** | `apps/web/src/mockups/`, `apps/web/src/layout/DemoToolsDrawer.tsx` and `apps/web/src/screens/AgentDirectoryMock.tsx`; on-screen label is `MOCK` with "Sample data only — no API calls"; controls are disabled |
 | One-way handoff artifact + PDF snapshot + notification outbox + requirements API | **Real** | Phase 5 slices, committed and merged into `origin/master` |
 | ClamAV INSTREAM provider behind config | **Real seam, external daemon required** | `SCAN_PROVIDER=clamav`; default `noop` reports `skipped` |

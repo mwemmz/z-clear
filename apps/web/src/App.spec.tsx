@@ -306,7 +306,7 @@ function stubApi(
           formatted: 'K 320,000.00',
         },
         notice:
-          'This is the value recorded on your case, not a customs assessment. Z Clear does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.',
+          'This is the value recorded on your case, not a customs assessment. Portlink does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.',
         review: {
           id: 'r1',
           revision: 1,
@@ -340,7 +340,7 @@ function stubApi(
         ],
         wordingSource: 'fixed',
         notice:
-          'These are questions to confirm with your agency, not legal advice or a ZRA requirement. Z Clear does not decide what customs requires or assess any amount; declarations and decisions happen in ASYCUDA World.',
+          'These are questions to confirm with your agency, not legal advice or a ZRA requirement. Portlink does not decide what customs requires or assess any amount; declarations and decisions happen in ASYCUDA World.',
       });
     }
     if (url.endsWith('/api/v1/compliance/estimate') && init?.method === 'POST') {
@@ -348,7 +348,7 @@ function stubApi(
         kind: 'refused',
         reason: 'no_verified_rule',
         notice:
-          'Illustrative estimate only. Z Clear does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure.',
+          'Illustrative estimate only. Portlink does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure.',
       });
     }
     if (url.endsWith('/api/v1/cases/s1/status')) {
@@ -365,7 +365,7 @@ function stubApi(
           },
         ],
         notice:
-          'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release.',
+          'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Portlink does not assess duty or decide release.',
       });
     }
     if (url.endsWith('/api/v1/cases/s1/checklist')) {
@@ -1589,6 +1589,66 @@ describe('App', () => {
 
     expect(await screen.findByTestId('profile-panel')).toBeInTheDocument();
     expect(screen.queryByTestId('agent-workspace')).not.toBeInTheDocument();
+  });
+
+  it('presents the Portlink name in the shell', async () => {
+    stubApi();
+    render(<App />);
+    await signIn();
+
+    expect(await screen.findByRole('heading', { name: 'Portlink' })).toBeInTheDocument();
+  });
+
+  it('keeps six phone destinations including points and referrals', async () => {
+    stubApi({ role: 'agent_staff' });
+    setPhoneViewport();
+    render(<App />);
+    await signIn();
+
+    const phoneNav = await screen.findByTestId('bottom-nav');
+    expect(within(phoneNav).getAllByRole('button')).toHaveLength(6);
+    expect(
+      within(phoneNav).getByRole('button', { name: 'Points & referrals' }),
+    ).toBeInTheDocument();
+    expect(within(phoneNav).getByText('Rewards')).toBeInTheDocument();
+  });
+
+  it('opens the programme page from the home card and the navigation rail', async () => {
+    const fetchMock = stubApi({ role: 'client_viewer' });
+    render(<App />);
+    await signIn();
+    await goTo('/');
+    await screen.findByTestId('importer-home');
+
+    const card = await screen.findByTestId('programme-card');
+    expect(card).toHaveTextContent(/No earning rate/);
+    fireEvent.click(within(card).getByRole('button', { name: 'Open programme' }));
+
+    await waitFor(() => expect(window.location.hash).toBe('#/rewards'));
+    expect(await screen.findByTestId('referral-records')).toHaveTextContent('0');
+    expect(screen.getByTestId('referrals-notice')).toHaveTextContent(PROGRAM_NOT_CONFIGURED_NOTICE);
+    expect(
+      fetchMock.mock.calls.some(([input]) => String(input).endsWith('/api/v1/referrals/me')),
+    ).toBe(true);
+
+    const rail = screen.getByTestId('app-rail');
+    expect(within(rail).getByRole('button', { name: 'Points & referrals' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('shows the programme card on an agency home without inventing rewards', async () => {
+    stubApi();
+    render(<App />);
+    await signIn();
+    await goTo('/');
+
+    expect(await screen.findByTestId('role-home', {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByTestId('programme-card')).toHaveTextContent(
+      /No earning rate, reward or referral claim/,
+    );
+    expect(screen.queryByText(/earn \d+/i)).not.toBeInTheDocument();
   });
 
   it('opens the points and referrals side panel with unconfigured copy', async () => {

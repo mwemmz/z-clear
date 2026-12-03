@@ -14,6 +14,7 @@ const shots = [
   { name: 'case-detail-review', role: 'client_viewer', target: `/#/cases/${CASE}/review` },
   { name: 'reviews', role: 'agent_staff', target: '/#/reviews' },
   { name: 'agents', role: 'client_viewer', target: '/#/agents' },
+  { name: 'rewards', role: 'client_viewer', target: '/#/rewards' },
   { name: 'requirements', role: 'agent_staff', target: '/#/requirements' },
   { name: 'guidance', role: 'agent_staff', target: '/#/guidance' },
   { name: 'notifications', role: 'agent_staff', target: '/#/notifications' },

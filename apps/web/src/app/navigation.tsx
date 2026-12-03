@@ -5,6 +5,7 @@ import {
   CheckCircle,
   FileText,
   Gear,
+  Gift,
   House,
   ListChecks,
   UserCircle,
@@ -30,6 +31,12 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
     },
     { label: 'Guidance', path: '/guidance', icon: <FileText size={20} />, match: '/guidance' },
     {
+      label: 'Points & referrals',
+      path: '/rewards',
+      icon: <Gift size={20} />,
+      match: '/rewards',
+    },
+    {
       label: 'Notifications',
       path: '/notifications',
       icon: <Bell size={20} />,
@@ -42,6 +49,12 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
     { label: 'Cases', path: '/cases', icon: <Cards size={20} />, match: '/cases' },
     { label: 'Reviews', path: '/reviews', icon: <ListChecks size={20} />, match: '/reviews' },
     {
+      label: 'Points & referrals',
+      path: '/rewards',
+      icon: <Gift size={20} />,
+      match: '/rewards',
+    },
+    {
       label: 'Notifications',
       path: '/notifications',
       icon: <Bell size={20} />,
@@ -53,6 +66,12 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
     { label: 'Dashboard', path: '/', icon: <House size={20} />, match: '/' },
     { label: 'Cases', path: '/cases', icon: <Cards size={20} />, match: '/cases' },
     { label: 'Reviews', path: '/reviews', icon: <ListChecks size={20} />, match: '/reviews' },
+    {
+      label: 'Points & referrals',
+      path: '/rewards',
+      icon: <Gift size={20} />,
+      match: '/rewards',
+    },
     {
       label: 'Notifications',
       path: '/notifications',
@@ -69,6 +88,12 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
       path: '/agents',
       icon: <UsersThree size={20} />,
       match: '/agents',
+    },
+    {
+      label: 'Points & referrals',
+      path: '/rewards',
+      icon: <Gift size={20} />,
+      match: '/rewards',
     },
     {
       label: 'Notifications',
@@ -95,7 +120,8 @@ export function navItemsFor(role: string | undefined): NavItem[] {
 export function phoneItemsFor(role: string | undefined): NavItem[] {
   const items = navItemsFor(role);
   if (role === 'driver') return items;
-  return items.slice(0, 5);
+  // One row, at most six destinations; shorter display labels live in PhoneNav.
+  return items.slice(0, 6);
 }
 
 export function isCurrentNav(pathname: string, item: NavItem): boolean {
@@ -112,6 +138,7 @@ export function pageTitleFor(pathname: string): { title: string; crumb?: string 
   }
   if (pathname.startsWith('/cases')) return { title: 'Cases' };
   if (pathname === '/reviews') return { title: 'Reviews' };
+  if (pathname.startsWith('/rewards')) return { title: 'Points & referrals' };
   if (pathname.startsWith('/agents')) return { title: 'Find an agent' };
   if (pathname.startsWith('/requirements')) return { title: 'Requirements' };
   if (pathname.startsWith('/guidance')) return { title: 'Guidance' };

@@ -260,6 +260,7 @@ describe('selectPlate', () => {
       '/guidance',
       '/notifications',
       '/status',
+      '/rewards',
       '/demo',
     ]) {
       expect(selectPlate(path, 'platform_admin', false)).toEqual({

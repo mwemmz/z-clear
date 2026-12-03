@@ -12,6 +12,7 @@ import { NotFoundPage } from '../pages/NotFoundPage';
 import { NotificationsPage } from '../pages/NotificationsPage';
 import { RequirementsPage } from '../pages/RequirementsPage';
 import { ReviewsPage } from '../pages/ReviewsPage';
+import { RewardsPage } from '../pages/RewardsPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { SignInPage } from '../pages/SignInPage';
 import { StatusPage } from '../pages/StatusPage';
@@ -78,6 +79,14 @@ export function AppRoutes() {
             // here would otherwise trigger a guaranteed 403.
             <RoleGuard allow={['client_viewer']}>
               <AgentsPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="rewards"
+          element={
+            <RoleGuard allow={['platform_admin', 'agency_owner', 'agent_staff', 'client_viewer']}>
+              <RewardsPage />
             </RoleGuard>
           }
         />

@@ -5,6 +5,7 @@ import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
 import { cropForRole } from '../config/photoStory';
 import { formatDateTime, relativeTimeFor } from '../presentation';
 import { DriverCheckIn } from '../DriverCheckIn';
+import { ProgrammeCard } from '../ProgrammeCard';
 import { RoleHome } from '../RoleHome';
 import { ImporterHome } from '../screens';
 import { Button, ImporterProgress, StatePanel } from '../ui';
@@ -79,7 +80,9 @@ export function DashboardPage() {
           onAgents={() => navigate('/agents')}
           onProfile={() => navigate('/settings')}
           hideNavigation
-        />
+        >
+          <ProgrammeCard onOpen={() => navigate('/rewards')} />
+        </ImporterHome>
       </div>
     );
   }
@@ -167,6 +170,7 @@ export function DashboardPage() {
         ...(isAdmin ? [] : [{ label: 'Guidance', onClick: () => navigate('/guidance') }]),
       ]}
     >
+      <ProgrammeCard onOpen={() => navigate('/rewards')} />
       {!isAdmin && action ? (
         <section className="card needs-action" aria-labelledby="needs-action-heading">
           <span className="eyebrow">Needs your action</span>

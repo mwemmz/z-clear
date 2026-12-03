@@ -691,3 +691,50 @@
   justify-content: space-between;
   margin-bottom: var(--space-3);
 }
+
+/* Compact programme promotion on role homes */
+.programme-card {
+  align-items: center;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  margin-top: var(--space-4);
+}
+
+.programme-card h2 {
+  font-size: var(--text-title);
+  margin: 0;
+}
+
+.programme-card p {
+  margin: var(--space-1) 0 0;
+}
+
+.programme-card__icon {
+  align-items: center;
+  background: var(--primary-subtle);
+  border-radius: var(--radius-control);
+  color: var(--primary);
+  display: inline-flex;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.programme-card__aside {
+  align-items: end;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: end;
+}
+
+@media (max-width: 47.99rem) {
+  .programme-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .programme-card__aside {
+    grid-column: 1 / -1;
+    justify-items: stretch;
+  }
+}
