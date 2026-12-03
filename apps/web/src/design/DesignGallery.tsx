@@ -95,7 +95,7 @@ function ScreenPreview({ screen, state }: { screen: PreviewScreen; state?: State
           documentsTotal={0}
           state={state}
         >
-          <p className="hint">Sample case detail. Live records stay behind the app login.</p>
+          <p className="hint">Sample case detail. Saved records stay behind the app login.</p>
         </CaseSheet>
       );
     case 'review':

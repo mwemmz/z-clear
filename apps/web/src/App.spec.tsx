@@ -883,7 +883,7 @@ describe('App', () => {
     await screen.findByTestId('role-badge');
     await goTo('/requirements');
 
-    expect(await screen.findByText('Live agency account needed')).toBeInTheDocument();
+    expect(await screen.findByText('Agency account needed')).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalledWith(
       expect.stringContaining('/requirements'),
       expect.any(Object),

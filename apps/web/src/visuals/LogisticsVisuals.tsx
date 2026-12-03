@@ -81,19 +81,23 @@ export interface TrailerCompartment {
 }
 
 /**
- * Hero side-profile semi-truck whose trailer is an interactive load & clearance
- * breakdown — directly inspired by Logistica (Image 2) & Tracking (Image 3).
+ * Hero side-profile semi-truck whose trailer is an interactive load and
+ * recorded-stage breakdown. Nothing here is a ZRA status feed.
  */
 export function TruckHeroVisual({
   reference,
   stage,
   compartments,
   progressPct,
+  stageNumber,
+  stageTotal,
 }: {
   reference: string;
   stage: ShipmentStatus;
   compartments: TrailerCompartment[];
   progressPct: number;
+  stageNumber: number;
+  stageTotal: number;
 }) {
   return (
     <div className="truck-hero" data-testid="truck-hero">
@@ -110,7 +114,9 @@ export function TruckHeroVisual({
         <div className="truck-hero__trailer">
           <div className="truck-hero__trailer-bar">
             <span className="truck-hero__ref">{reference}</span>
-            <span className="truck-hero__pct">{progressPct}% cleared</span>
+            <span className="truck-hero__pct">
+              Stage {stageNumber} of {stageTotal} (recorded by agency)
+            </span>
           </div>
           <div
             className="truck-hero__fill"
@@ -131,6 +137,9 @@ export function TruckHeroVisual({
           <div className="truck-hero__axles">
             <span className="truck-hero__status-tag">{SHIPMENT_STATUS_LABELS[stage]}</span>
           </div>
+          <p className="truck-hero__note" role="note">
+            Manual record, not a ZRA feed
+          </p>
         </div>
       </div>
     </div>
@@ -144,7 +153,7 @@ export function CorridorMapCard({
   origin = 'Chirundu / Border',
   destination = 'Lusaka ICD',
   stage,
-  etaLabel = 'Manual record · no live GPS',
+  etaLabel = 'Manual record - no live GPS',
   darkSheet = false,
 }: {
   origin?: string;
@@ -196,6 +205,7 @@ export function CorridorMapCard({
             <NavigationArrow size={16} aria-hidden="true" />
             {origin} → {destination}
           </span>
+          <span className="corridor-map__chip corridor-map__chip--muted">Illustrative route</span>
           <span className="corridor-map__chip corridor-map__chip--accent">
             <MapPin size={16} aria-hidden="true" />
             {SHIPMENT_STATUS_LABELS[stage]}
@@ -210,7 +220,7 @@ export function CorridorMapCard({
 }
 
 /**
- * 3D cargo bay / container visual card (Logistica Camera / Tracking Photo Reports style).
+ * 3D cargo bay / container visual card (Logistica camera-reference style).
  */
 export function CargoBayPreview({
   title = 'Cargo bay & container',
@@ -262,24 +272,27 @@ const STAGE_ORDER: ShipmentStatus[] = [
 
 export function trailerMetricsForStage(stage: ShipmentStatus): {
   progressPct: number;
+  stageNumber: number;
+  stageTotal: number;
   compartments: TrailerCompartment[];
 } {
   const idx = STAGE_ORDER.indexOf(stage);
   const effectiveIdx = idx === -1 ? 1 : idx;
   const progressPct = Math.round(((effectiveIdx + 1) / STAGE_ORDER.length) * 100);
-  const slots: Array<{ label: string; minIdx: number; metricDone: string; metricPending: string }> =
-    [
-      { label: 'Documents', minIdx: 0, metricDone: 'Verified', metricPending: 'Pending' },
-      { label: 'ZRA Entry', minIdx: 1, metricDone: 'Filed', metricPending: 'Waiting' },
-      { label: 'Duty', minIdx: 3, metricDone: 'Paid', metricPending: 'Due' },
-      { label: 'Release', minIdx: 4, metricDone: 'Cleared', metricPending: 'Hold' },
-      { label: 'Transit', minIdx: 5, metricDone: 'Moving', metricPending: 'Yard' },
-    ];
+  const slots: Array<{ label: string; minIdx: number }> = [
+    { label: 'Docs received', minIdx: 0 },
+    { label: 'Submitted to customs', minIdx: 1 },
+    { label: 'Duty paid', minIdx: 3 },
+    { label: 'Released', minIdx: 4 },
+    { label: 'In transit', minIdx: 5 },
+  ];
   return {
     progressPct: stage === 'on_hold' ? 35 : progressPct,
+    stageNumber: effectiveIdx + 1,
+    stageTotal: STAGE_ORDER.length,
     compartments: slots.map((s) => ({
       label: s.label,
-      metric: effectiveIdx >= s.minIdx && stage !== 'on_hold' ? s.metricDone : s.metricPending,
+      metric: effectiveIdx >= s.minIdx && stage !== 'on_hold' ? 'Recorded' : 'Waiting',
       done: effectiveIdx > s.minIdx && stage !== 'on_hold',
       active: effectiveIdx === s.minIdx || (stage === 'on_hold' && s.minIdx === 1),
     })),

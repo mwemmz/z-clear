@@ -124,12 +124,14 @@ export function DashboardPage() {
               stage={current.stage}
               compartments={trailer.compartments}
               progressPct={trailer.progressPct}
+              stageNumber={trailer.stageNumber}
+              stageTotal={trailer.stageTotal}
             />
             <div className="visual-bento">
               <CorridorMapCard stage={current.stage} />
               <CargoBayPreview
                 stage={current.stage}
-                title="Active corridor"
+                title="Corridor record"
                 caption={`${current.clientName} · ${goodsSummary(current.consignment)}`}
               />
             </div>

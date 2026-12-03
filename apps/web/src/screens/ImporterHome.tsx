@@ -129,10 +129,12 @@ export function ImporterHome({
         </div>
 
         <TruckHeroVisual
-          reference={`Trailer · ${reference}`}
+          reference={`Trailer - ${reference}`}
           stage={stage}
           compartments={trailer.compartments}
           progressPct={trailer.progressPct}
+          stageNumber={trailer.stageNumber}
+          stageTotal={trailer.stageTotal}
         />
 
         <div className="home__greeting" style={{ marginTop: 'var(--space-4)' }}>

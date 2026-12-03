@@ -21,8 +21,27 @@ describe('LogisticsVisuals', () => {
     expect(done.compartments).toHaveLength(5);
   });
 
-  it('renders the hero semi-truck with trailer compartments and corridor map', () => {
-    const { compartments, progressPct } = trailerMetricsForStage('in_transit');
+  it('labels compartment progress as recorded by the agency', () => {
+    const { compartments } = trailerMetricsForStage('docs_received');
+    expect(compartments.map((item) => item.label)).toEqual([
+      'Docs received',
+      'Submitted to customs',
+      'Duty paid',
+      'Released',
+      'In transit',
+    ]);
+    expect(compartments.map((item) => item.metric)).toEqual([
+      'Recorded',
+      'Waiting',
+      'Waiting',
+      'Waiting',
+      'Waiting',
+    ]);
+  });
+
+  it('renders the hero semi-truck with recorded-stage labels and corridor map', () => {
+    const { compartments, progressPct, stageNumber, stageTotal } =
+      trailerMetricsForStage('in_transit');
     render(
       <div>
         <TruckHeroVisual
@@ -30,6 +49,8 @@ describe('LogisticsVisuals', () => {
           stage="in_transit"
           compartments={compartments}
           progressPct={progressPct}
+          stageNumber={stageNumber}
+          stageTotal={stageTotal}
         />
         <CorridorMapCard origin="Chirundu" destination="Lusaka ICD" stage="in_transit" darkSheet />
         <IsometricParcel />
@@ -41,7 +62,11 @@ describe('LogisticsVisuals', () => {
     );
 
     expect(screen.getByTestId('truck-hero')).toHaveTextContent('ZC-2026-001');
-    expect(screen.getByTestId('truck-hero')).toHaveTextContent(`${progressPct}% cleared`);
+    expect(screen.getByTestId('truck-hero')).toHaveTextContent(
+      `Stage ${stageNumber} of ${stageTotal} (recorded by agency)`,
+    );
+    expect(screen.getByTestId('truck-hero')).toHaveTextContent('Manual record, not a ZRA feed');
     expect(screen.getByTestId('corridor-map')).toHaveTextContent('Chirundu → Lusaka ICD');
+    expect(screen.getByTestId('corridor-map')).toHaveTextContent('Illustrative route');
   });
 });

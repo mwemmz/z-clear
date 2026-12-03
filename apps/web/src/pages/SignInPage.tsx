@@ -33,7 +33,7 @@ export function SignInPage() {
           </p>
           <ul className="login-home__features" aria-label="Workspace features">
             <li>Shipment visibility</li>
-            <li>Document tracking</li>
+            <li>Document updates</li>
             <li>Client updates</li>
           </ul>
         </div>

@@ -259,6 +259,8 @@ export function CaseDetailPage() {
                   stage={stage}
                   compartments={trailer.compartments}
                   progressPct={trailer.progressPct}
+                  stageNumber={trailer.stageNumber}
+                  stageTotal={trailer.stageTotal}
                 />
               </div>
 

@@ -44,6 +44,14 @@ document may be described as integrated with ZRA or ASYCUDA World.
 | Render deployment blueprint + guide | **Real, not deployed** | `render.yaml`, `docs/render-deploy.md`; dashboard secrets and service creation still pending |
 | Photographic visual foundation: generated plates, glass surfaces, Photo setting and contrast gate | **Real, decorative only** | `design/plates-src/`, `apps/web/public/backgrounds/`, `apps/web/src/plates/`, `GlassPanel.tsx`, `docs/visual-foundation.md`, `docs/plate-contrast-report.md`; AI illustrations of a generic corridor, model not recorded, not real locations or live imagery; human visual sign-off still open |
 
+Truthful status pass (3 Dec 2026): the case visuals now say
+`Stage N of M (recorded by agency)`, use `Recorded`/`Waiting` compartment
+metrics, label the corridor map `Illustrative route`, and carry the note
+`Manual record, not a ZRA feed`. `apps/web/src/truthful-language.spec.ts`
+fails the build if application source reintroduces `ZRA Entry`, `Filed`,
+`% cleared`, `Active corridor` or `Live` without an entry in its documented
+allow-list. No live ZRA/ASYCUDA feed or status claim was added.
+
 The credential-free Sample workspace is in `origin/master` at `7c30511`
 (merged from `feat/usable-simulated-workspace`). It uses role-only sample tokens
 and the existing `/api/v1` response shapes; no API contract changed and no ZRA
