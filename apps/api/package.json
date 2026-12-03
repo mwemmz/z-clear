@@ -2,7 +2,7 @@
   "name": "@zclear/api",
   "version": "0.0.0",
   "private": true,
-  "description": "Z Clear API (NestJS, modular monolith).",
+  "description": "Portlink API (NestJS, modular monolith).",
   "scripts": {
     "build": "nest build",
     "dev": "nest start --watch",

@@ -1,5 +1,5 @@
 ---
-name: Z Clear
+name: Portlink
 description: A calm, manual case-operations console for Zambian clearing workflows
 colors:
   canvas: "#f6f8fa"
@@ -95,13 +95,13 @@ components:
     padding: "8px 12px"
 ---
 
-# Design System: Z Clear
+# Design System: Portlink
 
 ## Overview
 
 **Creative North Star: "The Case Ledger"**
 
-Z Clear is a case console, not a marketing page and not a gallery of equal cards. It takes its cues from dense, calm operations tools: a clear page title, hairline-separated rows, a small reserved accent, and one dominant next action. The screen earns trust by showing the case reference, the manual stage record, and the source of each fact before it offers anything decorative.
+Portlink is a case console, not a marketing page and not a gallery of equal cards. It takes its cues from dense, calm operations tools: a clear page title, hairline-separated rows, a small reserved accent, and one dominant next action. The screen earns trust by showing the case reference, the manual stage record, and the source of each fact before it offers anything decorative.
 
 The visual system is deliberately quiet. Neutral surfaces and compact type carry the work; colour appears only where it encodes state or invites the single permitted action. Motion is one stage-advance moment plus small press feedback, never a flourish. Status is never colour alone: text labels, icons and provenance marks carry the meaning when colour is removed.
 

@@ -1,5 +1,5 @@
 {
-  "$comment": "Z Clear — notification status. Synthetic sample only. These are recorded provider outcomes, not proof of delivery; the sms_mock channel sends nothing.",
+  "$comment": "Portlink — notification status. Synthetic sample only. These are recorded provider outcomes, not proof of delivery; the sms_mock channel sends nothing.",
   "endpoint": {
     "method": "GET",
     "path": "/api/v1/notifications",

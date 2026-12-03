@@ -1,4 +1,4 @@
-# Z Clear - solution overview (one page)
+# Portlink - solution overview (one page)
 
 ## The single problem
 
@@ -7,14 +7,14 @@ view of a consignment: documents go missing, stage changes are relayed by call
 or WhatsApp, and nobody agrees on what is owed. Customs itself happens in
 ASYCUDA World; the workflow *around* customs is where the confusion lives.
 
-## How Z Clear solves it
+## How Portlink solves it
 
 One tenant-scoped shipment record is the case file. The agent records manual,
 one-tap stage changes; the importer sees the same reference, client, route,
 goods summary, current stage and a read-only stage timeline on a phone. Around
 that record sit document checklists with private storage, quotes, invoices and
 recorded payments. Data can be exported one way for the agent to key into
-ASYCUDA — Z Clear does not integrate with, scrape or replace it.
+ASYCUDA — Portlink does not integrate with, scrape or replace it.
 
 ## Built vs mocked vs roadmap
 

@@ -1,5 +1,5 @@
 {
-  "$comment": "Z Clear — registry guidance. Synthetic sample only. These steps are agency configuration, not a ZRA list or an assessment. Nothing is filed with ZRA or ASYCUDA.",
+  "$comment": "Portlink — registry guidance. Synthetic sample only. These steps are agency configuration, not a ZRA list or an assessment. Nothing is filed with ZRA or ASYCUDA.",
   "endpoints": {
     "list": {
       "method": "GET",

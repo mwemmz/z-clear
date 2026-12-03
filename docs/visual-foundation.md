@@ -1,6 +1,6 @@
 # Visual foundation: photographic plates
 
-Z Clear uses AI-generated **illustrations** of a generic Southern African
+Portlink uses AI-generated **illustrations** of a generic Southern African
 freight and customs corridor as a decorative foundation behind the product UI.
 They are not real locations, not live imagery, not camera/GPS feeds and not
 ZRA or ASYCUDA material. The generation model was **not recorded** with the

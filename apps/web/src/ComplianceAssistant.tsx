@@ -9,7 +9,7 @@ interface Props {
 
 const REFUSAL_COPY: Record<string, string> = {
   no_verified_rule:
-    'There is no verified tariff rule for this code. Ask your agency — Z Clear will not guess a figure.',
+    'There is no verified tariff rule for this code. Ask your agency — Portlink will not guess a figure.',
   sample_mode_disabled:
     'A sample rule exists, but sample mode is off. No illustrative figure is shown.',
   invalid_input: 'Check the HS code and value you entered.',
@@ -102,7 +102,7 @@ export function ComplianceAssistant({ token, caseId }: Props) {
       <form className="estimate-form" onSubmit={(event) => void handleEstimate(event)}>
         <h3>Illustrative figure</h3>
         <p className="hint">
-          Only a confirmed tariff rule can produce a figure. Z Clear never assesses duty or decides
+          Only a confirmed tariff rule can produce a figure. Portlink never assesses duty or decides
           customs value.
         </p>
         <label htmlFor="estimate-hs">HS code</label>

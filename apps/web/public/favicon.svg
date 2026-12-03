@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Z Clear">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Portlink">
   <rect width="64" height="64" rx="14" fill="#0b2e33" />
   <path
-    d="M18 18h28L22 46h24"
+    d="M24 48V16h13a10 10 0 0 1 0 20H24"
     fill="none"
     stroke="#b8e3e9"
     stroke-width="7"

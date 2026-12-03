@@ -1,5 +1,5 @@
 {
-  "$comment": "Z Clear — manual driver check-in. Synthetic sample only. This records an agency-owned observation in the case timeline; there is no live border feed and no ASYCUDA/ZRA update.",
+  "$comment": "Portlink — manual driver check-in. Synthetic sample only. This records an agency-owned observation in the case timeline; there is no live border feed and no ASYCUDA/ZRA update.",
   "endpoints": {
     "assignDriver": {
       "method": "POST",

@@ -1,5 +1,5 @@
 {
-  "$comment": "Z Clear — Phase 5 importer review: sample request/response JSON with error examples. Synthetic data only. No duty, VAT or fee figures appear anywhere: customs stays in ASYCUDA World. Published for frontend integration.",
+  "$comment": "Portlink — Phase 5 importer review: sample request/response JSON with error examples. Synthetic data only. No duty, VAT or fee figures appear anywhere: customs stays in ASYCUDA World. Published for frontend integration.",
   "endpoints": {
     "list": {
       "method": "GET",

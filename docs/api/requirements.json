@@ -1,5 +1,5 @@
 {
-  "$comment": "Z Clear — agency-owned document requirements. Synthetic sample only. These rows are tenant configuration, not a ZRA list or an assessment. Nothing is filed with ZRA or ASYCUDA.",
+  "$comment": "Portlink — agency-owned document requirements. Synthetic sample only. These rows are tenant configuration, not a ZRA list or an assessment. Nothing is filed with ZRA or ASYCUDA.",
   "endpoints": {
     "list": {
       "method": "GET",

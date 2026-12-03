@@ -843,7 +843,7 @@ export const sampleApi = {
         missingMandatory: checklist.missingMandatory.length,
       }),
       notice:
-        'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release.',
+        'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Portlink does not assess duty or decide release.',
     });
   },
 
@@ -854,7 +854,7 @@ export const sampleApi = {
       caseId,
       recorded: recordedValuation(shipment.consignment),
       notice:
-        'This is the value recorded on your case, not a customs assessment. Z Clear does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.',
+        'This is the value recorded on your case, not a customs assessment. Portlink does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.',
       review: review
         ? {
             id: review.id,

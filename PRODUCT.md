@@ -19,7 +19,7 @@ The site is used in Zambia around customs clearance work, often on phones and to
 
 ## Product Purpose
 
-Z Clear is the workflow around customs: documents, client updates, quotes, invoicing, history, and a one-way handoff export. It does not replace, scrape, automate, or claim live status from ASYCUDA World. Customs assessment and release happen in ASYCUDA; stage updates in Z Clear are manual.
+Portlink is the workflow around customs: documents, client updates, quotes, invoicing, history, and a one-way handoff export. It does not replace, scrape, automate, or claim live status from ASYCUDA World. Customs assessment and release happen in ASYCUDA; stage updates in Portlink are manual.
 
 Success means an importer can understand the current case and next action without guessing, an agent can move work forward without leaving the workflow, and nobody mistakes sample figures or mock channels for official ZRA data.
 
@@ -57,7 +57,7 @@ Confirmed from `AGENTS.md` and the current implementation:
 
 ## Brand Commitments
 
-- Product name: Z Clear.
+- Product name: Portlink.
 - No supplied logo, photography, or brand illustration in the repository; do not invent official-looking marks or ZRA endorsement.
 - Voice is plain, operational, and honest. Labels name the action; errors name the problem and the recovery.
 

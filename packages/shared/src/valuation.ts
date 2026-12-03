@@ -3,11 +3,11 @@ import { CURRENCIES, formatMoney, type CurrencyCode } from './money';
 
 /**
  * The value shown to an importer is a value they entered on their own case. It
- * is NOT a customs valuation, duty, VAT or fee calculation. Z Clear never
+ * is NOT a customs valuation, duty, VAT or fee calculation. Portlink never
  * decides customs value; that happens in ASYCUDA World.
  */
 export const VALUATION_NOTICE =
-  'This is the value recorded on your case, not a customs assessment. Z Clear does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.';
+  'This is the value recorded on your case, not a customs assessment. Portlink does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.';
 
 export interface RecordedValuation {
   label: string;

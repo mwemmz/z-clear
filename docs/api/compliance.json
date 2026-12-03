@@ -1,5 +1,5 @@
 {
-  "$comment": "Z Clear — pre-import compliance assistant and illustrative estimator. Synthetic samples only. No duty, VAT, fee or legal requirement is invented. Estimates refuse unless external VERIFIED tariff data matches; SAMPLE figures carry a do-not-pay-or-file label. Customs happens in ASYCUDA World.",
+  "$comment": "Portlink — pre-import compliance assistant and illustrative estimator. Synthetic samples only. No duty, VAT, fee or legal requirement is invented. Estimates refuse unless external VERIFIED tariff data matches; SAMPLE figures carry a do-not-pay-or-file label. Customs happens in ASYCUDA World.",
   "endpoints": {
     "assistant": {
       "method": "GET",
@@ -35,7 +35,7 @@
       }
     ],
     "wordingSource": "fixed",
-    "notice": "These are questions to confirm with your agency, not legal advice or a ZRA requirement. Z Clear does not decide what customs requires or assess any amount; declarations and decisions happen in ASYCUDA World."
+    "notice": "These are questions to confirm with your agency, not legal advice or a ZRA requirement. Portlink does not decide what customs requires or assess any amount; declarations and decisions happen in ASYCUDA World."
   },
   "sampleEstimateRequest": {
     "hsCode": "1102200000",
@@ -45,7 +45,7 @@
   "sampleRefusalResponse": {
     "kind": "refused",
     "reason": "no_verified_rule",
-    "notice": "Illustrative estimate only. Z Clear does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure."
+    "notice": "Illustrative estimate only. Portlink does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure."
   },
   "sampleSampleModeResponse": {
     "kind": "estimate",
@@ -60,6 +60,6 @@
       "effectiveDate": "2026-01-01",
       "verificationStatus": "SAMPLE"
     },
-    "notice": "Illustrative estimate only. Z Clear does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure."
+    "notice": "Illustrative estimate only. Portlink does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure."
   }
 }

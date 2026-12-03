@@ -131,7 +131,7 @@ export class HandoffService {
         invoice,
         notes: [
           'One-way handoff only: customs declaration, duty assessment and release happen in ASYCUDA World.',
-          'Z Clear does not infer duty, tax or fee amounts; figures come from entered invoice lines.',
+          'Portlink does not infer duty, tax or fee amounts; figures come from entered invoice lines.',
         ],
       };
 

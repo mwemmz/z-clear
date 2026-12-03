@@ -158,7 +158,7 @@ confirms what the points mean.
   runtime. Mirror this pattern for any adapter flag: default off, fail closed,
   no network, explicit `source` in data and audit metadata.
 - **Mock only:** ASYCUDA outage banner, USSD-lite menu, SMS thread and signup/PIN
-  screens. Their wording already says nothing is sent and Z Clear has no live
+  screens. Their wording already says nothing is sent and Portlink has no live
   status feed. Keep the `MOCK` badge and disabled controls.
 - **Absent by decision:** `queued_for_filing` stage, any `ZraAdapter`, any
   `queued_for_filing` table, and any code under `integrations/`. A later phase

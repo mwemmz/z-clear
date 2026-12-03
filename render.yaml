@@ -1,4 +1,4 @@
-# Render Blueprint for Z Clear. Import this file with:
+# Render Blueprint for Portlink. Import this file with:
 #   Dashboard -> New + -> Blueprint -> mwemmz/z-clear -> branch master
 #
 # NEVER put real credentials here. Keys marked `sync: false` are prompted for

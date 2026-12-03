@@ -27,9 +27,9 @@ export function Topbar() {
     <header className="shell__header topbar">
       <div className="app-brand">
         <span className="app-mark" aria-hidden="true">
-          Z
+          P
         </span>
-        <h1 className="app-brand__name">Z Clear</h1>
+        <h1 className="app-brand__name">Portlink</h1>
         <DemoTag sample={Boolean(sampleRole)} />
       </div>
 

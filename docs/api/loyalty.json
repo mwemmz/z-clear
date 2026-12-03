@@ -1,5 +1,5 @@
 {
-  "$comment": "Z Clear — referral and point programme structure. No earning rates, redemption values, expiry windows or reward claims are supplied. Both programmes start NEEDS_VERIFICATION and are inert until owner-supplied rules are versioned and verified.",
+  "$comment": "Portlink — referral and point programme structure. No earning rates, redemption values, expiry windows or reward claims are supplied. Both programmes start NEEDS_VERIFICATION and are inert until owner-supplied rules are versioned and verified.",
   "endpoints": [
     {
       "method": "GET",

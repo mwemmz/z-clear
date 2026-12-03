@@ -57,5 +57,5 @@ case. It is not one of the four demo logins.
 
 All details are invented: `.example` domains, sample TPINs, sample phone numbers
 and `DEMO-IMPORT-0001`. No real client, customs, payment, SIM or device data is
-used. Customs assessment and release happen in ASYCUDA World; Z Clear never
+used. Customs assessment and release happen in ASYCUDA World; Portlink never
 integrates with, scrapes or replaces it.

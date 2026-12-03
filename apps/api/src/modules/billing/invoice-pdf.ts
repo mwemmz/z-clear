@@ -15,7 +15,7 @@ function minor(amountMinor: number): string {
 
 export function renderInvoicePdf(invoice: InvoiceDetail): Buffer {
   const textLines = [
-    'Z Clear',
+    'Portlink',
     `Invoice ${invoice.number}`,
     `Status: ${invoice.status}`,
     `Issue date: ${invoice.issueDate ?? 'not issued'}`,

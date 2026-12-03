@@ -1,4 +1,4 @@
-# Z Clear UI redesign plan
+# Portlink UI redesign plan
 
 Reading this as: a trust-first, phone-first workflow redesign for importers, agents and drivers, with a calm civic-service language, leaning toward native CSS tokens + Phosphor icons + one memorable case stage track.
 
@@ -28,7 +28,7 @@ Navigation was then quieted: one shared model renders a sticky desktop rail and 
 
 ```text
 ┌──────────────────────────────┐
-│ Z Clear        [theme] [∞]   │
+│ Portlink        [theme] [∞]   │
 │ Good morning, importer       │
 │ ┌ current case ────────────┐ │
 │ │ ZCLR-2041   Kafu Metals  │ │
@@ -98,7 +98,7 @@ Navigation was then quieted: one shared model renders a sticky desktop rail and 
 ```text
 ┌────────┬───────────────┬────────────────────────┐
 │ sidebar│ case list     │ detail                 │
-│ Z Clear│ [Priority][All]│ ZCLR-2041   ○─●─○─○    │
+│ Portlink│ [Priority][All]│ ZCLR-2041   ○─●─○─○    │
 │ Home   │ ▸ 2041 review  │ [Info][Docs][Review]   │
 │ Cases  │ ▸ 2040 cleared │ [Payments]             │
 │ Drivers│ ▸ 2038 query   │ Send draft / Revise    │

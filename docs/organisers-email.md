@@ -1,11 +1,11 @@
 # Email draft to organisers
 
 **To:** innovationchallenge2026@zra.org.zm; innovationchallenge2026@zamtel.co.zm
-**Subject:** Z Clear submission - please confirm deadline and upload details
+**Subject:** Portlink submission - please confirm deadline and upload details
 
 Dear organisers,
 
-We are preparing our Z Clear submission for the 2026 Innovation Challenge.
+We are preparing our Portlink submission for the 2026 Innovation Challenge.
 Could you please confirm:
 
 1. The current submission deadline, including date, time and timezone.

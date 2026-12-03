@@ -1,5 +1,5 @@
 {
-  "$comment": "Z Clear — manual payment capture on an agency-issued invoice. Synthetic sample only. The amount is an agency service fee, not duty, VAT, tax or a ZRA assessment. No payment provider is called.",
+  "$comment": "Portlink — manual payment capture on an agency-issued invoice. Synthetic sample only. The amount is an agency service fee, not duty, VAT, tax or a ZRA assessment. No payment provider is called.",
   "endpoints": {
     "list": {
       "method": "GET",
@@ -32,7 +32,7 @@
     "method": "mobile_money",
     "reference": "DEMO-OFFPLATFORM-001",
     "paidOn": "2026-11-27",
-    "note": "Manual observation only; no money was moved by Z Clear."
+    "note": "Manual observation only; no money was moved by Portlink."
   },
   "sampleResponse": {
     "id": "01920000-0000-7000-8000-00000000d00b",
@@ -60,7 +60,7 @@
         "method": "mobile_money",
         "reference": "DEMO-OFFPLATFORM-001",
         "paidOn": "2026-11-27",
-        "note": "Manual observation only; no money was moved by Z Clear."
+        "note": "Manual observation only; no money was moved by Portlink."
       }
     ]
   },

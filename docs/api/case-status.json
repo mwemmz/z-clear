@@ -1,5 +1,5 @@
 {
-  "$comment": "Z Clear — importer self-service 'My case' status. Synthetic sample only. Answers are derived from the agency's recorded stage, hold reason, checklist and invoice balances. Z Clear does not assess duty, tax or a customs outcome; those happen in ASYCUDA World.",
+  "$comment": "Portlink — importer self-service 'My case' status. Synthetic sample only. Answers are derived from the agency's recorded stage, hold reason, checklist and invoice balances. Portlink does not assess duty, tax or a customs outcome; those happen in ASYCUDA World.",
   "endpoints": {
     "status": {
       "method": "GET",
@@ -28,7 +28,7 @@
         "answer": "Your agency will update the case when the hold is resolved."
       }
     ],
-    "notice": "Stages are your agency’s manual record. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release."
+    "notice": "Stages are your agency’s manual record. Customs steps happen in ASYCUDA World; Portlink does not assess duty or decide release."
   },
   "errorExamples": {
     "otherImporter": {

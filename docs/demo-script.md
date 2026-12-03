@@ -6,9 +6,9 @@ are in brackets and are not spoken.
 
 ---
 
-**[0:00-0:15 — show the Z Clear sign-in at phone width; sign in as importer.]**
+**[0:00-0:15 — show the Portlink sign-in at phone width; sign in as importer.]**
 
-"Z Clear keeps a clearing agent and their importer client on one shipment
+"Portlink keeps a clearing agent and their importer client on one shipment
 record. I'll show the review flow first. The case header and stage track are
 real, from the API. Only the screens I explicitly call out are mock-ups."
 
@@ -66,7 +66,7 @@ the border-ready flag — the manual driver check-in is already real; cell-tower
 tracking, which needs legal
 authority and driver consent; Deliver forecasts from aggregate, approved ZRA
 data; Zamtel Money payments; local languages; and real SIM verification. Every
-one is roadmap, not built. Z Clear is the workflow around customs, not a
+one is roadmap, not built. Portlink is the workflow around customs, not a
 replacement for it."
 
 ---

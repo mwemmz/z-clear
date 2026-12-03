@@ -1,4 +1,4 @@
-# Future Plans - Z Clear
+# Future Plans - Portlink
 
 Handoff for the next agent. Read `AGENTS.md`, `ARCHITECTURE.md` and `SECURITY.md`
 before making changes. This is a handoff, not a promise: anything below marked

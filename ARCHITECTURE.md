@@ -1,6 +1,6 @@
 # Architecture
 
-Z Clear: a multi-tenant SaaS for small and mid-size clearing and forwarding
+Portlink: a multi-tenant SaaS for small and mid-size clearing and forwarding
 agents in Zambia. This document describes the target architecture and
 what exists today. Phase 0 ships only the foundations described under "Status".
 
