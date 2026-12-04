@@ -100,7 +100,7 @@ export function TruckHeroVisual({
         <div className="truck-hero__trailer">
           <div className="truck-hero__trailer-bar">
             <span className="truck-hero__ref">{reference}</span>
-            <span className="truck-hero__pct">{progressPct}% cleared</span>
+            <span className="truck-hero__pct">{progressPct}% complete</span>
           </div>
           <div
             className="truck-hero__fill"
@@ -237,7 +237,7 @@ export function trailerMetricsForStage(stage: ShipmentStatus): {
   const slots: Array<{ label: string; minIdx: number; metricDone: string; metricPending: string }> =
     [
       { label: 'Documents', minIdx: 0, metricDone: 'Verified', metricPending: 'Pending' },
-      { label: 'ZRA Entry', minIdx: 1, metricDone: 'Filed', metricPending: 'Waiting' },
+      { label: 'Declaration', minIdx: 1, metricDone: 'Submitted', metricPending: 'Waiting' },
       { label: 'Duty', minIdx: 3, metricDone: 'Paid', metricPending: 'Due' },
       { label: 'Release', minIdx: 4, metricDone: 'Cleared', metricPending: 'Hold' },
       { label: 'Transit', minIdx: 5, metricDone: 'Moving', metricPending: 'Yard' },

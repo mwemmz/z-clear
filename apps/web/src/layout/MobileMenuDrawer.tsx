@@ -18,7 +18,7 @@ type MobileMenuDrawerProps = {
   onClose: () => void;
   user: UserProfile | null;
   sampleRole: SampleRole | null;
-  loginSample: (role: SampleRole, reset?: boolean) => Promise<void>;
+  loginSample: (role: SampleRole, reset?: boolean) => Promise<boolean>;
   signOut: () => void;
 };
 

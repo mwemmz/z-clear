@@ -27,7 +27,7 @@ const REVIEWS: {
     client: 'Copperbelt Foods',
     revision: 2,
     state: 'approved',
-    action: 'Filed manually',
+    action: 'Submitted manually',
   },
 ];
 

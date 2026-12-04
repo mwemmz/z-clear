@@ -11,7 +11,7 @@ interface Props {
   onChanged: () => Promise<void>;
 }
 
-/** Live version of the review draft screen, backed by the existing review endpoints. */
+/** Production version of the review draft screen, backed by the existing review endpoints. */
 export function ImporterReviewDecision({ token, caseId, onChanged }: Props) {
   const [review, setReview] = useState<AgentReviewSummary | null>(null);
   const [state, setState] = useState<'loading' | 'error' | 'ready'>('loading');

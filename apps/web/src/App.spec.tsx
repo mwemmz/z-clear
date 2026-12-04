@@ -872,7 +872,7 @@ describe('App', () => {
     expect(screen.queryByTestId('add-requirement')).not.toBeInTheDocument();
   });
 
-  it('explains that sample roles do not manage live requirements', async () => {
+  it('explains that sample roles do not manage real requirements', async () => {
     const fetchMock = stubApi();
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
@@ -880,7 +880,7 @@ describe('App', () => {
     await screen.findByTestId('role-badge');
     await goTo('/requirements');
 
-    expect(await screen.findByText('Live agency account needed')).toBeInTheDocument();
+    expect(await screen.findByText('Full agency account needed')).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalledWith(
       expect.stringContaining('/requirements'),
       expect.any(Object),

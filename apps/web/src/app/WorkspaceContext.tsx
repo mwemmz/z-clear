@@ -63,12 +63,15 @@ interface WorkspaceValue {
   busy: boolean;
   loading: boolean;
   sampleRole: SampleRole | null;
+  dataRole: SampleRole | null;
   appointmentNotice: string | null;
   caseRefreshKey: number;
   demoToolsOpen: boolean;
   setDemoToolsOpen: (open: boolean) => void;
+  demoGuideOpen: boolean;
+  closeDemoGuide: () => void;
   login: (event: FormEvent<HTMLFormElement>) => Promise<void>;
-  loginSample: (role: SampleRole, reset?: boolean) => Promise<void>;
+  loginSample: (role: SampleRole, reset?: boolean) => Promise<boolean>;
   signOut: () => void;
   resetSample: () => Promise<void>;
   refreshCase: (remount?: boolean) => Promise<void>;
@@ -106,10 +109,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [appointmentNotice, setAppointmentNotice] = useState<string | null>(null);
   const [caseRefreshKey, setCaseRefreshKey] = useState(0);
   const [demoToolsOpen, setDemoToolsOpen] = useState(false);
+  const [demoGuideOpen, setDemoGuideOpen] = useState(false);
+  const [dataRole, setDataRole] = useState<SampleRole | null>(null);
   const createdCaseRef = useRef(false);
   const openFirstRoleRef = useRef<string | null>(null);
 
   const sampleRole = sampleRoleFromToken(token);
+  const closeDemoGuide = useCallback(() => setDemoGuideOpen(false), []);
   const current = shipments.find((item) => item.id === selectedId) ?? shipments[0] ?? null;
 
   useEffect(() => {
@@ -221,7 +227,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const loginSample = useCallback(async (role: SampleRole, reset = true): Promise<void> => {
+  const loginSample = useCallback(async (role: SampleRole, reset = true): Promise<boolean> => {
     setBusy(true);
     setError(null);
     createdCaseRef.current = false;
@@ -237,9 +243,12 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       setDetail(null);
       setAppointmentNotice(null);
       setDemoToolsOpen(false);
+      setDataRole(role);
+      return true;
     } catch (cause) {
       openFirstRoleRef.current = null;
       setError(messageOf(cause));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -377,10 +386,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       busy,
       loading,
       sampleRole,
+      dataRole,
       appointmentNotice,
       caseRefreshKey,
       demoToolsOpen,
       setDemoToolsOpen,
+      demoGuideOpen,
+      closeDemoGuide,
       login,
       loginSample,
       signOut,
@@ -399,8 +411,11 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       appointmentNotice,
       busy,
       caseRefreshKey,
+      closeDemoGuide,
       createCase,
       current,
+      dataRole,
+      demoGuideOpen,
       demoToolsOpen,
       detail,
       error,

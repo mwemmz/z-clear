@@ -302,7 +302,7 @@ export function DashboardPage() {
               />
               <CargoBayPreview
                 stage={current.stage}
-                title="Active corridor"
+                title="Current route"
                 caption={`${current.clientName} · ${goodsSummary(current.consignment)}`}
               />
             </div>

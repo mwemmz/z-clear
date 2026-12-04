@@ -12,7 +12,26 @@ import type { LineInput } from './billing.dto';
 export interface BillingConfig {
   vatRateBp: number;
   vatVerificationStatus: VerificationStatus;
+  vatRateSourceCitation: string | null;
   hasVatRate: boolean;
+}
+
+/**
+ * Guards VAT issuance: taxable invoices require a verified rate with a source
+ * citation so we never charge tax based on an unconfirmed number.
+ */
+export function assertVatReadyToIssue(
+  config: BillingConfig,
+  lines: readonly { isTaxable: boolean }[],
+): void {
+  if (!lines.some((l) => l.isTaxable)) return;
+  if (
+    !config.hasVatRate ||
+    config.vatVerificationStatus !== 'VERIFIED' ||
+    !config.vatRateSourceCitation
+  ) {
+    throw new Error('Cannot issue an invoice until the VAT rate has a verified source citation');
+  }
 }
 
 /**
@@ -22,13 +41,14 @@ export interface BillingConfig {
 export async function loadBillingConfig(trx: Transaction<Database>): Promise<BillingConfig> {
   const rate = await trx
     .selectFrom('tax_rates')
-    .select(['rate_bp', 'verification_status'])
+    .select(['rate_bp', 'verification_status', 'source_note'])
     .where('code', '=', VAT_STANDARD_CODE)
     .where('effective_to', 'is', null)
     .executeTakeFirst();
   return {
     vatRateBp: rate?.rate_bp ?? 0,
     vatVerificationStatus: rate?.verification_status ?? 'NEEDS_VERIFICATION',
+    vatRateSourceCitation: rate?.source_note ?? null,
     hasVatRate: Boolean(rate),
   };
 }
