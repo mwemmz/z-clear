@@ -5,7 +5,6 @@ import {
   PROGRAM_NOT_CONFIGURED_NOTICE,
   REVIEW_TRANSITIONS,
   caseStatusAnswers,
-  composeStageSms,
   compliancePrompts,
   personaliseChecklist,
   recordedValuation,
@@ -211,7 +210,7 @@ function seedState(): SampleState {
           valueMinor: 32_000_000,
           currency: 'ZMW',
           origin: 'Dar es Salaam',
-          portOfEntry: 'Ndola',
+          portOfEntry: 'Nakonde',
         },
       },
       assignedAgentId: agentId,
@@ -286,7 +285,7 @@ function seedState(): SampleState {
           valueMinor: 9_400_000,
           currency: 'ZMW',
           origin: 'Dubai',
-          portOfEntry: 'Lusaka',
+          portOfEntry: 'Chirundu',
         },
       },
       assignedAgentId: null,
@@ -295,6 +294,255 @@ function seedState(): SampleState {
       updatedAt: ago(60 * 3),
       events: [
         event(uuid(207), null, 'docs_received', 'Sample case opened', importerId, ago(60 * 3)),
+      ],
+    },
+    {
+      id: uuid(104),
+      tenantId: IMPORTER_TENANT,
+      importerUserId: importerId,
+      reference: 'ZCLR-2042',
+      clientName: 'Copperbelt Auto & Farm (sample)',
+      clientContact: 'sample-contact-104@sample.invalid',
+      type: 'import',
+      stage: 'in_transit',
+      holdReason: null,
+      origin: 'Johannesburg',
+      destination: 'Ndola',
+      consignment: {
+        caseKind: 'goods',
+        goods: {
+          description: 'Workshop and irrigation parts (sample)',
+          quantity: 18,
+          unit: 'cartons',
+          valueMinor: 12_500_000,
+          currency: 'ZMW',
+          origin: 'Johannesburg',
+          portOfEntry: 'Kasumbalesa',
+        },
+      },
+      assignedAgentId: agentId,
+      driverUserId: null,
+      createdAt: ago(60 * 18),
+      updatedAt: ago(32),
+      events: [
+        event(uuid(208), null, 'docs_received', 'Sample documents received', agentId, ago(60 * 17)),
+        event(
+          uuid(209),
+          'docs_received',
+          'submitted',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 12),
+        ),
+        event(
+          uuid(210),
+          'submitted',
+          'duty_assessed',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 8),
+        ),
+        event(
+          uuid(211),
+          'duty_assessed',
+          'duty_paid',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 4),
+        ),
+        event(uuid(212), 'duty_paid', 'in_transit', 'Sample manual stage record', agentId, ago(32)),
+      ],
+    },
+    {
+      id: uuid(105),
+      tenantId: IMPORTER_TENANT,
+      importerUserId: importerId,
+      reference: 'ZCLR-2043',
+      clientName: 'Luangwa Solar Works (sample)',
+      clientContact: 'sample-contact-105@sample.invalid',
+      type: 'import',
+      stage: 'duty_paid',
+      holdReason: null,
+      origin: 'Walvis Bay',
+      destination: 'Lusaka',
+      consignment: {
+        caseKind: 'goods',
+        goods: {
+          description: 'Solar panel components (sample)',
+          quantity: 24,
+          unit: 'pallets',
+          valueMinor: 28_750_000,
+          currency: 'ZMW',
+          origin: 'Walvis Bay',
+          portOfEntry: 'Wenela',
+        },
+      },
+      assignedAgentId: agentId,
+      driverUserId: null,
+      createdAt: ago(60 * 30),
+      updatedAt: ago(60 * 3),
+      events: [
+        event(uuid(213), null, 'docs_received', 'Sample documents received', agentId, ago(60 * 28)),
+        event(
+          uuid(214),
+          'docs_received',
+          'submitted',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 20),
+        ),
+        event(
+          uuid(215),
+          'submitted',
+          'duty_assessed',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 11),
+        ),
+        event(
+          uuid(216),
+          'duty_assessed',
+          'duty_paid',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 3),
+        ),
+      ],
+    },
+    {
+      id: uuid(106),
+      tenantId: IMPORTER_TENANT,
+      importerUserId: importerId,
+      reference: 'ZCLR-2044',
+      clientName: 'Kabwe Fresh Produce (sample)',
+      clientContact: 'sample-contact-106@sample.invalid',
+      type: 'import',
+      stage: 'submitted',
+      holdReason: null,
+      origin: 'Harare',
+      destination: 'Kabwe',
+      consignment: {
+        caseKind: 'goods',
+        goods: {
+          description: 'Packaged dried beans (sample)',
+          quantity: 60,
+          unit: 'sacks',
+          valueMinor: 7_200_000,
+          currency: 'ZMW',
+          origin: 'Harare',
+          portOfEntry: 'Chirundu',
+        },
+      },
+      assignedAgentId: agentId,
+      driverUserId: null,
+      createdAt: ago(60 * 9),
+      updatedAt: ago(60 * 2),
+      events: [
+        event(uuid(217), null, 'docs_received', 'Sample documents received', agentId, ago(60 * 8)),
+        event(
+          uuid(218),
+          'docs_received',
+          'submitted',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 2),
+        ),
+      ],
+    },
+    {
+      id: uuid(107),
+      tenantId: IMPORTER_TENANT,
+      importerUserId: importerId,
+      reference: 'ZCLR-2045',
+      clientName: 'Mosi Household Imports (sample)',
+      clientContact: 'sample-contact-107@sample.invalid',
+      type: 'import',
+      stage: 'docs_received',
+      holdReason: null,
+      origin: 'Dubai',
+      destination: 'Livingstone',
+      consignment: {
+        caseKind: 'goods',
+        goods: {
+          description: 'Household water pumps (sample)',
+          quantity: 10,
+          unit: 'crates',
+          valueMinor: 11_800_000,
+          currency: 'ZMW',
+          origin: 'Dubai',
+          portOfEntry: 'Kazungula',
+        },
+      },
+      assignedAgentId: agentId,
+      driverUserId: null,
+      createdAt: ago(60 * 6),
+      updatedAt: ago(60 * 6),
+      events: [
+        event(uuid(219), null, 'docs_received', 'Sample documents received', agentId, ago(60 * 6)),
+      ],
+    },
+    {
+      id: uuid(108),
+      tenantId: IMPORTER_TENANT,
+      importerUserId: importerId,
+      reference: 'ZCLR-2046',
+      clientName: 'Northline Equipment Zambia (sample)',
+      clientContact: 'sample-contact-108@sample.invalid',
+      type: 'import',
+      stage: 'released',
+      holdReason: null,
+      origin: 'Dar es Salaam',
+      destination: 'Solwezi',
+      consignment: {
+        caseKind: 'goods',
+        goods: {
+          description: 'Small workshop equipment (sample)',
+          quantity: 5,
+          unit: 'sets',
+          valueMinor: 23_600_000,
+          currency: 'ZMW',
+          origin: 'Dar es Salaam',
+          portOfEntry: 'Nakonde',
+        },
+      },
+      assignedAgentId: agentId,
+      driverUserId: null,
+      createdAt: ago(60 * 40),
+      updatedAt: ago(60 * 7),
+      events: [
+        event(uuid(220), null, 'docs_received', 'Sample documents received', agentId, ago(60 * 39)),
+        event(
+          uuid(221),
+          'docs_received',
+          'submitted',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 30),
+        ),
+        event(
+          uuid(222),
+          'submitted',
+          'duty_assessed',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 22),
+        ),
+        event(
+          uuid(223),
+          'duty_assessed',
+          'duty_paid',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 14),
+        ),
+        event(
+          uuid(224),
+          'duty_paid',
+          'released',
+          'Sample manual stage record',
+          agentId,
+          ago(60 * 7),
+        ),
       ],
     },
   ];
@@ -313,16 +561,7 @@ function seedState(): SampleState {
       approvedAt: null,
       approvedBy: null,
       isStale: false,
-      draftFindings: [
-        {
-          code: 'quantity_mismatch',
-          field: 'consignment.quantity',
-          message: 'Quantity mismatch: the draft and the case record show different totals.',
-          severity: 'warning',
-          draftValue: '40 cartons',
-          sourceValue: '44 cartons',
-        },
-      ],
+      draftFindings: [],
       allowedActions: [...REVIEW_TRANSITIONS.in_review],
       createdAt: ago(90),
       updatedAt: ago(90),
@@ -351,15 +590,11 @@ function seedState(): SampleState {
       number: 'INV-S001',
       status: 'issued',
       currency: 'ZMW',
-      subtotalMinor: 60_000,
-      vatRateBp: 0,
-      taxMinor: 0,
       totalMinor: 60_000,
       amountPaidMinor: 0,
       balanceMinor: 60_000,
       notes: 'Synthetic agency service fee only. Not a ZRA assessment; no duty or VAT included.',
       vatVerificationStatus: 'NEEDS_VERIFICATION',
-      vatRateSourceCitation: null,
       issuedAt: ago(80),
       lines: [
         {
@@ -421,7 +656,6 @@ function seedState(): SampleState {
       rule('proof_of_purchase', 'Proof of purchase', 1, false),
       rule('packing_list', 'Packing list', 2, true),
       rule('importer_id', 'Importer identification', 3, false),
-      rule('commercial_invoice', 'Commercial invoice', 4, false),
     ],
     nextCase: 4,
     nextInvoice: 402,
@@ -675,14 +909,13 @@ export const sampleApi = {
   },
 
   approveReview(role: SampleRole, userId: string, reviewId: string): Promise<AgentReviewSummary> {
-    requireRole(role, ['client_viewer', 'agency_owner', 'agent_staff', 'platform_admin']);
     const review = findReview(reviewId);
     findVisibleShipment(role, userId, review.shipmentId);
     transition(review, 'approve', {
       state: 'approved',
       query: null,
       approvedAt: new Date().toISOString(),
-      approvedBy: sampleUser(role).email,
+      approvedBy: 'sample-agent@example.com',
     });
     notify('review.approved', `Sample review ${review.revision} approved`);
     return Promise.resolve(reviewSummaryOf(review));
@@ -767,29 +1000,6 @@ export const sampleApi = {
         ),
       ),
     );
-  },
-
-  queueStageSms(role: SampleRole, userId: string, shipmentId: string): Promise<NotificationView> {
-    requireRole(role, ['agency_owner', 'agent_staff', 'platform_admin']);
-    const shipment = findVisibleShipment(role, userId, shipmentId);
-    if (!shipment.importerUserId) {
-      throw new Error('Assign an importer before creating a status message');
-    }
-    const body = composeStageSms(shipment.reference, shipment.stage);
-    const notification: NotificationView = {
-      id: nextId('notice'),
-      eventType: 'shipment.stage_changed',
-      entityType: 'shipment',
-      entityId: shipment.id,
-      channel: 'sms_mock',
-      status: 'skipped',
-      detail: 'Simulated SMS via Zamtel shortcode. No live integration.',
-      subject: `Portlink status update for ${shipment.reference}`,
-      body,
-      createdAt: new Date().toISOString(),
-    };
-    state.notifications.unshift(notification);
-    return Promise.resolve(clone(notification));
   },
 
   listGuidance(): Promise<RegistryGuidanceView[]> {
@@ -882,7 +1092,7 @@ export const sampleApi = {
         missingMandatory: checklist.missingMandatory.length,
       }),
       notice:
-        'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Portlink does not assess duty or decide release.',
+        'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release.',
     });
   },
 
@@ -893,7 +1103,7 @@ export const sampleApi = {
       caseId,
       recorded: recordedValuation(shipment.consignment),
       notice:
-        'This is the value recorded on your case, not a customs assessment. Portlink does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.',
+        'This is the value recorded on your case, not a customs assessment. Z Clear does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.',
       review: review
         ? {
             id: review.id,

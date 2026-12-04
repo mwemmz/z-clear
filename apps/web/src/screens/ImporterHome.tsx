@@ -26,6 +26,10 @@ interface Props {
   reference: string;
   clientName: string;
   stage: ShipmentStatus;
+  origin?: string;
+  entryPoint?: string | null;
+  destination?: string;
+  simulateMovement?: boolean;
   updatedLabel?: string;
   actionText: string;
   recentCases: RecentCase[];
@@ -34,7 +38,6 @@ interface Props {
   onNewCase: () => void;
   onAgents: () => void;
   onProfile: () => void;
-  onFeaturePhone?: () => void;
   view?: ImporterView;
   onHome?: () => void;
   /** The app shell supplies navigation; standalone gallery previews keep it. */
@@ -48,6 +51,10 @@ export function ImporterHome({
   reference,
   clientName,
   stage,
+  origin = 'Chirundu / Border',
+  entryPoint,
+  destination = 'Lusaka ICD',
+  simulateMovement = false,
   updatedLabel,
   actionText,
   recentCases,
@@ -56,7 +63,6 @@ export function ImporterHome({
   onNewCase,
   onAgents,
   onProfile,
-  onFeaturePhone,
   view = 'home',
   onHome,
   hideNavigation = false,
@@ -91,19 +97,12 @@ export function ImporterHome({
         </StatusPill>
       </div>
       <p className="current-case__client">{clientName}</p>
-      <StageTrack stage={stage} updatedLabel={updatedLabel} showStageLabel={false} />
+      <StageTrack stage={stage} updatedLabel={updatedLabel} showStageLabel={false} mobileCarousel />
       <div className="current-case__footer">
         <span className="provenance">Manual agency record · ASYCUDA World</span>
-        <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-          <Button variant="primary" onClick={onOpenCase}>
-            Open case
-          </Button>
-          {onFeaturePhone ? (
-            <Button variant="secondary" onClick={onFeaturePhone}>
-              Feature phone (USSD)
-            </Button>
-          ) : null}
-        </div>
+        <Button variant="primary" onClick={onOpenCase}>
+          Open case
+        </Button>
       </div>
     </article>
   );
@@ -138,12 +137,10 @@ export function ImporterHome({
         </div>
 
         <TruckHeroVisual
-          reference={`Trailer - ${reference}`}
+          reference={`Trailer · ${reference}`}
           stage={stage}
           compartments={trailer.compartments}
           progressPct={trailer.progressPct}
-          stageNumber={trailer.stageNumber}
-          stageTotal={trailer.stageTotal}
         />
 
         <div className="home__greeting" style={{ marginTop: 'var(--space-4)' }}>
@@ -163,7 +160,14 @@ export function ImporterHome({
         </section>
 
         <div className="visual-bento" style={{ marginTop: 'var(--space-4)' }}>
-          <CorridorMapCard stage={stage} darkSheet />
+          <CorridorMapCard
+            origin={origin}
+            entryPoint={entryPoint}
+            destination={destination}
+            stage={stage}
+            darkSheet
+            simulateMovement={simulateMovement}
+          />
           <CargoBayPreview stage={stage} title="Corridor record" caption={clientName} />
         </div>
 

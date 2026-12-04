@@ -1,20 +1,8 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { isCurrentNav, phoneItemsFor } from '../app/navigation';
+import { isCurrentNav, phoneItemsFor, phoneLabelFor } from '../app/navigation';
 import { useWorkspace } from '../app/WorkspaceContext';
 
-/** Short display labels keep six destinations readable on a 360px phone. */
-const PHONE_LABELS: Record<string, string> = {
-  Dashboard: 'Home',
-  Settings: 'Profile',
-  Notifications: 'Alerts',
-  'Points & referrals': 'Rewards',
-  'Find an agent': 'Agents',
-  'My cases': 'Cases',
-  Requirements: 'Rules',
-  Guidance: 'Guide',
-};
-
-/** Phone navigation: the same destinations as the sidebar, no drawer or mock chrome. */
+/** Compact mobile navigation: the same role-specific destinations as the sidebar. */
 export function PhoneNav() {
   const { user } = useWorkspace();
   const navigate = useNavigate();
@@ -34,8 +22,10 @@ export function PhoneNav() {
             aria-current={current ? 'page' : undefined}
             onClick={() => navigate(item.path)}
           >
-            {item.icon ?? <span aria-hidden="true" />}
-            <span aria-hidden="true">{PHONE_LABELS[item.label] ?? item.label}</span>
+            <span className="bottom-nav__icon" aria-hidden="true">
+              {item.icon ?? <span className="bottom-nav__dot" />}
+            </span>
+            <span className="bottom-nav__label">{phoneLabelFor(item.label)}</span>
           </button>
         );
       })}

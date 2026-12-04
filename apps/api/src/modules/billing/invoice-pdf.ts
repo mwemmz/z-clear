@@ -15,7 +15,7 @@ function minor(amountMinor: number): string {
 
 export function renderInvoicePdf(invoice: InvoiceDetail): Buffer {
   const textLines = [
-    'Portlink',
+    'Z Clear',
     `Invoice ${invoice.number}`,
     `Status: ${invoice.status}`,
     `Issue date: ${invoice.issueDate ?? 'not issued'}`,
@@ -34,7 +34,6 @@ export function renderInvoicePdf(invoice: InvoiceDetail): Buffer {
     '',
     `Subtotal: ${minor(invoice.subtotalMinor)}`,
     `VAT: ${minor(invoice.taxMinor)} (${invoice.vatRateBp} bp, ${invoice.vatVerificationStatus})`,
-    `VAT rate source: ${invoice.vatRateSourceCitation ?? 'unset'}`,
     `Total: ${minor(invoice.totalMinor)}`,
     `Paid: ${minor(invoice.amountPaidMinor)}`,
     `Balance: ${minor(invoice.balanceMinor)}`,

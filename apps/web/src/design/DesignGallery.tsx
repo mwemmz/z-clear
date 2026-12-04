@@ -95,7 +95,7 @@ function ScreenPreview({ screen, state }: { screen: PreviewScreen; state?: State
           documentsTotal={0}
           state={state}
         >
-          <p className="hint">Sample case detail. Saved records stay behind the app login.</p>
+          <p className="hint">Sample case detail. Live records stay behind the app login.</p>
         </CaseSheet>
       );
     case 'review':
@@ -205,7 +205,7 @@ function ScreenPreview({ screen, state }: { screen: PreviewScreen; state?: State
   }
 }
 
-/** Dev-only route: every component and state, in all three themes, side by side. */
+/** Dev-only route: every component and state, in both selectable themes. */
 export function DesignGallery({ screen, state }: Props = {}) {
   const previewScreen = asScreen(screen);
   const previewState = asState(state);
@@ -228,7 +228,7 @@ export function DesignGallery({ screen, state }: Props = {}) {
       <div className="design-gallery__themes">
         {THEMES.map((theme) => (
           <section key={theme} className="design-gallery__panel" data-theme={theme}>
-            <h2>{theme === 'cocoa' ? 'Cocoa Sky' : theme}</h2>
+            <h2>{theme === 'light' ? 'Light' : 'Dark'}</h2>
 
             <div className="design-gallery__row">
               <Button variant="primary">Approve</Button>

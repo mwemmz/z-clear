@@ -76,7 +76,7 @@ export function AgentDirectory({ token, caseId, onAppointed }: Props) {
     >
       <h2 id="agent-directory-heading">Choose a clearing agent</h2>
       <p className="hint" data-testid="agent-directory-notice">
-        Agency licence status is shown as simulated, pending ZRA API. Portlink does not verify or
+        Agency licence status is shown as simulated, pending ZRA API. Z Clear does not verify or
         register agents with ZRA.
       </p>
       {error && <p className="alert">{error}</p>}

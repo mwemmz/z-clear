@@ -95,6 +95,15 @@ describe('semantic colour tokens', () => {
     expect(contrast(required(token, 'border-strong'), surface)).toBeGreaterThanOrEqual(3);
   });
 
+  it.each([
+    ['light', '#c94318', '#1b65b8'],
+    ['dark', '#f26a3d', '#58a6ff'],
+  ] as const)('%s keeps orange primary and blue informational accents', (theme, primary, info) => {
+    const tokens = themeTokens(theme);
+    expect(required(tokens, 'primary')).toBe(primary);
+    expect(required(tokens, 'info')).toBe(info);
+  });
+
   it('defines rest, hover, pressed, focus, disabled, loading and success states', () => {
     expect(baseCss).toMatch(/button:hover:not\(:disabled\)/);
     expect(baseCss).toMatch(/button:active:not\(:disabled\)/);

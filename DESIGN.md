@@ -1,5 +1,5 @@
 ---
-name: Portlink
+name: Z Clear
 description: A calm, manual case-operations console for Zambian clearing workflows
 colors:
   canvas: "#f6f8fa"
@@ -7,14 +7,13 @@ colors:
   border: "#d0d7de"
   ink: "#1f2328"
   muted-ink: "#59636e"
-  blue-accent: "#0969da"
-  blue-fill: "#ddf4ff"
+  orange-primary: "#c94318"
+  dark-orange-primary: "#f26a3d"
+  blue-info-light: "#1b65b8"
+  blue-info-dark: "#58a6ff"
   success: "#1a7f37"
   warning: "#9a6700"
   danger: "#cf222e"
-  cocoa-canvas: "#f6eedf"
-  cocoa-ink: "#3b2a20"
-  powder-blue: "#bfd9ec"
 typography:
   display:
     fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
@@ -95,17 +94,17 @@ components:
     padding: "8px 12px"
 ---
 
-# Design System: Portlink
+# Design System: Z Clear
 
 ## Overview
 
 **Creative North Star: "The Case Ledger"**
 
-Portlink is a case console, not a marketing page and not a gallery of equal cards. It takes its cues from dense, calm operations tools: a clear page title, hairline-separated rows, a small reserved accent, and one dominant next action. The screen earns trust by showing the case reference, the manual stage record, and the source of each fact before it offers anything decorative.
+Z Clear is a case console, not a marketing page and not a gallery of equal cards. It takes its cues from dense, calm operations tools: a clear page title, hairline-separated rows, a small reserved accent, and one dominant next action. The screen earns trust by showing the case reference, the manual stage record, and the source of each fact before it offers anything decorative.
 
 The visual system is deliberately quiet. Neutral surfaces and compact type carry the work; colour appears only where it encodes state or invites the single permitted action. Motion is one stage-advance moment plus small press feedback, never a flourish. Status is never colour alone: text labels, icons and provenance marks carry the meaning when colour is removed.
 
-Three themes share the same semantic token names. `light` and `dark` are neutral GitHub/Primer-influenced console palettes. `cocoa` keeps brown for text, structure and primary actions, a cream canvas, and powder blue only as a fill with brown text and a visible border.
+The selectable `light` and `dark` themes share the same semantic token names. Both use an orange-red primary and blue informational accents, with readable contrast in either mode.
 
 A decorative photographic foundation sits behind that calm console: AI-generated illustrations of a generic Southern African freight corridor, not real locations or live imagery. Every label and control is rendered above it on a surface layer via `GlassPanel` variants; settings offer Full/Dim/Off and automatic high-contrast, Save-Data and reduced-transparency overrides. Full rules live in `docs/visual-foundation.md`.
 
@@ -121,28 +120,21 @@ A decorative photographic foundation sits behind that calm console: AI-generated
 
 The palette is semantic and theme-scoped. Raw colour values live only in `apps/web/src/styles/tokens.css`; components consume `--primary`, `--surface`, `--text`, `--border` and their companions.
 
-### Primary
+### Primary and informational accents
 
-- **Blue Accent** (#0969da): The reserved action and selection colour in `light`. It marks the single primary button, the current stage node, focus rings and selected list rows. In `dark` the same role becomes #4493f8 with dark text on the fill.
-- **Blue Fill** (#ddf4ff): A quiet informational fill for the action strip, active filters and selected navigation. It always pairs with the accent-coloured text and a visible border.
+- **Orange-red primary**: #c94318 in `light` and #f26a3d in `dark`. It marks primary actions and important current states.
+- **Blue information and focus**: #1b65b8 in `light` and #58a6ff in `dark`. Blue is used for informational states and focus visibility.
 
-### Secondary
+### Neutral and status colours
 
-- **Powder Blue Fill** (#bfd9ec): In `cocoa` only, this is a fill behind brown text with a visible #8a7357 border. It is never used as a text colour or a primary action.
-- **Cocoa Ink** (#3b2a20): The structural brown used for text, borders and primary actions in the cocoa theme; `cocoa-canvas` (#f6eedf) is the cream background.
-
-### Neutral
-
-- **Canvas** (#f6f8fa): Page background in `light`; `surface` (#ffffff) is the raised row/card background.
-- **Border** (#d0d7de): Hairline structure. `border-strong` (#8c959f) is reserved for controls that need a firmer edge.
-- **Ink** (#1f2328) and **Muted Ink** (#59636e): Primary body text and supporting copy. Status text uses success, warning or danger only with an explicit label.
-- **Success** (#1a7f37), **Warning** (#9a6700), **Danger** (#cf222e): State vocabulary. Each has a soft fill token and never appears alone as the state label.
+- Light and dark canvases use neutral surfaces and readable text, with semantic border tokens for structure.
+- Success, warning, danger and information each have dedicated semantic tokens and visible labels; colour never carries status by itself.
 
 ### Named Rules
 
 **The Reserved Accent Rule.** The primary accent is used on one action and one current-selection state per view. Its rarity is the point.
 
-**The Powder-Blue Fill Rule.** In Cocoa Sky, powder blue is a fill with brown text and a visible border. It never becomes a link colour, a primary button, or a glow.
+**The Two-Theme Rule.** The application offers only Light and Dark. Theme-specific colours are consumed through semantic tokens.
 
 **The Provenance Rule.** A manual stage record always carries its source. No palette choice may make a manual update look like a live customs feed.
 

@@ -26,7 +26,7 @@ export interface CaseStatusAnswer {
 }
 
 export const CASE_STATUS_NOTICE =
-  'Stages are your agency’s manual record. Customs steps happen in ASYCUDA World; Portlink does not assess duty or decide release.';
+  'Stages are your agency’s manual record. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release.';
 
 export function caseStatusAnswers(input: CaseStatusInput): CaseStatusAnswer[] {
   const activeInvoices = input.invoices.filter((invoice) => invoice.status !== 'void');

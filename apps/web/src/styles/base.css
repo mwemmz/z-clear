@@ -333,14 +333,9 @@ p {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-raised);
+  border-radius: var(--radius-surface);
   margin-bottom: var(--space-3);
-  padding: var(--space-5);
-  transition:
-    border-color var(--dur-enter) var(--ease-out),
-    box-shadow var(--dur-enter) var(--ease-out),
-    transform var(--dur-enter) var(--ease-out);
+  padding: var(--space-4);
 }
 
 .card > h2:first-child {
@@ -382,12 +377,6 @@ p {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .card:hover {
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-overlay);
-    transform: translateY(-2px);
-  }
-
   button:hover:not(:disabled) {
     background: var(--surface-2);
     border-color: var(--primary);
@@ -401,10 +390,6 @@ p {
   .link-button:hover {
     color: var(--text);
   }
-}
-
-.card:focus-within {
-  border-color: var(--primary);
 }
 
 /* Reduced-motion handling is in accessibility.css. */

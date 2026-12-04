@@ -2,7 +2,7 @@
   "name": "@zclear/shared",
   "version": "0.0.0",
   "private": true,
-  "description": "Portlink shared domain types and pure helpers used by API and web.",
+  "description": "Z Clear shared domain types and pure helpers used by API and web.",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/cjs/index.d.ts",
@@ -31,6 +31,6 @@
     "eslint-config-prettier": "^9.1.0",
     "globals": "^15.14.0",
     "typescript-eslint": "^8.20.0",
-    "vitest": "^4.1.12"
+    "vitest": "^3.2.4"
   }
 }

@@ -7,19 +7,24 @@ describe('theme', () => {
     document.documentElement.removeAttribute('data-theme');
   });
 
-  it('validates only the three supported themes', () => {
+  it('validates only the two selectable themes', () => {
     expect(isTheme('light')).toBe(true);
     expect(isTheme('dark')).toBe(true);
-    expect(isTheme('cocoa')).toBe(true);
+    expect(isTheme('cocoa')).toBe(false);
     expect(isTheme('system')).toBe(false);
   });
 
   it('applies and remembers the chosen theme', () => {
-    applyTheme('cocoa');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('cocoa');
-    expect(document.documentElement.style.colorScheme).toBe('light');
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('cocoa');
-    expect(initialTheme()).toBe('cocoa');
+    applyTheme('dark');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(document.documentElement.style.colorScheme).toBe('dark');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
+    expect(initialTheme()).toBe('dark');
+  });
+
+  it('falls back to the system theme for an old unsupported selection', () => {
+    window.localStorage.setItem(THEME_STORAGE_KEY, 'cocoa');
+    expect(initialTheme()).toBe('light');
   });
 
   it('paints a system theme without turning it into a stored choice', () => {

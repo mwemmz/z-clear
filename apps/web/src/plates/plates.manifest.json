@@ -1,5 +1,5 @@
 {
-  "$comment": "Portlink photographic plates. AI-generated illustrations of a generic Southern African freight corridor; generation model not recorded. Not real locations, live imagery, ZRA or ASYCUDA data.",
+  "$comment": "Z Clear photographic plates. AI-generated illustrations of a generic Southern African freight corridor; generation model not recorded. Not real locations, live imagery, ZRA or ASYCUDA data.",
   "version": 1,
   "generator": "scripts/build-plates.mjs",
   "sourceMapping": {

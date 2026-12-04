@@ -1,5 +1,5 @@
 {
-  "$comment": "Portlink photo crops. Derived from the same AI-generated corridor originals; decorative only, never live imagery or ZRA/ASYCUDA data.",
+  "$comment": "Z Clear photo crops. Derived from the same AI-generated corridor originals; decorative only, never live imagery or ZRA/ASYCUDA data.",
   "version": 1,
   "generator": "scripts/build-plates.mjs",
   "aspects": {

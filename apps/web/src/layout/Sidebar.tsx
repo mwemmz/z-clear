@@ -1,16 +1,37 @@
+import { SignOut, Wrench } from '@phosphor-icons/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { isCurrentNav, navItemsFor } from '../app/navigation';
-import { useWorkspace } from '../app/WorkspaceContext';
+import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
+import { displayNameFromEmail, initialsFromEmail } from './profile';
 
-/** Flat, quiet primary navigation. No borders between items, one active fill. */
+/** Flat primary navigation with the signed-in profile on top. */
 export function Sidebar() {
-  const { user, signOut } = useWorkspace();
+  const { user, sampleRole, setDemoToolsOpen, signOut } = useWorkspace();
   const navigate = useNavigate();
   const location = useLocation();
   const items = navItemsFor(user?.role);
 
   return (
     <aside className="app-rail" data-testid="app-rail" aria-label="Primary navigation">
+      {user ? (
+        <button
+          type="button"
+          className="app-rail__profile"
+          data-testid="rail-profile"
+          aria-label={`Profile: ${user.email}`}
+          onClick={() => navigate('/settings')}
+        >
+          <span className="app-rail__avatar" aria-hidden="true">
+            {initialsFromEmail(user.email)}
+          </span>
+          <span className="app-rail__who app-rail__label">
+            <strong>{displayNameFromEmail(user.email)}</strong>
+            <small>{user.email}</small>
+            <small className="app-rail__role">{roleLabel(user.role)}</small>
+          </span>
+        </button>
+      ) : null}
+
       <nav className="app-rail__nav" aria-label="Workspace sections">
         {items.map((item) => {
           const current = isCurrentNav(location.pathname, item);
@@ -30,8 +51,22 @@ export function Sidebar() {
           );
         })}
       </nav>
+
+      {sampleRole ? (
+        <button
+          type="button"
+          className="app-rail__demo-tools"
+          aria-label="Demo tools"
+          onClick={() => setDemoToolsOpen(true)}
+        >
+          <Wrench size={20} aria-hidden="true" />
+          <span className="app-rail__label">Demo tools</span>
+        </button>
+      ) : null}
+
       <button type="button" className="app-rail__signout" aria-label="Sign out" onClick={signOut}>
-        <span>Sign out</span>
+        <SignOut size={20} aria-hidden="true" />
+        <span className="app-rail__label">Sign out</span>
       </button>
     </aside>
   );

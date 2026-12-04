@@ -149,7 +149,6 @@ describe('billing (e2e)', () => {
       status: 'draft',
       currency: 'ZMW',
       vatRateBp: 1600,
-      vatVerificationStatus: 'VERIFIED',
       subtotalMinor: 600_000,
       taxMinor: 16_000,
       totalMinor: 616_000,
@@ -241,9 +240,6 @@ describe('billing (e2e)', () => {
       status: 'draft',
       currency: 'ZMW',
       totalMinor: 616_000,
-      vatRateBp: 1600,
-      vatVerificationStatus: 'VERIFIED',
-      vatRateSourceCitation: 'https://www.zra.org.zm/tax-information/#VAT',
       amountPaidMinor: 0,
       balanceMinor: 616_000,
     });

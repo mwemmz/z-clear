@@ -6,6 +6,7 @@ const css = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8'
 const layoutCss = readFileSync(resolve(process.cwd(), 'src/styles/patterns.css'), 'utf8');
 const indexCss = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8');
 const componentsCss = readFileSync(resolve(process.cwd(), 'src/styles/components.css'), 'utf8');
+const transitCss = readFileSync(resolve(process.cwd(), 'src/styles/transit-layout.css'), 'utf8');
 const declarations = layoutCss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 function token(name: string): string | undefined {
@@ -42,19 +43,26 @@ describe('photo-first layout', () => {
     expect(declarations).toMatch(/margin-top:\s*calc\(var\(--plate-panel-overlap\)\s*\*\s*-1\)/);
   });
 
-  it('floats the desktop rail and caps content', () => {
+  it('pins the desktop rail over the header and reserves its width', () => {
     expect(declarations).toMatch(/max-width:\s*var\(--plate-content-max\)/);
-    expect(declarations).toMatch(
-      /\.shell--with-rail \.shell__body[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/,
+    expect(transitCss).toMatch(
+      /@media \(min-width:\s*48rem\)[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/,
     );
-    expect(declarations).toMatch(
-      /padding-left:\s*calc\([\s\S]*?var\(--plate-rail-inset\)[\s\S]*?var\(--plate-rail-width\)/,
+    expect(transitCss).toMatch(/position:\s*fixed/);
+    expect(transitCss).toMatch(/top:\s*0/);
+    expect(transitCss).toMatch(/left:\s*0/);
+    expect(transitCss).toMatch(/bottom:\s*0/);
+    expect(transitCss).toMatch(/z-index:\s*50/);
+    expect(transitCss).toMatch(/height:\s*100dvh/);
+    expect(transitCss).toMatch(/width:\s*var\(--plate-rail-width\)/);
+  });
+
+  it('uses compact solid frame panels without an image band', () => {
+    expect(transitCss).toMatch(/\.frame--plain \.frame__stage\s*\{[^}]*min-height:\s*0/);
+    expect(transitCss).toMatch(
+      /\.frame--plain \.frame__cockpit\s*\{[^}]*padding:\s*var\(--space-4\)/,
     );
-    expect(declarations).toMatch(/position:\s*fixed/);
-    expect(declarations).toMatch(/top:\s*var\(--plate-rail-inset\)/);
-    expect(declarations).toMatch(/left:\s*var\(--plate-rail-inset\)/);
-    expect(declarations).toMatch(/bottom:\s*var\(--plate-rail-inset\)/);
-    expect(declarations).toMatch(/width:\s*var\(--plate-rail-width\)/);
+    expect(transitCss).toMatch(/\.frame--plain \.frame__sheet\s*\{[^}]*margin-top:\s*0/);
   });
 
   it('uses a mobile solid sheet and pill nav', () => {
@@ -63,6 +71,13 @@ describe('photo-first layout', () => {
     expect(declarations).toMatch(/background:\s*var\(--solid-bg\)/);
     expect(declarations).toMatch(/border-radius:\s*var\(--radius-pill\)/);
     expect(declarations).toMatch(/max-width:\s*var\(--plate-nav-max\)/);
+  });
+
+  it('fills the shell width and stacks quick actions on phones', () => {
+    expect(transitCss).toMatch(/\.shell__body\s*\{\s*max-width:\s*none;/);
+    expect(transitCss).toMatch(
+      /@media \(max-width:\s*47\.99rem\)[\s\S]*?\.quick-vis-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/,
+    );
   });
 
   it('keeps the demo tag readable and avoids clipped stage labels', () => {

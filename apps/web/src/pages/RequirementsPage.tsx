@@ -25,7 +25,7 @@ export function RequirementsPage() {
         {isSampleToken(token) ? (
           <StatePanel
             variant="empty"
-            title="Agency account needed"
+            title="Live agency account needed"
             message="Requirements are managed through your agency's API account. The sample workspace does not send or store checklist rules."
           />
         ) : (

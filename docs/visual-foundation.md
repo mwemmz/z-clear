@@ -1,6 +1,6 @@
 # Visual foundation: photographic plates
 
-Portlink uses AI-generated **illustrations** of a generic Southern African
+Z Clear uses AI-generated **illustrations** of a generic Southern African
 freight and customs corridor as a decorative foundation behind the product UI.
 They are not real locations, not live imagery, not camera/GPS feeds and not
 ZRA or ASYCUDA material. The generation model was **not recorded** with the
@@ -56,36 +56,27 @@ supplied files, so no provider or model name is claimed here.
 
 ## Runtime system
 
-- `apps/web/src/plates/plates.ts` maps route, role and state to a scene,
-  intensity and band. Importer home, sign-in, driver check-in and every case
-  tab use a corridor plate; case payments/settings use a 160px compact band;
-  dense back-office routes use a 176px dashboard strip with solid panels;
-  global settings uses the compact band. `setPlateState()` allows one-screen
-  empty/success overrides (`6-empty`, `7-success`).
-- `BackgroundPlate` is mounted once inside `AppRoutes` so it covers sign-in
-  and the authenticated shell. It uses `picture`/`srcset` for AVIF → WebP →
-  JPEG, `object-fit: cover`, the manifest focal point, a blurred placeholder
-  underneath and one directional scrim above. On PC the scrim is strongest
-  across the left 0–55% and fades to the light subject wash by 70%; on mobile
-  it is strongest across the top 35% and bottom 15%, with a light middle. The
-  first route plate is preloaded; swaps are lazy. A load error or Photo Off
-  falls back to the token gradient.
+- `apps/web/src/plates/plates.ts` retains the generated scene registry and
+  route-selection helpers for the photo asset tooling.
+- `BackgroundPlate` renders only on `/sign-in` when no user is authenticated.
+  It uses `picture`/`srcset` for AVIF → WebP → JPEG, the manifest focal point,
+  a blurred placeholder and a directional scrim. Authenticated screens do not
+  render or preload a plate.
+- The sign-in page keeps its hero artwork. Authenticated frames and shipment
+  summary panels use solid surfaces; corridor maps remain interactive
+  OpenStreetMap content, not decorative backgrounds.
 - Theme switching swaps plate sources without a flash; opacity transitions are
   removed under `prefers-reduced-motion`.
-- Plate layer uses `html` background so it is not hidden by an opaque `body`.
 
-## Photo-first layout
+## Authenticated layout
 
-`styles/photo-layout.css` is imported last so it resolves the legacy
-shell/rail cascade. The photo owns a top band: `clamp(280px, 44vh, 460px)` for
-hero/ambient routes, `160px` for compact payments/settings, and `176px` for
-dense strips. On phones the hero band is `44vh`.
-
-Case work is capped at a `560px` cockpit inside a `1120px` content shell,
-leaving roughly 35% of the wide layout panel-free. The active case panel lifts
-`40px` into the band. At `>=80rem` the navigation rail floats `16px` from the
-viewport edges and is `232px` wide. On phones, the case sheet is solid from
-`44vh` with `28px` top corners and the bottom navigation becomes a pill.
+Authenticated pages use solid surfaces rather than decorative photo bands.
+`Frame` keeps the shared stage, cockpit and sheet structure, but photo display
+is opt-in and off for authenticated pages; its compact cockpit sits inside a
+solid card without a photo-band overlap. The desktop rail is fixed from the
+viewport top, overlays the header, and fills the viewport. It is 72px wide at
+tablet sizes and 232px on wide desktops; content reserves space beside it.
+Phones keep the solid case sheet and pill navigation.
 
 ## Surfaces and focus
 
@@ -95,17 +86,19 @@ viewport edges and is `232px` wide. On phones, the case sheet is solid from
 |---|---|
 | `glass` | General text panels, at least 90% effective opacity |
 | `solid` | Tables, forms, invoices, payment capture, review comparisons |
-| `scrim-chip` | Labels, chips and status pills over a plate |
+| `scrim-chip` | Labels and status pills over sign-in artwork |
 
 `backdrop-filter: blur(14px)` is only applied inside `@supports`, and is
 disabled when `navigator.deviceMemory <= 4`, `hardwareConcurrency <= 4`,
 `prefers-reduced-transparency` is set, or Photo is Dim/Off. Focus uses a
 two-token ring: 2px inner surface colour plus 2px outer high-contrast colour.
 
-## Photo backgrounds setting
+## Sign-in backdrop setting
 
-Settings → Profile → **Photo backgrounds** offers `Full`, `Dim`, `Off`, saved
-in `localStorage` with try/catch. Automatic overrides are visible to the user:
+Settings → Profile → **Login backdrop** offers `Full`, `Dim`, `Off`, saved in
+`localStorage` with try/catch. It controls the decorative plate behind the
+sign-in content; the sign-in hero image remains visible. Authenticated screens
+always use solid backgrounds. Automatic overrides are visible to the user:
 
 | Condition | Effective setting |
 |---|---|
@@ -114,8 +107,8 @@ in `localStorage` with try/catch. Automatic overrides are visible to the user:
 | Save-Data | Off |
 | `prefers-reduced-transparency: reduce` | Dim |
 
-`Off` disables the picture and scrim; `Dim` steps hero down to ambient and
-ambient down to dense. Reduced motion removes transitions.
+`Off` disables the plate picture and scrim; `Dim` steps hero down to ambient.
+Reduced motion removes transitions.
 
 ## Contrast automation
 
@@ -129,30 +122,17 @@ result: **213 regions, 0 failures**; the cocoa headline needs
 `--text-on-plate: #1f1610` and the dark text zone needs a 0.67 scrim to clear
 7:1 over the graded sky. Uniform 0.74–0.92 scrims have been removed.
 
-## Browser audit
+## Runtime verification
 
-`node scripts/audit-plates-playwright.mjs <round>` runs while the Vite dev
-server is up. It visits sign-in, importer, agent, admin and driver across all
-three themes, Photo Full/Dim/Off and the required `1366x768`, `1920x1080` and
-`390x844` viewports. For each case it saves a screenshot, runs axe-core, and
-checks that the plate is `aria-hidden`, that Photo Off hides both picture and
-scrim, that the double focus ring is present, and that visible text has a panel
-ancestor. The final round is `pnpm plates:matrix`, writing to
-`docs/ui-redesign-screenshots/plates/final/`. This is a dev-only harness and
-does not add a production route. It also checks that the computed `body`
-background stays transparent; an opaque `body` background hides the fixed
-negative-z-index plate. Latest run: **135 scenarios, 0 failures, 0 axe
-violations**.
+The historical multi-route plate screenshots and geometry reports describe
+the previous photo-first shell. They are not current expectations for
+authenticated screens. Focused web tests now check that sign-in retains its
+plate, authenticated routes omit it, and frame and shipment-summary panels do
+not render decorative photos. Plate-generation and contrast checks continue
+to validate the sign-in assets.
 
-`pnpm plates:geometry` runs a focused Playwright probe against the same harness.
-It checks the 0.67/0.16 scrim tokens and their directional stops, the PC
-subject/panel-free zone, the declared `-40px` case-panel overlap, mobile
-hero/compact/strip band heights, the `44vh` sheet with `28px` corners, the pill
-nav position and axe colour contrast. Latest run: **9 scenarios, 0 failures**.
-
-`pnpm plates:report` combines the plate, contrast, browser and bundle evidence
-into `docs/photo-redesign-verification.md` and fails if any gate regresses.
-`pnpm plates:verify` runs the full chain after a production build.
+The photo-era browser and geometry reports should be refreshed before using
+`pnpm plates:report` or `pnpm plates:verify` as current runtime evidence.
 
 `node scripts/lighthouse-plates.mjs` runs mobile Lighthouse audits against the
 production build and writes reports to `docs/lighthouse/`. Lighthouse numbers

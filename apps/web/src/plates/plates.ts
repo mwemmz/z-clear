@@ -7,9 +7,9 @@
  * imagery or ZRA/ASYCUDA data.
  */
 import manifestData from './plates.runtime.json';
-import type { Theme } from '../theme';
 
 export const PLATE_THEMES = ['light', 'dark', 'cocoa'] as const;
+export type PlateTheme = (typeof PLATE_THEMES)[number];
 export const PLATE_SCENES = [
   '1-signin',
   '2-dashboard',
@@ -38,7 +38,7 @@ export interface PlateVariant {
 
 /** The browser only needs this subset; CI checks read the full manifest. */
 export interface Plate {
-  theme: Theme;
+  theme: PlateTheme;
   scene: PlateScene;
   viewportClass: ViewportClass;
   widths: number[];
@@ -75,12 +75,16 @@ export function setPlateState(state: PlateState): void {
   window.dispatchEvent(new CustomEvent<PlateState>(PLATE_STATE_EVENT, { detail: state }));
 }
 
-export function plateKey(theme: Theme, scene: PlateScene, viewportClass: ViewportClass): string {
+export function plateKey(
+  theme: PlateTheme,
+  scene: PlateScene,
+  viewportClass: ViewportClass,
+): string {
   return `${theme}_${scene}_${viewportClass}`;
 }
 
 export function getPlate(
-  theme: Theme,
+  theme: PlateTheme,
   scene: PlateScene,
   viewportClass: ViewportClass,
 ): Plate | undefined {
@@ -129,7 +133,6 @@ export function selectPlate(
   }
 
   if (path === '/settings') return { scene: '2-dashboard', intensity: 'hero', band: 'compact' };
-  if (path === '/rewards') return { scene: '2-dashboard', intensity: 'dense', band: 'strip' };
   return { scene: '2-dashboard', intensity: 'dense', band: 'strip' };
 }
 

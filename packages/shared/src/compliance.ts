@@ -61,10 +61,10 @@ export interface EstimateRefusal {
 export type EstimateOutcome = EstimateSuccess | EstimateRefusal;
 
 export const COMPLIANCE_ESTIMATE_NOTICE =
-  'Illustrative estimate only. Portlink does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure.';
+  'Illustrative estimate only. Z Clear does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure.';
 
 export const COMPLIANCE_ASSISTANT_NOTICE =
-  'These are questions to confirm with your agency, not legal advice or a ZRA requirement. Portlink does not decide what customs requires or assess any amount; declarations and decisions happen in ASYCUDA World.';
+  'These are questions to confirm with your agency, not legal advice or a ZRA requirement. Z Clear does not decide what customs requires or assess any amount; declarations and decisions happen in ASYCUDA World.';
 
 const HS_CODE = /^\d{6,10}$/;
 const CURRENCY = /^[A-Z]{3}$/;

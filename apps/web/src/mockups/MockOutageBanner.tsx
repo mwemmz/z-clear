@@ -17,7 +17,7 @@ export function MockOutageBanner() {
           </p>
         </div>
       </div>
-      <p className="mock-hint">Portlink never files for you and has no live ASYCUDA status feed.</p>
+      <p className="mock-hint">Z Clear never files for you and has no live ASYCUDA status feed.</p>
     </MockScreen>
   );
 }

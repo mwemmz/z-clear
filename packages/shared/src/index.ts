@@ -10,4 +10,3 @@ export * from './valuation';
 export * from './compliance';
 export * from './loyalty';
 export * from './next-action';
-export * from './notifications';

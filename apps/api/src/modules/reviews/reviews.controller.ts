@@ -151,12 +151,7 @@ export class ReviewsController {
     @CurrentUser() user: AuthenticatedUser,
     @Req() req: Request,
   ): Promise<ImporterReviewSummary> {
-    const summary = await this.reviews.approve(
-      user.tenantId,
-      { role: user.role, userId: user.userId },
-      id,
-      metaOf(req),
-    );
+    const summary = await this.reviews.approve(user.tenantId, user.userId, id, metaOf(req));
     await this.notify.emit({
       tenantId: user.tenantId,
       shipmentId: summary.shipmentId,
@@ -164,7 +159,7 @@ export class ReviewsController {
       entityType: 'importer_review',
       entityId: summary.id,
       subject: `Review approved for shipment ${summary.shipmentId}`,
-      body: `Revision ${summary.revision} was approved.`,
+      body: `Revision ${summary.revision} was approved by the importer.`,
       audience: 'agency',
       meta: metaOf(req),
     });

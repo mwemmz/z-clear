@@ -26,15 +26,11 @@ function dimIntensity(intensity: PlateIntensity): PlateIntensity {
   return 'dense';
 }
 
-/**
- * One decorative plate layer for the whole app, mounted inside the router so
- * it covers sign-in as well as the authenticated shell. The <img> is the only
- * fetched image; gradient, scrim and transitions are CSS so a load error or a
- * Photo = Off choice falls back without a flash.
- */
+/** Decorative background artwork is limited to the sign-in screen. */
 export function BackgroundPlate() {
   const { pathname } = useLocation();
   const { user } = useWorkspace();
+  const isSignInScreen = pathname.replace(/\/+$/, '') === '/sign-in' && !user;
   const phone = usePhoneLayout();
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [photoSetting, setPhotoSetting] = useState<PhotoSetting>(
@@ -101,9 +97,9 @@ export function BackgroundPlate() {
     [pathname, user?.role, phone, plateState],
   );
   const viewportClass = phone ? 'mobile' : 'pc';
-  const plate = getPlate(theme, selection.scene, viewportClass);
+  const plate = isSignInScreen ? getPlate(theme, selection.scene, viewportClass) : undefined;
   const intensity: PlateIntensity | null =
-    photoSetting === 'off'
+    !isSignInScreen || photoSetting === 'off'
       ? null
       : photoSetting === 'dim'
         ? dimIntensity(selection.intensity)
@@ -136,10 +132,13 @@ export function BackgroundPlate() {
     const reducedTransparency = window.matchMedia?.(
       '(prefers-reduced-transparency: reduce)',
     ).matches;
-    const allowBlur = photoSetting === 'full' && !lowMemory && !lowCores && !reducedTransparency;
+    const allowBlur =
+      isSignInScreen && photoSetting === 'full' && !lowMemory && !lowCores && !reducedTransparency;
     document.documentElement.setAttribute('data-plate-blur', allowBlur ? 'on' : 'off');
     return () => document.documentElement.removeAttribute('data-plate-blur');
-  }, [photoSetting]);
+  }, [isSignInScreen, photoSetting]);
+
+  if (!isSignInScreen) return null;
 
   return (
     <div
@@ -152,7 +151,11 @@ export function BackgroundPlate() {
     >
       <div
         className="plate-layer__placeholder"
-        style={plate ? { backgroundImage: `url("${plate.placeholder}")` } : undefined}
+        style={
+          plate && photoSetting !== 'off'
+            ? { backgroundImage: `url("${plate.placeholder}")` }
+            : undefined
+        }
       />
       {visible && plate ? (
         <picture className="plate-layer__picture">

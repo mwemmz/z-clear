@@ -2,7 +2,7 @@
   "name": "z-clear",
   "version": "0.0.0",
   "private": true,
-  "description": "Portlink: multi-tenant SaaS for Zambian clearing and forwarding agents.",
+  "description": "Z Clear: multi-tenant SaaS for Zambian clearing and forwarding agents.",
   "license": "UNLICENSED",
   "packageManager": "pnpm@10.33.2",
   "engines": {
@@ -32,7 +32,6 @@
     "secrets:scan": "gitleaks detect --no-banner --redact",
     "verify:storage": "node --env-file=.env.local scripts/verify-neon-upload.mjs",
     "verify:queue": "node scripts/verify-case-queue.mjs",
-    "demo:rehearse": "node scripts/demo-rehearse.mjs",
     "verify": "pnpm format:check && pnpm lint && pnpm build && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
@@ -63,17 +62,7 @@
     "overrides": {
       "tinypool": "^2.1.2",
       "body-parser": "^2.4.0",
-      "multer": "^2.5.0",
-      "js-yaml@>=5.0.0 <=5.4.0": "5.4.1",
-      "fast-uri@>=3.0.0 <3.1.9": "3.1.9",
-      "qs@>=6.7.0 <=6.16.0": "6.16.1",
-      "minimatch@>=7.0.0 <11.0.1": "11.0.8",
-      "minimatch@>=7.4.0 <=11.0.7": "11.0.8",
-      "glob@>=9.0.0 <13.0.7": "13.0.7",
-      "glob@>=13.0.5 <=14.0.5": "14.0.6",
-      "cross-spawn@>=7.0.0 <7.1.0": "7.1.0",
-      "ws@>=8.0.0 <8.23.0": "8.23.0",
-      "terser@>=5.0.0 <5.51.3": "5.51.3"
+      "multer": "^2.5.0"
     }
   },
   "dependencies": {

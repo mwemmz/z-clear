@@ -11,7 +11,7 @@ interface Props {
   onChanged: () => Promise<void>;
 }
 
-/** API-backed version of the review draft screen, using the existing review endpoints. */
+/** Live version of the review draft screen, backed by the existing review endpoints. */
 export function ImporterReviewDecision({ token, caseId, onChanged }: Props) {
   const [review, setReview] = useState<AgentReviewSummary | null>(null);
   const [state, setState] = useState<'loading' | 'error' | 'ready'>('loading');
@@ -64,9 +64,7 @@ export function ImporterReviewDecision({ token, caseId, onChanged }: Props) {
         setMessage('');
       } else {
         await api.approveReview(token, review.id);
-        setConfirmation(
-          'Revision approved. The agency still records and files the handoff manually.',
-        );
+        setConfirmation('Draft approved. The agency still records and files the handoff manually.');
       }
       await onChanged();
       const refreshed = await api.listReviews(token, caseId);

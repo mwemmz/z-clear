@@ -3,10 +3,8 @@ import {
   Bell,
   Cards,
   CheckCircle,
-  DeviceMobile,
   FileText,
   Gear,
-  Gift,
   House,
   ListChecks,
   UserCircle,
@@ -24,6 +22,7 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
   platform_admin: [
     { label: 'Dashboard', path: '/', icon: <House size={20} />, match: '/' },
     { label: 'Cases', path: '/cases', icon: <Cards size={20} />, match: '/cases' },
+    { label: 'Agents', path: '/agents', icon: <UsersThree size={20} />, match: '/agents' },
     {
       label: 'Requirements',
       path: '/requirements',
@@ -31,12 +30,6 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
       match: '/requirements',
     },
     { label: 'Guidance', path: '/guidance', icon: <FileText size={20} />, match: '/guidance' },
-    {
-      label: 'Points & referrals',
-      path: '/rewards',
-      icon: <Gift size={20} />,
-      match: '/rewards',
-    },
     {
       label: 'Notifications',
       path: '/notifications',
@@ -50,12 +43,6 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
     { label: 'Cases', path: '/cases', icon: <Cards size={20} />, match: '/cases' },
     { label: 'Reviews', path: '/reviews', icon: <ListChecks size={20} />, match: '/reviews' },
     {
-      label: 'Points & referrals',
-      path: '/rewards',
-      icon: <Gift size={20} />,
-      match: '/rewards',
-    },
-    {
       label: 'Notifications',
       path: '/notifications',
       icon: <Bell size={20} />,
@@ -68,12 +55,6 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
     { label: 'Cases', path: '/cases', icon: <Cards size={20} />, match: '/cases' },
     { label: 'Reviews', path: '/reviews', icon: <ListChecks size={20} />, match: '/reviews' },
     {
-      label: 'Points & referrals',
-      path: '/rewards',
-      icon: <Gift size={20} />,
-      match: '/rewards',
-    },
-    {
       label: 'Notifications',
       path: '/notifications',
       icon: <Bell size={20} />,
@@ -85,22 +66,10 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
     { label: 'Home', path: '/', icon: <House size={20} />, match: '/' },
     { label: 'My cases', path: '/cases', icon: <Cards size={20} />, match: '/cases' },
     {
-      label: 'Feature phone',
-      path: '/ussd',
-      icon: <DeviceMobile size={20} />,
-      match: '/ussd',
-    },
-    {
       label: 'Find an agent',
       path: '/agents',
       icon: <UsersThree size={20} />,
       match: '/agents',
-    },
-    {
-      label: 'Points & referrals',
-      path: '/rewards',
-      icon: <Gift size={20} />,
-      match: '/rewards',
     },
     {
       label: 'Notifications',
@@ -127,8 +96,21 @@ export function navItemsFor(role: string | undefined): NavItem[] {
 export function phoneItemsFor(role: string | undefined): NavItem[] {
   const items = navItemsFor(role);
   if (role === 'driver') return items;
-  // One row, at most six destinations; shorter display labels live in PhoneNav.
-  return items.slice(0, 6);
+  return items.slice(0, 5);
+}
+
+export function phoneLabelFor(label: string): string {
+  const labels: Record<string, string> = {
+    Dashboard: 'Home',
+    'My cases': 'Cases',
+    'Find an agent': 'Find',
+    Agents: 'Find',
+    Notifications: 'Alerts',
+    Settings: 'Profile',
+    Requirements: 'Reqs',
+    Guidance: 'Help',
+  };
+  return labels[label] ?? label;
 }
 
 export function isCurrentNav(pathname: string, item: NavItem): boolean {
@@ -145,7 +127,6 @@ export function pageTitleFor(pathname: string): { title: string; crumb?: string 
   }
   if (pathname.startsWith('/cases')) return { title: 'Cases' };
   if (pathname === '/reviews') return { title: 'Reviews' };
-  if (pathname.startsWith('/rewards')) return { title: 'Points & referrals' };
   if (pathname.startsWith('/agents')) return { title: 'Find an agent' };
   if (pathname.startsWith('/requirements')) return { title: 'Requirements' };
   if (pathname.startsWith('/guidance')) return { title: 'Guidance' };
@@ -154,8 +135,6 @@ export function pageTitleFor(pathname: string): { title: string; crumb?: string 
   if (pathname.startsWith('/status')) return { title: 'Status and limits' };
   if (pathname.startsWith('/check-in')) return { title: 'Check-in' };
   if (pathname.startsWith('/demo')) return { title: 'Demo tools' };
-  if (pathname.startsWith('/ussd')) return { title: 'Feature phone' };
-  if (pathname.startsWith('/agent-check')) return { title: 'Agent-assisted check' };
   return { title: 'Not found' };
 }
 

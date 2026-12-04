@@ -1,11 +1,10 @@
-import { SHIPMENT_STATUS_LABELS } from '@zclear/shared';
+import { SHIPMENT_STATUSES, SHIPMENT_STATUS_LABELS, type ShipmentStatus } from '@zclear/shared';
 import { useNavigate } from 'react-router-dom';
-import { goodsSummary, importerStepIndex } from '../app/case-copy';
+import { entryPointFor, goodsSummary, importerStepIndex } from '../app/case-copy';
 import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
 import { cropForRole } from '../config/photoStory';
 import { formatDateTime, relativeTimeFor } from '../presentation';
 import { DriverCheckIn } from '../DriverCheckIn';
-import { ProgrammeCard } from '../ProgrammeCard';
 import { RoleHome } from '../RoleHome';
 import { ImporterHome } from '../screens';
 import { Button, ImporterProgress, StatePanel } from '../ui';
@@ -16,10 +15,165 @@ import {
   trailerMetricsForStage,
 } from '../visuals/LogisticsVisuals';
 
+interface PlatformAdminOverviewProps {
+  shipments: ReadonlyArray<{ stage: ShipmentStatus }>;
+  onOpenCases: () => void;
+  onOpenStatus: () => void;
+}
+
+function PlatformAdminOverview({
+  shipments,
+  onOpenCases,
+  onOpenStatus,
+}: PlatformAdminOverviewProps) {
+  const total = shipments.length;
+  const counts = new Map<ShipmentStatus, number>(
+    SHIPMENT_STATUSES.map((stage) => [stage, 0] as const),
+  );
+  for (const shipment of shipments) {
+    counts.set(shipment.stage, (counts.get(shipment.stage) ?? 0) + 1);
+  }
+
+  const metrics = [
+    {
+      id: 'cases',
+      label: 'Loaded cases',
+      value: total,
+      tone: 'primary',
+    },
+    {
+      id: 'transit',
+      label: 'In transit',
+      value: counts.get('in_transit') ?? 0,
+      tone: 'info',
+    },
+    {
+      id: 'delivered',
+      label: 'Delivered',
+      value: counts.get('delivered') ?? 0,
+      tone: 'success',
+    },
+    {
+      id: 'hold',
+      label: 'On hold',
+      value: counts.get('on_hold') ?? 0,
+      tone: 'warning',
+    },
+  ] as const;
+
+  return (
+    <section
+      className="platform-admin-overview"
+      data-testid="platform-admin-dashboard"
+      aria-labelledby="platform-admin-heading"
+    >
+      <header className="platform-admin-overview__header">
+        <div className="platform-admin-overview__copy">
+          <span className="eyebrow">Platform workspace</span>
+          <h2 id="platform-admin-heading">Operations overview</h2>
+          <p>
+            Counts and stage shares from {total} currently loaded {total === 1 ? 'case' : 'cases'}.
+          </p>
+        </div>
+        <div className="platform-admin-overview__actions" role="group" aria-label="Quick actions">
+          <Button variant="primary" onClick={onOpenCases}>
+            Open case queue
+          </Button>
+          <Button variant="secondary" onClick={onOpenStatus}>
+            Status and limits
+          </Button>
+        </div>
+      </header>
+
+      <div className="platform-admin-metrics" role="group" aria-label="Case metrics">
+        {metrics.map((metric) => {
+          const share = total > 0 ? Math.round((metric.value / total) * 1000) / 10 : null;
+          const hint =
+            metric.id === 'cases'
+              ? 'In the current case list'
+              : share === null
+                ? 'No cases loaded yet'
+                : `${share}% of loaded cases`;
+
+          return (
+            <article
+              className="card platform-admin-metric"
+              data-tone={metric.tone}
+              data-testid={`admin-metric-${metric.id}`}
+              key={metric.id}
+            >
+              <span className="platform-admin-metric__label">{metric.label}</span>
+              <strong className="platform-admin-metric__value">{metric.value}</strong>
+              <span className="platform-admin-metric__hint">{hint}</span>
+            </article>
+          );
+        })}
+      </div>
+
+      <section className="card platform-admin-stage-panel" aria-labelledby="admin-stage-heading">
+        <header className="platform-admin-stage-panel__header">
+          <div>
+            <h3 id="admin-stage-heading">Case stage distribution</h3>
+            <p>Share of cases currently loaded in this workspace.</p>
+          </div>
+          <span className="platform-admin-stage-panel__total">
+            {total} {total === 1 ? 'case' : 'cases'}
+          </span>
+        </header>
+
+        {total === 0 ? (
+          <p className="platform-admin-stage-panel__empty" role="status">
+            No cases are loaded yet. Stage percentages will appear when cases are available.
+          </p>
+        ) : (
+          <ol className="platform-admin-stage-chart">
+            {SHIPMENT_STATUSES.map((stage) => {
+              const count = counts.get(stage) ?? 0;
+              const share = Math.round((count / total) * 1000) / 10;
+              return (
+                <li
+                  className="platform-admin-stage-chart__item"
+                  data-testid={`admin-stage-${stage}`}
+                  key={stage}
+                >
+                  <div className="platform-admin-stage-chart__summary">
+                    <span>{SHIPMENT_STATUS_LABELS[stage]}</span>
+                    <span>
+                      {count} {count === 1 ? 'case' : 'cases'} · <strong>{share}%</strong>
+                    </span>
+                  </div>
+                  <div className="platform-admin-stage-chart__track" aria-hidden="true">
+                    <span
+                      className="platform-admin-stage-chart__fill"
+                      data-stage={stage}
+                      style={{ width: `${share}%` }}
+                    />
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </section>
+    </section>
+  );
+}
+
 /** One dashboard per audience, with compact counts and a single next action. */
 export function DashboardPage() {
-  const { user, current, detail, shipments, busy, token, actionFor, openTarget, handleCheckedIn } =
-    useWorkspace();
+  const {
+    user,
+    current,
+    detail,
+    shipments,
+    error,
+    busy,
+    token,
+    sampleRole,
+    actionFor,
+    openTarget,
+    handleCheckedIn,
+  } = useWorkspace();
   const navigate = useNavigate();
 
   if (!user) return <StatePanel variant="loading" />;
@@ -69,6 +223,10 @@ export function DashboardPage() {
           reference={current.reference}
           clientName={current.clientName}
           stage={current.stage}
+          origin={current.origin ?? 'Border'}
+          entryPoint={entryPointFor(current.consignment)}
+          destination={current.destination ?? 'Lusaka ICD'}
+          simulateMovement={Boolean(sampleRole)}
           updatedLabel={relativeTimeFor(current.updatedAt)}
           actionText={`${action.label} · ${action.detail}`}
           recentCases={shipments
@@ -79,16 +237,19 @@ export function DashboardPage() {
           onNewCase={() => navigate('/cases?new=1')}
           onAgents={() => navigate('/agents')}
           onProfile={() => navigate('/settings')}
-          onFeaturePhone={() => navigate('/ussd')}
           hideNavigation
-        >
-          <ProgrammeCard onOpen={() => navigate('/rewards')} />
-        </ImporterHome>
+        />
       </div>
     );
   }
 
-  if (shipments.length === 0) {
+  const isAdmin = user.role === 'platform_admin';
+
+  if (isAdmin && shipments.length === 0 && error) {
+    return <StatePanel variant="error" title="Cases could not be loaded" message={error} />;
+  }
+
+  if (shipments.length === 0 && !isAdmin) {
     return (
       <StatePanel
         variant="empty"
@@ -103,18 +264,23 @@ export function DashboardPage() {
     );
   }
 
-  const isAdmin = user.role === 'platform_admin';
+  if (isAdmin) {
+    return (
+      <PlatformAdminOverview
+        shipments={shipments}
+        onOpenCases={() => navigate('/cases')}
+        onOpenStatus={() => navigate('/status')}
+      />
+    );
+  }
+
   const action = current ? actionFor(current) : null;
   const trailer = current ? trailerMetricsForStage(current.stage) : null;
-  const recentActivity = (detail?.events ?? []).map((event) => ({
-    label: SHIPMENT_STATUS_LABELS[event.toStage],
-    meta: `${formatDateTime(event.createdAt) ?? 'Time not recorded'} · agency record`,
-  }));
 
   return (
     <RoleHome
-      eyebrow={isAdmin ? 'Platform workspace' : 'Agency workspace'}
-      heading={isAdmin ? 'Operations overview' : 'Your workspace'}
+      eyebrow="Agency workspace"
+      heading="Your workspace"
       description="Manual case records, reviews and stage history for this account."
       photo={cropForRole(user.role)}
       visualHero={
@@ -125,14 +291,18 @@ export function DashboardPage() {
               stage={current.stage}
               compartments={trailer.compartments}
               progressPct={trailer.progressPct}
-              stageNumber={trailer.stageNumber}
-              stageTotal={trailer.stageTotal}
             />
             <div className="visual-bento">
-              <CorridorMapCard stage={current.stage} />
+              <CorridorMapCard
+                origin={current.origin ?? 'Border'}
+                entryPoint={entryPointFor(current.consignment)}
+                destination={current.destination ?? 'Lusaka ICD'}
+                stage={current.stage}
+                simulateMovement={Boolean(sampleRole)}
+              />
               <CargoBayPreview
                 stage={current.stage}
-                title="Corridor record"
+                title="Active corridor"
                 caption={`${current.clientName} · ${goodsSummary(current.consignment)}`}
               />
             </div>
@@ -159,7 +329,10 @@ export function DashboardPage() {
           onClick: () => current && navigate(`/cases/${current.id}/review`),
         },
       ]}
-      activity={recentActivity}
+      activity={(detail?.events ?? []).map((event) => ({
+        label: SHIPMENT_STATUS_LABELS[event.toStage],
+        meta: `${formatDateTime(event.createdAt) ?? 'Time not recorded'} · agency record`,
+      }))}
       actions={[
         {
           label: 'Open case queue',
@@ -170,11 +343,10 @@ export function DashboardPage() {
           label: 'Status and limits',
           onClick: () => navigate('/status'),
         },
-        ...(isAdmin ? [] : [{ label: 'Guidance', onClick: () => navigate('/guidance') }]),
+        { label: 'Guidance', onClick: () => navigate('/guidance') },
       ]}
     >
-      <ProgrammeCard onOpen={() => navigate('/rewards')} />
-      {!isAdmin && action ? (
+      {action ? (
         <section className="card needs-action" aria-labelledby="needs-action-heading">
           <span className="eyebrow">Needs your action</span>
           <h2 id="needs-action-heading">{action.detail}</h2>

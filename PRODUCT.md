@@ -19,7 +19,7 @@ The site is used in Zambia around customs clearance work, often on phones and to
 
 ## Product Purpose
 
-Portlink is the workflow around customs: documents, client updates, quotes, invoicing, history, and a one-way handoff export. It does not replace, scrape, automate, or claim live status from ASYCUDA World. Customs assessment and release happen in ASYCUDA; stage updates in Portlink are manual.
+Z Clear is the workflow around customs: documents, client updates, quotes, invoicing, history, and a one-way handoff export. It does not replace, scrape, automate, or claim live status from ASYCUDA World. Customs assessment and release happen in ASYCUDA; stage updates in Z Clear are manual.
 
 Success means an importer can understand the current case and next action without guessing, an agent can move work forward without leaving the workflow, and nobody mistakes sample figures or mock channels for official ZRA data.
 
@@ -44,7 +44,7 @@ Confirmed from `AGENTS.md` and the current implementation:
 
 - TypeScript, NestJS API (`apps/api`), React + Vite client (`apps/web`), shared domain package (`packages/shared`).
 - Versioned REST under `/api/v1`; no API contract changes for UI work.
-- Three complete themes: `light`, `dark`, `cocoa`. Raw colour values live only in `apps/web/src/styles/tokens.css`; components consume semantic tokens.
+- Two selectable themes: `light` and `dark`. Both use an orange-red primary with blue informational accents. Raw colour values live in `apps/web/src/styles/tokens.css`; components consume semantic tokens.
 - Theme default follows `prefers-color-scheme`, choice is remembered in `localStorage`, applied before first paint, and switchers stay in sync.
 - Touch targets are at least 44px; focus, hover, pressed, disabled, loading, and error states are explicit.
 - English first, with strings structured for future Bemba/Nyanja; no invented duty, tax, or customs figures.
@@ -57,7 +57,7 @@ Confirmed from `AGENTS.md` and the current implementation:
 
 ## Brand Commitments
 
-- Product name: Portlink.
+- Product name: Z Clear.
 - No supplied logo, photography, or brand illustration in the repository; do not invent official-looking marks or ZRA endorsement.
 - Voice is plain, operational, and honest. Labels name the action; errors name the problem and the recovery.
 
@@ -81,7 +81,7 @@ No real customer data, official ZRA figures, or new commercial claims are availa
 
 ## Accessibility & Inclusion
 
-- WCAG AA contrast for text and controls across all three themes.
+- WCAG AA contrast for text and controls across both selectable themes.
 - 44px minimum interactive targets and visible keyboard focus.
 - `prefers-reduced-motion` honoured; motion communicates state only.
 - Plain English now, with string structure ready for Bemba and Nyanja later.

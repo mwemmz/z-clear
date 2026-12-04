@@ -1,5 +1,5 @@
 /**
- * Build the photographic background plate pipeline for Portlink.
+ * Build the photographic background plate pipeline for Z Clear.
  *
  * Sources: design/plates-src/{theme}_{scene}_{pc|mobile}.jpg
  * Originals: design/plates-src/originals/ (copies of the supplied photos)
@@ -753,7 +753,7 @@ async function main() {
     const cropResult = await buildCrops();
     const cropsManifest = {
       $comment:
-        'Portlink photo crops. Derived from the same AI-generated corridor originals; decorative only, never live imagery or ZRA/ASYCUDA data.',
+        'Z Clear photo crops. Derived from the same AI-generated corridor originals; decorative only, never live imagery or ZRA/ASYCUDA data.',
       version: cropsConfig.version,
       generator: 'scripts/build-plates.mjs',
       aspects: cropsConfig.aspects,
@@ -788,7 +788,7 @@ async function main() {
 
   const manifest = {
     $comment:
-      'Portlink photographic plates. AI-generated illustrations of a generic Southern African freight corridor; generation model not recorded. Not real locations, live imagery, ZRA or ASYCUDA data.',
+      'Z Clear photographic plates. AI-generated illustrations of a generic Southern African freight corridor; generation model not recorded. Not real locations, live imagery, ZRA or ASYCUDA data.',
     version: manifestVersion,
     generator: 'scripts/build-plates.mjs',
     sourceMapping: sourceMap,
@@ -847,7 +847,7 @@ async function main() {
   const cropResult = await buildCrops();
   const cropsManifest = {
     $comment:
-      'Portlink photo crops. Derived from the same AI-generated corridor originals; decorative only, never live imagery or ZRA/ASYCUDA data.',
+      'Z Clear photo crops. Derived from the same AI-generated corridor originals; decorative only, never live imagery or ZRA/ASYCUDA data.',
     version: cropsConfig.version,
     generator: 'scripts/build-plates.mjs',
     aspects: cropsConfig.aspects,

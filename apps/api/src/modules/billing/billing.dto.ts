@@ -157,7 +157,6 @@ export interface InvoiceDetail {
   exchangeRate: string | null;
   vatRateBp: number;
   vatVerificationStatus: string;
-  vatRateSourceCitation: string | null;
   subtotalMinor: number;
   taxMinor: number;
   totalMinor: number;

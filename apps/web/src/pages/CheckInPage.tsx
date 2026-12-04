@@ -1,4 +1,5 @@
 import { useWorkspace } from '../app/WorkspaceContext';
+import { entryPointFor } from '../app/case-copy';
 import { cropForRole } from '../config/photoStory';
 import { DriverCheckIn } from '../DriverCheckIn';
 import { Button, StatePanel } from '../ui';
@@ -8,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 
 /** A driver gets one page and one manual check-in, nothing else. */
 export function CheckInPage() {
-  const { token, detail, handleCheckedIn } = useWorkspace();
+  const { token, detail, sampleRole, handleCheckedIn } = useWorkspace();
   const navigate = useNavigate();
 
   return (
@@ -24,9 +25,11 @@ export function CheckInPage() {
           <div style={{ marginBottom: 'var(--space-4)' }}>
             <CorridorMapCard
               origin={detail.origin ?? 'Border'}
+              entryPoint={entryPointFor(detail.consignment)}
               destination={detail.destination ?? 'Lusaka ICD'}
               stage={detail.stage}
               darkSheet
+              simulateMovement={Boolean(sampleRole)}
             />
           </div>
         ) : null}

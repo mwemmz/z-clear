@@ -7,7 +7,7 @@ import { VisualPageFrame } from '../visuals/VisualPageFrame';
 
 /** Settings/profile is its own screen, not a header menu destination only. */
 export function SettingsPage() {
-  const { user, signOut } = useWorkspace();
+  const { user, sampleRole, setDemoToolsOpen, signOut } = useWorkspace();
   const navigate = useNavigate();
   if (!user) return <StatePanel variant="loading" />;
 
@@ -42,6 +42,7 @@ export function SettingsPage() {
           roleLabel={roleLabel(user.role)}
           onSignOut={signOut}
           onStatusLimits={() => navigate('/status')}
+          onOpenDemoTools={sampleRole ? () => setDemoToolsOpen(true) : undefined}
         />
       </VisualPageFrame>
     </section>

@@ -23,6 +23,32 @@ describe('StageTrack', () => {
     expect(container.querySelector('.stage-track')).toHaveAttribute('data-hide-label');
   });
 
+  it('renders the mobile carousel in stage order and marks the current stage', () => {
+    const { container } = render(
+      <StageTrack stage="duty_assessed" updatedLabel="1 hour ago" mobileCarousel />,
+    );
+    const cards = container.querySelectorAll('.stage-track__card');
+    const names = Array.from(container.querySelectorAll('.stage-track__card-title')).map(
+      (title) => title.textContent,
+    );
+
+    expect(names).toEqual([
+      'Docs',
+      'Submitted',
+      'Duty assessed',
+      'Duty paid',
+      'Released',
+      'In transit',
+      'Delivered',
+    ]);
+    expect(cards).toHaveLength(7);
+    expect(cards[2]).toHaveAttribute('aria-current', 'step');
+    expect(cards[2]).toHaveAttribute('data-state', 'current');
+    expect(container.querySelector('.stage-track__caption')).toHaveTextContent(
+      'Updated 1 hour ago',
+    );
+  });
+
   it('animates only after a stage change', () => {
     vi.useFakeTimers();
     const { container, rerender } = render(<StageTrack stage="docs_received" />);
@@ -34,9 +60,10 @@ describe('StageTrack', () => {
   });
 
   it('keeps held cases explicit without pretending a customs decision happened', () => {
-    const { container } = render(<StageTrack stage="on_hold" />);
+    const { container } = render(<StageTrack stage="on_hold" mobileCarousel />);
     expect(container.querySelector('.stage-track')).toHaveAttribute('data-held');
     expect(container.querySelector('.stage-track__caption')).toHaveTextContent('On hold');
     expect(container.querySelector('[aria-current="step"]')).not.toBeInTheDocument();
+    expect(container.querySelector('.stage-track__card[aria-current="step"]')).toBeNull();
   });
 });

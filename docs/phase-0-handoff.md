@@ -56,11 +56,8 @@ reload callback and guard stale approval. API e2e stale tests were untouched.
 
 - No ZRA / ASYCUDA integration, scraping, automation or live status feed.
   `integrations/` remains **absent**, not merely empty.
-- Importer `client_viewer` held `review:read` and `review:query` but not
-  `review:approve` in Phase 0; live approval returned `403`. **Superseded by
-  Task 2:** importers now hold `review:approve` for their own assigned case's
-  current revision only, with stale/blocked revisions still rejected; staff keep
-  tenant-wide approval.
+- Importer `client_viewer` holds `review:read` and `review:query` but not
+  `review:approve`; live approval returns `403`. No permission was widened for UI.
 - Loyalty / points / referrals remain read-only and inert. No earning values,
   redemption, expiry, rewards or incentives were introduced.
 - AI remains behind `FEATURE_AI` with deterministic fallback; SMS mock sends

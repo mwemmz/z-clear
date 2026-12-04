@@ -1,4 +1,4 @@
-import { Coffee, Moon, Sun } from '@phosphor-icons/react';
+import { Moon, Sun } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import {
   applyTheme,
@@ -12,14 +12,13 @@ import {
 const OPTIONS: Array<{ value: Theme; label: string; icon: typeof Sun }> = [
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: Moon },
-  { value: 'cocoa', label: 'Cocoa Sky', icon: Coffee },
 ];
 
 interface Props {
   compact?: boolean;
 }
 
-/** Three-option control used in the header menu and the profile section. */
+/** Two-option control used in the header menu and the profile section. */
 export function ThemeSwitcher({ compact = false }: Props) {
   const [theme, setTheme] = useState<Theme>(initialTheme);
 

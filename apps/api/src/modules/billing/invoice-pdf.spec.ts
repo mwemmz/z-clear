@@ -9,20 +9,19 @@ function sample(): InvoiceDetail {
     quoteId: null,
     number: 'INV-2026-0001',
     currency: 'ZMW',
-    status: 'draft',
-    issueDate: null,
+    status: 'issued',
+    issueDate: '2026-11-26',
     dueDate: null,
     notes: null,
     exchangeRate: null,
-    vatRateBp: 0,
+    vatRateBp: 1600,
     vatVerificationStatus: 'NEEDS_VERIFICATION',
-    vatRateSourceCitation: null,
     subtotalMinor: 600_000,
-    taxMinor: 0,
-    totalMinor: 600_000,
+    taxMinor: 16_000,
+    totalMinor: 616_000,
     amountPaidMinor: 0,
-    balanceMinor: 600_000,
-    issuedAt: null,
+    balanceMinor: 616_000,
+    issuedAt: '2026-11-26T08:00:00.000Z',
     voidedAt: null,
     voidReason: null,
     lines: [
@@ -34,7 +33,7 @@ function sample(): InvoiceDetail {
         unitAmountMinor: 100_000,
         lineAmountMinor: 100_000,
         isTaxable: true,
-        taxMinor: 0,
+        taxMinor: 16_000,
         sortOrder: 1,
       },
     ],
@@ -49,9 +48,8 @@ describe('renderInvoicePdf', () => {
     const pdf = renderInvoicePdf(sample()).toString('latin1');
     expect(pdf.startsWith('%PDF-1.4')).toBe(true);
     expect(pdf).toContain('INV-2026-0001');
-    expect(pdf).toContain('6000.00');
+    expect(pdf).toContain('6160.00');
     expect(pdf).toContain('NEEDS_VERIFICATION');
-    expect(pdf).toContain('VAT rate source: unset');
     expect(pdf).toContain('xref');
     expect(pdf.endsWith('%%EOF\n')).toBe(true);
   });

@@ -22,7 +22,6 @@ import {
   messageOf,
   sampleRoleFromToken,
   type AppointmentResult,
-  type LoginResponse,
   type SampleRole,
   type ShipmentDetail,
   type ShipmentSummary,
@@ -64,17 +63,12 @@ interface WorkspaceValue {
   busy: boolean;
   loading: boolean;
   sampleRole: SampleRole | null;
-  /** Role whose shipment list is currently loaded; null while a switch loads. */
-  dataRole: string | null;
   appointmentNotice: string | null;
   caseRefreshKey: number;
   demoToolsOpen: boolean;
   setDemoToolsOpen: (open: boolean) => void;
-  demoGuideOpen: boolean;
-  startDemoGuide: () => Promise<void>;
-  closeDemoGuide: () => void;
   login: (event: FormEvent<HTMLFormElement>) => Promise<void>;
-  loginSample: (role: SampleRole, reset?: boolean) => Promise<LoginResponse | null>;
+  loginSample: (role: SampleRole, reset?: boolean) => Promise<void>;
   signOut: () => void;
   resetSample: () => Promise<void>;
   refreshCase: (remount?: boolean) => Promise<void>;
@@ -112,8 +106,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [appointmentNotice, setAppointmentNotice] = useState<string | null>(null);
   const [caseRefreshKey, setCaseRefreshKey] = useState(0);
   const [demoToolsOpen, setDemoToolsOpen] = useState(false);
-  const [demoGuideOpen, setDemoGuideOpen] = useState(false);
-  const [dataRole, setDataRole] = useState<string | null>(null);
   const createdCaseRef = useRef(false);
   const openFirstRoleRef = useRef<string | null>(null);
 
@@ -126,9 +118,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       return;
     }
     let cancelled = false;
-    // Sample-role changes already update the user synchronously; keep the
-    // guided-demo shell mounted while the local sample data refreshes.
-    setLoading(!sampleRoleFromToken(token));
+    setLoading(true);
     void (async () => {
       try {
         const [profile, list] = await Promise.all([api.me(token), api.listShipments(token)]);
@@ -142,7 +132,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           const deepLinkId = /^#\/cases\/([^/]+)/.exec(window.location.hash)?.[1] ?? null;
           setSelectedId(profile.role === 'driver' ? (list[0]?.id ?? null) : deepLinkId);
         }
-        setDataRole(profile.role);
         setError(null);
         if (openFirstRoleRef.current) {
           const role = openFirstRoleRef.current;
@@ -161,9 +150,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         setShipments([]);
         setSelectedId(null);
         setDetail(null);
-        setDataRole(null);
         setDemoToolsOpen(false);
-        setDemoGuideOpen(false);
         setError(
           `${messageOf(cause)}. Session cleared — sign in again or open the sample workspace.`,
         );
@@ -185,10 +172,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   }, [location.pathname, selectedId]);
 
   useEffect(() => {
-    // Wait for the session probe to confirm the token. A deep link arrives
-    // before `/auth/me` resolves, so fetching the case first would fire a
-    // guaranteed 401 with an expired token and race the session-clear error.
-    if (!token || !user || !selectedId) {
+    if (!token || !selectedId) {
       setDetail(null);
       return;
     }
@@ -210,7 +194,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [token, user, selectedId]);
+  }, [token, selectedId]);
 
   const login = useCallback(async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -237,36 +221,29 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const loginSample = useCallback(
-    async (role: SampleRole, reset = true): Promise<LoginResponse | null> => {
-      setBusy(true);
-      setError(null);
-      createdCaseRef.current = false;
+  const loginSample = useCallback(async (role: SampleRole, reset = true): Promise<void> => {
+    setBusy(true);
+    setError(null);
+    createdCaseRef.current = false;
+    openFirstRoleRef.current = null;
+    try {
+      if (reset) await api.resetSample();
+      const result = await api.loginSample(role);
+      sessionStorage.setItem(TOKEN_KEY, result.accessToken);
+      openFirstRoleRef.current = result.user.role;
+      setToken(result.accessToken);
+      setUser(result.user);
+      setSelectedId(null);
+      setDetail(null);
+      setAppointmentNotice(null);
+      setDemoToolsOpen(false);
+    } catch (cause) {
       openFirstRoleRef.current = null;
-      try {
-        if (reset) await api.resetSample();
-        const result = await api.loginSample(role);
-        const previousToken = sessionStorage.getItem(TOKEN_KEY);
-        sessionStorage.setItem(TOKEN_KEY, result.accessToken);
-        if (previousToken !== result.accessToken) setDataRole(null);
-        openFirstRoleRef.current = reset ? result.user.role : null;
-        setToken(result.accessToken);
-        setUser(result.user);
-        setSelectedId(null);
-        setDetail(null);
-        setAppointmentNotice(null);
-        setDemoToolsOpen(false);
-        return result;
-      } catch (cause) {
-        openFirstRoleRef.current = null;
-        setError(messageOf(cause));
-        return null;
-      } finally {
-        setBusy(false);
-      }
-    },
-    [],
-  );
+      setError(messageOf(cause));
+    } finally {
+      setBusy(false);
+    }
+  }, []);
 
   const signOut = useCallback(() => {
     sessionStorage.removeItem(TOKEN_KEY);
@@ -277,10 +254,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setShipments([]);
     setSelectedId(null);
     setDetail(null);
-    setDataRole(null);
     setError(null);
     setDemoToolsOpen(false);
-    setDemoGuideOpen(false);
     setCaseRefreshKey((value) => value + 1);
     navigate('/', { replace: true });
   }, [navigate]);
@@ -311,15 +286,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       setBusy(false);
     }
   }, [refreshCase, sampleRole]);
-
-  const startDemoGuide = useCallback(async (): Promise<void> => {
-    const result = await loginSample('client_viewer', true);
-    if (result) setDemoGuideOpen(true);
-  }, [loginSample]);
-
-  const closeDemoGuide = useCallback((): void => {
-    setDemoGuideOpen(false);
-  }, []);
 
   const createCase = useCallback(
     (shipment: ShipmentSummary): void => {
@@ -411,14 +377,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       busy,
       loading,
       sampleRole,
-      dataRole,
       appointmentNotice,
       caseRefreshKey,
       demoToolsOpen,
       setDemoToolsOpen,
-      demoGuideOpen,
-      startDemoGuide,
-      closeDemoGuide,
       login,
       loginSample,
       signOut,
@@ -437,11 +399,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       appointmentNotice,
       busy,
       caseRefreshKey,
-      closeDemoGuide,
       createCase,
       current,
-      dataRole,
-      demoGuideOpen,
       demoToolsOpen,
       detail,
       error,
@@ -457,7 +416,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       selectCase,
       shipments,
       signOut,
-      startDemoGuide,
       token,
       user,
     ],

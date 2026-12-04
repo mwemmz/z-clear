@@ -1,18 +1,33 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { usePhoneLayout } from '../app/usePhoneLayout';
 import { useWorkspace } from '../app/WorkspaceContext';
-import { CaseCopilotDrawer } from '../demo/copilot/CaseCopilotDrawer';
-import { DemoGuide } from '../demo/DemoGuide';
 import { DemoToolsDrawer } from './DemoToolsDrawer';
+import { MobileMenuDrawer } from './MobileMenuDrawer';
 import { PhoneNav } from './PhoneNav';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 
 /** Persistent shell around every authenticated page. */
 export function AppShell() {
-  const { user, error, appointmentNotice, dismissAppointmentNotice, demoGuideOpen } =
-    useWorkspace();
+  const {
+    user,
+    error,
+    appointmentNotice,
+    dismissAppointmentNotice,
+    sampleRole,
+    loginSample,
+    signOut,
+  } = useWorkspace();
   const phone = usePhoneLayout();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
+
+  useEffect(() => {
+    if (!phone) closeMobileMenu();
+  }, [phone, closeMobileMenu]);
 
   return (
     <main
@@ -22,7 +37,11 @@ export function AppShell() {
       <a className="skip-link" href="#case-content">
         Skip to case details
       </a>
-      <Topbar />
+      <Topbar
+        menuOpen={mobileMenuOpen}
+        menuButtonRef={menuButtonRef}
+        onMenuOpen={() => setMobileMenuOpen(true)}
+      />
 
       <div className="shell__body">
         {!phone && <Sidebar />}
@@ -45,8 +64,15 @@ export function AppShell() {
       </div>
 
       <DemoToolsDrawer />
-      <CaseCopilotDrawer />
-      {demoGuideOpen ? <DemoGuide /> : null}
+      <MobileMenuDrawer
+        open={phone && mobileMenuOpen}
+        menuButtonRef={menuButtonRef}
+        onClose={closeMobileMenu}
+        user={user}
+        sampleRole={sampleRole}
+        loginSample={loginSample}
+        signOut={signOut}
+      />
       {phone && <PhoneNav />}
     </main>
   );

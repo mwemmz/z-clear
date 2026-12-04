@@ -5,8 +5,7 @@ import { useWorkspace } from '../app/WorkspaceContext';
 
 /** Sample-only drawer. Prototype controls are reachable but never primary chrome. */
 export function DemoToolsDrawer() {
-  const { demoToolsOpen, setDemoToolsOpen, sampleRole, loginSample, resetSample, startDemoGuide } =
-    useWorkspace();
+  const { demoToolsOpen, setDemoToolsOpen, sampleRole, loginSample, resetSample } = useWorkspace();
   const navigate = useNavigate();
   const asideRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -89,27 +88,6 @@ export function DemoToolsDrawer() {
           </button>
         </div>
         <nav className="demo-drawer__links" aria-label="Prototype screens">
-          <button type="button" onClick={() => void startDemoGuide()}>
-            Start guided demo
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setDemoToolsOpen(false);
-              navigate('/ussd');
-            }}
-          >
-            Feature phone USSD
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setDemoToolsOpen(false);
-              navigate('/agent-check');
-            }}
-          >
-            Zamtel agent-assisted check
-          </button>
           <button
             type="button"
             onClick={() => {

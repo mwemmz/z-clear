@@ -14,6 +14,8 @@ describe('Frame', () => {
     expect(container.querySelector('.frame__stage')).toBeInTheDocument();
     expect(container.querySelector('.frame__cockpit')).toBeInTheDocument();
     expect(container.querySelector('.frame__sheet')).toBeInTheDocument();
+    expect(container.querySelector('.frame')).toHaveClass('frame--plain');
+    expect(container.querySelector('.frame__photo')).toBeNull();
     expect(screen.getByText('Cockpit')).toBeInTheDocument();
     expect(screen.getByText('Sheet content')).toBeInTheDocument();
   });

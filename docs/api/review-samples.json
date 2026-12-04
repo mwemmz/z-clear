@@ -1,5 +1,5 @@
 {
-  "$comment": "Portlink — Phase 5 importer review: sample request/response JSON with error examples. Synthetic data only. No duty, VAT or fee figures appear anywhere: customs stays in ASYCUDA World. Published for frontend integration.",
+  "$comment": "Z Clear — Phase 5 importer review: sample request/response JSON with error examples. Synthetic data only. No duty, VAT or fee figures appear anywhere: customs stays in ASYCUDA World. Published for frontend integration.",
   "endpoints": {
     "list": {
       "method": "GET",
@@ -25,8 +25,7 @@
     "approve": {
       "method": "POST",
       "path": "/api/v1/reviews/:id/approve",
-      "permission": "review:approve",
-      "note": "The assigned importer or agency staff may approve the current revision. A superseded revision, blocking draft finding or stale baseline returns 409."
+      "permission": "review:approve"
     }
   },
   "samples": {

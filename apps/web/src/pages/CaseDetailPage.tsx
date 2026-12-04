@@ -1,7 +1,7 @@
 import { SHIPMENT_STATUS_LABELS } from '@zclear/shared';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { goodsSummary, recordedValue } from '../app/case-copy';
+import { entryPointFor, goodsSummary, recordedValue } from '../app/case-copy';
 import { STAFF_ROLES, roleLabel, useWorkspace } from '../app/WorkspaceContext';
 import { api } from '../api';
 import { actorLabel, formatDateTime, relativeTimeFor } from '../presentation';
@@ -14,7 +14,7 @@ import { ImporterReviewDecision } from '../ImporterReviewDecision';
 import { PaymentCapture } from '../PaymentCapture';
 import { StageAction } from '../StageAction';
 import { ValuationQuery } from '../ValuationQuery';
-import { Button, StatePanel, StatusPill } from '../ui';
+import { Button, PageHeader, StageTrack, StatePanel, StatusPill } from '../ui';
 import { Frame } from '../photo/Frame';
 import { cropForStage } from '../config/photoStory';
 import {
@@ -105,6 +105,7 @@ export function CaseDetailPage() {
   const {
     token,
     user,
+    sampleRole,
     detail,
     current,
     shipments,
@@ -153,6 +154,18 @@ export function CaseDetailPage() {
       data-testid="agent-workspace"
       aria-labelledby="case-heading"
     >
+      <PageHeader
+        title={shipment.reference}
+        description={shipment.clientName}
+        actions={
+          headerAction ? (
+            <Button variant="primary" onClick={() => openTarget(headerAction.target)}>
+              {headerAction.label}
+            </Button>
+          ) : null
+        }
+      />
+
       <Frame
         photo={cropForStage(stage)}
         stageVariant="medium"
@@ -160,15 +173,14 @@ export function CaseDetailPage() {
         cockpit={
           <div className="case-cockpit">
             <div className="case-cockpit__head">
-              <p className="eyebrow">Case file</p>
-              <h1 id="case-heading" className="case-cockpit__ref" data-testid="case-reference">
-                {shipment.reference}
-              </h1>
-              <p className="case-cockpit__client" data-testid="case-client">
-                {shipment.clientName}
-              </p>
+              <h2 id="case-heading" className="sr-only">
+                Case {shipment.reference}
+              </h2>
+              <span className="case-cockpit__ref">{shipment.reference}</span>
+              <span className="case-cockpit__client">{shipment.clientName}</span>
             </div>
             <div className="case-cockpit__stage">
+              <StageTrack stage={stage} showStageLabel={false} />
               <span data-testid="case-stage">
                 <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
                   {SHIPMENT_STATUS_LABELS[stage]}
@@ -208,6 +220,12 @@ export function CaseDetailPage() {
           >
             <article className="case-overview" data-testid="case-overview">
               <header className="case-overview__head">
+                <div>
+                  <h2 data-testid="case-reference">{detail?.reference ?? shipment.reference}</h2>
+                  <p className="case-overview__client" data-testid="case-client">
+                    {shipment.clientName}
+                  </p>
+                </div>
                 <span className="case-overview__updated">
                   Updated {updatedAt ?? 'not recorded'}
                   {updatedAgo ? ` · ${updatedAgo}` : ''}
@@ -241,17 +259,17 @@ export function CaseDetailPage() {
                   stage={stage}
                   compartments={trailer.compartments}
                   progressPct={trailer.progressPct}
-                  stageNumber={trailer.stageNumber}
-                  stageTotal={trailer.stageTotal}
                 />
               </div>
 
               <div className="visual-bento" style={{ marginTop: 'var(--space-3)' }}>
                 <CorridorMapCard
                   origin={shipment.origin ?? 'Border'}
+                  entryPoint={entryPointFor(shipment.consignment)}
                   destination={shipment.destination ?? 'Lusaka ICD'}
                   stage={stage}
                   darkSheet
+                  simulateMovement={Boolean(sampleRole)}
                 />
                 <CargoBayPreview
                   stage={stage}

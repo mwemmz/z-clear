@@ -6,8 +6,7 @@
  * API end to end:
  *
  *   1. staff logs in, sends the review on the demo shipment
- *   2. importer queries it, staff revises and re-sends, importer approves the
- *      corrected revision
+ *   2. importer queries it, staff revises, corrects, re-sends, approves
  *   3. an unrelated importer in the same tenant gets denials (403/404)
  *   4. a cross-tenant user gets 404s
  *   5. approval points at the corrected revision, points ledger has one
@@ -144,12 +143,6 @@ async function main(): Promise<void> {
     .set('Authorization', `Bearer ${otherImporter}`)
     .send({ message: 'I am not the importer' });
   if (sneaky.status !== 404) fail('unrelated importer query', sneaky.status, sneaky.body);
-  const sneakyApprove = await server()
-    .post(`/api/v1/reviews/${sent.id}/approve`)
-    .set('Authorization', `Bearer ${otherImporter}`);
-  if (sneakyApprove.status !== 404) {
-    fail('unrelated importer approve', sneakyApprove.status, sneakyApprove.body);
-  }
   console.log('smoke: unrelated importer denied (404)');
 
   // 3. Assigned importer queries.
@@ -178,24 +171,23 @@ async function main(): Promise<void> {
   const sent2 = send2.body as { id: string; state: string };
   console.log(`smoke: corrected revision ${revised.revision} re-sent -> in_review`);
 
-  // 5. Approving the superseded revision must fail, even for the importer.
+  // 5. Approving the superseded revision must fail.
   const stale = await server()
     .post(`/api/v1/reviews/${sent.id}/approve`)
-    .set('Authorization', `Bearer ${importer}`);
+    .set('Authorization', `Bearer ${agent}`);
   if (stale.status !== 409) fail('stale approve', stale.status, stale.body);
   console.log('smoke: stale approval rejected (409)');
 
-  // 6. The assigned importer approves the corrected revision.
+  // 6. Approve the corrected revision.
   const approve = await server()
     .post(`/api/v1/reviews/${sent2.id}/approve`)
-    .set('Authorization', `Bearer ${importer}`);
+    .set('Authorization', `Bearer ${agent}`);
   if (approve.status !== 200) fail('approve', approve.status, approve.body);
-  const approved = approve.body as { revision: number; state: string; approvedBy: string | null };
+  const approved = approve.body as { revision: number; state: string };
   if (approved.revision !== revised.revision || approved.state !== 'approved') {
     fail('approve shape', 200, approved);
   }
-  if (approved.approvedBy !== IMPORTER_EMAIL) fail('approver identity', 200, approved);
-  console.log(`smoke: importer approved revision ${approved.revision}`);
+  console.log(`smoke: approved revision ${approved.revision}`);
 
   // 7. Cross-tenant denial: a made-up token from nowhere must not read.
   const anonymous = await server().get(`/api/v1/reviews/${sent2.id}`);

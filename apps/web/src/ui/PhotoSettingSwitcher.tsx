@@ -22,7 +22,7 @@ const REASON_LABELS: Record<string, string> = {
   'prefers-reduced-transparency': 'Reduced transparency switches photos to Dim.',
 };
 
-/** Photo-background preference. Automatic overrides are explained, not hidden. */
+/** Sign-in backdrop preference. Automatic overrides are explained, not hidden. */
 export function PhotoSettingSwitcher() {
   const [stored, setStored] = useState<PhotoSetting>(storedPhotoSetting);
   const [reason, setReason] = useState<string | null>(null);
@@ -40,7 +40,7 @@ export function PhotoSettingSwitcher() {
 
   return (
     <div className="photo-setting">
-      <div className="theme-switcher" role="group" aria-label="Photo backgrounds">
+      <div className="theme-switcher" role="group" aria-label="Login backdrop">
         {OPTIONS.map(({ value, label, icon: Icon }) => (
           <button
             key={value}
@@ -58,7 +58,8 @@ export function PhotoSettingSwitcher() {
         ))}
       </div>
       <p className="recent-cases__meta">
-        Decorative corridor illustrations, saved on this phone. No live cameras or locations.
+        This controls the sign-in backdrop plate. The hero image remains; workspace screens use
+        solid backgrounds.
       </p>
       {reason ? <p className="hint">{REASON_LABELS[reason] ?? reason}</p> : null}
     </div>

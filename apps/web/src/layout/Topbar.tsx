@@ -1,15 +1,21 @@
-import { MagnifyingGlass } from '@phosphor-icons/react';
-import { useState, type FormEvent } from 'react';
+import { List, MagnifyingGlass } from '@phosphor-icons/react';
+import { useState, type FormEvent, type RefObject } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { pageTitleFor } from '../app/navigation';
-import { useWorkspace } from '../app/WorkspaceContext';
-import { DemoTag } from './DemoTag';
+import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
 import { NotificationsBell } from './NotificationsBell';
-import { UserMenu } from './UserMenu';
 
-/** Slim top bar: place, search, delivery outcomes, account. No mode chrome. */
-export function Topbar() {
-  const { sampleRole } = useWorkspace();
+/** Slim top bar: page title, search, and delivery outcomes. */
+export function Topbar({
+  menuOpen,
+  menuButtonRef,
+  onMenuOpen,
+}: {
+  menuOpen: boolean;
+  menuButtonRef: RefObject<HTMLButtonElement | null>;
+  onMenuOpen: () => void;
+}) {
+  const { user } = useWorkspace();
   const location = useLocation();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
@@ -25,17 +31,29 @@ export function Topbar() {
 
   return (
     <header className="shell__header topbar">
-      <div className="app-brand">
-        <span className="app-mark" aria-hidden="true">
-          P
-        </span>
-        <h1 className="app-brand__name">Portlink</h1>
-        <DemoTag sample={Boolean(sampleRole)} />
-      </div>
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className="topbar__menu-button"
+        aria-label="Open menu"
+        aria-expanded={menuOpen}
+        aria-controls="mobile-menu-drawer"
+        data-testid="nav-toggle"
+        onClick={onMenuOpen}
+      >
+        <List size={20} aria-hidden="true" />
+      </button>
 
       <div className="topbar__place" aria-live="polite">
-        {page.crumb ? <span className="topbar__crumb">{page.crumb} / </span> : null}
-        <strong>{page.title}</strong>
+        <span className="topbar__title">
+          {page.crumb ? <span className="topbar__crumb">{page.crumb} / </span> : null}
+          <strong>{page.title}</strong>
+        </span>
+        {user ? (
+          <span className="topbar__role" data-testid="role-badge">
+            {roleLabel(user.role)}
+          </span>
+        ) : null}
       </div>
 
       <form className="topbar__search" role="search" onSubmit={handleSearch}>
@@ -53,7 +71,6 @@ export function Topbar() {
 
       <div className="shell__actions topbar__actions">
         <NotificationsBell />
-        <UserMenu />
       </div>
     </header>
   );

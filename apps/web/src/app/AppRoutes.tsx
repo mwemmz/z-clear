@@ -12,13 +12,11 @@ import { NotFoundPage } from '../pages/NotFoundPage';
 import { NotificationsPage } from '../pages/NotificationsPage';
 import { RequirementsPage } from '../pages/RequirementsPage';
 import { ReviewsPage } from '../pages/ReviewsPage';
-import { RewardsPage } from '../pages/RewardsPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { SignInPage } from '../pages/SignInPage';
 import { StatusPage } from '../pages/StatusPage';
-import { FeaturePhonePage, ZamtelAgentCheckPage } from '../pages/FeaturePhonePage';
 import { StatePanel } from '../ui';
-import { STAFF_ROLES, useWorkspace } from './WorkspaceContext';
+import { ADMIN_ROLES, STAFF_ROLES, useWorkspace } from './WorkspaceContext';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { token, user, loading } = useWorkspace();
@@ -76,18 +74,8 @@ export function AppRoutes() {
         <Route
           path="agents"
           element={
-            // `agent_directory:read` belongs to importers only; admins who land
-            // here would otherwise trigger a guaranteed 403.
-            <RoleGuard allow={['client_viewer']}>
+            <RoleGuard allow={[...ADMIN_ROLES, 'client_viewer']}>
               <AgentsPage />
-            </RoleGuard>
-          }
-        />
-        <Route
-          path="rewards"
-          element={
-            <RoleGuard allow={['platform_admin', 'agency_owner', 'agent_staff', 'client_viewer']}>
-              <RewardsPage />
             </RoleGuard>
           }
         />
@@ -125,8 +113,6 @@ export function AppRoutes() {
         />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="status" element={<StatusPage />} />
-        <Route path="ussd" element={<FeaturePhonePage />} />
-        <Route path="agent-check" element={<ZamtelAgentCheckPage />} />
         <Route
           path="check-in"
           element={

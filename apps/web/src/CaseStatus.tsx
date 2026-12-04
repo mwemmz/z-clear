@@ -9,7 +9,7 @@ interface Props {
 /**
  * Plain-language "My case" answers. Everything shown comes from the agency's
  * recorded stage, hold reason, checklist and invoices. The notice keeps the
- * ASYCUDA boundary explicit: Portlink does not assess duty or decide release.
+ * ASYCUDA boundary explicit: Z Clear does not assess duty or decide release.
  */
 export function CaseStatus({ token, caseId }: Props) {
   const [status, setStatus] = useState<CaseStatus | null>(null);

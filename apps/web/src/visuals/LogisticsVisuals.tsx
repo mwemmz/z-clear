@@ -1,5 +1,7 @@
 import { SHIPMENT_STATUS_LABELS, type ShipmentStatus } from '@zclear/shared';
 import { MapPin, NavigationArrow, Package, ShieldCheck, Truck } from '@phosphor-icons/react';
+import { OpenStreetMapRoute } from './OpenStreetMapRoute';
+import { roadCorridorForPlaces } from './road-corridors';
 
 export type VisualTone = 'primary' | 'success' | 'warning' | 'info';
 
@@ -80,52 +82,30 @@ export interface TrailerCompartment {
   active?: boolean;
 }
 
-/**
- * Hero side-profile semi-truck whose trailer is an interactive load and
- * recorded-stage breakdown. Nothing here is a ZRA status feed.
- */
+/** Inset shipment summary with an interactive load and clearance breakdown. */
 export function TruckHeroVisual({
   reference,
   stage,
   compartments,
   progressPct,
-  stageNumber,
-  stageTotal,
 }: {
   reference: string;
   stage: ShipmentStatus;
   compartments: TrailerCompartment[];
   progressPct: number;
-  stageNumber: number;
-  stageTotal: number;
 }) {
   return (
     <div className="truck-hero" data-testid="truck-hero">
       <div className="truck-hero__stage">
-        <img
-          src="/visuals/truck-hero.jpg"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          className="truck-hero__img"
-        />
-
-        {/* Interactive Trailer Cargo/Stage Grid overlaid on the trailer */}
         <div className="truck-hero__trailer">
           <div className="truck-hero__trailer-bar">
             <span className="truck-hero__ref">{reference}</span>
-            <span className="truck-hero__pct">
-              Stage {stageNumber} of {stageTotal} (recorded by agency)
-            </span>
+            <span className="truck-hero__pct">{progressPct}% cleared</span>
           </div>
           <div
             className="truck-hero__fill"
-            role="progressbar"
-            aria-label={`Recorded stage ${stageNumber} of ${stageTotal}`}
-            aria-valuemin={1}
-            aria-valuemax={stageTotal}
-            aria-valuenow={stageNumber}
             style={{ width: `${Math.max(8, Math.min(100, progressPct))}%` }}
+            aria-hidden="true"
           />
           <div className="truck-hero__compartments">
             {compartments.map((item) => (
@@ -141,9 +121,6 @@ export function TruckHeroVisual({
           <div className="truck-hero__axles">
             <span className="truck-hero__status-tag">{SHIPMENT_STATUS_LABELS[stage]}</span>
           </div>
-          <p className="truck-hero__note" role="note">
-            Manual record, not a ZRA feed
-          </p>
         </div>
       </div>
     </div>
@@ -151,65 +128,51 @@ export function TruckHeroVisual({
 }
 
 /**
- * Minimalist vector-style corridor map card with curved route line and glowing terracotta pin.
+ * OpenStreetMap corridor map with the manually recorded route places.
  */
 export function CorridorMapCard({
   origin = 'Chirundu / Border',
+  entryPoint,
   destination = 'Lusaka ICD',
   stage,
-  etaLabel = 'Manual record - no live GPS',
+  etaLabel = 'Approximate OSM road corridor · recorded entry point · no live GPS',
   darkSheet = false,
+  simulateMovement = false,
 }: {
   origin?: string;
+  entryPoint?: string | null;
   destination?: string;
   stage: ShipmentStatus;
   etaLabel?: string;
   darkSheet?: boolean;
+  simulateMovement?: boolean;
 }) {
+  const routeStart = entryPoint?.trim() || origin;
+  const routeStartLabel = entryPoint?.trim() ? `Entry · ${entryPoint.trim()}` : origin;
+  const hasRoadCorridor = roadCorridorForPlaces(routeStart, destination) !== null;
+  const canSimulateMovement = simulateMovement && hasRoadCorridor;
+  const footerLabel = canSimulateMovement
+    ? 'Demo only · simulated entry-to-destination route · not live GPS'
+    : hasRoadCorridor
+      ? etaLabel
+      : 'No road route configured for this corridor · no live GPS';
+
   return (
     <div
       className={`corridor-map${darkSheet ? ' corridor-map--dark' : ''}`}
       data-testid="corridor-map"
     >
-      <div className="corridor-map__canvas" aria-hidden="true">
-        <img
-          src="/visuals/route-map.jpg"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="corridor-map__bg"
+      <div className="corridor-map__canvas">
+        <OpenStreetMapRoute
+          origin={routeStart}
+          destination={destination}
+          simulateMovement={canSimulateMovement}
         />
-        <svg
-          viewBox="0 0 360 160"
-          fill="none"
-          className="corridor-map__svg"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <path
-            d="M54 118C98 118 110 74 156 74C202 74 218 42 276 42"
-            stroke="#E65327"
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeDasharray="6 6"
-          />
-          <path
-            d="M54 118C98 118 110 74 156 74C185 74 202 60 222 50"
-            stroke="#1E293B"
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-          <circle cx="54" cy="118" r="10" fill="#1E293B" />
-          <circle cx="54" cy="118" r="4" fill="#FFFFFF" />
-          <circle cx="276" cy="42" r="16" fill="#E65327" opacity="0.24" />
-          <circle cx="276" cy="42" r="8" fill="#E65327" />
-          <circle cx="276" cy="42" r="3" fill="#FFFFFF" />
-        </svg>
         <div className="corridor-map__badges">
           <span className="corridor-map__chip">
             <NavigationArrow size={16} aria-hidden="true" />
-            {origin} → {destination}
+            {routeStartLabel} → {destination}
           </span>
-          <span className="corridor-map__chip corridor-map__chip--muted">Illustrative route</span>
           <span className="corridor-map__chip corridor-map__chip--accent">
             <MapPin size={16} aria-hidden="true" />
             {SHIPMENT_STATUS_LABELS[stage]}
@@ -217,15 +180,13 @@ export function CorridorMapCard({
         </div>
       </div>
       <div className="corridor-map__footer">
-        <span>{etaLabel}</span>
+        <span>{footerLabel}</span>
       </div>
     </div>
   );
 }
 
-/**
- * 3D cargo bay / container visual card (Logistica camera-reference style).
- */
+/** Solid cargo summary card used in place of a photographic preview. */
 export function CargoBayPreview({
   title = 'Cargo bay & container',
   caption = 'Curated visual record',
@@ -237,14 +198,6 @@ export function CargoBayPreview({
   return (
     <div className="cargo-bay-card" data-testid="cargo-bay-preview">
       <div className="cargo-bay-card__media">
-        <img
-          src="/visuals/cargo-bay.jpg"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="cargo-bay-card__img"
-        />
         <div className="cargo-bay-card__overlay">
           <span className="cargo-bay-card__pill">
             <Package size={16} aria-hidden="true" />
@@ -276,27 +229,24 @@ const STAGE_ORDER: ShipmentStatus[] = [
 
 export function trailerMetricsForStage(stage: ShipmentStatus): {
   progressPct: number;
-  stageNumber: number;
-  stageTotal: number;
   compartments: TrailerCompartment[];
 } {
   const idx = STAGE_ORDER.indexOf(stage);
   const effectiveIdx = idx === -1 ? 1 : idx;
   const progressPct = Math.round(((effectiveIdx + 1) / STAGE_ORDER.length) * 100);
-  const slots: Array<{ label: string; minIdx: number }> = [
-    { label: 'Docs received', minIdx: 0 },
-    { label: 'Submitted to customs', minIdx: 1 },
-    { label: 'Duty paid', minIdx: 3 },
-    { label: 'Released', minIdx: 4 },
-    { label: 'In transit', minIdx: 5 },
-  ];
+  const slots: Array<{ label: string; minIdx: number; metricDone: string; metricPending: string }> =
+    [
+      { label: 'Documents', minIdx: 0, metricDone: 'Verified', metricPending: 'Pending' },
+      { label: 'ZRA Entry', minIdx: 1, metricDone: 'Filed', metricPending: 'Waiting' },
+      { label: 'Duty', minIdx: 3, metricDone: 'Paid', metricPending: 'Due' },
+      { label: 'Release', minIdx: 4, metricDone: 'Cleared', metricPending: 'Hold' },
+      { label: 'Transit', minIdx: 5, metricDone: 'Moving', metricPending: 'Yard' },
+    ];
   return {
     progressPct: stage === 'on_hold' ? 35 : progressPct,
-    stageNumber: effectiveIdx + 1,
-    stageTotal: STAGE_ORDER.length,
     compartments: slots.map((s) => ({
       label: s.label,
-      metric: effectiveIdx >= s.minIdx && stage !== 'on_hold' ? 'Recorded' : 'Waiting',
+      metric: effectiveIdx >= s.minIdx && stage !== 'on_hold' ? s.metricDone : s.metricPending,
       done: effectiveIdx > s.minIdx && stage !== 'on_hold',
       active: effectiveIdx === s.minIdx || (stage === 'on_hold' && s.minIdx === 1),
     })),

@@ -1,0 +1,257 @@
+/*
+ * Agency workspace shell: profile on top of the sidebar, icons that stay
+ * visible at every width, and a phone layout that works from 320px up.
+ * Colours come only from tokens; the agency palette lives in tokens.css.
+ */
+
+.shell[data-role='agency_owner'],
+.shell[data-role='agent_staff'] {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Brand row: mark, name and Demo tag stay on one line and never overlap. */
+.topbar .app-brand {
+  align-items: center;
+  display: flex;
+  min-width: 0;
+}
+
+/* The mark's letter used the same colour as its fill and disappeared. */
+.shell[data-role] .app-mark {
+  color: var(--on-primary);
+}
+
+.topbar .app-brand__name {
+  flex: none;
+}
+
+.topbar .demo-tag {
+  flex: none;
+}
+
+.topbar .demo-tag > summary {
+  font-size: var(--text-sm);
+  min-width: 0;
+  padding: var(--space-1) var(--space-3);
+}
+
+/* Profile block on top of the sidebar. */
+.app-rail__profile {
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  color: var(--text);
+  display: flex;
+  gap: var(--space-3);
+  justify-content: flex-start;
+  min-height: calc(var(--size-tap) + var(--space-4));
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  width: 100%;
+}
+
+.app-rail__profile:hover {
+  border-color: var(--border-strong);
+}
+
+.app-rail__avatar {
+  align-items: center;
+  background: var(--accent-fill);
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--on-accent-fill);
+  display: inline-flex;
+  flex: none;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  height: var(--size-tap);
+  justify-content: center;
+  width: var(--size-tap);
+}
+
+.app-rail__who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.app-rail__who strong,
+.app-rail__who small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-rail__who strong {
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.app-rail__who small {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.app-rail__role {
+  font-weight: 650;
+}
+
+/* Icons always render; only the text label is ever hidden. */
+.app-rail__icon {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  height: var(--size-icon);
+  justify-content: center;
+  width: var(--size-icon);
+}
+
+.app-rail__nav button,
+.app-rail__signout {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+}
+
+.app-rail__nav button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.app-rail__nav button[aria-current='page'] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.app-rail__signout {
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding-top: var(--space-3);
+  width: 100%;
+}
+
+/* Icon-only rail (tablet widths): the profile collapses to its avatar. */
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+  .app-rail__profile {
+    background: transparent;
+    border-color: transparent;
+    justify-content: center;
+    min-height: var(--size-tap);
+    padding: var(--space-1);
+  }
+
+  .app-rail__who {
+    display: none;
+  }
+
+  .app-rail__nav button,
+  .app-rail__signout {
+    justify-content: center;
+  }
+}
+
+/* Phones: page title and notifications above the full-width search. */
+@media (max-width: 47.99rem) {
+  .shell__header.topbar {
+    align-items: center;
+    grid-template-areas:
+      'place actions'
+      'search search';
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    padding: var(--space-2) var(--space-3);
+    row-gap: var(--space-2);
+  }
+
+  .topbar__place {
+    display: flex;
+    grid-area: place;
+    min-width: 0;
+  }
+
+  .topbar__actions {
+    grid-area: actions;
+  }
+
+  .topbar__search {
+    display: flex;
+    grid-area: search;
+  }
+
+  .shell__body {
+    padding: var(--space-3) var(--space-3) calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
+  .shell__content {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .shell__content img,
+  .shell__content table,
+  .shell__content svg {
+    max-width: 100%;
+  }
+
+  .bottom-nav__item {
+    align-content: center;
+    justify-items: center;
+    min-width: 0;
+  }
+
+  .bottom-nav__item > span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The plate layer paints the bar with a glass surface, so label colours must
+     come from the same agency tokens in both themes. */
+  .shell[data-role='agency_owner'] .bottom-nav,
+  .shell[data-role='agent_staff'] .bottom-nav {
+    background: var(--surface-raised);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .shell[data-role='agency_owner'] .bottom-nav__item,
+  .shell[data-role='agent_staff'] .bottom-nav__item {
+    color: var(--text-muted);
+  }
+
+  .shell[data-role='agency_owner'] .bottom-nav__item[aria-current='page'],
+  .shell[data-role='agent_staff'] .bottom-nav__item[aria-current='page'] {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  /* Case tabs scroll sideways in one row instead of wrapping into a blob. */
+  .case-tabs {
+    border-radius: var(--radius-control);
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .case-tabs button {
+    flex: none;
+  }
+
+  /* Fact cards never force the panel wider than the screen. */
+  .case-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-overview > * {
+    min-width: 0;
+  }
+
+  .case-overview__facts,
+  .case-overview__people ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  }
+}

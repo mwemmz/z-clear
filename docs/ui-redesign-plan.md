@@ -1,4 +1,4 @@
-# Portlink UI redesign plan
+# Z Clear UI redesign plan
 
 Reading this as: a trust-first, phone-first workflow redesign for importers, agents and drivers, with a calm civic-service language, leaning toward native CSS tokens + Phosphor icons + one memorable case stage track.
 
@@ -28,7 +28,7 @@ Navigation was then quieted: one shared model renders a sticky desktop rail and 
 
 ```text
 ┌──────────────────────────────┐
-│ Portlink        [theme] [∞]   │
+│ Z Clear        [theme] [∞]   │
 │ Good morning, importer       │
 │ ┌ current case ────────────┐ │
 │ │ ZCLR-2041   Kafu Metals  │ │
@@ -98,7 +98,7 @@ Navigation was then quieted: one shared model renders a sticky desktop rail and 
 ```text
 ┌────────┬───────────────┬────────────────────────┐
 │ sidebar│ case list     │ detail                 │
-│ Portlink│ [Priority][All]│ ZCLR-2041   ○─●─○─○    │
+│ Z Clear│ [Priority][All]│ ZCLR-2041   ○─●─○─○    │
 │ Home   │ ▸ 2041 review  │ [Info][Docs][Review]   │
 │ Cases  │ ▸ 2040 cleared │ [Payments]             │
 │ Drivers│ ▸ 2038 query   │ Send draft / Revise    │
@@ -121,7 +121,7 @@ All wrapped in MockScreen with `MOCK` and “Sample data only — no API calls. 
 3. Agent workspace and shared detail tabs/review flow.
 4. Mocks, `/design` gallery, docs and screenshot/contrast/bundle verification.
 
-No API contracts change. Real data remains labelled real; mocks remain labelled mock. Customs duty and fee figures remain sample-only and `NEEDS_VERIFICATION` where applicable. Standard VAT is cited to the ZRA VAT information page.
+No API contracts change. Real data remains labelled real; mocks remain labelled mock. Duty, VAT and fee figures remain sample-only and `NEEDS_VERIFICATION` where applicable.
 
 ## Verification
 

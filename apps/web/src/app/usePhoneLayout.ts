@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
-const PHONE_LAYOUT_QUERY = '(max-width: 47.99rem)';
+const PHONE_LAYOUT_QUERY = '(max-width: 63.99rem)';
 
-/** Phones get a bottom bar; every wider viewport gets the flat sidebar. */
+/** Phone and tablet layouts use the bottom bar; desktop uses the sidebar. */
 export function usePhoneLayout(): boolean {
   const [phone, setPhone] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;

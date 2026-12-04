@@ -1,5 +1,17 @@
 import { CURRENCIES, formatMoney, type ShipmentStatus } from '@zclear/shared';
 
+function objectRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+export function entryPointFor(consignment: Record<string, unknown>): string | null {
+  const details = objectRecord(consignment.goods) ?? objectRecord(consignment.vehicle);
+  const entryPoint = details?.portOfEntry;
+  return typeof entryPoint === 'string' && entryPoint.trim() ? entryPoint.trim() : null;
+}
+
 /** Plain-language goods summary; never dumps the raw consignment JSON. */
 export function goodsSummary(consignment: Record<string, unknown>): string {
   const value = (key: string): unknown => consignment[key];

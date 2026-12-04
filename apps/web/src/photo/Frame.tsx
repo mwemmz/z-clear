@@ -6,9 +6,9 @@ import { PhotoFigure } from './PhotoFigure';
 type StageVariant = 'tall' | 'medium' | 'strip';
 
 interface Props {
-  /** The page's single photographic stage. */
+  /** Photo crop, rendered only when showPhoto is enabled. */
   photo: PhotoStoryEntry;
-  /** Stage height variant. */
+  /** Photo-stage height variant. */
   stageVariant?: StageVariant;
   /** Cockpit content rendered inside the stage (title, chip, stage track, action). */
   cockpit?: ReactNode;
@@ -18,6 +18,7 @@ interface Props {
   aside?: ReactNode;
   className?: string;
   photoAlt?: string;
+  showPhoto?: boolean;
 }
 
 const STAGE_HEIGHT: Record<StageVariant, string> = {
@@ -34,24 +35,33 @@ export function Frame({
   aside,
   className,
   photoAlt = '',
+  showPhoto = false,
 }: Props) {
   const phone = usePhoneLayout();
   const preferredVc = photo.viewportClass ?? (phone ? 'mobile' : 'pc');
-  // Fall back to the other viewport class if the crop doesn't exist
   const vc = preferredVc;
   return (
-    <div className={['frame', className].filter(Boolean).join(' ')}>
-      <div className="frame__stage" style={{ minHeight: STAGE_HEIGHT[stageVariant] }}>
-        <div className="frame__photo" aria-hidden={photoAlt === '' ? true : undefined}>
-          <PhotoFigure
-            scene={photo.scene}
-            name={photo.crop}
-            aspect={photo.aspect}
-            viewportClass={vc}
-            alt={photoAlt}
-            loading="eager"
-          />
-        </div>
+    <div
+      className={['frame', showPhoto ? 'frame--photo' : 'frame--plain', className]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <div
+        className="frame__stage"
+        style={showPhoto ? { minHeight: STAGE_HEIGHT[stageVariant] } : undefined}
+      >
+        {showPhoto ? (
+          <div className="frame__photo" aria-hidden={photoAlt === '' ? true : undefined}>
+            <PhotoFigure
+              scene={photo.scene}
+              name={photo.crop}
+              aspect={photo.aspect}
+              viewportClass={vc}
+              alt={photoAlt}
+              loading="eager"
+            />
+          </div>
+        ) : null}
         {cockpit ? <div className="frame__cockpit">{cockpit}</div> : null}
       </div>
       <div className={`frame__sheet${aside ? ' frame__sheet--with-aside' : ''}`}>

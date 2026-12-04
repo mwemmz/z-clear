@@ -47,7 +47,6 @@ export function PaymentCapture({ token, canRecord, shipmentId }: Props) {
   const [confirmation, setConfirmation] = useState<string | null>(null);
   const [busy, setBusy] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [exportConsent, setExportConsent] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -77,18 +76,6 @@ export function PaymentCapture({ token, canRecord, shipmentId }: Props) {
 
   const selected = invoices.find((invoice) => invoice.id === selectedId) ?? null;
   const payable = selected?.status === 'issued' || selected?.status === 'partially_paid';
-
-  function exportSelected(): void {
-    if (!selected || !exportConsent) return;
-    const payload = { ...selected, exportLabel: 'Export for your records. Not filed with ZRA.' };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${selected.number}-invoice.json`;
-    link.click();
-    URL.revokeObjectURL(url);
-  }
 
   async function submit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
@@ -177,34 +164,6 @@ export function PaymentCapture({ token, canRecord, shipmentId }: Props) {
               </li>
             ))}
           </ul>
-
-          {selected && (
-            <div className="invoice-compliance">
-              <p>
-                <strong>VAT rate source:</strong> {selected.vatRateSourceCitation ?? 'unset'} (
-                {selected.vatVerificationStatus})
-              </p>
-              <p>
-                VAT rate:{' '}
-                {selected.vatVerificationStatus === 'VERIFIED' && selected.vatRateSourceCitation
-                  ? `${(selected.vatRateBp / 100).toFixed(2)}%`
-                  : 'unset'}
-                {' · '}VAT amount: {money(selected.taxMinor)}
-              </p>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={exportConsent}
-                  onChange={(event) => setExportConsent(event.target.checked)}
-                />
-                I consent to export this structured invoice data.
-              </label>
-              <button type="button" disabled={!exportConsent} onClick={exportSelected}>
-                Compliance export
-              </button>
-              <p className="hint">Export for your records. Not filed with ZRA.</p>
-            </div>
-          )}
 
           {canRecord && payable && selected && (
             <form className="workflow__form" onSubmit={(event) => void submit(event)}>

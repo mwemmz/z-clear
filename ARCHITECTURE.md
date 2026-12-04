@@ -1,6 +1,6 @@
 # Architecture
 
-Portlink: a multi-tenant SaaS for small and mid-size clearing and forwarding
+Z Clear: a multi-tenant SaaS for small and mid-size clearing and forwarding
 agents in Zambia. This document describes the target architecture and
 what exists today. Phase 0 ships only the foundations described under "Status".
 
@@ -116,12 +116,14 @@ Nothing here talks to ASYCUDA.
 ## Web UI
 
 `apps/web/src/styles/tokens.css` is the only place with raw colour values. The
-three palettes (`light`, `dark`, `cocoa`) are exposed as semantic tokens and
+two selectable palettes (`light`, `dark`) are exposed as semantic tokens and
 consumed by `base.css`, `components.css`, `screens.css` and `ui-rescue.css`.
 `theme.ts` applies the stored explicit choice or `prefers-color-scheme` before
 first paint. Mount and switcher synchronisation never persist a system default;
 only a deliberate ThemeSwitcher click writes `zclear-theme` in `localStorage`
-behind `try/catch`. No API contract changed.
+behind `try/catch`. Older unsupported saved values fall back to the system
+preference. Cocoa tokens remain only for generated plate and visual-audit
+assets, not as an application theme. No API contract changed.
 
 Shared primitives live in `apps/web/src/ui`; reusable role views in
 `apps/web/src/screens`; the persistent shell in `apps/web/src/layout`; routed

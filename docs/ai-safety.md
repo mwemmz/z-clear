@@ -2,7 +2,7 @@
 
 ## Runtime models and tools
 
-**No AI model is called by Portlink at runtime.** Both the importer-review
+**No AI model is called by Z Clear at runtime.** Both the importer-review
 wording step (`WordingService`) and the compliance-assistant wording step
 (`ComplianceWordingService`) are gated behind `FEATURE_AI` (off by default).
 When the flag is on but no model is wired — the current state — they return
@@ -36,7 +36,7 @@ URL, effective date and verification status. The estimate helper uses only
 `SAMPLE` rules are honoured only when `COMPLIANCE_SAMPLE_MODE=true`, and the UI
 then labels the figure **SAMPLE — do not pay or file**.
 
-Portlink does not assess customs value, decide duty or tax, register a
+Z Clear does not assess customs value, decide duty or tax, register a
 declaration or decide release. Those happen in ASYCUDA World. `integrations/`
 stays empty.
 

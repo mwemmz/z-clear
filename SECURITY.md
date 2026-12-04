@@ -1,6 +1,6 @@
 # Security
 
-Security requirements for Portlink, the current posture, and
+Security requirements for Z Clear, the current posture, and
 the checks CI must reference. Controls marked **(Phase n)** are specified here
 and implemented in that phase; Phase 0 already implements the ones marked
 **(Phase 0)**.

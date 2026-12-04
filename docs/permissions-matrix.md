@@ -56,37 +56,25 @@ here never means access to another tenant's or another importer's row.
 | `review:read` | ✓ | ✓ | ✓ | ✓ | — |
 | `review:send` | ✓ | ✓ | — | ✓ | — |
 | `review:query` | ✓ | ✓ | ✓ | ✓ | — |
-| `review:approve` | ✓ | ✓ | ✓ | ✓ | — |
+| `review:approve` | ✓ | ✓ | — | ✓ | — |
 | `compliance:read` | ✓ | ✓ | ✓ | ✓ | — |
 | `notification:read` | ✓ | ✓ | ✓ | ✓ | — |
-| `notification:send` | ✓ | ✓ | — | ✓ | — |
 | `points:read` | ✓ | ✓ | ✓ | ✓ | — |
 | `referral:read` | ✓ | ✓ | ✓ | ✓ | — |
 | `self:read` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Decisions worth repeating
 
-- The `/agents` screen is importer-only. `platform_admin` and agency roles are
-  redirected home rather than calling `/agent-profiles`, which they are denied;
-  a redirect beats a guaranteed `403` in the console.
-- Importers can **query and approve** a review for their own assigned shipment,
-  but never send or revise it. `POST /reviews/:id/approve` requires
-  `review:approve`; `ReviewsService.approve` then scopes a `client_viewer` to the
-  shipment where `importer_user_id` is their user, returns `404` for anyone
-  else's case, approves only the current revision, rejects a stale baseline with
-  `409` and refuses a revision with a blocking draft finding. Agency staff and
-  admins keep tenant-wide approval. The actor recorded in `approved_by` and in
-  the append-only audit row is the caller.
-- `review:query` and `review:approve` are the only review writes an importer
-  holds. Sending and revising stay with the agency, which owns the reviewed
-  record.
+- Importers can **query** a review but never send, revise or approve it.
+  `POST /reviews/:id/approve` requires `review:approve`, so an importer receives
+  `403`. The importer-facing "Approve" control exists only in the credential-free
+  Sample workspace, which is **Simulated** and makes no API call.
+- `review:query` is the only review write an importer holds. That is deliberate:
+  the importer answers a question; the agency owns the reviewed record.
 - `points:read` and `referral:read` expose **inert** structures. No earning
   values, redemption, expiry or rewards are configured, and drivers have no
   loyalty surface.
 - `driver` has no `notification:read`, no billing, no documents and no export
   permission. Manual check-in writes one event; it does not move a stage.
-- `notification:send` is limited to agency owner, staff and tenant-scoped
-  platform admin. It can only append a skipped `sms_mock` outcome for the
-  assigned importer; it never calls an SMS provider.
 - Published agent-directory reads use a narrow `SECURITY DEFINER` function and
   deliberately cross tenants. It exposes no email, phone or TPIN.

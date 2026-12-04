@@ -5,11 +5,19 @@ interface Props {
   roleLabel: string;
   onSignOut: () => void;
   onStatusLimits: () => void;
+  onOpenDemoTools?: () => void;
   state?: StateVariant;
 }
 
 /** Profile/settings: the single entry point for themes and status labels. */
-export function ProfilePanel({ email, roleLabel, onSignOut, onStatusLimits, state }: Props) {
+export function ProfilePanel({
+  email,
+  roleLabel,
+  onSignOut,
+  onStatusLimits,
+  onOpenDemoTools,
+  state,
+}: Props) {
   if (state) {
     return (
       <section
@@ -45,7 +53,7 @@ export function ProfilePanel({ email, roleLabel, onSignOut, onStatusLimits, stat
         <ThemeSwitcher />
       </div>
       <div className="profile-panel__section">
-        <strong>Photo backgrounds</strong>
+        <strong>Login backdrop</strong>
         <PhotoSettingSwitcher />
       </div>
       <div className="profile-panel__section">
@@ -56,6 +64,15 @@ export function ProfilePanel({ email, roleLabel, onSignOut, onStatusLimits, stat
         <Button variant="secondary" data-testid="status-open" onClick={onStatusLimits}>
           Status and limits
         </Button>
+        {onOpenDemoTools ? (
+          <Button
+            variant="secondary"
+            className="profile-panel__demo-tools"
+            onClick={onOpenDemoTools}
+          >
+            Demo tools
+          </Button>
+        ) : null}
       </div>
       <button type="button" onClick={onSignOut}>
         Sign out

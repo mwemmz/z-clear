@@ -51,6 +51,11 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    environmentOptions: {
+      jsdom: {
+        url: 'http://localhost/',
+      },
+    },
     globals: true,
     setupFiles: ['./test/setup.ts'],
     include: ['src/**/*.spec.{ts,tsx}'],

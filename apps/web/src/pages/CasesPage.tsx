@@ -59,7 +59,7 @@ export function CasesPage() {
           Manual case records. Stage changes and messages are never filed with ZRA.
         </p>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+      <div className="visual-stage-banner__actions">
         {user?.role === 'client_viewer' ? (
           <Button
             variant="primary"
@@ -96,24 +96,26 @@ export function CasesPage() {
         ) : null}
 
         <div className="cases-toolbar">
-          <div className="pill-filter-bar" role="group" aria-label="Filter by stage">
-            <button
-              type="button"
-              className={`pill-filter${stage === 'all' ? ' pill-filter--active' : ''}`}
-              onClick={() => setStage('all')}
-            >
-              All ({shipments.length})
-            </button>
-            {stageOptions.map((item) => (
+          <div className="cases-filter-scroll">
+            <div className="pill-filter-bar" role="group" aria-label="Filter by stage">
               <button
-                key={item}
                 type="button"
-                className={`pill-filter${stage === item ? ' pill-filter--active' : ''}`}
-                onClick={() => setStage(item)}
+                className={`pill-filter${stage === 'all' ? ' pill-filter--active' : ''}`}
+                onClick={() => setStage('all')}
               >
-                {SHIPMENT_STATUS_LABELS[item]}
+                All ({shipments.length})
               </button>
-            ))}
+              {stageOptions.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={`pill-filter${stage === item ? ' pill-filter--active' : ''}`}
+                  onClick={() => setStage(item)}
+                >
+                  {SHIPMENT_STATUS_LABELS[item]}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="list-controls" style={{ margin: 0 }}>
@@ -162,7 +164,6 @@ export function CasesPage() {
                     key={`card-${item.id}`}
                     type="button"
                     className={`visual-case-card${selected ? ' visual-case-card--selected' : ''}`}
-                    data-testid="case-row"
                     onClick={() => navigate(`/cases/${item.id}`)}
                   >
                     <div className="visual-case-card__top">
@@ -181,7 +182,7 @@ export function CasesPage() {
                     </div>
                     <div className="visual-case-card__footer">
                       <strong>{action.label}</strong>
-                      <span style={{ color: 'var(--text-muted)' }}>
+                      <span className="visual-case-card__updated">
                         {updatedLabelFor(item.updatedAt) ?? 'Not recorded'}
                       </span>
                     </div>
@@ -189,6 +190,44 @@ export function CasesPage() {
                 );
               })}
             </div>
+
+            <table className="case-table">
+              <thead>
+                <tr>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Client</th>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Next action</th>
+                  <th scope="col">Updated</th>
+                </tr>
+              </thead>
+              <tbody>
+                {cases.map((item) => {
+                  const action = actionFor(item);
+                  return (
+                    <tr key={item.id} data-testid="case-row">
+                      <td>
+                        <button
+                          type="button"
+                          className="link-button"
+                          onClick={() => navigate(`/cases/${item.id}`)}
+                        >
+                          {item.reference}
+                        </button>
+                      </td>
+                      <td>{item.clientName}</td>
+                      <td>
+                        <StatusPill tone={toneFor(item.stage)}>
+                          {SHIPMENT_STATUS_LABELS[item.stage]}
+                        </StatusPill>
+                      </td>
+                      <td>{action.label}</td>
+                      <td>{updatedLabelFor(item.updatedAt) ?? 'Not recorded'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
 
             <ul className="case-cards">
               {cases.map((item) => {

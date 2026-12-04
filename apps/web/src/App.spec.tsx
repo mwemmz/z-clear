@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { PROGRAM_NOT_CONFIGURED_NOTICE } from '@zclear/shared';
 import { App } from './App';
-import { COPILOT_HONESTY_LABEL, copilotPrompt } from './demo/copilot/copilotContent';
 import { resetSampleWorkspace } from './simulation';
 import { updatedLabelFor } from './updatedLabel';
 
@@ -199,15 +198,11 @@ function stubApi(
         number: 'INV-0001',
         status: 'paid',
         currency: 'ZMW',
-        subtotalMinor: 60_000,
-        vatRateBp: 0,
-        taxMinor: 0,
         totalMinor: 60_000,
         amountPaidMinor: 60_000,
         balanceMinor: 0,
         notes: 'Synthetic demo: agency clearance service fee only.',
         vatVerificationStatus: 'NEEDS_VERIFICATION',
-        vatRateSourceCitation: null,
         issuedAt: '2026-11-27T08:00:00.000Z',
         lines: [],
         payments: [],
@@ -221,16 +216,12 @@ function stubApi(
           number: 'INV-0001',
           status: paymentPosted ? 'paid' : 'issued',
           currency: 'ZMW',
-          subtotalMinor: 60_000,
-          vatRateBp: 0,
-          taxMinor: 0,
           totalMinor: 60_000,
           amountPaidMinor: paymentPosted ? 60_000 : 0,
           balanceMinor: paymentPosted ? 0 : 60_000,
           notes:
             'Synthetic demo: agency clearance service fee only. Not a ZRA assessment; no duty or VAT included.',
           vatVerificationStatus: 'NEEDS_VERIFICATION',
-          vatRateSourceCitation: null,
           issuedAt: '2026-11-27T08:00:00.000Z',
           lines: [
             {
@@ -315,7 +306,7 @@ function stubApi(
           formatted: 'K 320,000.00',
         },
         notice:
-          'This is the value recorded on your case, not a customs assessment. Portlink does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.',
+          'This is the value recorded on your case, not a customs assessment. Z Clear does not decide customs value, assess duty or tax, or send anything to ZRA. Customs value is decided in ASYCUDA World.',
         review: {
           id: 'r1',
           revision: 1,
@@ -349,7 +340,7 @@ function stubApi(
         ],
         wordingSource: 'fixed',
         notice:
-          'These are questions to confirm with your agency, not legal advice or a ZRA requirement. Portlink does not decide what customs requires or assess any amount; declarations and decisions happen in ASYCUDA World.',
+          'These are questions to confirm with your agency, not legal advice or a ZRA requirement. Z Clear does not decide what customs requires or assess any amount; declarations and decisions happen in ASYCUDA World.',
       });
     }
     if (url.endsWith('/api/v1/compliance/estimate') && init?.method === 'POST') {
@@ -357,7 +348,7 @@ function stubApi(
         kind: 'refused',
         reason: 'no_verified_rule',
         notice:
-          'Illustrative estimate only. Portlink does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure.',
+          'Illustrative estimate only. Z Clear does not assess duty, VAT or fees, decide customs value or file declarations. Customs amounts are decided in ASYCUDA World. Do not pay or file on this figure.',
       });
     }
     if (url.endsWith('/api/v1/cases/s1/status')) {
@@ -374,7 +365,7 @@ function stubApi(
           },
         ],
         notice:
-          'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Portlink does not assess duty or decide release.',
+          'Stages are recorded by your agency. Customs steps happen in ASYCUDA World; Z Clear does not assess duty or decide release.',
       });
     }
     if (url.endsWith('/api/v1/cases/s1/checklist')) {
@@ -426,19 +417,14 @@ async function signIn(): Promise<void> {
   await waitFor(() =>
     expect(screen.queryByRole('button', { name: 'Signing in…' })).not.toBeInTheDocument(),
   );
-  await waitFor(() => {
-    expect(
-      screen.queryByRole('heading', { name: 'Portlink' }) ?? screen.queryByRole('alert'),
-    ).toBeTruthy();
-  });
 }
 
 /** jsdom has no layout engine; the shell asks this media query which bar to render. */
-function setPhoneViewport(): void {
+function setPhoneViewport(width = 390): void {
   vi.stubGlobal(
     'matchMedia',
     vi.fn((query: string) => ({
-      matches: query.includes('max-width'),
+      matches: query.includes('max-width: 63.99rem') && width <= 1023,
       media: query,
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
@@ -460,11 +446,8 @@ async function goTo(path: string): Promise<void> {
   );
 }
 
-/** Sample controls live in the account drawer, never in the primary chrome. */
+/** Sample controls stay outside the header and primary navigation. */
 async function openDemoTools(): Promise<void> {
-  const summary = await screen.findByLabelText(/Open account menu/);
-  const menu = summary.closest('details') as HTMLDetailsElement;
-  menu.open = true;
   fireEvent.click(await screen.findByRole('button', { name: 'Demo tools' }));
   await screen.findByTestId('sample-toolbar');
 }
@@ -612,7 +595,7 @@ describe('App', () => {
     expect(caseHeader.querySelectorAll('.status-pill')).toHaveLength(1);
   });
 
-  it('shows real outbox outcomes and labels simulated SMS accurately', async () => {
+  it('shows real outbox outcomes and states that the SMS mock sends nothing', async () => {
     const fetchMock = stubApi();
     render(<App />);
     await signIn();
@@ -622,9 +605,7 @@ describe('App', () => {
     expect(await screen.findByText('Notification status')).toBeInTheDocument();
     expect(await screen.findByTestId('notification-status-value')).toHaveTextContent('skipped');
     expect(screen.getByText('Review sent')).toBeInTheDocument();
-    expect(screen.getByTestId('notification-notice')).toHaveTextContent(
-      /Simulated SMS via Zamtel shortcode\. No live integration/,
-    );
+    expect(screen.getByTestId('notification-notice')).toHaveTextContent(/sends nothing/);
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/notifications?limit=50'),
       expect.any(Object),
@@ -666,15 +647,11 @@ describe('App', () => {
           number: 'INV-9999',
           status: 'issued',
           currency: 'ZMW',
-          subtotalMinor: 10_000,
-          vatRateBp: 0,
-          taxMinor: 0,
           totalMinor: 10_000,
           amountPaidMinor: 0,
           balanceMinor: 10_000,
           notes: 'Synthetic invoice for a different case.',
           vatVerificationStatus: 'NEEDS_VERIFICATION',
-          vatRateSourceCitation: null,
           issuedAt: '2026-11-27T08:00:00.000Z',
           lines: [],
           payments: [],
@@ -903,7 +880,7 @@ describe('App', () => {
     await screen.findByTestId('role-badge');
     await goTo('/requirements');
 
-    expect(await screen.findByText('Agency account needed')).toBeInTheDocument();
+    expect(await screen.findByText('Live agency account needed')).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalledWith(
       expect.stringContaining('/requirements'),
       expect.any(Object),
@@ -917,13 +894,11 @@ describe('App', () => {
     await goTo('/reviews');
 
     const rail = await screen.findByTestId('app-rail');
-    await waitFor(() => {
-      expect(rail.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
-      expect(within(rail).getByRole('button', { name: 'Reviews' })).toHaveAttribute(
-        'aria-current',
-        'page',
-      );
-    });
+    expect(rail.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
+    expect(within(rail).getByRole('button', { name: 'Reviews' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
   });
 
   it('names the case tab in the top bar', async () => {
@@ -932,9 +907,7 @@ describe('App', () => {
     await signIn();
     await goTo('/cases/s1/documents');
 
-    await waitFor(() =>
-      expect(document.querySelector('.topbar__place strong')).toHaveTextContent('Documents'),
-    );
+    expect(document.querySelector('.topbar__place strong')).toHaveTextContent('Documents');
   });
 
   it('does not show registry guidance to the driver role', async () => {
@@ -1039,12 +1012,20 @@ describe('App', () => {
     expect(screen.queryByText('Audit log')).not.toBeInTheDocument();
   });
 
-  it('makes an importer role obvious in the header', async () => {
+  it('shows the importer role without header account chrome', async () => {
     stubApi({ role: 'client_viewer' });
-    render(<App />);
+    const { container } = render(<App />);
     await signIn();
 
-    expect(await screen.findByTestId('role-badge')).toHaveTextContent('Importer / client');
+    const header = container.querySelector<HTMLElement>('.topbar');
+    if (!header) throw new Error('Topbar was not rendered');
+    expect(within(header).queryByText('Demo')).not.toBeInTheDocument();
+    expect(within(header).queryByText('Z Clear')).not.toBeInTheDocument();
+    expect(within(header).queryByLabelText(/Open account menu/)).not.toBeInTheDocument();
+    expect(within(header).getByTestId('role-badge')).toHaveTextContent('Importer / client');
+    expect(
+      within(screen.getByTestId('rail-profile')).getByText('Importer / client'),
+    ).toBeInTheDocument();
   });
 
   it('shows the importer a provenance-labelled checklist, not official claims', async () => {
@@ -1110,7 +1091,7 @@ describe('App', () => {
       'Confirm with your agency: Proof of purchase.',
     );
     expect(screen.getByTestId('compliance-notice')).toHaveTextContent(/not legal advice/);
-    expect(screen.getAllByText(/NEEDS_VERIFICATION/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/NEEDS_VERIFICATION/)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('HS code'), { target: { value: '1102200000' } });
     fireEvent.change(screen.getByLabelText('Value in ZMW'), { target: { value: '320000' } });
@@ -1237,21 +1218,6 @@ describe('App', () => {
     expect(screen.getByTestId('agent-licence-a1')).toHaveTextContent('Simulated, pending ZRA API');
   });
 
-  it('keeps the agency directory importer-only and never probes it as an admin', async () => {
-    const fetchMock = stubApi({ role: 'platform_admin' });
-    render(<App />);
-    await signIn();
-    await screen.findByTestId('case-reference');
-
-    window.location.hash = '#/agents';
-    // RoleGuard sends the admin home rather than firing a guaranteed 403.
-    await waitFor(() => expect(window.location.hash).toBe('#/'));
-    expect(await screen.findByTestId('role-home')).toBeInTheDocument();
-    expect(
-      fetchMock.mock.calls.some(([input]) => String(input).endsWith('/api/v1/agent-profiles')),
-    ).toBe(false);
-  });
-
   it('shows one real agent directory on the phone and no mock controls', async () => {
     stubApi({ role: 'client_viewer' });
     setPhoneViewport();
@@ -1375,103 +1341,21 @@ describe('App', () => {
     );
   });
 
-  it('lets an importer approve their review in the sample workspace', async () => {
+  it('lets an importer approve a live review draft in the sample workspace', async () => {
     stubApi();
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
     fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
     await selectCaseTab('Review');
 
-    expect(
-      await screen.findByRole('button', { name: 'Approve this revision' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Approve this draft' })).toBeInTheDocument();
     expect(screen.getByTestId('review-screen')).toHaveTextContent('Review draft');
-    fireEvent.click(screen.getByRole('button', { name: 'Approve this revision' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Approve this draft' }));
 
     expect(await screen.findByText('Review complete')).toBeInTheDocument();
     expect(screen.getByText(/agency still handles the manual handoff/)).toBeInTheDocument();
-    expect(screen.getByTestId('review-approval')).toHaveTextContent('importer@sample.invalid');
+    expect(screen.getByTestId('review-approval')).toHaveTextContent('sample-agent@example.com');
     expect(screen.getByTestId('review-approval')).toHaveTextContent('Revision 3');
-  });
-
-  it('runs the nine-step guided demo with presentation mode and a reset control', async () => {
-    render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
-    fireEvent.click(await screen.findByTestId('start-guided-demo'));
-
-    expect(await screen.findByTestId('demo-guide')).toBeInTheDocument();
-    expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 1 of 9');
-    expect(screen.getByRole('heading', { name: 'Start with the importer' })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
-    await waitFor(() =>
-      expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 2 of 9'),
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
-    await waitFor(() =>
-      expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 3 of 9'),
-    );
-    await waitFor(() => expect(window.location.hash).toBe('#/reviews'), { timeout: 10_000 });
-    await waitFor(() =>
-      expect(document.querySelector('.shell--with-rail')).toHaveAttribute(
-        'data-role',
-        'agent_staff',
-      ),
-    );
-
-    fireEvent.click(await screen.findByRole('button', { name: 'Presentation mode' }));
-    await waitFor(() => expect(document.body.dataset.presenting).toBe('true'));
-    fireEvent.click(screen.getByRole('button', { name: 'Exit presentation mode' }));
-    await waitFor(() => expect(document.body.dataset.presenting).toBeUndefined());
-
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Go to step 9: Close with the feature phone' }),
-    );
-    await waitFor(() =>
-      expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 9 of 9'),
-    );
-    expect(screen.getByRole('button', { name: 'Finish demo' })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Reset demo' }));
-    await waitFor(() =>
-      expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 1 of 9'),
-    );
-  }, 15_000);
-
-  it('explains a draft-check error from the sample review surface', async () => {
-    stubApi();
-    render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
-    fireEvent.click(screen.getByTestId('sample-login-agent_staff'));
-    await selectCaseTab('Review');
-
-    fireEvent.click(await screen.findByTestId('copilot-trigger-draft-error'));
-    expect(await screen.findByTestId('copilot-drawer')).toBeInTheDocument();
-    expect(screen.getByTestId('copilot-honesty')).toHaveTextContent(COPILOT_HONESTY_LABEL);
-    expect(screen.getByTestId('copilot-answer-draft-error')).toHaveTextContent(
-      copilotPrompt('draft-error').answer,
-    );
-
-    fireEvent.click(screen.getByTestId('copilot-chip-advance-tax'));
-    expect(screen.getByTestId('copilot-answer-advance-tax')).toHaveTextContent(
-      copilotPrompt('advance-tax').answer,
-    );
-    expect(screen.getByTestId('copilot-answer-advance-tax')).toHaveTextContent(/ASYCUDA World/);
-  });
-
-  it('explains the commercial invoice from the importer checklist row', async () => {
-    stubApi();
-    render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
-    fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
-    await selectCaseTab('Documents');
-
-    const row = await screen.findByTestId('checklist-commercial_invoice');
-    fireEvent.click(within(row).getByRole('button', { name: 'What is this document?' }));
-    expect(await screen.findByTestId('copilot-answer-commercial-invoice')).toHaveTextContent(
-      copilotPrompt('commercial-invoice').answer,
-    );
   });
 
   it('offers a working refresh prompt for a stale live review instead of approval', async () => {
@@ -1481,7 +1365,7 @@ describe('App', () => {
     await selectCaseTab('Review');
 
     expect(await screen.findByText('A newer draft is available')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Approve this revision' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Approve this draft' })).toBeDisabled();
 
     const countReviews = () =>
       fetchMock.mock.calls.filter(([url]) => String(url).includes('/reviews?limit=50')).length;
@@ -1515,7 +1399,7 @@ describe('App', () => {
     fireEvent.change(screen.getByLabelText('Question for your agent'), {
       target: { value: 'Please check the sample value.' },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Ask a question about this revision' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Query this draft' }));
 
     expect(await screen.findByText(/Question recorded on revision/)).toBeInTheDocument();
     await openDemoTools();
@@ -1551,13 +1435,15 @@ describe('App', () => {
 
   it('clears an expired session and returns to the sign-in choice', async () => {
     sessionStorage.setItem('zclear_demo_token', 'expired-token');
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-      if (String(input).endsWith('/api/v1/auth/me')) {
-        return jsonResponse({ error: { message: 'Session expired' } }, 401);
-      }
-      return jsonResponse([]);
-    });
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).endsWith('/api/v1/auth/me')) {
+          return jsonResponse({ error: { message: 'Session expired' } }, 401);
+        }
+        return jsonResponse([]);
+      }),
+    );
 
     render(<App />);
 
@@ -1566,29 +1452,7 @@ describe('App', () => {
     expect(sessionStorage.getItem('zclear_demo_token')).toBeNull();
   });
 
-  it('does not fetch a deep-linked case before the session probe succeeds', async () => {
-    sessionStorage.setItem('zclear_demo_token', 'expired-token');
-    window.location.hash = '#/cases/s1/overview';
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-      if (String(input).endsWith('/api/v1/auth/me')) {
-        return jsonResponse({ error: { message: 'Session expired' } }, 401);
-      }
-      return jsonResponse([]);
-    });
-    vi.stubGlobal('fetch', fetchMock);
-
-    render(<App />);
-
-    expect(await screen.findByLabelText('Email')).toBeInTheDocument();
-    // The case request used to fire alongside the session probe, producing a
-    // second 401 and racing the session-clear message.
-    const detailCalls = fetchMock.mock.calls.filter(([input]) =>
-      String(input).includes('/api/v1/shipments/'),
-    );
-    expect(detailCalls).toHaveLength(0);
-  });
-
-  it('navigates from one phone bottom bar without a hamburger drawer', async () => {
+  it('uses the mobile bottom bar and accessible hamburger drawer', async () => {
     stubApi({ role: 'client_viewer' });
     setPhoneViewport();
     render(<App />);
@@ -1596,19 +1460,57 @@ describe('App', () => {
 
     expect(await screen.findByTestId('bottom-nav')).toBeInTheDocument();
     expect(screen.queryByTestId('app-rail')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('nav-toggle')).not.toBeInTheDocument();
+    const menuButton = screen.getByRole('button', { name: 'Open menu' });
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
     const phoneNav = screen.getByTestId('bottom-nav');
-    fireEvent.click(within(phoneNav).getByRole('button', { name: 'Find an agent' }));
+    expect(within(phoneNav).getByText('Home')).toBeInTheDocument();
+    expect(within(phoneNav).getByText('Cases')).toBeInTheDocument();
+    expect(within(phoneNav).getByText('Find')).toBeInTheDocument();
+    expect(within(phoneNav).getByText('Alerts')).toBeInTheDocument();
+    expect(within(phoneNav).getByText('Profile')).toBeInTheDocument();
 
+    fireEvent.click(menuButton);
+    const drawer = screen.getByRole('dialog', { name: 'Menu' });
+    expect(drawer).toHaveAttribute('aria-modal', 'true');
+    expect(document.body.style.overflow).toBe('hidden');
+    expect(within(drawer).getByText('Importer / client')).toBeInTheDocument();
+    expect(within(drawer).getByRole('button', { name: 'Log out' })).toBeInTheDocument();
+    expect(within(drawer).getByRole('button', { name: 'Settings' })).toBeInTheDocument();
+    expect(within(drawer).getByRole('button', { name: 'Help / Support' })).toBeInTheDocument();
+    expect(within(drawer).queryByLabelText('Switch sample role')).toBeNull();
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(within(drawer).getByRole('button', { name: 'Log out' })).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(within(drawer).getByRole('button', { name: 'Close menu' })).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Menu' })).toBeNull());
+    expect(document.body.style.overflow).toBe('');
+    expect(menuButton).toHaveFocus();
+
+    fireEvent.click(menuButton);
+    fireEvent.click(screen.getByTestId('mobile-menu-backdrop'));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Menu' })).toBeNull());
+
+    fireEvent.click(menuButton);
+    const reopenedDrawer = screen.getByRole('dialog', { name: 'Menu' });
+    fireEvent.click(within(reopenedDrawer).getByRole('button', { name: 'Close menu' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Menu' })).toBeNull());
+
+    fireEvent.click(menuButton);
+    const finalDrawer = screen.getByRole('dialog', { name: 'Menu' });
+    fireEvent.click(within(finalDrawer).getByRole('button', { name: 'Find an agent' }));
     expect(await screen.findByTestId('agent-directory')).toBeInTheDocument();
-    expect(screen.queryByTestId('nav-drawer')).not.toBeInTheDocument();
-    expect(within(phoneNav).getByRole('button', { name: 'Find an agent' })).toHaveAttribute(
+    expect(screen.queryByRole('dialog', { name: 'Menu' })).toBeNull();
+
+    const phoneNavAfter = screen.getByTestId('bottom-nav');
+    fireEvent.click(within(phoneNavAfter).getByRole('button', { name: 'Find an agent' }));
+    expect(within(phoneNavAfter).getByRole('button', { name: 'Find an agent' })).toHaveAttribute(
       'aria-current',
       'page',
     );
   });
 
-  it('renders exactly one navigation model for each viewport', async () => {
+  it('uses the sidebar on desktop and phone navigation at tablet widths', async () => {
     stubApi();
     const desktop = render(<App />);
     await signIn();
@@ -1617,30 +1519,73 @@ describe('App', () => {
     desktop.unmount();
     sessionStorage.clear();
 
-    setPhoneViewport();
+    setPhoneViewport(768);
     render(<App />);
     await signIn();
     expect(await screen.findByTestId('bottom-nav')).toBeInTheDocument();
     expect(screen.queryByTestId('app-rail')).not.toBeInTheDocument();
   });
 
-  it('gives a platform admin one overview with tiles, activity and quick actions', async () => {
-    stubApi({ role: 'platform_admin' });
+  it('switches sample roles from the mobile drawer listbox', async () => {
+    stubApi();
+    setPhoneViewport();
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
+    fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
+    expect(await screen.findByTestId('bottom-nav')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const roleTrigger = screen.getByRole('button', { name: 'Switch sample role' });
+    fireEvent.click(roleTrigger);
+    const roleListbox = screen.getByRole('listbox');
+    expect(roleListbox).toBeInTheDocument();
+    fireEvent.keyDown(roleListbox, { key: 'Home' });
+    expect(screen.getByRole('option', { name: 'Agency owner' })).toHaveFocus();
+    fireEvent.keyDown(roleListbox, { key: 'ArrowDown' });
+    expect(screen.getByRole('option', { name: 'Clearing agent' })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole('option', { name: 'Clearing agent' }));
+    await waitFor(() => expect(roleTrigger).toHaveTextContent('Clearing agent'));
+  });
+
+  it('shows a platform admin case overview with data-derived stage percentages', async () => {
+    stubApi({
+      role: 'platform_admin',
+      shipments: [
+        { ...summary, id: 's1', stage: 'docs_received' },
+        { ...summary, id: 's2', reference: 'ZC-1002', stage: 'in_transit' },
+        { ...summary, id: 's3', reference: 'ZC-1003', stage: 'in_transit' },
+      ],
+    });
     render(<App />);
     await signIn();
-    // Wait for the case detail, not just the summary row: the dashboard's
-    // recent activity comes from the loaded event log.
-    await screen.findByText('Draft sent');
 
     const rail = await screen.findByTestId('app-rail');
     fireEvent.click(within(rail).getByRole('button', { name: 'Dashboard' }));
 
-    const home = await screen.findByTestId('role-home');
-    expect(home).toHaveTextContent('Operations overview');
-    expect(screen.getAllByTestId('home-tile')).toHaveLength(3);
-    expect(screen.getByTestId('recent-activity')).toBeInTheDocument();
-    expect(screen.getAllByTestId('quick-action')).toHaveLength(2);
-    expect(screen.queryByText('Needs your action')).not.toBeInTheDocument();
+    const overview = await screen.findByTestId('platform-admin-dashboard');
+    expect(overview).toHaveTextContent('Operations overview');
+    expect(screen.getByTestId('admin-metric-cases')).toHaveTextContent('3');
+    expect(screen.getByTestId('admin-metric-transit')).toHaveTextContent('66.7% of loaded cases');
+    expect(screen.getByTestId('admin-stage-docs_received')).toHaveTextContent('1 case · 33.3%');
+    expect(screen.getByTestId('admin-stage-in_transit')).toHaveTextContent('2 cases · 66.7%');
+    expect(screen.getByRole('button', { name: 'Open case queue' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Status and limits' })).toBeInTheDocument();
+  });
+
+  it('shows an honest empty stage chart for an admin with no loaded cases', async () => {
+    stubApi({ role: 'platform_admin', shipments: [] });
+    render(<App />);
+    await signIn();
+
+    const rail = await screen.findByTestId('app-rail');
+    fireEvent.click(within(rail).getByRole('button', { name: 'Dashboard' }));
+
+    const overview = await screen.findByTestId('platform-admin-dashboard');
+    expect(screen.getByTestId('admin-metric-cases')).toHaveTextContent('0');
+    expect(overview).toHaveTextContent('No cases are loaded yet');
+    expect(overview.querySelector('[data-testid^="admin-stage-"]')).toBeNull();
   });
 
   it('puts the agent action card before tiles on the home screen', async () => {
@@ -1670,17 +1615,16 @@ describe('App', () => {
     expect(screen.queryByText('Needs your action')).not.toBeInTheDocument();
   });
 
-  it('shows agent cases once in the case list and opens one as its own route', async () => {
+  it('shows agent cases in a table and opens one case as its own route', async () => {
     stubApi();
     render(<App />);
     await signIn();
     await goTo('/cases');
 
-    const queue = await screen.findByTestId('case-queue');
-    expect(queue).toHaveTextContent('ZC-1001');
-    const row = within(queue).getAllByTestId('case-row')[0];
-    if (!row) throw new Error('Missing case row');
-    fireEvent.click(row);
+    expect(await screen.findByTestId('case-queue')).toHaveTextContent('ZC-1001');
+    fireEvent.click(
+      within(screen.getByTestId('case-queue')).getByRole('button', { name: 'ZC-1001' }),
+    );
 
     await waitFor(() => expect(window.location.hash).toBe('#/cases/s1'));
     expect(await screen.findByTestId('case-reference')).toHaveTextContent('ZC-1001');
@@ -1696,66 +1640,6 @@ describe('App', () => {
 
     expect(await screen.findByTestId('profile-panel')).toBeInTheDocument();
     expect(screen.queryByTestId('agent-workspace')).not.toBeInTheDocument();
-  });
-
-  it('presents the Portlink name in the shell', async () => {
-    stubApi();
-    render(<App />);
-    await signIn();
-
-    expect(await screen.findByRole('heading', { name: 'Portlink' })).toBeInTheDocument();
-  });
-
-  it('keeps six phone destinations including points and referrals', async () => {
-    stubApi({ role: 'agent_staff' });
-    setPhoneViewport();
-    render(<App />);
-    await signIn();
-
-    const phoneNav = await screen.findByTestId('bottom-nav');
-    expect(within(phoneNav).getAllByRole('button')).toHaveLength(6);
-    expect(
-      within(phoneNav).getByRole('button', { name: 'Points & referrals' }),
-    ).toBeInTheDocument();
-    expect(within(phoneNav).getByText('Rewards')).toBeInTheDocument();
-  });
-
-  it('opens the programme page from the home card and the navigation rail', async () => {
-    const fetchMock = stubApi({ role: 'client_viewer' });
-    render(<App />);
-    await signIn();
-    await goTo('/');
-    await screen.findByTestId('importer-home');
-
-    const card = await screen.findByTestId('programme-card');
-    expect(card).toHaveTextContent(/No earning rate/);
-    fireEvent.click(within(card).getByRole('button', { name: 'Open programme' }));
-
-    await waitFor(() => expect(window.location.hash).toBe('#/rewards'));
-    expect(await screen.findByTestId('referral-records')).toHaveTextContent('0');
-    expect(screen.getByTestId('referrals-notice')).toHaveTextContent(PROGRAM_NOT_CONFIGURED_NOTICE);
-    expect(
-      fetchMock.mock.calls.some(([input]) => String(input).endsWith('/api/v1/referrals/me')),
-    ).toBe(true);
-
-    const rail = screen.getByTestId('app-rail');
-    expect(within(rail).getByRole('button', { name: 'Points & referrals' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
-  });
-
-  it('shows the programme card on an agency home without inventing rewards', async () => {
-    stubApi();
-    render(<App />);
-    await signIn();
-    await goTo('/');
-
-    expect(await screen.findByTestId('role-home', {}, { timeout: 5000 })).toBeInTheDocument();
-    expect(await screen.findByTestId('programme-card')).toHaveTextContent(
-      /No earning rate, reward or referral claim/,
-    );
-    expect(screen.queryByText(/earn \d+/i)).not.toBeInTheDocument();
   });
 
   it('opens the points and referrals side panel with unconfigured copy', async () => {

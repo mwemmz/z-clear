@@ -2,7 +2,7 @@
   "name": "@zclear/api",
   "version": "0.0.0",
   "private": true,
-  "description": "Portlink API (NestJS, modular monolith).",
+  "description": "Z Clear API (NestJS, modular monolith).",
   "scripts": {
     "build": "nest build",
     "dev": "nest start --watch",
@@ -55,7 +55,7 @@
     "@types/node": "^22.10.5",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^6.0.2",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^3.2.4",
     "embedded-postgres": "^18.4.0-beta.17",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^9.1.0",
@@ -64,6 +64,6 @@
     "supertest": "^7.0.0",
     "typescript-eslint": "^8.20.0",
     "unplugin-swc": "^1.5.1",
-    "vitest": "^4.1.12"
+    "vitest": "^3.2.4"
   }
 }

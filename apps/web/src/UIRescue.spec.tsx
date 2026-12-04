@@ -127,15 +127,16 @@ describe('UI rescue affordances', () => {
     expect(onOpenLoyalty).toHaveBeenCalledOnce();
   });
 
-  it('follows the OS theme until a person chooses one', () => {
+  it('offers only Light and Dark and follows the OS until one is chosen', () => {
     const listener = vi.fn();
     window.localStorage.removeItem(THEME_STORAGE_KEY);
     window.addEventListener(THEME_CHANGE_EVENT, listener);
     render(<ThemeSwitcher />);
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Cocoa Sky' }));
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('cocoa');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('cocoa');
+    expect(screen.getAllByRole('button')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Dark' }));
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
     expect(listener).toHaveBeenCalled();
     window.removeEventListener(THEME_CHANGE_EVENT, listener);
   });

@@ -1,5 +1,5 @@
 /** Theme storage and application. Storage is best-effort on privacy-mode phones. */
-export const THEMES = ['light', 'dark', 'cocoa'] as const;
+export const THEMES = ['light', 'dark'] as const;
 export type Theme = (typeof THEMES)[number];
 
 export const THEME_STORAGE_KEY = 'zclear-theme';
