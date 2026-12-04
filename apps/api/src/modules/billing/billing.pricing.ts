@@ -12,25 +12,46 @@ import type { LineInput } from './billing.dto';
 export interface BillingConfig {
   vatRateBp: number;
   vatVerificationStatus: VerificationStatus;
+  vatRateSourceCitation: string | null;
   hasVatRate: boolean;
 }
 
 /**
- * Reads the configured VAT rate. The rate is data, not code: the row is seeded
- * flagged NEEDS_VERIFICATION and can be superseded without a deploy.
+ * Reads the configured VAT rate. The active row applies only when its rate is
+ * verified and carries a source citation; later rates can supersede it.
  */
 export async function loadBillingConfig(trx: Transaction<Database>): Promise<BillingConfig> {
   const rate = await trx
     .selectFrom('tax_rates')
-    .select(['rate_bp', 'verification_status'])
+    .select(['rate_bp', 'verification_status', 'source_citation'])
     .where('code', '=', VAT_STANDARD_CODE)
     .where('effective_to', 'is', null)
     .executeTakeFirst();
+  const sourceCitation = rate?.source_citation?.trim() || null;
+  const isVerified = rate?.verification_status === 'VERIFIED' && sourceCitation !== null;
   return {
-    vatRateBp: rate?.rate_bp ?? 0,
-    vatVerificationStatus: rate?.verification_status ?? 'NEEDS_VERIFICATION',
-    hasVatRate: Boolean(rate),
+    vatRateBp: isVerified ? rate.rate_bp : 0,
+    vatVerificationStatus: isVerified ? 'VERIFIED' : 'NEEDS_VERIFICATION',
+    vatRateSourceCitation: isVerified ? sourceCitation : null,
+    hasVatRate: isVerified,
   };
+}
+
+export function assertVatReadyToIssue(
+  config: BillingConfig,
+  lines: readonly Pick<PriceLineInput, 'isTaxable'>[],
+): void {
+  const hasTaxableLines = lines.some((line) => line.isTaxable);
+  if (
+    hasTaxableLines &&
+    (!config.hasVatRate ||
+      config.vatVerificationStatus !== 'VERIFIED' ||
+      !config.vatRateSourceCitation?.trim())
+  ) {
+    throw ApiError.conflict(
+      'Cannot issue an invoice until the VAT rate has a verified source citation',
+    );
+  }
 }
 
 /**
@@ -72,12 +93,6 @@ export async function priceValidatedLines(
       isTaxable: chargeType.is_service_fee,
     };
   });
-
-  if (!config.hasVatRate && prepared.some((line) => line.isTaxable)) {
-    throw ApiError.validation('No VAT rate is configured; set billing configuration first', [
-      { field: 'lines', issue: 'a taxable line needs a configured VAT rate' },
-    ]);
-  }
 
   return priceLines(prepared, config.vatRateBp);
 }

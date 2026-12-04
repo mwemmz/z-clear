@@ -198,11 +198,15 @@ function stubApi(
         number: 'INV-0001',
         status: 'paid',
         currency: 'ZMW',
+        subtotalMinor: 60_000,
+        vatRateBp: 0,
+        taxMinor: 0,
         totalMinor: 60_000,
         amountPaidMinor: 60_000,
         balanceMinor: 0,
         notes: 'Synthetic demo: agency clearance service fee only.',
         vatVerificationStatus: 'NEEDS_VERIFICATION',
+        vatRateSourceCitation: null,
         issuedAt: '2026-11-27T08:00:00.000Z',
         lines: [],
         payments: [],
@@ -216,12 +220,16 @@ function stubApi(
           number: 'INV-0001',
           status: paymentPosted ? 'paid' : 'issued',
           currency: 'ZMW',
+          subtotalMinor: 60_000,
+          vatRateBp: 0,
+          taxMinor: 0,
           totalMinor: 60_000,
           amountPaidMinor: paymentPosted ? 60_000 : 0,
           balanceMinor: paymentPosted ? 0 : 60_000,
           notes:
             'Synthetic demo: agency clearance service fee only. Not a ZRA assessment; no duty or VAT included.',
           vatVerificationStatus: 'NEEDS_VERIFICATION',
+          vatRateSourceCitation: null,
           issuedAt: '2026-11-27T08:00:00.000Z',
           lines: [
             {
@@ -417,6 +425,11 @@ async function signIn(): Promise<void> {
   await waitFor(() =>
     expect(screen.queryByRole('button', { name: 'Signing in…' })).not.toBeInTheDocument(),
   );
+  await waitFor(() => {
+    expect(
+      screen.queryByRole('heading', { name: 'Portlink' }) ?? screen.queryByRole('alert'),
+    ).toBeTruthy();
+  });
 }
 
 /** jsdom has no layout engine; the shell asks this media query which bar to render. */
@@ -598,7 +611,7 @@ describe('App', () => {
     expect(caseHeader.querySelectorAll('.status-pill')).toHaveLength(1);
   });
 
-  it('shows real outbox outcomes and states that the SMS mock sends nothing', async () => {
+  it('shows real outbox outcomes and labels simulated SMS accurately', async () => {
     const fetchMock = stubApi();
     render(<App />);
     await signIn();
@@ -608,7 +621,9 @@ describe('App', () => {
     expect(await screen.findByText('Notification status')).toBeInTheDocument();
     expect(await screen.findByTestId('notification-status-value')).toHaveTextContent('skipped');
     expect(screen.getByText('Review sent')).toBeInTheDocument();
-    expect(screen.getByTestId('notification-notice')).toHaveTextContent(/sends nothing/);
+    expect(screen.getByTestId('notification-notice')).toHaveTextContent(
+      /Simulated SMS via Zamtel shortcode\. No live integration/,
+    );
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/notifications?limit=50'),
       expect.any(Object),
@@ -650,11 +665,15 @@ describe('App', () => {
           number: 'INV-9999',
           status: 'issued',
           currency: 'ZMW',
+          subtotalMinor: 10_000,
+          vatRateBp: 0,
+          taxMinor: 0,
           totalMinor: 10_000,
           amountPaidMinor: 0,
           balanceMinor: 10_000,
           notes: 'Synthetic invoice for a different case.',
           vatVerificationStatus: 'NEEDS_VERIFICATION',
+          vatRateSourceCitation: null,
           issuedAt: '2026-11-27T08:00:00.000Z',
           lines: [],
           payments: [],
@@ -897,11 +916,13 @@ describe('App', () => {
     await goTo('/reviews');
 
     const rail = await screen.findByTestId('app-rail');
-    expect(rail.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
-    expect(within(rail).getByRole('button', { name: 'Reviews' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    await waitFor(() => {
+      expect(rail.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
+      expect(within(rail).getByRole('button', { name: 'Reviews' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+    });
   });
 
   it('names the case tab in the top bar', async () => {
@@ -910,7 +931,9 @@ describe('App', () => {
     await signIn();
     await goTo('/cases/s1/documents');
 
-    expect(document.querySelector('.topbar__place strong')).toHaveTextContent('Documents');
+    await waitFor(() =>
+      expect(document.querySelector('.topbar__place strong')).toHaveTextContent('Documents'),
+    );
   });
 
   it('does not show registry guidance to the driver role', async () => {
@@ -1086,7 +1109,7 @@ describe('App', () => {
       'Confirm with your agency: Proof of purchase.',
     );
     expect(screen.getByTestId('compliance-notice')).toHaveTextContent(/not legal advice/);
-    expect(screen.getByText(/NEEDS_VERIFICATION/)).toBeInTheDocument();
+    expect(screen.getAllByText(/NEEDS_VERIFICATION/).length).toBeGreaterThan(0);
 
     fireEvent.change(screen.getByLabelText('HS code'), { target: { value: '1102200000' } });
     fireEvent.change(screen.getByLabelText('Value in ZMW'), { target: { value: '320000' } });
@@ -1369,6 +1392,51 @@ describe('App', () => {
     expect(screen.getByTestId('review-approval')).toHaveTextContent('importer@sample.invalid');
     expect(screen.getByTestId('review-approval')).toHaveTextContent('Revision 3');
   });
+
+  it('runs the nine-step guided demo with presentation mode and a reset control', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
+    fireEvent.click(await screen.findByTestId('start-guided-demo'));
+
+    expect(await screen.findByTestId('demo-guide')).toBeInTheDocument();
+    expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 1 of 9');
+    expect(screen.getByRole('heading', { name: 'Start with the importer' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+    await waitFor(() =>
+      expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 2 of 9'),
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+    await waitFor(() =>
+      expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 3 of 9'),
+    );
+    await waitFor(() => expect(window.location.hash).toBe('#/reviews'), { timeout: 10_000 });
+    await waitFor(() =>
+      expect(document.querySelector('.shell--with-rail')).toHaveAttribute(
+        'data-role',
+        'agent_staff',
+      ),
+    );
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Presentation mode' }));
+    await waitFor(() => expect(document.body.dataset.presenting).toBe('true'));
+    fireEvent.click(screen.getByRole('button', { name: 'Exit presentation mode' }));
+    await waitFor(() => expect(document.body.dataset.presenting).toBeUndefined());
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Go to step 9: Close with the feature phone' }),
+    );
+    await waitFor(() =>
+      expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 9 of 9'),
+    );
+    expect(screen.getByRole('button', { name: 'Finish demo' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset demo' }));
+    await waitFor(() =>
+      expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 1 of 9'),
+    );
+  }, 15_000);
 
   it('offers a working refresh prompt for a stale live review instead of approval', async () => {
     const fetchMock = stubApi({ role: 'client_viewer', staleLatestReview: true });

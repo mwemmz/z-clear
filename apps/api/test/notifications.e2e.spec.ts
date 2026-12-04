@@ -217,8 +217,8 @@ describe('notifications (e2e)', () => {
       .send({
         lines: [
           {
-            chargeType: 'agency_fee',
-            description: 'Clearance fee',
+            chargeType: 'disbursements',
+            description: 'Synthetic port disbursement',
             quantity: 1,
             unitAmountMinor: 100_000,
           },
@@ -241,6 +241,46 @@ describe('notifications (e2e)', () => {
     );
     expect(rows).toHaveLength(3);
     expect(rows.every((row) => row.entity_id === invoiceId)).toBe(true);
+  });
+
+  it('queues a simulated stage SMS for the assigned importer without transmitting', async () => {
+    const token = await tokenFor(`notify-staff-a-${tenantA}@example.com`);
+    const response = await server()
+      .post(`/api/v1/notifications/shipments/${shipmentA}/sms`)
+      .auth(token, { type: 'bearer' })
+      .expect(200);
+
+    expect(response.body).toMatchObject({
+      eventType: 'shipment.stage_changed',
+      entityType: 'shipment',
+      entityId: shipmentA,
+      channel: 'sms_mock',
+      status: 'skipped',
+      detail: 'No importer phone is on file; no SMS was sent.',
+    });
+    expect(String(response.body.body).length).toBeLessThanOrEqual(160);
+    expect(response.body.body).toContain('Manual agency record; no live ZRA feed.');
+
+    const outbox = await db.withTenant(tenantA, (trx) =>
+      trx
+        .selectFrom('notification_outbox')
+        .select(['recipient_user_id', 'recipient_phone', 'status', 'channel', 'body'])
+        .where('entity_id', '=', shipmentA)
+        .where('event_type', '=', 'shipment.stage_changed')
+        .executeTakeFirstOrThrow(),
+    );
+    expect(outbox).toMatchObject({
+      recipient_user_id: importerA,
+      recipient_phone: null,
+      status: 'skipped',
+      channel: 'sms_mock',
+    });
+
+    const importer = await tokenFor(`notify-importer-a-${tenantA}@example.com`);
+    await server()
+      .post(`/api/v1/notifications/shipments/${shipmentA}/sms`)
+      .auth(importer, { type: 'bearer' })
+      .expect(403);
   });
 
   async function emitSms(eventType: string): Promise<void> {

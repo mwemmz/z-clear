@@ -216,6 +216,7 @@ export interface TaxRatesTable {
   effective_to: Nullable<Date>;
   verification_status: Generated<'NEEDS_VERIFICATION' | 'VERIFIED' | 'SUPERSEDED'>;
   source_note: Nullable<string>;
+  source_citation: Nullable<string>;
   created_at: Timestamp;
   updated_at: Timestamp;
 }
@@ -274,6 +275,7 @@ export interface InvoicesTable {
   exchange_rate: Nullable<string>;
   vat_rate_bp: Generated<number>;
   vat_verification_status: Generated<VerificationStatus>;
+  vat_source_citation: Nullable<string>;
   subtotal_minor: Generated<number>;
   tax_minor: Generated<number>;
   total_minor: Generated<number>;

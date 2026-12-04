@@ -13,7 +13,7 @@ export function MockSmsMessages() {
           Received. Your agent will check it. Customs steps still happen in ASYCUDA World.
         </p>
       </div>
-      <p className="mock-hint">Sample, not ZRA figures. No message is sent by this mock.</p>
+      <p className="mock-hint">Simulated SMS via Zamtel shortcode. No live integration.</p>
     </MockScreen>
   );
 }

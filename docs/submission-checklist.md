@@ -18,7 +18,8 @@ information — do not guess deadlines, limits or people.
 ## Video
 
 - [ ] Audible narration; no background noise.
-- [ ] Duration **5 minutes or less** (script targets 4:40).
+- [ ] Duration **5 minutes or less** (script targets 4:50).
+- [ ] Dial pad recorded at native size, 1920x1080, 125% zoom, with `Simulated USSD. No live Zamtel integration.` visible.
 - [ ] Phone-width views for agent and importer roles.
 - [ ] Every mock screen labelled `MOCK` with "Sample data only — no API calls"
       on screen, and announced aloud as a mock-up.

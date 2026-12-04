@@ -5,6 +5,7 @@ import {
   PROGRAM_NOT_CONFIGURED_NOTICE,
   REVIEW_TRANSITIONS,
   caseStatusAnswers,
+  composeStageSms,
   compliancePrompts,
   personaliseChecklist,
   recordedValuation,
@@ -341,11 +342,15 @@ function seedState(): SampleState {
       number: 'INV-S001',
       status: 'issued',
       currency: 'ZMW',
+      subtotalMinor: 60_000,
+      vatRateBp: 0,
+      taxMinor: 0,
       totalMinor: 60_000,
       amountPaidMinor: 0,
       balanceMinor: 60_000,
       notes: 'Synthetic agency service fee only. Not a ZRA assessment; no duty or VAT included.',
       vatVerificationStatus: 'NEEDS_VERIFICATION',
+      vatRateSourceCitation: null,
       issuedAt: ago(80),
       lines: [
         {
@@ -752,6 +757,29 @@ export const sampleApi = {
         ),
       ),
     );
+  },
+
+  queueStageSms(role: SampleRole, userId: string, shipmentId: string): Promise<NotificationView> {
+    requireRole(role, ['agency_owner', 'agent_staff', 'platform_admin']);
+    const shipment = findVisibleShipment(role, userId, shipmentId);
+    if (!shipment.importerUserId) {
+      throw new Error('Assign an importer before creating a status message');
+    }
+    const body = composeStageSms(shipment.reference, shipment.stage);
+    const notification: NotificationView = {
+      id: nextId('notice'),
+      eventType: 'shipment.stage_changed',
+      entityType: 'shipment',
+      entityId: shipment.id,
+      channel: 'sms_mock',
+      status: 'skipped',
+      detail: 'Simulated SMS via Zamtel shortcode. No live integration.',
+      subject: `Portlink status update for ${shipment.reference}`,
+      body,
+      createdAt: new Date().toISOString(),
+    };
+    state.notifications.unshift(notification);
+    return Promise.resolve(clone(notification));
   },
 
   listGuidance(): Promise<RegistryGuidanceView[]> {

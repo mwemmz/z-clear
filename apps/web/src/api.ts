@@ -196,6 +196,7 @@ export interface NotificationView {
   status: 'sent' | 'skipped' | 'failed';
   detail: string | null;
   subject: string;
+  body?: string;
   createdAt: string;
 }
 
@@ -257,11 +258,15 @@ export interface InvoiceSummary {
   number: string;
   status: 'draft' | 'issued' | 'partially_paid' | 'paid' | 'void';
   currency: string;
+  subtotalMinor: number;
+  vatRateBp: number;
+  taxMinor: number;
   totalMinor: number;
   amountPaidMinor: number;
   balanceMinor: number;
   notes: string | null;
   vatVerificationStatus: string;
+  vatRateSourceCitation: string | null;
   issuedAt: string | null;
   lines: Array<{
     chargeType: string;
@@ -389,6 +394,17 @@ export const api = {
         request(`/shipments/${encodeURIComponent(shipmentId)}/stage`, token, {
           method: 'POST',
           body: JSON.stringify(input),
+        }),
+    );
+  },
+
+  queueStageSms(token: string, shipmentId: string): Promise<NotificationView> {
+    return sampleOnly(
+      token,
+      (role, userId) => sampleApi.queueStageSms(role, userId, shipmentId),
+      () =>
+        request(`/notifications/shipments/${encodeURIComponent(shipmentId)}/sms`, token, {
+          method: 'POST',
         }),
     );
   },

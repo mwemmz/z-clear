@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { usePhoneLayout } from '../app/usePhoneLayout';
 import { useWorkspace } from '../app/WorkspaceContext';
+import { DemoGuide } from '../demo/DemoGuide';
 import { DemoToolsDrawer } from './DemoToolsDrawer';
 import { PhoneNav } from './PhoneNav';
 import { Sidebar } from './Sidebar';
@@ -8,7 +9,8 @@ import { Topbar } from './Topbar';
 
 /** Persistent shell around every authenticated page. */
 export function AppShell() {
-  const { user, error, appointmentNotice, dismissAppointmentNotice } = useWorkspace();
+  const { user, error, appointmentNotice, dismissAppointmentNotice, demoGuideOpen } =
+    useWorkspace();
   const phone = usePhoneLayout();
 
   return (
@@ -42,6 +44,7 @@ export function AppShell() {
       </div>
 
       <DemoToolsDrawer />
+      {demoGuideOpen ? <DemoGuide /> : null}
       {phone && <PhoneNav />}
     </main>
   );

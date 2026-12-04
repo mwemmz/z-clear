@@ -7,8 +7,15 @@ import homepageImage from '../../../../design/plates-src/homepage.png';
 
 /** Sign-in is the only screen without the persistent shell. */
 export function SignInPage() {
-  const { login, loginSample, error, busy, appointmentNotice, dismissAppointmentNotice } =
-    useWorkspace();
+  const {
+    login,
+    loginSample,
+    startDemoGuide,
+    error,
+    busy,
+    appointmentNotice,
+    dismissAppointmentNotice,
+  } = useWorkspace();
   const [tab, setTab] = useState<'signin' | 'demo'>('signin');
 
   return (
@@ -89,6 +96,14 @@ export function SignInPage() {
                 <div className="login-panel__guide" aria-labelledby="login-guide-heading">
                   <h2 id="login-guide-heading">Try a demo role</h2>
                   <p>Tap a role to open its sample workspace. Each role sees only its own work.</p>
+                  <Button
+                    variant="primary"
+                    data-testid="start-guided-demo"
+                    disabled={busy}
+                    onClick={() => void startDemoGuide()}
+                  >
+                    Start guided demo (9 steps)
+                  </Button>
                   <ul className="login-panel__roles">
                     {GUIDE_ROLES.map(({ role, description }) => (
                       <li key={role}>

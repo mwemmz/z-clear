@@ -12,7 +12,7 @@ export function MockUssdLite() {
           <p>3. Call agent</p>
           <p>0. Back</p>
         </div>
-        <p>Sample menu only. No network request is made.</p>
+        <p>Simulated USSD. No live Zamtel integration.</p>
       </div>
       <p className="mock-hint">Plain numbered choices, readable on a small phone screen.</p>
     </MockScreen>

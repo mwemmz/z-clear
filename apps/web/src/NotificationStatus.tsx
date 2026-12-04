@@ -7,10 +7,11 @@ const EVENT_LABELS: Record<string, string> = {
   'review.approved': 'Review approved',
   'invoice.issued': 'Invoice issued',
   'payment.recorded': 'Payment recorded',
+  'shipment.stage_changed': 'Stage update SMS queued',
 };
 
 function channelLabel(channel: NotificationView['channel']): string {
-  if (channel === 'sms_mock') return 'SMS mock — nothing sent';
+  if (channel === 'sms_mock') return 'Simulated SMS via Zamtel shortcode. No live integration.';
   if (channel === 'mock') return 'Mock — nothing sent';
   return 'Email webhook';
 }
@@ -49,8 +50,8 @@ export function NotificationStatus({ token }: { token: string }) {
     <section className="card workflow" aria-labelledby="notification-status-heading">
       <h2 id="notification-status-heading">Notification status</h2>
       <p className="hint" data-testid="notification-notice">
-        Recorded outcomes only. The SMS mock records a skipped result and sends nothing; real SMS,
-        WhatsApp and live border feeds are roadmap. No recipient number is shown here.
+        Recorded outcomes only. Simulated SMS via Zamtel shortcode. No live integration. No message
+        is sent, and no recipient number is shown here.
       </p>
       {error && (
         <p className="alert" role="alert">
@@ -79,7 +80,13 @@ export function NotificationStatus({ token }: { token: string }) {
                   </span>
                   <span>{channelLabel(item.channel)}</span>
                 </span>
+                {item.eventType === 'shipment.stage_changed' && (
+                  <span className="notice-list__sub">
+                    Simulated SMS via Zamtel shortcode. No live integration.
+                  </span>
+                )}
                 <span className="notice-list__sub">{item.subject}</span>
+                {item.body && <span className="notice-list__sub">{item.body}</span>}
                 {item.detail && <span className="notice-list__sub">{item.detail}</span>}
               </li>
             );

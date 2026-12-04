@@ -27,5 +27,6 @@ export interface NotificationView {
   /** Provider-neutral outcome text; never a recipient address. */
   detail: string | null;
   subject: string;
+  body?: string;
   createdAt: string;
 }

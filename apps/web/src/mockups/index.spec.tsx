@@ -14,6 +14,7 @@ describe('mockups', () => {
       'Agent reviews',
       'Zamtel SIM sign-up & PIN',
       'Zamtel Money fee payment',
+      'Airtime incentive',
     ];
     for (const label of labels) {
       expect(screen.getByText(label)).toBeInTheDocument();

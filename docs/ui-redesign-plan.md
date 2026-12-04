@@ -121,7 +121,7 @@ All wrapped in MockScreen with `MOCK` and “Sample data only — no API calls. 
 3. Agent workspace and shared detail tabs/review flow.
 4. Mocks, `/design` gallery, docs and screenshot/contrast/bundle verification.
 
-No API contracts change. Real data remains labelled real; mocks remain labelled mock. Duty, VAT and fee figures remain sample-only and `NEEDS_VERIFICATION` where applicable.
+No API contracts change. Real data remains labelled real; mocks remain labelled mock. Customs duty and fee figures remain sample-only and `NEEDS_VERIFICATION` where applicable. Standard VAT is cited to the ZRA VAT information page.
 
 ## Verification
 
@@ -153,4 +153,3 @@ contrast regions, 42 plate visibility/budget checks, a 135-scenario screenshot
 matrix with zero axe violations, nine focused geometry scenarios, and `+0.43 kB`
 gzip of added JS against the pre-rebuild baseline. Owner visual sign-off of the
 final screenshots remains open.
-

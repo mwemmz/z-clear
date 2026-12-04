@@ -21,6 +21,7 @@ export function StageAction({ token, shipment, canUpdate, onUpdated }: Props) {
   const [busy, setBusy] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [smsNotice, setSmsNotice] = useState<string | null>(null);
   const [holdReason, setHoldReason] = useState('Awaiting importer documents');
 
   if (!canUpdate) {
@@ -62,6 +63,20 @@ export function StageAction({ token, shipment, canUpdate, onUpdated }: Props) {
     }
   }
 
+  async function notifyImporter(): Promise<void> {
+    setBusy(true);
+    setError(null);
+    setSmsNotice(null);
+    try {
+      const notice = await api.queueStageSms(token, shipment.id);
+      setSmsNotice(notice.detail ?? 'Simulated SMS via Zamtel shortcode. No live integration.');
+    } catch (cause) {
+      setError(messageOf(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <section className="card" aria-labelledby="stage-action-heading">
       <div className="current-case__header">
@@ -85,6 +100,11 @@ export function StageAction({ token, shipment, canUpdate, onUpdated }: Props) {
             </Button>
           }
         />
+      )}
+      {smsNotice && (
+        <p className="hint" role="status" data-testid="stage-sms-notice">
+          {smsNotice}
+        </p>
       )}
 
       {isFinal && shipment.stage !== 'on_hold' ? (
@@ -118,6 +138,12 @@ export function StageAction({ token, shipment, canUpdate, onUpdated }: Props) {
           )}
         </div>
       )}
+      <div className="stage-sms">
+        <p>Simulated SMS via Zamtel shortcode. No live integration.</p>
+        <Button variant="secondary" loading={busy} onClick={() => void notifyImporter()}>
+          Notify importer
+        </Button>
+      </div>
     </section>
   );
 }

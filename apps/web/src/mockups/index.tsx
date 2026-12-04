@@ -13,6 +13,7 @@ import { MockSignupPin } from './MockSignupPin';
 import { MockSmsMessages } from './MockSmsMessages';
 import { MockUssdLite } from './MockUssdLite';
 import { MockZamtelPayment } from './MockZamtelPayment';
+import { MockAirtime } from './MockAirtime';
 
 export function Mockups() {
   return (
@@ -25,6 +26,7 @@ export function Mockups() {
       <MockAgentReviews />
       <MockSignupPin />
       <MockZamtelPayment />
+      <MockAirtime />
     </div>
   );
 }

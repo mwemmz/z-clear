@@ -18,7 +18,7 @@ document may be described as integrated with ZRA or ASYCUDA World.
 | Tenant-scoped `driver` role and manual border check-in | **Real** | `1738000000000_driver-checkins.js`, `driver-checkins.e2e.spec.ts`, `DriverCheckIn.tsx`, `docs/api/driver-checkin.json`; no stage change, no live border feed |
 | Agent review inbox | **Real** | `AgentReviews.tsx` over `GET /reviews`; state, revision, draft findings and staleness come from the API; no mock rating data |
 | Document checklists, private storage, signed downloads, scan-status gate | **Real** | Phase 3; default scanner is a no-op (`skipped`); tenants configure their own requirement rows |
-| Quotes, ZMW invoices, payments, per-tenant numbering, VAT config | **Real** | Phase 4; VAT 16% flagged `NEEDS_VERIFICATION` |
+| Quotes, ZMW invoices, payments, per-tenant numbering, VAT config | **Real** | Phase 4; 16% standard VAT is cited to the [ZRA VAT information page](https://www.zra.org.zm/tax-information/#VAT), and the agency confirmed its service fee is standard-rated |
 | Importer review: agent send → importer query/approve → agency revise, deterministic draft check, points ledger | **Real** | `reviews` module, `reviews.e2e.spec.ts`; `client_viewer` has `review:read`/`review:query`/`review:approve`, and the service limits approval to the importer's assigned shipment, current revision, clear draft check and fresh baseline (`409` otherwise). Staff keep tenant-wide approval. The Sample workspace mirrors the same rules |
 | Phone-first UI: case-file header, read-only stage timeline, split sign-in role guide | **Real** | `apps/web/src/pages`, `apps/web/src/ui`, `App.spec.tsx`; no credentials embedded in the UI |
 | UI rescue: one shell chrome, role-specific homes, case switcher, prototype banner, mode labels, Status and limits, 44px tap targets | **Historical, dev-gallery evidence** | `apps/web/src/{ShellChrome,CaseSwitcher,BottomNav,RoleHome,StatusAndLimits,PrototypeBanner,ModePills}.tsx`, `docs/ui-redesign-screenshots/`; superseded in the app shell by the back-office restructure |
@@ -33,7 +33,7 @@ document may be described as integrated with ZRA or ASYCUDA World.
 | Compliance assistant + illustrative estimator | **Real, estimator refuses by default** | Agency-owned prompts with provenance; only external `VERIFIED` rules produce a figure, `SAMPLE` mode labelled do-not-pay-or-file; `docs/ai-safety.md` |
 | Credential-free Sample workspace: four login role cards, five synthetic roles, in-memory cases, one-tap stage changes, review query/approve/revise, payments and reset | **Simulated** | `apps/web/src/simulation.ts`, `api.ts` sample-token routing, `app/WorkspaceContext.tsx`; no network requests, state persists across role switches, all records labelled sample |
 | Points/referrals structure: versioned config tables, append-only ledger/records, three read-only endpoints, a first-class Points & referrals page reached from navigation, a home card, and the same panel from Profile → Status and limits | **Real, inert** | `1738300000000_loyalty.js`, `apps/api/src/modules/loyalty`, `packages/shared/src/loyalty.ts`, `LoyaltyPanel.tsx`, `LoyaltyContent.tsx`, `RewardsPage.tsx`, `ProgrammeCard.tsx`, `StatusAndLimits.tsx`, `docs/api/loyalty.json`; no rules, values, rewards or incentives are supplied |
-| Eight static labelled screens behind the account-menu Demo tools drawer, plus one dev-gallery-only agent-directory mock | **Mock** | `apps/web/src/mockups/`, `apps/web/src/layout/DemoToolsDrawer.tsx` and `apps/web/src/screens/AgentDirectoryMock.tsx`; on-screen label is `MOCK` with "Sample data only — no API calls"; controls are disabled |
+| Nine static labelled screens behind the account-menu Demo tools drawer, plus one dev-gallery-only agent-directory mock | **Mock** | `apps/web/src/mockups/`, `apps/web/src/layout/DemoToolsDrawer.tsx` and `apps/web/src/screens/AgentDirectoryMock.tsx`; on-screen label is `MOCK` with "Sample data only — no API calls"; controls are disabled |
 | One-way handoff artifact + PDF snapshot + notification outbox + requirements API | **Real** | Phase 5 slices, committed and merged into `origin/master` |
 | ClamAV INSTREAM provider behind config | **Real seam, external daemon required** | `SCAN_PROVIDER=clamav`; default `noop` reports `skipped` |
 | Border-ready flag, cell-tower tracking, Deliver indicators, local-language strings, real SIM verification | **Roadmap, not built** | `docs/roadmap.md`; the manual driver check-in above is already Real |
@@ -68,8 +68,7 @@ empty, and stays that way.
 | Requirements management UI is live for agency roles | Keep the tenant-scoped table and sample JSON current | Never invent a ZRA document list; agencies configure their own |
 | ClamAV provider exists; no daemon bundled | Point `SCAN_PROVIDER=clamav` at a real clamd | Downloads stay blocked while `pending`/`infected`/`failed` |
 | Review-scoped Clear Points is incomplete | Owner decision on point values, earning events and redemption before any endpoint or UI; the other three affordances are fixed | See `docs/gap-report.md`; no UI change weakens a permission or RLS policy; `review_points` stays unexposed |
-| Final demo docs | Correct runbook, script, overview and account guide to match this file | Only the Real column from the workload plan may be claimed as built; eight mock screens remain behind the Demo tools drawer |
-| VAT 16% unverified | Confirm against a current ZRA source | Ask the owner; keep `NEEDS_VERIFICATION` until then |
+| Final demo docs | Correct runbook, script, overview and account guide to match this file | Only the Real column from the workload plan may be claimed as built; nine mock screens remain behind the Demo tools drawer |
 | Docker/compose untested | Exercise local stack where Docker is available | Environment limitation, not a code change |
 | Human visual sign-off on the back-office and plate screenshots | Open until the owner reviews before/after evidence | Scripted audits pass; do not treat the automated critique as a substitute for owner approval. Plate DOM audit: `docs/plate-screenshots/plate-audit-after.json`; no pixel review was possible in this session |
 | Submission logistics unconfirmed | Organiser email + completed checklist | Deadline, portal, file limits, submitter = registered group leader |
@@ -84,5 +83,6 @@ empty, and stays that way.
    e2e, screen and app tests. Review Clear Points still awaits owner decisions.
 3. Deploy the Render blueprint with dashboard-only secrets and verify both
    services (health route + deployed web sign-in).
-4. Owner: confirm VAT, Clear Points and phase direction; review the before/after
-   screenshots; send the organiser email and record the ≤5-minute video.
+4. Owner: confirm Clear Points and phase direction; review the before/after
+   screenshots; send the organiser email and record the ≤5-minute video. VAT
+   source and agency-fee treatment are now confirmed and recorded.

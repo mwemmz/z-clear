@@ -1,0 +1,56 @@
+{
+  "round": "step5-review-1",
+  "scenarios": 2,
+  "failures": 0,
+  "note": "Playwright + axe-core against the dev harness. All data is synthetic.",
+  "rows": [
+    {
+      "id": "importer-light-full-390x844",
+      "role": "client_viewer",
+      "target": "/#/",
+      "theme": "light",
+      "photo": "full",
+      "viewport": "390x844",
+      "screenshot": "docs/ui-redesign-screenshots/plates/step5-review-1/importer-light-full-390x844.jpg",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "hero",
+      "pictureVisible": true,
+      "scrimVisible": true,
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px"
+      },
+      "bodyBackground": "rgba(0, 0, 0, 0)",
+      "blur": "off",
+      "violations": [],
+      "reasons": []
+    },
+    {
+      "id": "driver-light-full-390x844",
+      "role": "driver",
+      "target": "/#/check-in",
+      "theme": "light",
+      "photo": "full",
+      "viewport": "390x844",
+      "screenshot": "docs/ui-redesign-screenshots/plates/step5-review-1/driver-light-full-390x844.jpg",
+      "hasLayer": true,
+      "ariaHidden": "true",
+      "intensity": "hero",
+      "pictureVisible": true,
+      "scrimVisible": true,
+      "textOnPhoto": [],
+      "focusStyle": {
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px"
+      },
+      "bodyBackground": "rgba(0, 0, 0, 0)",
+      "blur": "off",
+      "violations": [],
+      "reasons": []
+    }
+  ]
+}

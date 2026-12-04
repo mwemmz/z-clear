@@ -79,6 +79,7 @@ export function DashboardPage() {
           onNewCase={() => navigate('/cases?new=1')}
           onAgents={() => navigate('/agents')}
           onProfile={() => navigate('/settings')}
+          onFeaturePhone={() => navigate('/ussd')}
           hideNavigation
         >
           <ProgrammeCard onOpen={() => navigate('/rewards')} />

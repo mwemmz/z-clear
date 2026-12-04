@@ -3,6 +3,7 @@ import {
   Bell,
   Cards,
   CheckCircle,
+  DeviceMobile,
   FileText,
   Gear,
   Gift,
@@ -84,6 +85,12 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
     { label: 'Home', path: '/', icon: <House size={20} />, match: '/' },
     { label: 'My cases', path: '/cases', icon: <Cards size={20} />, match: '/cases' },
     {
+      label: 'Feature phone',
+      path: '/ussd',
+      icon: <DeviceMobile size={20} />,
+      match: '/ussd',
+    },
+    {
       label: 'Find an agent',
       path: '/agents',
       icon: <UsersThree size={20} />,
@@ -147,6 +154,8 @@ export function pageTitleFor(pathname: string): { title: string; crumb?: string 
   if (pathname.startsWith('/status')) return { title: 'Status and limits' };
   if (pathname.startsWith('/check-in')) return { title: 'Check-in' };
   if (pathname.startsWith('/demo')) return { title: 'Demo tools' };
+  if (pathname.startsWith('/ussd')) return { title: 'Feature phone' };
+  if (pathname.startsWith('/agent-check')) return { title: 'Agent-assisted check' };
   return { title: 'Not found' };
 }
 

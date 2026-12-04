@@ -34,6 +34,7 @@ interface Props {
   onNewCase: () => void;
   onAgents: () => void;
   onProfile: () => void;
+  onFeaturePhone?: () => void;
   view?: ImporterView;
   onHome?: () => void;
   /** The app shell supplies navigation; standalone gallery previews keep it. */
@@ -55,6 +56,7 @@ export function ImporterHome({
   onNewCase,
   onAgents,
   onProfile,
+  onFeaturePhone,
   view = 'home',
   onHome,
   hideNavigation = false,
@@ -92,9 +94,16 @@ export function ImporterHome({
       <StageTrack stage={stage} updatedLabel={updatedLabel} showStageLabel={false} />
       <div className="current-case__footer">
         <span className="provenance">Manual agency record · ASYCUDA World</span>
-        <Button variant="primary" onClick={onOpenCase}>
-          Open case
-        </Button>
+        <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+          <Button variant="primary" onClick={onOpenCase}>
+            Open case
+          </Button>
+          {onFeaturePhone ? (
+            <Button variant="secondary" onClick={onFeaturePhone}>
+              Feature phone (USSD)
+            </Button>
+          ) : null}
+        </div>
       </div>
     </article>
   );

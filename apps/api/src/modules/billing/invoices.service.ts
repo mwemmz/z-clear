@@ -9,7 +9,7 @@ import type { Database } from '../../database/database.types';
 import { AuditService } from '../audit/audit.service';
 import type { RequestMeta } from '../auth/auth.service';
 import { toInvoiceDetail, toPaymentSummary, type PaymentRow } from './billing.mappers';
-import { loadBillingConfig, priceValidatedLines } from './billing.pricing';
+import { assertVatReadyToIssue, loadBillingConfig, priceValidatedLines } from './billing.pricing';
 import { renderInvoicePdf } from './invoice-pdf';
 import type {
   CreateInvoiceInput,
@@ -34,6 +34,7 @@ const INVOICE_COLUMNS = [
   'exchange_rate',
   'vat_rate_bp',
   'vat_verification_status',
+  'vat_source_citation',
   'subtotal_minor',
   'tax_minor',
   'total_minor',
@@ -214,6 +215,8 @@ export class InvoicesService {
         priced = await priceValidatedLines(trx, input.lines ?? [], config);
       }
 
+      if (input.issueNow) assertVatReadyToIssue(config, priced.lines);
+
       const number = await allocateNumber(trx, tenantId);
       const invoiceId = uuidv7();
       const issueNow = input.issueNow;
@@ -234,6 +237,7 @@ export class InvoicesService {
           exchange_rate: exchangeRate,
           vat_rate_bp: config.vatRateBp,
           vat_verification_status: config.vatVerificationStatus,
+          vat_source_citation: config.vatRateSourceCitation,
           subtotal_minor: priced.subtotalMinor,
           tax_minor: priced.taxMinor,
           total_minor: priced.totalMinor,
@@ -295,6 +299,7 @@ export class InvoicesService {
                 total_minor: pricing.totalMinor,
                 vat_rate_bp: config.vatRateBp,
                 vat_verification_status: config.vatVerificationStatus,
+                vat_source_citation: config.vatRateSourceCitation,
               }
             : {}),
           updated_by: actorUserId,
@@ -332,12 +337,30 @@ export class InvoicesService {
     return this.db.withTenant(tenantId, async (trx) => {
       const current = await trx
         .selectFrom('invoices')
-        .select(['id', 'status'])
+        .select(['id', 'status', 'vat_rate_bp', 'vat_verification_status', 'vat_source_citation'])
         .where('id', '=', id)
         .executeTakeFirst();
       if (!current) throw ApiError.notFound('Invoice not found');
       if (current.status !== 'draft') {
         throw ApiError.conflict('Only a draft invoice can be issued');
+      }
+
+      const taxableLine = await trx
+        .selectFrom('invoice_lines')
+        .select('id')
+        .where('invoice_id', '=', id)
+        .where('is_taxable', '=', true)
+        .executeTakeFirst();
+      if (taxableLine) {
+        assertVatReadyToIssue(
+          {
+            vatRateBp: current.vat_rate_bp,
+            vatVerificationStatus: current.vat_verification_status,
+            vatRateSourceCitation: current.vat_source_citation,
+            hasVatRate: current.vat_rate_bp > 0,
+          },
+          [{ isTaxable: true }],
+        );
       }
 
       const row = await trx

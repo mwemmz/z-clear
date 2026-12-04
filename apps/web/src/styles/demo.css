@@ -1,0 +1,184 @@
+/* Guided demo: a presenter bar over the sample workspace. */
+
+.demo-guide {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  bottom: var(--space-4);
+  box-shadow: var(--shadow-overlay);
+  display: grid;
+  gap: var(--space-3);
+  left: 50%;
+  margin: 0 auto;
+  max-width: min(46rem, calc(100vw - 2rem));
+  padding: var(--space-4);
+  position: fixed;
+  transform: translateX(-50%);
+  width: calc(100vw - 2rem);
+  z-index: 60;
+}
+
+.demo-guide--present {
+  gap: var(--space-4);
+  max-width: min(60rem, calc(100vw - 2rem));
+  padding: var(--space-6);
+}
+
+.demo-guide__header {
+  align-items: start;
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+}
+
+.demo-guide__header h2 {
+  margin: 2px 0 0;
+}
+
+.demo-guide__count {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.demo-guide__meta {
+  align-items: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+.demo-guide__narration {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 68ch;
+}
+
+.demo-guide--present .demo-guide__narration {
+  font-size: var(--text-lg);
+}
+
+.demo-guide__progress {
+  background: var(--surface-2);
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.demo-guide__progress span {
+  background: var(--accent-fill);
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  transition: transform 180ms ease;
+  width: 100%;
+}
+
+.demo-guide__dots {
+  display: flex;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.demo-guide__dots button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  height: 1.75rem;
+  min-width: 1.75rem;
+  padding: 0;
+}
+
+.demo-guide__dots button[aria-current='step'] {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent-fill);
+}
+
+.demo-guide__actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+.demo-guide__footer {
+  align-items: center;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  gap: var(--space-2) var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.demo-guide__footer button {
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+  min-height: var(--size-tap);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-guide__footer button[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.demo-guide__budget {
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+/* Presentation mode quiets chrome but keeps the brand and account controls. */
+body[data-presenting='true'] .app-rail,
+body[data-presenting='true'] .bottom-nav,
+body[data-presenting='true'] .topbar__search,
+body[data-presenting='true'] .topbar__place {
+  display: none;
+}
+
+body[data-presenting='true'] .shell__header.topbar {
+  grid-template-columns: auto 1fr;
+}
+
+body[data-presenting='true'] .shell__content {
+  padding-bottom: 18rem;
+}
+
+@media (max-width: 860px) {
+  .demo-guide {
+    bottom: calc(var(--size-tap) + var(--space-6));
+    max-width: none;
+    width: calc(100vw - var(--space-4));
+  }
+
+  .demo-guide--present {
+    bottom: var(--space-2);
+  }
+
+  .demo-guide__header {
+    gap: var(--space-2);
+  }
+
+  .demo-guide__dots {
+    display: none;
+  }
+
+  .demo-guide__footer {
+    font-size: var(--text-xs);
+  }
+}

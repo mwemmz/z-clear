@@ -34,6 +34,7 @@ export function renderInvoicePdf(invoice: InvoiceDetail): Buffer {
     '',
     `Subtotal: ${minor(invoice.subtotalMinor)}`,
     `VAT: ${minor(invoice.taxMinor)} (${invoice.vatRateBp} bp, ${invoice.vatVerificationStatus})`,
+    `VAT rate source: ${invoice.vatRateSourceCitation ?? 'unset'}`,
     `Total: ${minor(invoice.totalMinor)}`,
     `Paid: ${minor(invoice.amountPaidMinor)}`,
     `Balance: ${minor(invoice.balanceMinor)}`,

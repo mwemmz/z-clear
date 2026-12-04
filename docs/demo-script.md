@@ -61,7 +61,11 @@ artifact for an agent to key into ASYCUDA by hand, an invoice PDF snapshot, and
 an append-only notification outbox with the email provider off by default. We do
 not integrate with ASYCUDA."
 
-**[4:00-4:20 — 20-second roadmap close; show docs/roadmap.md.]**
+**[4:00-4:35 — dial-pad emotional close.]**
+
+"This final screen is a simulation. At phone width or on the demo laptop, the importer dials the documented placeholder shortcode and watches the sample case status, next step and invoice amount appear. Replying 1 queues a simulated SMS. There is no live Zamtel integration. This is the experience of a feature phone: an agent can help, the importer needs no app, and everyone sees the same record.
+
+**[4:35-4:50 — 15-second roadmap close; show docs/roadmap.md.]**
 
 "Roadmap, not built: a polished downloadable handoff file and agency review UI;
 the border-ready flag — the manual driver check-in is already real; cell-tower
@@ -78,7 +82,7 @@ replacement for it."
 - Keep the video 5 minutes or less; this script targets 4:40.
 - Audio must be audible with no background noise.
 - Say "this screen is a mock-up" on every mock screen shown (the dev-gallery
-  directory rating card, and any of the eight static screens from the Demo tools
+  directory rating card, and any of the nine static screens from the Demo tools
   drawer).
 - Every mock shows exactly `MOCK` and "Sample data only — no API calls. Controls
   are shown for layout only." Use that wording on screen, not `Mock-up, sample

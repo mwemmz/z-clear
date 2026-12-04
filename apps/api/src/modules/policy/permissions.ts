@@ -54,6 +54,7 @@ export const PERMISSIONS = [
   // Read-only delivery outcomes from the provider seam. No recipient address
   // is returned; importers are further scoped to their own outbox rows.
   'notification:read',
+  'notification:send',
   // Loyalty programmes are structural only until owner-supplied rules are
   // versioned and verified. Drivers have no loyalty surface.
   'points:read',
@@ -98,6 +99,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'review:approve',
     'compliance:read',
     'notification:read',
+    'notification:send',
     'points:read',
     'referral:read',
     'self:read',
@@ -128,6 +130,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'review:approve',
     'compliance:read',
     'notification:read',
+    'notification:send',
     'points:read',
     'referral:read',
     'self:read',
@@ -185,6 +188,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'review:approve',
     'compliance:read',
     'notification:read',
+    'notification:send',
     'points:read',
     'referral:read',
     'self:read',

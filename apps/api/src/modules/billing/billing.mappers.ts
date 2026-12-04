@@ -60,6 +60,7 @@ export interface InvoiceRow {
   exchange_rate: string | null;
   vat_rate_bp: number;
   vat_verification_status: string;
+  vat_source_citation: string | null;
   subtotal_minor: number | string;
   tax_minor: number | string;
   total_minor: number | string;
@@ -164,6 +165,7 @@ export function toInvoiceDetail(
     exchangeRate: row.exchange_rate,
     vatRateBp: row.vat_rate_bp,
     vatVerificationStatus: row.vat_verification_status,
+    vatRateSourceCitation: row.vat_source_citation,
     subtotalMinor: toMoney(row.subtotal_minor),
     taxMinor: toMoney(row.tax_minor),
     totalMinor,

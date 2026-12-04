@@ -114,7 +114,9 @@ endpoint, so the stage timeline is shown instead.
   Default scanner is a no-op (`skipped`); `SCAN_PROVIDER=clamav` talks to an
   external daemon and fails closed when it is unreachable.
 - Quotes, invoices, recorded payments and per-tenant invoice numbering in the
-  API. VAT is config, flagged `NEEDS_VERIFICATION`. Invoices have an
+  API. The 16% standard VAT rate cites the
+  [ZRA VAT information page](https://www.zra.org.zm/tax-information/#VAT);
+  the agency confirmed its service fee is standard-rated. Invoices have an
   authenticated PDF snapshot download (`GET /api/v1/invoices/:id/pdf`).
 - Importer review: agency send → importer query/approve → agency revise,
   deterministic draft check, stale-approval rejection, append-only points
@@ -142,11 +144,11 @@ endpoint, so the stage timeline is shown instead.
 
 **Mocked (sample data, not built):**
 
-- The eight screens behind the Demo tools drawer in `apps/web/src/mockups/`:
+- The nine screens behind the Demo tools drawer in `apps/web/src/mockups/`:
   USSD-lite, SMS messages, cross check-in, ASYCUDA outage notice, cost check,
-  agent reviews, signup/PIN and Zamtel Money payment. The dev-gallery agent
-  directory rating card is also a mock. All carry a `MOCK` badge and use sample
-  data only.
+  agent reviews, signup/PIN, Zamtel Money payment and airtime incentive. The
+  dev-gallery agent directory rating card is also a mock. All carry a `MOCK`
+  badge and use sample data only.
 - Use the exact on-screen label `MOCK` with "Sample data only — no API calls"
   and say "this screen is a mock-up" aloud.
 

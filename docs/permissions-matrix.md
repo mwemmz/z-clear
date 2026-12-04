@@ -59,6 +59,7 @@ here never means access to another tenant's or another importer's row.
 | `review:approve` | ✓ | ✓ | ✓ | ✓ | — |
 | `compliance:read` | ✓ | ✓ | ✓ | ✓ | — |
 | `notification:read` | ✓ | ✓ | ✓ | ✓ | — |
+| `notification:send` | ✓ | ✓ | — | ✓ | — |
 | `points:read` | ✓ | ✓ | ✓ | ✓ | — |
 | `referral:read` | ✓ | ✓ | ✓ | ✓ | — |
 | `self:read` | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -84,5 +85,8 @@ here never means access to another tenant's or another importer's row.
   loyalty surface.
 - `driver` has no `notification:read`, no billing, no documents and no export
   permission. Manual check-in writes one event; it does not move a stage.
+- `notification:send` is limited to agency owner, staff and tenant-scoped
+  platform admin. It can only append a skipped `sms_mock` outcome for the
+  assigned importer; it never calls an SMS provider.
 - Published agent-directory reads use a narrow `SECURITY DEFINER` function and
   deliberately cross tenants. It exposes no email, phone or TPIN.

@@ -1,4 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { composeStageSms, SMS_CHARACTER_LIMIT } from '@zclear/shared';
+import { ApiError } from '../../common/errors/api-error';
 import { uuidv7 } from '../../common/ids';
 import { DatabaseService } from '../../database/database.service';
 import { AuditService } from '../audit/audit.service';
@@ -112,6 +114,100 @@ export class NotificationsService {
     });
   }
 
+  async queueStageSms(
+    tenantId: string,
+    actorUserId: string,
+    shipmentId: string,
+    meta: RequestMeta,
+  ): Promise<NotificationView> {
+    return this.db.withTenant(tenantId, async (trx) => {
+      const shipment = await trx
+        .selectFrom('shipments')
+        .select(['id', 'reference', 'stage', 'importer_user_id'])
+        .where('id', '=', shipmentId)
+        .executeTakeFirst();
+      if (!shipment) throw ApiError.notFound('Shipment not found');
+      if (!shipment.importer_user_id) {
+        throw ApiError.conflict('Assign an importer before creating a status message');
+      }
+
+      const importer = await trx
+        .selectFrom('users')
+        .select(['id', 'email', 'phone'])
+        .where('id', '=', shipment.importer_user_id)
+        .executeTakeFirst();
+      if (!importer) throw ApiError.notFound('Assigned importer not found');
+
+      const subject = `Portlink status update for ${shipment.reference}`;
+      const body = composeStageSms(shipment.reference, shipment.stage);
+      if (body.length > SMS_CHARACTER_LIMIT) {
+        throw new Error('Stage SMS formatter exceeded its configured character limit');
+      }
+      const detail = importer.phone
+        ? 'Simulated SMS via Zamtel shortcode. No live integration.'
+        : 'No importer phone is on file; no SMS was sent.';
+      const row = await trx
+        .insertInto('notification_outbox')
+        .values({
+          id: uuidv7(),
+          tenant_id: tenantId,
+          event_type: 'shipment.stage_changed',
+          entity_type: 'shipment',
+          entity_id: shipment.id,
+          recipient_user_id: importer.id,
+          recipient_email: importer.email,
+          recipient_phone: importer.phone,
+          channel: 'sms_mock',
+          subject,
+          body,
+          status: 'skipped',
+          detail,
+        })
+        .returning([
+          'id',
+          'event_type',
+          'entity_type',
+          'entity_id',
+          'channel',
+          'status',
+          'detail',
+          'subject',
+          'body',
+          'created_at',
+        ])
+        .executeTakeFirstOrThrow();
+
+      await this.audit.recordInTransaction(trx, {
+        tenantId,
+        actorUserId,
+        action: 'notification.sms_mock_queued',
+        entityType: 'shipment',
+        entityId: shipment.id,
+        metadata: {
+          eventType: row.event_type,
+          channel: row.channel,
+          bodyLength: body.length,
+          status: row.status,
+        },
+        ip: meta.ip,
+        userAgent: meta.userAgent,
+      });
+
+      return {
+        id: row.id,
+        eventType: row.event_type,
+        entityType: row.entity_type,
+        entityId: row.entity_id,
+        channel: row.channel,
+        status: row.status,
+        detail: row.detail,
+        subject: row.subject,
+        body: row.body,
+        createdAt: row.created_at.toISOString(),
+      };
+    });
+  }
+
   /**
    * Newest-first outbox view. Importers only see outcomes addressed to them;
    * staff see every outcome in their tenant. Recipient addresses are never
@@ -134,6 +230,7 @@ export class NotificationsService {
           'status',
           'detail',
           'subject',
+          'body',
           'created_at',
         ]);
       if (viewer.role === 'client_viewer') {
@@ -156,6 +253,7 @@ export class NotificationsService {
         status: row.status,
         detail: row.detail,
         subject: row.subject,
+        body: row.body,
         createdAt: row.created_at.toISOString(),
       }));
     });
