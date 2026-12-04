@@ -1,90 +1,109 @@
 # Demo script (under 5 minutes)
 
-Total runtime: about **4 minutes 40 seconds**. Read the lines in order. Every
-mock screen is announced aloud as "this screen is a mock-up". Stage directions
-are in brackets and are not spoken.
+Total screen-time budget: **4:10 of 4:30** across nine guided steps. The
+in-app stepper shows each step, its role, its lens (Real / Simulated / Mock /
+Roadmap) and its budget. Read the narration in order; stage directions are in
+brackets and are not spoken.
+
+Run the default demo from the sign-in page: **Try a demo → Start guided demo**.
+It uses the in-browser sample workspace, makes no network requests and can be
+reset from the stepper. The seeded-API pass is optional and described in
+`docs/demo-runbook.md`.
 
 ---
 
-**[0:00-0:15 — show the Portlink sign-in at phone width; sign in as importer.]**
+**[Step 1 · 0:00–0:15 · Importer home · Simulated]**
 
 "Portlink keeps a clearing agent and their importer client on one shipment
-record. I'll show the review flow first. The case header and stage track are
-real, from the API. Only the screens I explicitly call out are mock-ups."
+record. This is the sample workspace: synthetic data in this browser, no network
+request. The same screens are real in the API when signed in."
 
-**[0:15-0:40 — importer picks an agent. Show the live directory.]**
+**[Step 2 · 0:15–0:40 · Importer appoints an agent · Simulated]**
 
-"The importer opens the agent directory and appoints a clearing agent with
-explicit consent. This is real, API-backed data — no rating line and no mock
-registry."
+"The importer opens a case with no agent. The directory and its licence lines
+are simulated until a verified source is connected; the appointment itself is an
+explicit, audited choice."
 
-**[0:40-1:15 — agent sends a draft. Show the real review summary from the API.]**
+**[Step 3 · 0:40–1:10 · Agent review inbox · Simulated]**
 
-"The agent sends the shipment details for review. This is the real API: it
-creates a review revision, runs a deterministic draft check and records an
-append-only points entry. Nothing is sent to ZRA — customs happens in ASYCUDA
-World."
+"The agent works from one review inbox. Sending a review creates a numbered
+revision, runs a deterministic draft check and records an append-only points
+entry. Nothing is sent to ZRA: customs happens in ASYCUDA World."
 
-**[1:15-1:45 — Draft check flags the quantity. Show the real draftFindings.]**
+**[Step 4 · 1:10–1:40 · Draft comparison and co-pilot · Simulated]**
 
-"The draft check flags a quantity mismatch before anything is filed. This is
-real code in the API, not a customs validation. A blocked draft stays a draft:
-nothing was sent and no points are earned."
+"The draft check compares the draft with the case record. It is our own code,
+not a customs validation."
 
-**[1:45-2:15 — importer queries. Show the real query response.]**
+[Click **Explain this error** on the finding. The right drawer opens.]
 
-"The importer queries the mismatch and asks the agent to confirm the cargo
-details. This is a real, tenant-scoped API call with an audit entry."
+"This is the Portlink Co-Pilot. It is a demo: every reply is hardcoded, there is
+no model, no network call and no tax engine. It can only explain the documents
+and errors on this case file. Free typing is deliberately off."
 
-**[2:15-2:45 — agent corrects. Show the real revise then send response.]**
+[Point at the honesty label, then click the three chips in order.]
 
-"The agent corrects the quantity and raises a new revision. Material edits bump
-review freshness, so a stale approval is rejected. This is real."
+- **Explain this error:** "The quantity mismatch is a Portlink draft-check
+  finding, not a ZRA error. Correct the draft before anyone approves it."
+- **Explain this tax:** "The K7,200 line is a sample figure in the cost-check
+  mock. It is not a ZRA assessment. The official amount is assessed in ASYCUDA
+  World."
+- **What is this document?:** "A Commercial Invoice is the seller's bill for
+  the goods. Portlink keeps it with the case file; it does not file it with
+  ZRA."
 
-**[2:45-3:15 — importer approves. Show the real approval response.]**
+[Close the drawer and continue.]
 
-"The importer approves the current revision of their own assigned case. The API
-scopes approval to that importer, rejects a superseded revision, a stale baseline
-or a blocking draft finding with a 409, and records the importer as the audited
-actor. Agency staff can approve too. This is real: one append-only points entry
-is written per earned event. No approval is transmitted to ASYCUDA World."
+**[Step 5 · 1:40–2:10 · Importer asks a question · Simulated]**
 
-**[3:15-4:00 — points ledger; mention the API extras.]**
+"The importer questions a detail on the current revision. This is a
+tenant-scoped sample transition with an audit entry and a recorded notification
+outcome; the SMS mock sends nothing."
 
-"The review points ledger is real in the API, though there is no live Clear
-Points screen yet. If we show the dev-gallery directory rating card: **this
-screen is a mock-up** and uses sample data. Behind the flow is one
-case file with a manual one-tap stage pipeline, documents, quotes and invoices.
-The invoice card is real: staff record a payment already made off-platform, and
-nothing in this app moves money or pays customs. We also added a one-way handoff
-artifact for an agent to key into ASYCUDA by hand, an invoice PDF snapshot, and
-an append-only notification outbox with the email provider off by default. We do
-not integrate with ASYCUDA."
+**[Step 6 · 2:10–2:45 · Agent corrects and resends · Simulated]**
 
-**[4:00-4:35 — dial-pad emotional close.]**
+"The agent corrects the case and raises a new revision. Material edits bump
+review freshness, so a superseded or stale approval is rejected. In the real API
+both cases return 409."
 
-"This final screen is a simulation. At phone width or on the demo laptop, the importer dials the documented placeholder shortcode and watches the sample case status, next step and invoice amount appear. Replying 1 queues a simulated SMS. There is no live Zamtel integration. This is the experience of a feature phone: an agent can help, the importer needs no app, and everyone sees the same record.
+**[Step 7 · 2:45–3:20 · Importer approves · Simulated]**
 
-**[4:35-4:50 — 15-second roadmap close; show docs/roadmap.md.]**
+"The importer approves only their own assigned case, on the current revision,
+with a clear draft check. The API rejects an unassigned importer with 404 and a
+stale or blocked revision with 409, and audits the importer as actor. No
+approval is transmitted to ASYCUDA World."
 
-"Roadmap, not built: a polished downloadable handoff file and agency review UI;
-the border-ready flag — the manual driver check-in is already real; cell-tower
-tracking, which needs legal
-authority and driver consent; Deliver forecasts from aggregate, approved ZRA
-data; Zamtel Money payments; local languages; and real SIM verification. Every
-one is roadmap, not built. Portlink is the workflow around customs, not a
-replacement for it."
+**[Step 8 · 3:20–3:50 · One case file · Simulated]**
+
+"Documents, manual stages, quotes, invoices and recorded payments sit on the
+same case. The VAT invoice shows its configured source and verification state.
+Consent export is downloaded only when the agent chooses it; nothing is filed
+with ZRA."
+
+**[Step 9 · 3:50–4:10 · Feature phone close · Simulated]**
+
+"The importer needs no app. In the simulated USSD flow they dial the documented
+shortcode, see the one case, the next step and the invoice amount, and can
+request an SMS copy. Zamtel integration is not live. This is Portlink as
+familiar, low-friction trade support."
+
+[Finish demo. The stepper can reset to step 1.]
 
 ---
 
 ## Rules for the recording
 
-- Keep the video 5 minutes or less; this script targets 4:40.
-- Audio must be audible with no background noise.
-- Say "this screen is a mock-up" on every mock screen shown (the dev-gallery
-  directory rating card, and any of the nine static screens from the Demo tools
-  drawer).
-- Every mock shows exactly `MOCK` and "Sample data only — no API calls. Controls
-  are shown for layout only." Use that wording on screen, not `Mock-up, sample
-  data`.
-- Do not say "integrated", "live" or "real-time" about any mock or roadmap item.
+- Keep the video 5 minutes or less. The stepper budget is 4:10, leaving 20
+  seconds inside the 4:30 target and 50 seconds inside the five-minute slot.
+- Say the co-pilot honesty line as written: **"Demo AI. Context-limited to this
+  case. No live tax advice."** Do not call it an assistant that knows customs
+  law.
+- Never say "integrated", "live" or "real-time" about the co-pilot, any mock
+  screen, USSD/SMS or Zamtel.
+- Announce each static mock screen in the Demo tools drawer as **"this screen is
+  a mock-up"**. Every mock carries `MOCK` and "Sample data only — no API calls".
+- Do not read a duty, VAT or advance-tax figure as payable. The K7,200 line is
+  labelled sample data in a mock screen; ASYCUDA World assesses the official
+  amount.
+- Run `pnpm demo:rehearse` before recording. It walks all nine steps, checks the
+  co-pilot, and fails on browser errors or a budget over 4:30.

@@ -32,6 +32,7 @@
     "secrets:scan": "gitleaks detect --no-banner --redact",
     "verify:storage": "node --env-file=.env.local scripts/verify-neon-upload.mjs",
     "verify:queue": "node scripts/verify-case-queue.mjs",
+    "demo:rehearse": "node scripts/demo-rehearse.mjs",
     "verify": "pnpm format:check && pnpm lint && pnpm build && pnpm typecheck && pnpm test"
   },
   "devDependencies": {

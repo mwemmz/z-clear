@@ -1,8 +1,10 @@
 # Demo runbook
 
-Use this to set up and run the 5-minute prototype demo. Everything shown must be
-synthetic. Say "this screen is a mock-up" whenever a screen is not backed by the
-API. Real vs mocked vs roadmap is listed at the end.
+Use this to set up and run the 5-minute prototype demo. The default path is the
+in-browser **guided demo** (nine steps, no database, no network). Everything
+shown must be synthetic. Say "this screen is a mock-up" whenever a screen is not
+backed by the API. Real vs mocked vs roadmap is listed at the end; the co-pilot
+is demo-only hardcoded copy, not a live model.
 
 ## 1. Reset and seed
 
@@ -53,7 +55,16 @@ pnpm dev                      # API :3000, web :5173 (web proxies /api)
 6. To switch sample roles quickly, open the account menu → Demo tools → Switch
    sample role; no credentials or network request are involved. For a live API
    role, sign out and sign in again. The token stays in `sessionStorage`.
-7. Agency staff and drivers now see real review-inbox and check-in cards backed
+7. **Guided demo (default, no database).** From the sign-in page choose
+   **Try a demo → Start guided demo**. The stepper switches synthetic roles,
+   navigates the nine steps and keeps the total screen-time budget under 4:30.
+   **Presentation mode** quiets the chrome; **Reset demo** restores the seed.
+8. **Rehearse before recording.** `pnpm demo:rehearse` starts the web dev server
+   when needed, walks all nine steps, opens the co-pilot on step 4, checks the
+   honesty label and all three preset answers, and fails on browser errors or a
+   budget over 4:30. Add `--live` with `DEMO_LIVE_EMAIL` and
+   `DEMO_LIVE_PASSWORD` to append a seeded-API sign-in and case-queue check.
+9. Agency staff and drivers now see real review-inbox and check-in cards backed
    by the API; staff and importers also see a notification status card reading
    recorded outcomes from `GET /notifications` (the SMS mock sends nothing).
    Registry guidance is also real: the agency configures its own steps and the
@@ -69,36 +80,52 @@ pnpm dev                      # API :3000, web :5173 (web proxies /api)
 
 ## 3. Exact click-by-click demo order
 
-Follow this order; the spoken lines are in `docs/demo-script.md`.
+Follow this order. The spoken lines are in `docs/demo-script.md`; the stepper
+shows the role, lens and budget for each step.
 
-1. **Importer picks an agent (real API).** Show the live `AgentDirectory.tsx`
-   and the consented appointment. Do not show the dev-gallery rating card here;
-   if it is shown later, announce it as a mock-up.
-2. **Agent sends a draft (real API).** Use the seeded shipment and
-   `POST /api/v1/shipments/:id/review/send`. The draft check runs
-   deterministically; a blocked draft stays a draft and sends nothing.
-3. **Draft check flags the quantity (real API).** Show the `draftFindings` from
-   the review summary. The rule is code, not a customs validation.
-4. **Importer queries (real API).** `POST /api/v1/reviews/:id/query`.
-5. **Agent corrects (real API).** `POST /api/v1/reviews/:id/revise`, then send
-   again. Material edits bump review freshness; stale approvals are rejected.
-6. **Importer approves (real API).** Use the importer credential for
-   `POST /api/v1/reviews/:id/approve`: the service allows only the assigned
-   importer, the current revision, a clear draft check and a fresh baseline
-   (`409` otherwise), and audits the importer as actor. The staff/admin
-   credential can approve too. One append-only points entry is written per
-   earned event.
-7. **Points ledger (real, API only).** Show the review points ledger outcome;
-   there is no live Clear Points UI yet. The directory card showing the rating
-   line is a static mock-up in the dev gallery only. Say "this screen is a
-   mock-up" if you show it.
-8. **Roadmap close (slide, 20 seconds).** Show `docs/roadmap.md`. Read the items
-   as "Roadmap, not built".
+1. **Start with the importer (Simulated sample workspace).** Sign-in → **Try a
+   demo** → **Start guided demo**. Step 1 opens the importer home. No API call
+   is made.
+2. **Assign an agent with consent (Simulated).** Step 2 opens the unassigned
+   sample case and its next action. The directory licence lines are simulated;
+   the appointment is explicit and audited in the sample data.
+3. **The agent review inbox (Simulated).** Step 3 switches the synthetic role
+   to `agent_staff` and opens `/reviews`.
+4. **Read the draft comparison and open the co-pilot (Simulated).** Step 4
+   opens the case review tab. Click **Explain this error** on the finding, then
+   check the always-visible label **"Demo AI. Context-limited to this case. No
+   live tax advice."** Click each preset chip:
+   - **Explain this error** → the quantity mismatch is a Portlink draft-check
+     finding, not a ZRA error.
+   - **Explain this tax** → the K7,200 line is a sample cost-check figure, not a
+     ZRA assessment; the official amount is in ASYCUDA World.
+   - **What is this document?** → a Commercial Invoice is the seller's bill for
+     the goods; Portlink stores it, it does not file it with ZRA.
 
-Optional, only if asked or if time remains: show the **real** case-file header
-(reference, client, route/goods, current stage) and the read-only stage-history
-timeline from the API. Do not show an "Activity" list: there is no audit-log read
-endpoint, so the stage timeline is shown instead.
+   Free text is disabled, and the footer states the scope limit: **"I can only
+   help explain the specific documents and errors on this case file."** Close
+   the drawer and continue. There is no model, no network call and no live tax
+   advice.
+5. **The importer asks a question (Simulated).** Step 5 switches back to
+   `client_viewer` and opens the review decision.
+6. **The agent corrects and resends (Simulated).** Step 6 switches to
+   `agent_staff`; the review row shows the revision and stale-approval rule.
+7. **The importer approves the current revision (Simulated).** Step 7 switches
+   to `client_viewer`. In the real API, approval is scoped to the assigned
+   importer, the current revision and a clear draft check (`404`/`409`
+   otherwise), and the importer is the audited actor.
+8. **One case file (Simulated).** Step 8 opens the case overview, invoice,
+   anomaly flag and consent export. Nothing is filed with ZRA.
+9. **Close with the feature phone (Simulated).** Step 9 opens the USSD
+   simulator and SMS receipt. Zamtel integration is not live.
+
+**Seeded-API pass (optional).** The sample workspace is the default because it
+is deterministic. To rehearse against the seeded API, sign in with the demo
+credentials from `docs/demo-accounts.md` and repeat steps 3–8 on the real case.
+The same endpoints are exercised by `docs/demo-runbook.md` §1 and
+`pnpm demo:rehearse --live`. Do not show the dev-gallery rating card in this
+pass; if it is shown, announce it as a mock-up.
+
 
 ## 4. What is real, mocked and roadmap
 
@@ -152,6 +179,13 @@ endpoint, so the stage timeline is shown instead.
 - Use the exact on-screen label `MOCK` with "Sample data only — no API calls"
   and say "this screen is a mock-up" aloud.
 
+- **Ask Portlink Co-Pilot.** The right-hand drawer is demo-only UI. Its three
+  replies and the scope fallback are hardcoded in
+  `apps/web/src/demo/copilot/copilotContent.ts`; there is no model, no network
+  request and no tax engine. It must always show **"Demo AI. Context-limited to
+  this case. No live tax advice."** and must never present the sample K7,200
+  line as a ZRA assessment.
+
 **Roadmap, not built:**
 
 - Every row in `docs/roadmap.md`, including a polished downloadable handoff
@@ -163,6 +197,10 @@ endpoint, so the stage timeline is shown instead.
 - Confirm the deadline, portal, upload method, file limits and submitter with
   the organisers (draft in `docs/organisers-email.md`).
 - Check audio: audible, 5 minutes or less, no background noise.
+- Run `pnpm demo:rehearse`. It checks the 4:30 budget, all nine guided steps,
+  the co-pilot honesty label and three preset answers, and fails on browser
+  errors. For the seeded API pass, set `DEMO_LIVE_EMAIL`/`DEMO_LIVE_PASSWORD`
+  and add `--live`.
 - Confirm the commit or tag being demonstrated and paste the test results into
   `docs/submission-checklist.md`.
 - Save the submission confirmation and record where it was saved.
