@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { PROGRAM_NOT_CONFIGURED_NOTICE } from '@zclear/shared';
 import { App } from './App';
+import { COPILOT_HONESTY_LABEL, copilotPrompt } from './demo/copilot/copilotContent';
 import { resetSampleWorkspace } from './simulation';
 import { updatedLabelFor } from './updatedLabel';
 
@@ -1437,6 +1438,41 @@ describe('App', () => {
       expect(screen.getByTestId('demo-step-count')).toHaveTextContent('Step 1 of 9'),
     );
   }, 15_000);
+
+  it('explains a draft-check error from the sample review surface', async () => {
+    stubApi();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
+    fireEvent.click(screen.getByTestId('sample-login-agent_staff'));
+    await selectCaseTab('Review');
+
+    fireEvent.click(await screen.findByTestId('copilot-trigger-draft-error'));
+    expect(await screen.findByTestId('copilot-drawer')).toBeInTheDocument();
+    expect(screen.getByTestId('copilot-honesty')).toHaveTextContent(COPILOT_HONESTY_LABEL);
+    expect(screen.getByTestId('copilot-answer-draft-error')).toHaveTextContent(
+      copilotPrompt('draft-error').answer,
+    );
+
+    fireEvent.click(screen.getByTestId('copilot-chip-advance-tax'));
+    expect(screen.getByTestId('copilot-answer-advance-tax')).toHaveTextContent(
+      copilotPrompt('advance-tax').answer,
+    );
+    expect(screen.getByTestId('copilot-answer-advance-tax')).toHaveTextContent(/ASYCUDA World/);
+  });
+
+  it('explains the commercial invoice from the importer checklist row', async () => {
+    stubApi();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try a demo' }));
+    fireEvent.click(screen.getByTestId('sample-login-client_viewer'));
+    await selectCaseTab('Documents');
+
+    const row = await screen.findByTestId('checklist-commercial_invoice');
+    fireEvent.click(within(row).getByRole('button', { name: 'What is this document?' }));
+    expect(await screen.findByTestId('copilot-answer-commercial-invoice')).toHaveTextContent(
+      copilotPrompt('commercial-invoice').answer,
+    );
+  });
 
   it('offers a working refresh prompt for a stale live review instead of approval', async () => {
     const fetchMock = stubApi({ role: 'client_viewer', staleLatestReview: true });
