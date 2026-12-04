@@ -162,6 +162,7 @@ export function CasesPage() {
                     key={`card-${item.id}`}
                     type="button"
                     className={`visual-case-card${selected ? ' visual-case-card--selected' : ''}`}
+                    data-testid="case-row"
                     onClick={() => navigate(`/cases/${item.id}`)}
                   >
                     <div className="visual-case-card__top">
@@ -188,44 +189,6 @@ export function CasesPage() {
                 );
               })}
             </div>
-
-            <table className="case-table">
-              <thead>
-                <tr>
-                  <th scope="col">Reference</th>
-                  <th scope="col">Client</th>
-                  <th scope="col">Stage</th>
-                  <th scope="col">Next action</th>
-                  <th scope="col">Updated</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cases.map((item) => {
-                  const action = actionFor(item);
-                  return (
-                    <tr key={item.id} data-testid="case-row">
-                      <td>
-                        <button
-                          type="button"
-                          className="link-button"
-                          onClick={() => navigate(`/cases/${item.id}`)}
-                        >
-                          {item.reference}
-                        </button>
-                      </td>
-                      <td>{item.clientName}</td>
-                      <td>
-                        <StatusPill tone={toneFor(item.stage)}>
-                          {SHIPMENT_STATUS_LABELS[item.stage]}
-                        </StatusPill>
-                      </td>
-                      <td>{action.label}</td>
-                      <td>{updatedLabelFor(item.updatedAt) ?? 'Not recorded'}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
 
             <ul className="case-cards">
               {cases.map((item) => {

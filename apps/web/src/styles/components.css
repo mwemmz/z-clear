@@ -141,10 +141,11 @@
   color: var(--text-muted);
   display: none;
   font-size: var(--text-xs);
-  hyphens: auto;
+  hyphens: manual;
   line-height: var(--leading-tight);
-  overflow-wrap: anywhere;
-  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   width: 100%;
 }
 
@@ -830,6 +831,89 @@
 .timeline__note {
   color: var(--text-muted);
   font-size: var(--text-sm);
+}
+
+/* Case detail panels: factual blocks with stronger hierarchy and calmer density. */
+.case-page .case-panel .card {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border);
+  gap: var(--space-4);
+}
+
+.case-page .case-panel .workflow {
+  gap: var(--space-4);
+}
+
+.case-page .case-panel .workflow__facts {
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-4);
+}
+
+.case-page .case-panel .workflow__facts dt {
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.case-page .case-panel .workflow__facts dd {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.case-page .case-panel .workflow__form {
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-4);
+}
+
+.case-page .case-panel :is(.review-list, .invoice-list, .timeline) {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  margin: var(--space-2) 0 0;
+  overflow: hidden;
+}
+
+.case-page .case-panel :is(.review-list__item, .invoice-list__item) {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-3);
+}
+
+.case-page .case-panel :is(.review-list__item, .invoice-list__item):last-child {
+  border-bottom: 0;
+}
+
+.case-page
+  .case-panel
+  :is(.invoice-list__item[aria-current='true'], .review-list__item[data-current='true']) {
+  background: var(--primary-subtle);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.case-page .case-panel .timeline {
+  border-left: 0;
+  margin-left: 0;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-6);
+}
+
+.case-page .case-panel .timeline__item {
+  border-bottom: 1px dashed var(--border);
+  padding: var(--space-3) 0;
+}
+
+.case-page .case-panel .timeline__item:last-child {
+  border-bottom: 0;
+}
+
+.case-page .case-panel .timeline__item::before {
+  height: 10px;
+  left: calc(-1 * var(--space-4));
+  width: 10px;
 }
 
 .badge {

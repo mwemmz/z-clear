@@ -142,11 +142,25 @@
 }
 
 .case-cockpit__head {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  justify-content: space-between;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.case-cockpit__head .eyebrow {
+  margin: 0;
+}
+
+.case-cockpit__ref {
+  font-family: var(--font-mono);
+  font-size: var(--text-title);
+  line-height: var(--leading-tight);
+  margin: 0;
+}
+
+.case-cockpit__client {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin: 0;
 }
 
 .case-cockpit__stage {
@@ -155,11 +169,6 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   justify-content: space-between;
-}
-
-.case-cockpit__stage .stage-track {
-  flex: 1 1 320px;
-  min-width: 0;
 }
 
 .page-frame .frame__sheet {
@@ -542,6 +551,12 @@
   gap: var(--space-3);
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   margin-bottom: var(--space-4);
+}
+
+@media (max-width: 47.99rem) {
+  .visual-case-grid {
+    display: none;
+  }
 }
 
 .visual-case-card {

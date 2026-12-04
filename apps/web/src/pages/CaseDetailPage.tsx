@@ -14,9 +14,8 @@ import { ImporterReviewDecision } from '../ImporterReviewDecision';
 import { PaymentCapture } from '../PaymentCapture';
 import { StageAction } from '../StageAction';
 import { ValuationQuery } from '../ValuationQuery';
-import { Button, PageHeader, StageTrack, StatePanel, StatusPill } from '../ui';
+import { Button, StatePanel, StatusPill } from '../ui';
 import { Frame } from '../photo/Frame';
-import { RouteIllustration } from '../photo/RouteIllustration';
 import { cropForStage } from '../config/photoStory';
 import {
   CargoBayPreview,
@@ -154,18 +153,6 @@ export function CaseDetailPage() {
       data-testid="agent-workspace"
       aria-labelledby="case-heading"
     >
-      <PageHeader
-        title={shipment.reference}
-        description={shipment.clientName}
-        actions={
-          headerAction ? (
-            <Button variant="primary" onClick={() => openTarget(headerAction.target)}>
-              {headerAction.label}
-            </Button>
-          ) : null
-        }
-      />
-
       <Frame
         photo={cropForStage(stage)}
         stageVariant="medium"
@@ -173,14 +160,15 @@ export function CaseDetailPage() {
         cockpit={
           <div className="case-cockpit">
             <div className="case-cockpit__head">
-              <h2 id="case-heading" className="sr-only">
-                Case {shipment.reference}
-              </h2>
-              <span className="case-cockpit__ref">{shipment.reference}</span>
-              <span className="case-cockpit__client">{shipment.clientName}</span>
+              <p className="eyebrow">Case file</p>
+              <h1 id="case-heading" className="case-cockpit__ref" data-testid="case-reference">
+                {shipment.reference}
+              </h1>
+              <p className="case-cockpit__client" data-testid="case-client">
+                {shipment.clientName}
+              </p>
             </div>
             <div className="case-cockpit__stage">
-              <StageTrack stage={stage} showStageLabel={false} />
               <span data-testid="case-stage">
                 <StatusPill tone={stage === 'on_hold' ? 'warning' : 'info'}>
                   {SHIPMENT_STATUS_LABELS[stage]}
@@ -220,12 +208,6 @@ export function CaseDetailPage() {
           >
             <article className="case-overview" data-testid="case-overview">
               <header className="case-overview__head">
-                <div>
-                  <h2 data-testid="case-reference">{detail?.reference ?? shipment.reference}</h2>
-                  <p className="case-overview__client" data-testid="case-client">
-                    {shipment.clientName}
-                  </p>
-                </div>
                 <span className="case-overview__updated">
                   Updated {updatedAt ?? 'not recorded'}
                   {updatedAgo ? ` · ${updatedAgo}` : ''}
@@ -275,19 +257,6 @@ export function CaseDetailPage() {
                   stage={stage}
                   title="Cargo bay record"
                   caption={goodsSummary(shipment.consignment)}
-                />
-              </div>
-
-              <div className="case-overview__route" aria-hidden="true">
-                <RouteIllustration
-                  route={[
-                    { x: 40, y: 160, label: shipment.origin ?? 'Origin' },
-                    { x: 120, y: 120 },
-                    { x: 200, y: 100 },
-                    { x: 280, y: 130 },
-                    { x: 360, y: 60, label: shipment.destination ?? 'Destination' },
-                  ]}
-                  progress={stage === 'delivered' ? 1 : stage === 'in_transit' ? 0.6 : 0.3}
                 />
               </div>
 

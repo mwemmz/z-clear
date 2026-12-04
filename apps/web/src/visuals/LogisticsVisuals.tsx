@@ -120,8 +120,12 @@ export function TruckHeroVisual({
           </div>
           <div
             className="truck-hero__fill"
+            role="progressbar"
+            aria-label={`Recorded stage ${stageNumber} of ${stageTotal}`}
+            aria-valuemin={1}
+            aria-valuemax={stageTotal}
+            aria-valuenow={stageNumber}
             style={{ width: `${Math.max(8, Math.min(100, progressPct))}%` }}
-            aria-hidden="true"
           />
           <div className="truck-hero__compartments">
             {compartments.map((item) => (

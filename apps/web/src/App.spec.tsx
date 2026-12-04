@@ -1670,16 +1670,17 @@ describe('App', () => {
     expect(screen.queryByText('Needs your action')).not.toBeInTheDocument();
   });
 
-  it('shows agent cases in a table and opens one case as its own route', async () => {
+  it('shows agent cases once in the case list and opens one as its own route', async () => {
     stubApi();
     render(<App />);
     await signIn();
     await goTo('/cases');
 
-    expect(await screen.findByTestId('case-queue')).toHaveTextContent('ZC-1001');
-    fireEvent.click(
-      within(screen.getByTestId('case-queue')).getByRole('button', { name: 'ZC-1001' }),
-    );
+    const queue = await screen.findByTestId('case-queue');
+    expect(queue).toHaveTextContent('ZC-1001');
+    const row = within(queue).getAllByTestId('case-row')[0];
+    if (!row) throw new Error('Missing case row');
+    fireEvent.click(row);
 
     await waitFor(() => expect(window.location.hash).toBe('#/cases/s1'));
     expect(await screen.findByTestId('case-reference')).toHaveTextContent('ZC-1001');
