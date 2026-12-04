@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ImporterReviewState } from '@zclear/shared';
 import { api, messageOf, type AgentReviewSummary, type ShipmentSummary } from './api';
+import { CopilotTrigger } from './demo/copilot/CopilotTrigger';
 import { Button, StatePanel } from './ui';
 import { updatedLabelFor } from './updatedLabel';
 
@@ -79,6 +80,7 @@ function ReviewRow({ review, reference, clientName, token, onChanged }: ReviewRo
                 Draft: <strong>{item.draftValue ?? 'Not recorded'}</strong> · Record:{' '}
                 <strong>{item.sourceValue ?? 'Not recorded'}</strong>
               </span>
+              <CopilotTrigger promptId="draft-error">Explain this error</CopilotTrigger>
             </li>
           ))}
         </ul>

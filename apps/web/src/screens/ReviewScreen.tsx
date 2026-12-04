@@ -1,5 +1,6 @@
 import { CheckCircle, WarningCircle } from '@phosphor-icons/react';
 import type { ReviewFindingView } from '../api';
+import { CopilotTrigger } from '../demo/copilot/CopilotTrigger';
 import { Button, StatePanel, StatusPill, type StateVariant } from '../ui';
 
 interface Props {
@@ -95,6 +96,7 @@ export function ReviewScreen({
                   Draft: <strong>{item.draftValue ?? 'Not recorded'}</strong> · Record:{' '}
                   <strong>{item.sourceValue ?? 'Not recorded'}</strong>
                 </span>
+                <CopilotTrigger promptId="draft-error">Explain this error</CopilotTrigger>
               </li>
             ))}
           </ul>

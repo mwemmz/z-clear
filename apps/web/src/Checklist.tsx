@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { PersonalisedChecklist } from '@zclear/shared';
 import { api, messageOf } from './api';
+import { CopilotTrigger } from './demo/copilot/CopilotTrigger';
 
 interface Props {
   token: string;
@@ -58,6 +59,11 @@ export function Checklist({ token, caseId }: Props) {
                     {rule.satisfied ? '✓ Received' : '○ Needed'}
                   </span>
                   <span className="checklist__label">{rule.label}</span>
+                  {rule.docType === 'commercial_invoice' && (
+                    <CopilotTrigger promptId="commercial-invoice">
+                      What is this document?
+                    </CopilotTrigger>
+                  )}
                   {rule.verificationStatus !== 'VERIFIED' ? (
                     <span className="badge badge--warn">Unverified</span>
                   ) : (

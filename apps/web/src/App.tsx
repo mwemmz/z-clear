@@ -1,6 +1,7 @@
 import { HashRouter } from 'react-router-dom';
 import { AppRoutes } from './app/AppRoutes';
 import { WorkspaceProvider } from './app/WorkspaceContext';
+import { CopilotProvider } from './demo/copilot/CopilotContext';
 import { BackgroundPlate } from './plates/BackgroundPlate';
 
 /**
@@ -12,8 +13,10 @@ export function App() {
   return (
     <HashRouter>
       <WorkspaceProvider>
-        <BackgroundPlate />
-        <AppRoutes />
+        <CopilotProvider>
+          <BackgroundPlate />
+          <AppRoutes />
+        </CopilotProvider>
       </WorkspaceProvider>
     </HashRouter>
   );

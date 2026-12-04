@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { usePhoneLayout } from '../app/usePhoneLayout';
 import { useWorkspace } from '../app/WorkspaceContext';
+import { CaseCopilotDrawer } from '../demo/copilot/CaseCopilotDrawer';
 import { DemoGuide } from '../demo/DemoGuide';
 import { DemoToolsDrawer } from './DemoToolsDrawer';
 import { PhoneNav } from './PhoneNav';
@@ -44,6 +45,7 @@ export function AppShell() {
       </div>
 
       <DemoToolsDrawer />
+      <CaseCopilotDrawer />
       {demoGuideOpen ? <DemoGuide /> : null}
       {phone && <PhoneNav />}
     </main>
