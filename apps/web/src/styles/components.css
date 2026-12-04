@@ -1523,7 +1523,22 @@
 }
 
 .needs-action {
+  background: linear-gradient(160deg, var(--surface) 0%, var(--primary-subtle) 100%);
   border-color: var(--primary);
+  position: relative;
+}
+
+.needs-action::before {
+  background: var(--primary);
+  border-radius: var(--radius-pill);
+  content: '';
+  display: block;
+  height: 6px;
+  left: var(--space-5);
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  width: 56px;
 }
 
 .activity-list {
