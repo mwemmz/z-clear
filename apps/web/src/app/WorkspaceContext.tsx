@@ -69,6 +69,7 @@ interface WorkspaceValue {
   demoToolsOpen: boolean;
   setDemoToolsOpen: (open: boolean) => void;
   demoGuideOpen: boolean;
+  openDemoGuide: () => void;
   closeDemoGuide: () => void;
   login: (event: FormEvent<HTMLFormElement>) => Promise<void>;
   loginSample: (role: SampleRole, reset?: boolean) => Promise<boolean>;
@@ -115,6 +116,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const openFirstRoleRef = useRef<string | null>(null);
 
   const sampleRole = sampleRoleFromToken(token);
+  const openDemoGuide = useCallback(() => setDemoGuideOpen(true), []);
   const closeDemoGuide = useCallback(() => setDemoGuideOpen(false), []);
   const current = shipments.find((item) => item.id === selectedId) ?? shipments[0] ?? null;
 
@@ -392,6 +394,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       demoToolsOpen,
       setDemoToolsOpen,
       demoGuideOpen,
+      openDemoGuide,
       closeDemoGuide,
       login,
       loginSample,
@@ -423,6 +426,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       handleCheckedIn,
       loading,
       login,
+      openDemoGuide,
       loginSample,
       openTarget,
       refreshCase,

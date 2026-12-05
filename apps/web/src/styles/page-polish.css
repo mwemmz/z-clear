@@ -322,3 +322,9 @@ button:active:not(:disabled) {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
 }
+
+/* Keep map controls beneath overlays such as the guided demo bar. */
+.leaflet-container {
+  isolation: isolate;
+  z-index: 0;
+}

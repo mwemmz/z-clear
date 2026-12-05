@@ -5,7 +5,8 @@ import { useWorkspace } from '../app/WorkspaceContext';
 
 /** Sample-only drawer. Prototype controls are reachable but never primary chrome. */
 export function DemoToolsDrawer() {
-  const { demoToolsOpen, setDemoToolsOpen, sampleRole, loginSample, resetSample } = useWorkspace();
+  const { demoToolsOpen, setDemoToolsOpen, sampleRole, loginSample, resetSample, openDemoGuide } =
+    useWorkspace();
   const navigate = useNavigate();
   const asideRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -88,6 +89,16 @@ export function DemoToolsDrawer() {
           </button>
         </div>
         <nav className="demo-drawer__links" aria-label="Prototype screens">
+          <button
+            type="button"
+            data-testid="demo-guide-start"
+            onClick={() => {
+              setDemoToolsOpen(false);
+              openDemoGuide();
+            }}
+          >
+            Start guided demo
+          </button>
           <button
             type="button"
             onClick={() => {

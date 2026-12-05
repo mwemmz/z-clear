@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { usePhoneLayout } from '../app/usePhoneLayout';
 import { useWorkspace } from '../app/WorkspaceContext';
+import { DemoGuide } from '../demo/DemoGuide';
 import { DemoToolsDrawer } from './DemoToolsDrawer';
 import { MobileMenuDrawer } from './MobileMenuDrawer';
 import { PhoneNav } from './PhoneNav';
@@ -16,6 +17,7 @@ export function AppShell() {
     appointmentNotice,
     dismissAppointmentNotice,
     sampleRole,
+    demoGuideOpen,
     loginSample,
     signOut,
   } = useWorkspace();
@@ -64,6 +66,7 @@ export function AppShell() {
       </div>
 
       <DemoToolsDrawer />
+      {demoGuideOpen && sampleRole ? <DemoGuide /> : null}
       <MobileMenuDrawer
         open={phone && mobileMenuOpen}
         menuButtonRef={menuButtonRef}
