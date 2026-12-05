@@ -336,6 +336,62 @@ export function DashboardPage() {
         </button>
       </div>
 
+      {current ? (
+        <>
+          <div className="ops-stats" aria-label="Recorded figures for the selected case">
+            {[
+              ['Declared value', recordedValue(current.consignment), 'Agency-entered'],
+              ['Duty payable', 'Not calculated', 'Needs verification'],
+              ['Import VAT', 'Not calculated', 'Needs verification'],
+              ['Advance tax', 'Not calculated', 'Needs verification'],
+              ['Documents', 'In the case file', 'Open the Documents tab'],
+            ].map(([label, value, note]) => (
+              <div className="ops-stat" key={label}>
+                <span className="ops-stat__label">{label}</span>
+                <strong className="ops-stat__value">{value}</strong>
+                <span className="ops-stat__note">{note}</span>
+              </div>
+            ))}
+          </div>
+          <div className="ops-panels">
+            <section className="card ops-panel" aria-label="Case facts">
+              <h2>Case facts</h2>
+              <dl className="ops-facts">
+                <div>
+                  <dt>Client</dt>
+                  <dd>{current.clientName}</dd>
+                </div>
+                <div>
+                  <dt>Route</dt>
+                  <dd>
+                    {current.origin ?? 'Origin not recorded'} →{' '}
+                    {current.destination ?? 'Destination not recorded'}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Goods</dt>
+                  <dd>{goodsSummary(current.consignment)}</dd>
+                </div>
+                <div>
+                  <dt>Stage</dt>
+                  <dd>{SHIPMENT_STATUS_LABELS[current.stage]} · recorded by agency</dd>
+                </div>
+              </dl>
+            </section>
+            <section className="card ops-panel ops-panel--docs" aria-label="Documents">
+              <h2>Documents</h2>
+              <img src="/visuals/ops-docs.jpg" alt="" loading="lazy" />
+              <Button
+                variant="secondary"
+                onClick={() => navigate(`/cases/${current.id}/documents`)}
+              >
+                Open documents
+              </Button>
+            </section>
+          </div>
+        </>
+      ) : null}
+
       {current && trailer ? (
         <div className="visual-bento">
           <CorridorMapCard
