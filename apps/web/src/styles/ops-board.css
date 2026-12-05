@@ -624,3 +624,40 @@
 .ops-dashboard .needs-action button {
   width: auto;
 }
+
+/* Platform admin: the same board, then the cross-tenant counts. */
+.platform-admin-overview__header {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  margin: 8px 0 14px;
+}
+
+.platform-admin-overview__header h2 {
+  font-size: 20px;
+  letter-spacing: -0.3px;
+  margin: 2px 0;
+}
+
+.platform-admin-overview__header p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.platform-admin-overview .platform-admin-stage-panel {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+}
+
+.platform-admin-overview {
+  gap: 0;
+  max-width: none;
+  padding: 0;
+}
+
+.platform-admin-overview .platform-admin-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}

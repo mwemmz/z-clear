@@ -1,4 +1,5 @@
 import { SHIPMENT_STATUSES, SHIPMENT_STATUS_LABELS, type ShipmentStatus } from '@zclear/shared';
+import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { entryPointFor, goodsSummary, importerStepIndex, recordedValue } from '../app/case-copy';
 import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
@@ -24,12 +25,15 @@ interface PlatformAdminOverviewProps {
   shipments: ReadonlyArray<{ stage: ShipmentStatus }>;
   onOpenCases: () => void;
   onOpenStatus: () => void;
+  /** Hero, chips, tiles and panels for the selected case (same board agents see). */
+  board?: ReactNode;
 }
 
 function PlatformAdminOverview({
   shipments,
   onOpenCases,
   onOpenStatus,
+  board,
 }: PlatformAdminOverviewProps) {
   const total = shipments.length;
   const counts = new Map<ShipmentStatus, number>(
@@ -72,8 +76,9 @@ function PlatformAdminOverview({
       data-testid="platform-admin-dashboard"
       aria-labelledby="platform-admin-heading"
     >
-      <header className="platform-admin-overview__header phero">
-        <img className="phero__truck" src="/visuals/home-truck.jpg" alt="" aria-hidden="true" />
+      {board}
+
+      <header className="platform-admin-overview__header">
         <div className="platform-admin-overview__copy">
           <span className="eyebrow">Platform workspace</span>
           <h2 id="platform-admin-heading">Operations overview</h2>
@@ -91,7 +96,7 @@ function PlatformAdminOverview({
         </div>
       </header>
 
-      <div className="platform-admin-metrics" role="group" aria-label="Case metrics">
+      <div className="platform-admin-metrics ob-tiles" role="group" aria-label="Case metrics">
         {metrics.map((metric) => {
           const share = total > 0 ? Math.round((metric.value / total) * 1000) / 10 : null;
           const hint =
@@ -103,7 +108,7 @@ function PlatformAdminOverview({
 
           return (
             <article
-              className="card platform-admin-metric"
+              className="platform-admin-metric ob-tile"
               data-tone={metric.tone}
               data-testid={`admin-metric-${metric.id}`}
               key={metric.id}
@@ -116,7 +121,10 @@ function PlatformAdminOverview({
         })}
       </div>
 
-      <section className="card platform-admin-stage-panel" aria-labelledby="admin-stage-heading">
+      <section
+        className="platform-admin-stage-panel ob-panel"
+        aria-labelledby="admin-stage-heading"
+      >
         <header className="platform-admin-stage-panel__header">
           <div>
             <h3 id="admin-stage-heading">Case stage distribution</h3>
@@ -275,6 +283,29 @@ export function DashboardPage() {
   if (isAdmin) {
     return (
       <PlatformAdminOverview
+        board={
+          current ? (
+            <div className="ops-dashboard">
+              <OpsHero
+                current={current}
+                declaredValue={recordedValue(current.consignment)}
+                goods={goodsSummary(current.consignment)}
+                updatedLabel={relativeTimeFor(current.updatedAt) ?? 'time not recorded'}
+                shipments={shipments}
+                onSelectCase={selectCase}
+              />
+              <OpsBoard
+                current={current}
+                declaredValue={recordedValue(current.consignment)}
+                goods={goodsSummary(current.consignment)}
+                stageProgress={progress(current.stage)}
+                openedLabel={formatDateTime(current.createdAt)?.split(',')[0] ?? 'Not recorded'}
+                entryPoint={entryPointFor(current.consignment) ?? 'Border'}
+                onOpenDocuments={() => navigate(`/cases/${current.id}/documents`)}
+              />
+            </div>
+          ) : null
+        }
         shipments={shipments}
         onOpenCases={() => navigate('/cases')}
         onOpenStatus={() => navigate('/status')}
