@@ -1,0 +1,307 @@
+/* Design pass: Status and limits, Profile, theme picker, importer stepper, shared motion.
+   Motion is transform/opacity only, strong ease-out, hover gated, and disabled for reduced motion. */
+
+:root {
+  --ease-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Theme picker: each option previews its own theme by carrying data-theme. */
+.theme-switcher:not(.theme-switcher--compact) {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+}
+
+.theme-switcher:not(.theme-switcher--compact) .theme-switcher__option {
+  align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  color: var(--text);
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  text-align: left;
+  transition:
+    transform 160ms var(--ease-strong),
+    border-color 160ms var(--ease-strong);
+}
+
+.theme-switcher:not(.theme-switcher--compact) .theme-switcher__option:active {
+  transform: scale(0.97);
+}
+
+.theme-switcher:not(.theme-switcher--compact) .theme-switcher__option[aria-pressed='true'] {
+  background: var(--primary-subtle);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+  color: var(--text);
+}
+
+.theme-switcher__preview {
+  align-content: end;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  display: grid;
+  gap: 4px;
+  height: 3.25rem;
+  padding: 6px;
+  width: 100%;
+}
+
+.theme-switcher__preview i {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  display: block;
+  height: 8px;
+}
+
+.theme-switcher__preview i:first-child {
+  background: var(--primary);
+  border-color: var(--primary);
+  width: 40%;
+}
+
+.theme-switcher__preview i:last-child {
+  background: var(--text-muted);
+  border-color: var(--text-muted);
+  width: 65%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-switcher:not(.theme-switcher--compact) .theme-switcher__option:hover {
+    border-color: var(--primary);
+  }
+}
+
+/* Profile */
+.profile-panel {
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.profile-panel__section {
+  align-content: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.profile-panel__section:last-of-type {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-4);
+}
+
+.profile-panel__wide {
+  grid-column: 1 / -1;
+}
+
+.profile-panel__account {
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.profile-panel__avatar {
+  align-items: center;
+  background: var(--avatar-bg);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  display: inline-flex;
+  font-size: 1.25rem;
+  font-weight: 700;
+  height: 3.25rem;
+  justify-content: center;
+  width: 3.25rem;
+}
+
+.profile-panel__account h2 {
+  margin: 0;
+}
+
+.profile-panel__signout {
+  justify-self: start;
+}
+
+@media (max-width: 47.99rem) {
+  .profile-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Status and limits */
+.status-limits__head {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.status-limits__head h2,
+.status-limits__head p {
+  margin: 0;
+}
+
+.status-limits__list {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  margin: 0;
+}
+
+.status-limits__list div {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  border-top-width: 3px;
+  padding: var(--space-3);
+}
+
+.status-limits__list div[data-label='real'] {
+  border-top-color: var(--success);
+}
+
+.status-limits__list div[data-label='simulated'] {
+  border-top-color: var(--info);
+}
+
+.status-limits__list div[data-label='mock'] {
+  border-top-color: var(--warning);
+}
+
+.status-limits__list div[data-label='roadmap'] {
+  border-top-color: var(--border-strong);
+}
+
+.status-limits__limits {
+  counter-reset: limit;
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.status-limits__limits li {
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  counter-increment: limit;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: auto minmax(0, 1fr);
+  margin: 0;
+  padding: var(--space-3);
+}
+
+.status-limits__limits li::before {
+  align-items: center;
+  background: var(--primary-subtle);
+  border-radius: var(--radius-pill);
+  color: var(--primary);
+  content: counter(limit);
+  display: inline-flex;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  height: 1.5rem;
+  justify-content: center;
+  width: 1.5rem;
+}
+
+.status-limits__actions {
+  margin-top: var(--space-5);
+}
+
+/* Importer stepper: room for every label, wrapping to two lines instead of colliding. */
+.ihero__pipe {
+  max-width: 720px;
+}
+
+.ihero__pipe .stage-track__label {
+  font-size: 11.5px;
+  hyphens: none;
+  line-height: 1.25;
+  overflow-wrap: normal;
+  padding-inline: 2px;
+  text-align: center;
+  white-space: normal;
+  word-break: normal;
+}
+
+/* Purposeful motion: entrance for pages and press feedback on cards/buttons. */
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.page > * {
+  animation: page-rise 220ms var(--ease-strong) both;
+}
+
+.page > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.page > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.card,
+.ob-tile {
+  transition: transform 180ms var(--ease-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .agent-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .page > * {
+    animation: none;
+  }
+
+  .agent-card:hover {
+    transform: none;
+  }
+}
+
+/* The importer hero is a light stage in every theme, so its text and stepper use
+   the stage ink tokens instead of the theme's (possibly light-on-dark) text. */
+.ihero {
+  --text: var(--hero-ink);
+  --text-muted: var(--hero-ink-muted);
+  --border: var(--ihero-border);
+}
+
+.ihero__pipe {
+  --surface: var(--ihero-card);
+  --surface-2: var(--ihero-card-2);
+  --surface-raised: var(--ihero-card);
+  --text: var(--hero-ink);
+  --text-muted: var(--hero-ink-muted);
+  --border: var(--ihero-border);
+  --border-strong: var(--hero-ink-muted);
+}
+
+/* Leaflet zoom buttons sit top-right so they never cover the route chips. */
+.corridor-map .leaflet-top.leaflet-left {
+  left: auto;
+  right: 0;
+}

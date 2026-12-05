@@ -39,13 +39,18 @@ export function ProfilePanel({
       data-testid="profile-panel"
       aria-labelledby="profile-heading"
     >
-      <div className="profile-panel__section">
-        <span className="eyebrow">Account</span>
-        <h2 id="profile-heading">Profile</h2>
-        <p className="recent-cases__meta">{email}</p>
-        <p>{roleLabel}</p>
+      <div className="profile-panel__section profile-panel__account">
+        <span className="profile-panel__avatar" aria-hidden="true">
+          {email.charAt(0).toUpperCase()}
+        </span>
+        <div>
+          <span className="eyebrow">Account</span>
+          <h2 id="profile-heading">Profile</h2>
+          <p className="recent-cases__meta">{email}</p>
+          <p>{roleLabel}</p>
+        </div>
       </div>
-      <div className="profile-panel__section">
+      <div className="profile-panel__section profile-panel__wide">
         <strong>Colour theme</strong>
         <p className="recent-cases__meta">
           Saved on this phone. English first; Bemba and Nyanja strings next.
@@ -74,9 +79,9 @@ export function ProfilePanel({
           </Button>
         ) : null}
       </div>
-      <button type="button" onClick={onSignOut}>
+      <Button variant="ghost" className="profile-panel__signout" onClick={onSignOut}>
         Sign out
-      </button>
+      </Button>
     </section>
   );
 }

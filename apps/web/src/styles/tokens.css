@@ -12,6 +12,9 @@
      own backdrop is near-white grey, so the stage matches it in every theme. */
   --ohero-stage: linear-gradient(180deg, #f1f1f1, #f4f4f3);
   --ihero-stage: linear-gradient(180deg, #f0f0f0, #f4f4f3);
+  --ihero-card: #ffffff;
+  --ihero-card-2: #f1f3f5;
+  --ihero-border: #d8dde2;
   --ohero-ink: #0b2e33;
   --ohero-ink-muted: #4f7c82;
   --ohero-card-ink: #2a2521;
@@ -364,7 +367,7 @@
   --avatar-text: #0b2e33;
   --stage-bg: linear-gradient(180deg, #eaf6f4, #dcefee);
   --hero-ink: #0b2e33;
-  --hero-ink-muted: #4f7c82;
+  --hero-ink-muted: #3e666c;
   --shadow-card: 0 8px 20px -12px rgba(3, 20, 22, 0.5);
   --shadow-card-lg: 0 16px 36px -18px rgba(3, 20, 22, 0.6);
   --segment-active: #b8e3e9;
@@ -405,7 +408,7 @@
   --login-on-90: rgba(255, 255, 255, 0.9);
   --login-on-86: rgba(255, 255, 255, 0.86);
   --login-accent: #b8e3e9;
-  --login-ink-muted: #4f7c82;
+  --login-ink-muted: #3e666c;
   --login-ink-body: #393b15;
   --login-scrim-42: rgba(11, 46, 51, 0.42);
   --login-scrim-16: rgba(11, 46, 51, 0.16);

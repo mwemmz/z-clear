@@ -12,5 +12,6 @@
 @import 'leaflet/dist/leaflet.css';
 @import './styles/portlink.css';
 @import './styles/ops-board.css';
+@import './styles/page-polish.css';
 @import './styles/mobile-layout.css';
 @import './styles/accessibility.css';

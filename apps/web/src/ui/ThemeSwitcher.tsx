@@ -66,7 +66,15 @@ export function ThemeSwitcher({ compact = false }: Props) {
             applyTheme(value);
           }}
         >
-          <Icon size={compact ? 16 : 20} aria-hidden="true" />
+          {compact ? (
+            <Icon size={16} aria-hidden="true" />
+          ) : (
+            <span className="theme-switcher__preview" data-theme={value} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
           {compact ? <span className="sr-only">{label}</span> : <span>{label}</span>}
         </button>
       ))}
