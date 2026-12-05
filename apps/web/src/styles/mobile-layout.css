@@ -624,7 +624,7 @@
   }
 
   .visual-case-card__vehicle {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 11 / 5;
     height: auto;
     overflow: hidden;
     padding: 0;
@@ -632,7 +632,7 @@
   }
 
   .visual-case-card__vehicle .vis-vehicle-thumb {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 11 / 5;
     height: 100%;
     object-fit: cover;
     width: 100%;

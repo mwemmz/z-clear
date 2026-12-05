@@ -428,6 +428,16 @@ export interface AgentRatingsTable {
   created_at: Generated<Timestamp>;
 }
 
+export interface CaseMessagesTable {
+  id: string;
+  tenant_id: string;
+  shipment_id: string;
+  author_user_id: Nullable<string>;
+  author_role: 'agency_owner' | 'agent_staff' | 'client_viewer' | 'platform_admin';
+  body: string;
+  created_at: Generated<Timestamp>;
+}
+
 export interface AppointmentsTable {
   id: string;
   tenant_id: string;
@@ -505,6 +515,7 @@ export interface Database {
   agent_profiles: AgentProfilesTable;
   agent_ratings: AgentRatingsTable;
   appointments: AppointmentsTable;
+  case_messages: CaseMessagesTable;
   loyalty_program_config: LoyaltyProgramConfigTable;
   point_ledger_entries: PointLedgerEntriesTable;
   referral_records: ReferralRecordsTable;

@@ -304,6 +304,22 @@ export interface AppointmentResult {
   mustReauthenticate: true;
 }
 
+export interface CaseMessage {
+  id: string;
+  author: 'importer' | 'agency' | 'operations';
+  /** True when the signed-in user wrote it. */
+  mine: boolean;
+  body: string;
+  createdAt: string;
+}
+
+export interface CaseThread {
+  messages: CaseMessage[];
+  canPost: boolean;
+  /** Plain-language reason when canPost is false. */
+  reason: string | null;
+}
+
 export interface CaseAgentRating {
   canRate: boolean;
   reason: string | null;
@@ -653,6 +669,26 @@ export const api = {
       token,
       () => sampleApi.listAgentProfiles(),
       () => request('/agent-profiles', token),
+    );
+  },
+
+  getCaseMessages(token: string, caseId: string): Promise<CaseThread> {
+    return sampleOnly(
+      token,
+      (role, userId) => sampleApi.getCaseMessages(role, userId, caseId),
+      () => request(`/cases/${caseId}/messages`, token),
+    );
+  },
+
+  postCaseMessage(token: string, caseId: string, body: string): Promise<CaseThread> {
+    return sampleOnly(
+      token,
+      (role, userId) => sampleApi.postCaseMessage(role, userId, caseId, body),
+      () =>
+        request(`/cases/${caseId}/messages`, token, {
+          method: 'POST',
+          body: JSON.stringify({ body }),
+        }),
     );
   },
 

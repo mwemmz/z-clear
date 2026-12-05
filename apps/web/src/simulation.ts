@@ -24,6 +24,7 @@ import type {
   AgentReviewSummary,
   AppointmentResult,
   CaseAgentRating,
+  CaseThread,
   CaseStatus,
   CaseValuation,
   ComplianceAssistantResult,
@@ -683,6 +684,62 @@ const SAMPLE_COMMENTS = [
 
 const sampleRatings = new Map<string, { rating: number; comment: string; createdAt: string }>();
 
+type SampleMessageAuthor = 'importer' | 'agency' | 'operations';
+interface SampleMessage {
+  id: string;
+  author: SampleMessageAuthor;
+  body: string;
+  createdAt: string;
+}
+const sampleThreads = new Map<string, SampleMessage[]>();
+const NO_AGENT_MESSAGE_REASON = 'Messages open once an agent is appointed to this case.';
+
+function messageAuthorOf(role: SampleRole): SampleMessageAuthor {
+  if (role === 'client_viewer') return 'importer';
+  if (role === 'platform_admin') return 'operations';
+  return 'agency';
+}
+
+/** Two clearly synthetic opening messages, so the thread is not empty in a demo. */
+function threadOf(shipment: StoredShipment): SampleMessage[] {
+  const existing = sampleThreads.get(shipment.id);
+  if (existing) return existing;
+  const seeded: SampleMessage[] = shipment.assignedAgentId
+    ? [
+        {
+          id: `msg-${shipment.id}-1`,
+          author: 'importer',
+          body: 'Hello, has the supplier invoice been added to the case yet?',
+          createdAt: ago(95),
+        },
+        {
+          id: `msg-${shipment.id}-2`,
+          author: 'agency',
+          body: 'Yes, it is under Documents. The next step is the duty payment; we will record it here when it is made.',
+          createdAt: ago(80),
+        },
+      ]
+    : [];
+  sampleThreads.set(shipment.id, seeded);
+  return seeded;
+}
+
+function threadView(role: SampleRole, shipment: StoredShipment): CaseThread {
+  const mineAuthor = messageAuthorOf(role);
+  const blocked = role === 'client_viewer' && !shipment.assignedAgentId;
+  return {
+    messages: threadOf(shipment).map((message) => ({
+      id: message.id,
+      author: message.author,
+      mine: message.author === mineAuthor,
+      body: message.body,
+      createdAt: message.createdAt,
+    })),
+    canPost: !blocked,
+    reason: blocked ? NO_AGENT_MESSAGE_REASON : null,
+  };
+}
+
 function ratingView(shipment: StoredShipment): CaseAgentRating {
   const rating = sampleRatings.get(shipment.id) ?? null;
   const agencyName = shipment.assignedAgentId ? 'Sample clearing agency' : null;
@@ -733,6 +790,7 @@ let state = seedState();
 
 export function resetSampleWorkspace(): void {
   sampleRatings.clear();
+  sampleThreads.clear();
   state = seedState();
 }
 
@@ -1210,6 +1268,34 @@ export const sampleApi = {
 
   listAgentProfiles(): Promise<AgentDirectoryEntry[]> {
     return Promise.resolve(clone(state.agentProfiles));
+  },
+
+  getCaseMessages(role: SampleRole, userId: string, caseId: string): Promise<CaseThread> {
+    requireRole(role, ['client_viewer', 'agency_owner', 'agent_staff', 'platform_admin']);
+    return Promise.resolve(threadView(role, findVisibleShipment(role, userId, caseId)));
+  },
+
+  postCaseMessage(
+    role: SampleRole,
+    userId: string,
+    caseId: string,
+    body: string,
+  ): Promise<CaseThread> {
+    requireRole(role, ['client_viewer', 'agency_owner', 'agent_staff', 'platform_admin']);
+    const shipment = findVisibleShipment(role, userId, caseId);
+    const view = threadView(role, shipment);
+    if (!view.canPost) throw new Error(view.reason ?? 'This case cannot take messages yet.');
+    const text = body.trim();
+    if (!text) throw new Error('Write a message first.');
+    if (text.length > 1000) throw new Error('Keep messages to 1,000 characters.');
+    state.seq += 1;
+    threadOf(shipment).push({
+      id: `msg-${shipment.id}-${state.seq}`,
+      author: messageAuthorOf(role),
+      body: text,
+      createdAt: new Date().toISOString(),
+    });
+    return Promise.resolve(threadView(role, shipment));
   },
 
   getCaseAgentRating(role: SampleRole, userId: string, caseId: string): Promise<CaseAgentRating> {

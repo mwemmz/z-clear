@@ -30,6 +30,10 @@ export const PERMISSIONS = [
   'case:appoint',
   // Importers rate the appointed agent once, after their case is delivered.
   'agent_rating:write',
+  // One shared message thread per case. Importers see only their own cases;
+  // agency roles and admins see the cases in their tenant. Drivers have none.
+  'case_message:read',
+  'case_message:write',
   // Agencies publish their own directory profile.
   'agent_profile:manage',
   'document:read',
@@ -81,6 +85,8 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'shipment:create',
     'shipment:update',
     'shipment:stage',
+    'case_message:read',
+    'case_message:write',
     'agent_profile:manage',
     'document:read',
     'document:write',
@@ -112,6 +118,8 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'shipment:create',
     'shipment:update',
     'shipment:stage',
+    'case_message:read',
+    'case_message:write',
     'document:read',
     'document:write',
     'guidance:read',
@@ -141,6 +149,8 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'agent_directory:read',
     'case:appoint',
     'agent_rating:write',
+    'case_message:read',
+    'case_message:write',
     'document:read',
     'guidance:read',
     'file:read',
@@ -168,6 +178,8 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'shipment:create',
     'shipment:update',
     'shipment:stage',
+    'case_message:read',
+    'case_message:write',
     'document:read',
     'document:write',
     'guidance:read',

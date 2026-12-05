@@ -7,6 +7,7 @@ import { api } from '../api';
 import { actorLabel, formatDateTime, relativeTimeFor } from '../presentation';
 import { AgentRating } from '../AgentRating';
 import { AgentReviews } from '../AgentReviews';
+import { CaseChat } from '../CaseChat';
 import { CaseStatus } from '../CaseStatus';
 import { Checklist } from '../Checklist';
 import { ComplianceAssistant } from '../ComplianceAssistant';
@@ -26,11 +27,16 @@ import {
   trailerMetricsForStage,
 } from '../visuals/LogisticsVisuals';
 
-const TABS = ['overview', 'documents', 'review', 'payments', 'activity'] as const;
+const TABS = ['overview', 'documents', 'review', 'messages', 'payments', 'activity'] as const;
 type Tab = (typeof TABS)[number];
 
-function tabOf(value: string | undefined): Tab {
-  return TABS.includes(value as Tab) ? (value as Tab) : 'overview';
+/** Drivers have no message thread, so their case page never offers or opens it. */
+function tabsFor(role: string | undefined): readonly Tab[] {
+  return role === 'driver' ? TABS.filter((name) => name !== 'messages') : TABS;
+}
+
+function tabOf(value: string | undefined, role: string | undefined): Tab {
+  return tabsFor(role).includes(value as Tab) ? (value as Tab) : 'overview';
 }
 
 interface DocumentRingProps {
@@ -101,7 +107,6 @@ function DocumentRing({ token, caseId, enabled, onOpen }: DocumentRingProps) {
  * change never loses in-progress form state; CSS hides the inactive panels. */
 export function CaseDetailPage() {
   const { tab: tabParam } = useParams();
-  const tab = tabOf(tabParam);
   const navigate = useNavigate();
   const {
     token,
@@ -116,6 +121,7 @@ export function CaseDetailPage() {
     refreshCase,
     handleCheckedIn,
   } = useWorkspace();
+  const tab = tabOf(tabParam, user?.role);
 
   const shipment = detail ?? current;
   if (!token || !user || !shipment) {
@@ -197,7 +203,7 @@ export function CaseDetailPage() {
         }
       >
         <nav className="case-tabs" aria-label="Case sections">
-          {TABS.map((name) => (
+          {tabsFor(user.role).map((name) => (
             <button
               key={name}
               type="button"
@@ -419,6 +425,17 @@ export function CaseDetailPage() {
               />
             ) : null}
           </section>
+
+          {!isDriver ? (
+            <section
+              id="case-panel-messages"
+              className="case-panel"
+              data-active={tab === 'messages' || undefined}
+              role="tabpanel"
+            >
+              <CaseChat token={token} caseId={shipment.id} active={tab === 'messages'} />
+            </section>
+          ) : null}
 
           <section
             id="case-panel-payments"

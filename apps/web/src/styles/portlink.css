@@ -522,6 +522,7 @@
   color: var(--text);
   display: grid;
   gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
   min-height: 366px;
   overflow: hidden;
   padding: 30px 34px;
@@ -529,6 +530,7 @@
 }
 
 .ihero > * {
+  min-width: 0;
   position: relative;
   z-index: 2;
 }

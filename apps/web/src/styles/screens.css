@@ -1712,3 +1712,88 @@
   border-radius: var(--radius-control);
   padding: var(--space-2);
 }
+
+/* Case messages: one shared thread per case. */
+.case-chat {
+  display: grid;
+  gap: var(--space-3);
+}
+.case-chat__list {
+  display: grid;
+  gap: var(--space-3);
+  max-height: 24rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.case-chat__item {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 85%;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+}
+.case-chat__item[data-mine] {
+  justify-self: end;
+  border-color: var(--primary);
+  background: var(--primary-subtle);
+}
+.case-chat__meta {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+.case-chat__body {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.case-chat__form {
+  display: grid;
+  gap: var(--space-2);
+}
+.case-chat__form textarea {
+  width: 100%;
+  resize: vertical;
+}
+.case-chat__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+@media (max-width: 640px) {
+  .case-chat__item {
+    max-width: 100%;
+  }
+}
+
+/* Mobile polish: keep badges, counters and small labels on one line, and stack run-together text. */
+.badge,
+.case-chat__actions .hint,
+.truck-hero__ref,
+.truck-hero__pct {
+  white-space: nowrap;
+}
+
+.truck-hero__trailer-bar {
+  flex-wrap: wrap;
+}
+
+.timeline__stage,
+.timeline__meta {
+  display: block;
+}
+
+.invoice-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.invoice-list__meta > * {
+  white-space: nowrap;
+}

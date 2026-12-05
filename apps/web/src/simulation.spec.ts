@@ -58,4 +58,44 @@ describe('sample shipment data', () => {
       sampleApi.rateAgent('client_viewer', user.id, done.id, { rating: 5, comment: '' }),
     ).toThrow(/already/);
   });
+
+  it('shares one message thread per case between importer, agency and operations', async () => {
+    const importer = sampleUser('client_viewer');
+    const cases = await sampleApi.listShipments('client_viewer', importer.id);
+    const appointed = cases.find((item) => item.assignedAgentId);
+    const unassigned = cases.find((item) => !item.assignedAgentId);
+    expect(appointed).toBeDefined();
+
+    const opening = await sampleApi.getCaseMessages('client_viewer', importer.id, appointed!.id);
+    expect(opening.canPost).toBe(true);
+    expect(opening.messages.length).toBeGreaterThan(0);
+
+    await sampleApi.postCaseMessage('client_viewer', importer.id, appointed!.id, '  Thanks!  ');
+    const agent = sampleUser('agent_staff');
+    const seenByAgent = await sampleApi.getCaseMessages('agent_staff', agent.id, appointed!.id);
+    const last = seenByAgent.messages[seenByAgent.messages.length - 1];
+    expect(last).toMatchObject({ author: 'importer', body: 'Thanks!', mine: false });
+
+    expect(() =>
+      sampleApi.postCaseMessage('client_viewer', importer.id, appointed!.id, '   '),
+    ).toThrow();
+    expect(() =>
+      sampleApi.postCaseMessage('client_viewer', importer.id, appointed!.id, 'x'.repeat(1001)),
+    ).toThrow(/1,000/);
+    expect(() =>
+      sampleApi.getCaseMessages('driver', sampleUser('driver').id, appointed!.id),
+    ).toThrow();
+
+    if (unassigned) {
+      const closed = await sampleApi.getCaseMessages('client_viewer', importer.id, unassigned.id);
+      expect(closed).toMatchObject({ canPost: false, messages: [] });
+      expect(() =>
+        sampleApi.postCaseMessage('client_viewer', importer.id, unassigned.id, 'Hello?'),
+      ).toThrow(/appointed/);
+    }
+
+    resetSampleWorkspace();
+    const fresh = await sampleApi.getCaseMessages('client_viewer', importer.id, appointed!.id);
+    expect(fresh.messages).toHaveLength(opening.messages.length);
+  });
 });
