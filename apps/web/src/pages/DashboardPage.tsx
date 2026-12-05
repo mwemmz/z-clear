@@ -6,13 +6,9 @@ import { formatDateTime, relativeTimeFor } from '../presentation';
 import { DriverCheckIn } from '../DriverCheckIn';
 import { RoleHome } from '../RoleHome';
 import { ImporterHome } from '../screens';
-import { OpsHero } from '../screens/OpsHero';
+import { OpsBoard, OpsHero } from '../screens/OpsHero';
 import { Button, ImporterProgress, StatePanel } from '../ui';
-import {
-  CargoBayPreview,
-  CorridorMapCard,
-  trailerMetricsForStage,
-} from '../visuals/LogisticsVisuals';
+import { trailerMetricsForStage } from '../visuals/LogisticsVisuals';
 
 function progress(stage: ShipmentStatus): { label: string; pct: number } {
   const pipeline = SHIPMENT_STATUSES.filter((item) => item !== 'on_hold');
@@ -314,120 +310,16 @@ export function DashboardPage() {
         </section>
       ) : null}
 
-      <div className="role-home__tiles">
-        <button
-          type="button"
-          className="home-tile"
-          data-testid="home-tile"
-          onClick={() => navigate('/cases')}
-        >
-          <span className="home-tile__label">Cases</span>
-          <span className="home-tile__value">{shipments.length}</span>
-          <span className="home-tile__hint">Available to this account</span>
-        </button>
-        <button
-          type="button"
-          className="home-tile"
-          data-testid="home-tile"
-          onClick={() => current && navigate(`/cases/${current.id}/activity`)}
-        >
-          <span className="home-tile__label">Stage records</span>
-          <span className="home-tile__value">{events.length}</span>
-          <span className="home-tile__hint">In the selected case</span>
-        </button>
-        <button
-          type="button"
-          className="home-tile"
-          data-testid="home-tile"
-          onClick={() => current && navigate(`/cases/${current.id}/review`)}
-        >
-          <span className="home-tile__label">Review drafts</span>
-          <span className="home-tile__value">Open</span>
-          <span className="home-tile__hint">In the case file</span>
-        </button>
-      </div>
-
       {current ? (
-        <>
-          <div className="ops-stats" aria-label="Recorded figures for the selected case">
-            {[
-              ['Declared value', recordedValue(current.consignment), 'Agency-entered'],
-              ['Duty payable', 'Not calculated', 'Needs verification'],
-              ['Import VAT', 'Not calculated', 'Needs verification'],
-              ['Advance tax', 'Not calculated', 'Needs verification'],
-              ['Documents', 'In the case file', 'Open the Documents tab'],
-            ].map(([label, value, note]) => (
-              <div className="ops-stat" key={label}>
-                <span className="ops-stat__label">{label}</span>
-                <strong className="ops-stat__value">{value}</strong>
-                <span className="ops-stat__note">{note}</span>
-              </div>
-            ))}
-          </div>
-          <div className="ops-panels">
-            <section className="card ops-panel" aria-label="Case facts">
-              <h2>Case facts</h2>
-              <dl className="ops-facts">
-                <div>
-                  <dt>Client</dt>
-                  <dd>{current.clientName}</dd>
-                </div>
-                <div>
-                  <dt>Route</dt>
-                  <dd>
-                    {current.origin ?? 'Origin not recorded'} →{' '}
-                    {current.destination ?? 'Destination not recorded'}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Goods</dt>
-                  <dd>{goodsSummary(current.consignment)}</dd>
-                </div>
-                <div>
-                  <dt>Stage</dt>
-                  <dd>{SHIPMENT_STATUS_LABELS[current.stage]} · recorded by agency</dd>
-                </div>
-              </dl>
-            </section>
-            <section className="card ops-panel" aria-label="Stage readiness">
-              <h2>Stage progress</h2>
-              <p className="ops-ready__label">{progress(current.stage).label}</p>
-              <div className="ops-ready__bar" aria-hidden="true">
-                <span style={{ width: `${progress(current.stage).pct}%` }} />
-              </div>
-              <p className="ops-ready__note">
-                Recorded by your agency. This is not a customs status and there is no live ZRA feed.
-              </p>
-            </section>
-            <section className="card ops-panel ops-panel--docs" aria-label="Documents">
-              <h2>Documents</h2>
-              <img src="/visuals/customs-docs-3d.jpg" alt="" loading="lazy" />
-              <Button
-                variant="secondary"
-                onClick={() => navigate(`/cases/${current.id}/documents`)}
-              >
-                Open documents
-              </Button>
-            </section>
-          </div>
-        </>
-      ) : null}
-
-      {current && trailer ? (
-        <div className="visual-bento">
-          <CorridorMapCard
-            origin={current.origin ?? 'Border'}
-            entryPoint={entryPointFor(current.consignment)}
-            destination={current.destination ?? 'Lusaka ICD'}
-            stage={current.stage}
-            simulateMovement={Boolean(sampleRole)}
-          />
-          <CargoBayPreview
-            stage={current.stage}
-            title="Current route"
-            caption={`${current.clientName} · ${goodsSummary(current.consignment)}`}
-          />
-        </div>
+        <OpsBoard
+          current={current}
+          declaredValue={recordedValue(current.consignment)}
+          goods={goodsSummary(current.consignment)}
+          stageProgress={progress(current.stage)}
+          openedLabel={formatDateTime(current.createdAt)?.split(',')[0] ?? 'Not recorded'}
+          entryPoint={entryPointFor(current.consignment) ?? 'Border'}
+          onOpenDocuments={() => navigate(`/cases/${current.id}/documents`)}
+        />
       ) : null}
 
       {events.length > 0 ? (

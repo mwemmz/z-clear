@@ -15,7 +15,7 @@
         } catch (_) {
           saved = null;
         }
-        if (saved !== 'light' && saved !== 'dark' && saved !== 'warm') {
+        if (['light', 'dark', 'warm', 'cocoa', 'teal'].indexOf(saved) < 0) {
           saved =
             window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
               ? 'dark'

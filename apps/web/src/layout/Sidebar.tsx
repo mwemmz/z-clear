@@ -13,9 +13,9 @@ export function Sidebar() {
   const items = navItemsFor(user?.role);
   const [expanded, setExpanded] = useState(() => {
     try {
-      return localStorage.getItem('zclear-rail') !== 'collapsed';
+      return localStorage.getItem('zclear-rail') === 'expanded';
     } catch {
-      return true;
+      return false;
     }
   });
   const toggle = () => {

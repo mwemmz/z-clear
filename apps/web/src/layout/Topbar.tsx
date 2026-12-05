@@ -5,7 +5,6 @@ import { pageTitleFor } from '../app/navigation';
 import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
 import { NotificationsBell } from './NotificationsBell';
 import { initialsFromEmail } from './profile';
-import { ThemeSwatches } from './ThemeSwatches';
 
 /** Slim top bar: page title, search, and delivery outcomes. */
 export function Topbar({
@@ -67,8 +66,6 @@ export function Topbar({
           </span>
         ) : null}
       </div>
-
-      <ThemeSwatches />
 
       <form className="topbar__search" role="search" onSubmit={handleSearch}>
         <label className="sr-only" htmlFor="global-case-search">

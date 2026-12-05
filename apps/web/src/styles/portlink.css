@@ -405,46 +405,9 @@
     display: flex;
     gap: 10px;
   }
-
-  .theme-swatches {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    box-shadow: var(--shadow-card);
-    display: flex;
-    gap: 6px;
-    padding: 5px;
-  }
-
-  .theme-swatches__swatch {
-    border: 2px solid transparent;
-    border-radius: 50%;
-    cursor: pointer;
-    height: 26px;
-    min-height: 0;
-    padding: 0;
-    width: 26px;
-  }
-
-  .theme-swatches__swatch[aria-pressed='true'] {
-    border-color: var(--primary);
-  }
-
-  .theme-swatches__swatch[data-swatch='warm'] {
-    background: var(--swatch-warm);
-  }
-
-  .theme-swatches__swatch[data-swatch='light'] {
-    background: var(--swatch-light);
-  }
-
-  .theme-swatches__swatch[data-swatch='dark'] {
-    background: var(--swatch-dark);
-  }
 }
 
 @media (max-width: 47.99rem) {
-  .theme-swatches,
   .topbar__avatar,
   .topbar__subtitle,
   .app-rail__mark {

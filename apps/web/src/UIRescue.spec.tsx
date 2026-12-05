@@ -127,13 +127,13 @@ describe('UI rescue affordances', () => {
     expect(onOpenLoyalty).toHaveBeenCalledOnce();
   });
 
-  it('offers Light, Warm and Dark and follows the OS until one is chosen', () => {
+  it('offers all five themes and follows the OS until one is chosen', () => {
     const listener = vi.fn();
     window.localStorage.removeItem(THEME_STORAGE_KEY);
     window.addEventListener(THEME_CHANGE_EVENT, listener);
     render(<ThemeSwitcher />);
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
-    expect(screen.getAllByRole('button')).toHaveLength(3);
+    expect(screen.getAllByRole('button')).toHaveLength(5);
     fireEvent.click(screen.getByRole('button', { name: 'Dark' }));
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');

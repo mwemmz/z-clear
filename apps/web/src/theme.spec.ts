@@ -11,7 +11,9 @@ describe('theme', () => {
     expect(isTheme('light')).toBe(true);
     expect(isTheme('dark')).toBe(true);
     expect(isTheme('warm')).toBe(true);
-    expect(isTheme('cocoa')).toBe(false);
+    expect(isTheme('cocoa')).toBe(true);
+    expect(isTheme('teal')).toBe(true);
+    expect(isTheme('neon')).toBe(false);
     expect(isTheme('system')).toBe(false);
   });
 
@@ -24,7 +26,7 @@ describe('theme', () => {
   });
 
   it('falls back to the system theme for an old unsupported selection', () => {
-    window.localStorage.setItem(THEME_STORAGE_KEY, 'cocoa');
+    window.localStorage.setItem(THEME_STORAGE_KEY, 'neon');
     expect(initialTheme()).toBe('light');
   });
 

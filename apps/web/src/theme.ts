@@ -1,5 +1,5 @@
 /** Theme storage and application. Storage is best-effort on privacy-mode phones. */
-export const THEMES = ['light', 'dark', 'warm'] as const;
+export const THEMES = ['light', 'dark', 'warm', 'cocoa', 'teal'] as const;
 export type Theme = (typeof THEMES)[number];
 
 export const THEME_STORAGE_KEY = 'zclear-theme';
@@ -38,7 +38,8 @@ export function initialTheme(): Theme {
  */
 export function applyTheme(theme: Theme, persist = true): void {
   document.documentElement.setAttribute('data-theme', theme);
-  document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.style.colorScheme =
+    theme === 'dark' || theme === 'teal' ? 'dark' : 'light';
   // Apply background gradient for themes that have one (warm, cocoa).
   const bgGradient = getComputedStyle(document.documentElement)
     .getPropertyValue('--bg-gradient')
