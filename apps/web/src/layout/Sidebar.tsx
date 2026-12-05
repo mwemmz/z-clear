@@ -13,6 +13,9 @@ export function Sidebar() {
 
   return (
     <aside className="app-rail" data-testid="app-rail" aria-label="Primary navigation">
+      <span className="app-rail__mark" aria-hidden="true">
+        P
+      </span>
       {user ? (
         <button
           type="button"

@@ -1,17 +1,16 @@
 import { SHIPMENT_STATUSES, SHIPMENT_STATUS_LABELS, type ShipmentStatus } from '@zclear/shared';
 import { useNavigate } from 'react-router-dom';
-import { entryPointFor, goodsSummary, importerStepIndex } from '../app/case-copy';
+import { entryPointFor, goodsSummary, importerStepIndex, recordedValue } from '../app/case-copy';
 import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
-import { cropForRole } from '../config/photoStory';
 import { formatDateTime, relativeTimeFor } from '../presentation';
 import { DriverCheckIn } from '../DriverCheckIn';
 import { RoleHome } from '../RoleHome';
 import { ImporterHome } from '../screens';
+import { OpsHero } from '../screens/OpsHero';
 import { Button, ImporterProgress, StatePanel } from '../ui';
 import {
   CargoBayPreview,
   CorridorMapCard,
-  TruckHeroVisual,
   trailerMetricsForStage,
 } from '../visuals/LogisticsVisuals';
 
@@ -173,6 +172,7 @@ export function DashboardPage() {
     actionFor,
     openTarget,
     handleCheckedIn,
+    selectCase,
   } = useWorkspace();
   const navigate = useNavigate();
 
@@ -229,6 +229,7 @@ export function DashboardPage() {
           simulateMovement={Boolean(sampleRole)}
           updatedLabel={relativeTimeFor(current.updatedAt)}
           actionText={`${action.label} · ${action.detail}`}
+          goodsLine={goodsSummary(current.consignment)}
           recentCases={shipments
             .filter((item) => item.id !== current.id)
             .map((item) => ({ id: item.id, reference: item.reference, stage: item.stage }))}
@@ -277,75 +278,21 @@ export function DashboardPage() {
   const action = current ? actionFor(current) : null;
   const trailer = current ? trailerMetricsForStage(current.stage) : null;
 
+  const events = detail?.events ?? [];
+
   return (
-    <RoleHome
-      eyebrow="Agency workspace"
-      heading="Your workspace"
-      description="Manual case records, reviews and stage history for this account."
-      photo={cropForRole(user.role)}
-      visualHero={
-        current && trailer ? (
-          <div style={{ display: 'grid', gap: 'var(--space-4)', marginTop: 'var(--space-3)' }}>
-            <TruckHeroVisual
-              reference={current.reference}
-              stage={current.stage}
-              compartments={trailer.compartments}
-              progressPct={trailer.progressPct}
-            />
-            <div className="visual-bento">
-              <CorridorMapCard
-                origin={current.origin ?? 'Border'}
-                entryPoint={entryPointFor(current.consignment)}
-                destination={current.destination ?? 'Lusaka ICD'}
-                stage={current.stage}
-                simulateMovement={Boolean(sampleRole)}
-              />
-              <CargoBayPreview
-                stage={current.stage}
-                title="Current route"
-                caption={`${current.clientName} · ${goodsSummary(current.consignment)}`}
-              />
-            </div>
-          </div>
-        ) : null
-      }
-      tiles={[
-        {
-          label: 'Cases',
-          value: String(shipments.length),
-          hint: 'Available to this account',
-          onClick: () => navigate('/cases'),
-        },
-        {
-          label: 'Stage records',
-          value: String(detail?.events.length ?? 0),
-          hint: 'In the selected case',
-          onClick: () => current && navigate(`/cases/${current.id}/activity`),
-        },
-        {
-          label: 'Review drafts',
-          value: 'Open',
-          hint: 'In the case file',
-          onClick: () => current && navigate(`/cases/${current.id}/review`),
-        },
-      ]}
-      activity={(detail?.events ?? []).map((event) => ({
-        label: SHIPMENT_STATUS_LABELS[event.toStage],
-        meta: `${formatDateTime(event.createdAt) ?? 'Time not recorded'} · agency record`,
-      }))}
-      actions={[
-        {
-          label: 'Open case queue',
-          onClick: () => navigate('/cases'),
-          primary: true,
-        },
-        {
-          label: 'Status and limits',
-          onClick: () => navigate('/status'),
-        },
-        { label: 'Guidance', onClick: () => navigate('/guidance') },
-      ]}
-    >
+    <section className="ops-dashboard" data-testid="agency-dashboard" aria-label="Agency workspace">
+      {current && trailer ? (
+        <OpsHero
+          current={current}
+          declaredValue={recordedValue(current.consignment)}
+          goods={goodsSummary(current.consignment)}
+          updatedLabel={relativeTimeFor(current.updatedAt) ?? 'time not recorded'}
+          shipments={shipments}
+          onSelectCase={selectCase}
+        />
+      ) : null}
+
       {action ? (
         <section className="card needs-action" aria-labelledby="needs-action-heading">
           <span className="eyebrow">Needs your action</span>
@@ -355,12 +302,91 @@ export function DashboardPage() {
           </Button>
         </section>
       ) : null}
+
+      <div className="role-home__tiles">
+        <button
+          type="button"
+          className="home-tile"
+          data-testid="home-tile"
+          onClick={() => navigate('/cases')}
+        >
+          <span className="home-tile__label">Cases</span>
+          <span className="home-tile__value">{shipments.length}</span>
+          <span className="home-tile__hint">Available to this account</span>
+        </button>
+        <button
+          type="button"
+          className="home-tile"
+          data-testid="home-tile"
+          onClick={() => current && navigate(`/cases/${current.id}/activity`)}
+        >
+          <span className="home-tile__label">Stage records</span>
+          <span className="home-tile__value">{events.length}</span>
+          <span className="home-tile__hint">In the selected case</span>
+        </button>
+        <button
+          type="button"
+          className="home-tile"
+          data-testid="home-tile"
+          onClick={() => current && navigate(`/cases/${current.id}/review`)}
+        >
+          <span className="home-tile__label">Review drafts</span>
+          <span className="home-tile__value">Open</span>
+          <span className="home-tile__hint">In the case file</span>
+        </button>
+      </div>
+
+      {current && trailer ? (
+        <div className="visual-bento">
+          <CorridorMapCard
+            origin={current.origin ?? 'Border'}
+            entryPoint={entryPointFor(current.consignment)}
+            destination={current.destination ?? 'Lusaka ICD'}
+            stage={current.stage}
+            simulateMovement={Boolean(sampleRole)}
+          />
+          <CargoBayPreview
+            stage={current.stage}
+            title="Current route"
+            caption={`${current.clientName} · ${goodsSummary(current.consignment)}`}
+          />
+        </div>
+      ) : null}
+
+      {events.length > 0 ? (
+        <section className="role-home__activity" aria-label="Recent stage records">
+          <h2>Recent activity</h2>
+          <ol className="activity-list">
+            {events.map((event) => (
+              <li className="activity-list__item" key={event.id ?? event.createdAt}>
+                <strong>{SHIPMENT_STATUS_LABELS[event.toStage]}</strong>
+                <span>
+                  {formatDateTime(event.createdAt) ?? 'Time not recorded'} · agency record
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
+      <div className="role-home__actions">
+        <Button variant="primary" onClick={() => navigate('/cases')}>
+          Open case queue
+        </Button>
+        <Button variant="secondary" onClick={() => navigate('/status')}>
+          Status and limits
+        </Button>
+        <Button variant="secondary" onClick={() => navigate('/guidance')}>
+          Guidance
+        </Button>
+      </div>
+
       {current ? (
         <p className="hint">
           Current case: {current.reference} · {roleLabel(user.role)} ·{' '}
           {goodsSummary(current.consignment)}
         </p>
       ) : null}
-    </RoleHome>
+    </section>
   );
 }

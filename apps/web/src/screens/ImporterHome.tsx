@@ -1,17 +1,12 @@
 import { Cards, House, Plus, UserCircle, UsersThree } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
-import { SHIPMENT_STATUS_LABELS, type ShipmentStatus } from '@zclear/shared';
+import { SHIPMENT_STATUSES, SHIPMENT_STATUS_LABELS, type ShipmentStatus } from '@zclear/shared';
 import { Button, StageTrack, StatePanel, StatusPill, type StateVariant } from '../ui';
-import { Frame } from '../photo/Frame';
-import { cropForStage } from '../config/photoStory';
 import {
-  CargoBayPreview,
   CorridorMapCard,
   IsometricDeliveryTruck,
   IsometricParcel,
-  TruckHeroVisual,
   VehicleThumb,
-  trailerMetricsForStage,
 } from '../visuals/LogisticsVisuals';
 
 export interface RecentCase {
@@ -32,6 +27,8 @@ interface Props {
   simulateMovement?: boolean;
   updatedLabel?: string;
   actionText: string;
+  /** Optional one-line goods summary for the client card. */
+  goodsLine?: string;
   recentCases: RecentCase[];
   onOpenCase: () => void;
   onSelectCase: (id: string) => void;
@@ -57,6 +54,7 @@ export function ImporterHome({
   simulateMovement = false,
   updatedLabel,
   actionText,
+  goodsLine,
   recentCases,
   onOpenCase,
   onSelectCase,
@@ -81,31 +79,14 @@ export function ImporterHome({
     );
   }
 
-  const trailer = trailerMetricsForStage(stage);
-
-  const cockpit = (
-    <article className="current-case home__current">
-      <div className="current-case__header">
-        <div>
-          <span className="eyebrow">Current case</span>
-          <span className="current-case__id">{reference}</span>
-        </div>
-        <StatusPill
-          tone={stage === 'on_hold' ? 'warning' : stage === 'delivered' ? 'success' : 'info'}
-        >
-          {SHIPMENT_STATUS_LABELS[stage]}
-        </StatusPill>
-      </div>
-      <p className="current-case__client">{clientName}</p>
-      <StageTrack stage={stage} updatedLabel={updatedLabel} showStageLabel={false} mobileCarousel />
-      <div className="current-case__footer">
-        <span className="provenance">Manual agency record · ASYCUDA World</span>
-        <Button variant="primary" onClick={onOpenCase}>
-          Open case
-        </Button>
-      </div>
-    </article>
+  const pipeline: readonly ShipmentStatus[] = SHIPMENT_STATUSES.filter(
+    (item) => item !== 'on_hold',
   );
+  const stageNumber = pipeline.indexOf(stage) + 1;
+  const stageTag =
+    stage === 'on_hold'
+      ? 'On hold · recorded by agency'
+      : `Stage ${stageNumber} of ${pipeline.length} · recorded by agency`;
 
   return (
     <section
@@ -113,53 +94,52 @@ export function ImporterHome({
       data-testid="importer-home"
       aria-label="Importer home"
     >
-      <Frame
-        photo={cropForStage(stage)}
-        stageVariant="medium"
-        className="page-frame"
-        cockpit={cockpit}
-      >
-        <div className="quick-vis-grid">
-          <button type="button" className="quick-vis-card" onClick={onNewCase}>
-            <span>
-              <strong className="quick-vis-card__title">New case</strong>
-              <span className="quick-vis-card__sub">Start clearance file</span>
-            </span>
-            <IsometricDeliveryTruck className="quick-vis" />
-          </button>
-          <button type="button" className="quick-vis-card" onClick={onOpenCase}>
-            <span>
-              <strong className="quick-vis-card__title">Track case</strong>
-              <span className="quick-vis-card__sub">Stages &amp; documents</span>
-            </span>
-            <IsometricParcel className="quick-vis" />
-          </button>
-        </div>
+      <div className="ihome">
+        <header className="home__greeting ihome__head">
+          <h2>Your case today</h2>
+          <p>One case file. Your agency records each stage; there is no live ZRA status feed.</p>
+        </header>
 
-        <TruckHeroVisual
-          reference={`Trailer · ${reference}`}
-          stage={stage}
-          compartments={trailer.compartments}
-          progressPct={trailer.progressPct}
-        />
-
-        <div className="home__greeting" style={{ marginTop: 'var(--space-4)' }}>
-          <div>
-            <h2>Your case today</h2>
-            <p>One case file. Your agency records each stage; there is no live ZRA status feed.</p>
+        <article className="ihero current-case home__current">
+          <img className="ihero__truck" src="/visuals/home-truck.jpg" alt="" aria-hidden="true" />
+          <div className="ihero__tags">
+            <span className="ihero__pill ihero__pill--live">{stageTag}</span>
+            <span className="ihero__pill ihero__pill--sun">Manual record · not a ZRA feed</span>
           </div>
-        </div>
-
-        <section className="action-strip home__action" aria-label="Action needed">
-          <span className="action-strip__label">Next action</span>
-          <div className="action-strip__text">
-            <strong>Action needed</strong>
-            <span>{actionText}</span>
+          <div className="current-case__header ihero__head">
+            <div>
+              <span className="eyebrow">Current case</span>
+              <h3 className="ihero__title">
+                <span className="current-case__id">{reference}</span>
+              </h3>
+            </div>
+            <StatusPill
+              tone={stage === 'on_hold' ? 'warning' : stage === 'delivered' ? 'success' : 'info'}
+            >
+              {SHIPMENT_STATUS_LABELS[stage]}
+            </StatusPill>
           </div>
-          <p className="provenance">Check the case file before acting. No live ZRA feed.</p>
-        </section>
+          <p className="current-case__client ihero__sub">
+            {origin} → {destination} · {clientName}
+          </p>
+          <div className="ihero__pipe">
+            <b className="ihero__pipe-title">Clearance progress</b>
+            <StageTrack
+              stage={stage}
+              updatedLabel={updatedLabel}
+              showStageLabel={false}
+              mobileCarousel
+            />
+          </div>
+          <div className="current-case__footer ihero__foot">
+            <span className="provenance">Manual agency record · ASYCUDA World</span>
+            <Button variant="primary" onClick={onOpenCase}>
+              Open case
+            </Button>
+          </div>
+        </article>
 
-        <div className="visual-bento" style={{ marginTop: 'var(--space-4)' }}>
+        <div className="ihome__grid">
           <CorridorMapCard
             origin={origin}
             entryPoint={entryPoint}
@@ -168,7 +148,41 @@ export function ImporterHome({
             darkSheet
             simulateMovement={simulateMovement}
           />
-          <CargoBayPreview stage={stage} title="Corridor record" caption={clientName} />
+          <section className="action-strip home__action" aria-label="Action needed">
+            <span className="action-strip__label">Next action</span>
+            <div className="action-strip__text">
+              <strong>Action needed</strong>
+              <span>{actionText}</span>
+            </div>
+            <p className="provenance">Check the case file before acting. No live ZRA feed.</p>
+          </section>
+        </div>
+
+        <div className="ihome__row">
+          <section className="icargo" aria-label="Case client">
+            <img className="icargo__art" src="/visuals/home-cargo.jpg" alt="" aria-hidden="true" />
+            <div className="icargo__in">
+              <span className="eyebrow">Corridor record</span>
+              <h3>{clientName}</h3>
+              <small>{goodsLine ?? '1 case file'}</small>
+            </div>
+          </section>
+          <div className="quick-vis-grid">
+            <button type="button" className="quick-vis-card" onClick={onNewCase}>
+              <span>
+                <strong className="quick-vis-card__title">New case</strong>
+                <span className="quick-vis-card__sub">Start clearance file</span>
+              </span>
+              <IsometricDeliveryTruck className="quick-vis" />
+            </button>
+            <button type="button" className="quick-vis-card" onClick={onOpenCase}>
+              <span>
+                <strong className="quick-vis-card__title">Track case</strong>
+                <span className="quick-vis-card__sub">Stages &amp; documents</span>
+              </span>
+              <IsometricParcel className="quick-vis" />
+            </button>
+          </div>
         </div>
 
         {children}
@@ -207,7 +221,7 @@ export function ImporterHome({
             </div>
           )}
         </div>
-      </Frame>
+      </div>
 
       {!hideNavigation && (
         <nav className="bottom-nav" aria-label="Importer navigation">

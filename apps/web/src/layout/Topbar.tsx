@@ -4,6 +4,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { pageTitleFor } from '../app/navigation';
 import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
 import { NotificationsBell } from './NotificationsBell';
+import { initialsFromEmail } from './profile';
+import { ThemeSwatches } from './ThemeSwatches';
 
 /** Slim top bar: page title, search, and delivery outcomes. */
 export function Topbar({
@@ -20,6 +22,15 @@ export function Topbar({
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const page = pageTitleFor(location.pathname);
+  const agencyHome =
+    location.pathname === '/' && (user?.role === 'agency_owner' || user?.role === 'agent_staff');
+  const importerHome = location.pathname === '/' && user?.role === 'client_viewer';
+  const title = agencyHome ? 'Track operations' : importerHome ? 'Your case today' : page.title;
+  const subtitle = agencyHome
+    ? 'Every load from the border to final delivery — recorded by your agency.'
+    : importerHome
+      ? 'One case file. Your agency records each stage; there is no live ZRA status feed.'
+      : null;
 
   function handleSearch(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
@@ -47,14 +58,17 @@ export function Topbar({
       <div className="topbar__place" aria-live="polite">
         <span className="topbar__title">
           {page.crumb ? <span className="topbar__crumb">{page.crumb} / </span> : null}
-          <strong>{page.title}</strong>
+          <strong>{title}</strong>
         </span>
+        {subtitle ? <span className="topbar__subtitle">{subtitle}</span> : null}
         {user ? (
           <span className="topbar__role" data-testid="role-badge">
             {roleLabel(user.role)}
           </span>
         ) : null}
       </div>
+
+      <ThemeSwatches />
 
       <form className="topbar__search" role="search" onSubmit={handleSearch}>
         <label className="sr-only" htmlFor="global-case-search">
@@ -71,6 +85,11 @@ export function Topbar({
 
       <div className="shell__actions topbar__actions">
         <NotificationsBell />
+        {user ? (
+          <span className="topbar__avatar" aria-hidden="true">
+            {initialsFromEmail(user.email)}
+          </span>
+        ) : null}
       </div>
     </header>
   );
