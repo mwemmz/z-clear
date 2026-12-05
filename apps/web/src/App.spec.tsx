@@ -907,7 +907,10 @@ describe('App', () => {
     await signIn();
     await goTo('/cases/s1/documents');
 
-    expect(document.querySelector('.topbar__place strong')).toHaveTextContent('Documents');
+    // Router v7 applies navigation in a transition, so the title settles a tick later.
+    await waitFor(() =>
+      expect(document.querySelector('.topbar__place strong')).toHaveTextContent('Documents'),
+    );
   });
 
   it('does not show registry guidance to the driver role', async () => {
@@ -1016,6 +1019,7 @@ describe('App', () => {
     stubApi({ role: 'client_viewer' });
     const { container } = render(<App />);
     await signIn();
+    await screen.findByTestId('role-badge');
 
     const header = container.querySelector<HTMLElement>('.topbar');
     if (!header) throw new Error('Topbar was not rendered');
@@ -1383,9 +1387,11 @@ describe('App', () => {
     await screen.findByTestId('case-reference');
     await goTo('/reviews');
 
-    expect(await screen.findByText('Review inbox')).toBeInTheDocument();
-    expect(await screen.findByText('A newer draft is available')).toBeInTheDocument();
-    expect(screen.getAllByTestId(/^review-refresh-/).length).toBeGreaterThan(0);
+    await waitFor(() => expect(screen.getByText('Review inbox')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('A newer draft is available')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getAllByTestId(/^review-refresh-/).length).toBeGreaterThan(0),
+    );
   });
 
   it('carries an importer query into the staff inbox when the sample role switches', async () => {
@@ -1411,9 +1417,13 @@ describe('App', () => {
     );
     await goTo('/reviews');
 
-    expect(await screen.findByText('Review inbox')).toBeInTheDocument();
-    expect(await screen.findByText('Query: Please check the sample value.')).toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: 'Send revision' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText('Review inbox')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText('Query: Please check the sample value.')).toBeInTheDocument(),
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Send revision' })).toBeInTheDocument(),
+    );
   });
 
   it('restores the seeded sample case when sample data is reset', async () => {
