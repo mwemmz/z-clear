@@ -65,7 +65,9 @@ describe('LogisticsVisuals', () => {
     );
 
     expect(screen.getByTestId('truck-hero')).toHaveTextContent('ZC-2026-001');
-    expect(screen.getByTestId('truck-hero')).toHaveTextContent(`${progressPct}% complete`);
+    expect(screen.getByTestId('truck-hero')).toHaveTextContent(
+      `${progressPct}% of recorded stages`,
+    );
     expect(screen.getByTestId('truck-hero').querySelector('img')).toBeNull();
     expect(screen.getByTestId('cargo-bay-preview')).toHaveTextContent('Manual shipment record');
     expect(screen.getByTestId('cargo-bay-preview').querySelector('img')).toBeNull();

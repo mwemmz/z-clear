@@ -851,7 +851,7 @@
   }
 
   /* Banner art and eyebrows repeat what the top bar and icon rail already say. */
-  .shell--with-rail .visual-stage-banner__copy .eyebrow {
+  .shell--with-rail .frame__cockpit .visual-stage-banner__copy .eyebrow {
     display: none;
   }
 
@@ -859,7 +859,7 @@
     align-items: center;
   }
 
-  .shell--with-rail .visual-stage-banner__copy h2 {
+  .shell--with-rail .frame__cockpit .visual-stage-banner__copy h2 {
     block-size: 1px;
     clip-path: inset(50%);
     inline-size: 1px;
@@ -1551,5 +1551,130 @@
   .shell--with-rail .review-list > li > hr,
   .shell--with-rail .review-list__action {
     border-top: 0;
+  }
+}
+
+/* ---- Case detail: one header instead of three ---- */
+@media (min-width: 48rem) {
+  .shell--with-rail .case-page > .page-header,
+  .shell--with-rail .case-overview__head > div {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .shell--with-rail .case-overview__head {
+    justify-content: flex-end;
+  }
+
+  .shell--with-rail .case-cockpit {
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .shell--with-rail .case-cockpit__head {
+    align-items: baseline;
+    gap: 12px;
+    grid-column: 1;
+    justify-content: flex-start;
+  }
+
+  .shell--with-rail .case-cockpit__ref {
+    font-size: 1.625rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .shell--with-rail .case-cockpit__client {
+    color: var(--text-muted);
+  }
+
+  .shell--with-rail .case-cockpit > .zc-button,
+  .shell--with-rail .case-cockpit > button {
+    align-self: start;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .shell--with-rail .case-cockpit__stage {
+    grid-column: 1 / -1;
+  }
+
+  .shell--with-rail .case-tabs {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .shell--with-rail .case-tabs button {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    font-weight: 600;
+    padding: 10px 16px;
+  }
+
+  .shell--with-rail .case-tabs button[aria-selected='true'] {
+    border-bottom-color: var(--primary);
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .shell--with-rail .case-overview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+    padding: 20px 22px;
+  }
+
+  .shell--with-rail .case-overview__facts {
+    gap: 12px;
+  }
+
+  .shell--with-rail .case-overview__fact {
+    background: var(--surface-muted, transparent);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .shell--with-rail .invoice-list {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shell--with-rail .invoice-list__item {
+    background: var(--surface-muted, var(--surface));
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 16px;
+    display: grid;
+    gap: 6px;
+    padding: 16px 18px;
+  }
+
+  .shell--with-rail .invoice-list__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+
+  .shell--with-rail .invoice-list__sub {
+    color: var(--text-muted);
+    display: block;
+    font-size: 0.875rem;
   }
 }

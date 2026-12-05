@@ -100,7 +100,7 @@ export function TruckHeroVisual({
         <div className="truck-hero__trailer">
           <div className="truck-hero__trailer-bar">
             <span className="truck-hero__ref">{reference}</span>
-            <span className="truck-hero__pct">{progressPct}% complete</span>
+            <span className="truck-hero__pct">{progressPct}% of recorded stages</span>
           </div>
           <div
             className="truck-hero__fill"
