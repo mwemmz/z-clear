@@ -192,103 +192,34 @@
       "dense": 0.25
     },
     "subjectZones": {
-      "pc": [
-        0.6,
-        0.4,
-        1,
-        1
-      ],
-      "mobile": [
-        0,
-        0.6,
-        1,
-        1
-      ]
+      "pc": [0.6, 0.4, 1, 1],
+      "mobile": [0, 0.6, 1, 1]
     }
   },
   "zones": {
     "pc": {
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
+      "widths": [1280, 1920, 2560],
       "largest": 2560,
       "budget": 307200,
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "focalPoint": [0.8, 0.65],
       "zones": {
-        "left-60": [
-          0,
-          0,
-          0.6,
-          1
-        ],
-        "top-12": [
-          0,
-          0,
-          1,
-          0.12
-        ],
-        "bottom-20": [
-          0,
-          0.8,
-          1,
-          1
-        ],
-        "right-40": [
-          0.6,
-          0,
-          1,
-          1
-        ],
-        "subject": [
-          0.6,
-          0.4,
-          1,
-          1
-        ]
+        "left-60": [0, 0, 0.6, 1],
+        "top-12": [0, 0, 1, 0.12],
+        "bottom-20": [0, 0.8, 1, 1],
+        "right-40": [0.6, 0, 1, 1],
+        "subject": [0.6, 0.4, 1, 1]
       }
     },
     "mobile": {
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
+      "widths": [750, 1080, 1440],
       "largest": 1440,
       "budget": 153600,
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "focalPoint": [0.5, 0.62],
       "zones": {
-        "upper-55": [
-          0,
-          0,
-          1,
-          0.55
-        ],
-        "lower-40": [
-          0,
-          0.6,
-          1,
-          1
-        ],
-        "bottom-15": [
-          0,
-          0.85,
-          1,
-          1
-        ],
-        "subject": [
-          0,
-          0.6,
-          1,
-          1
-        ]
+        "upper-55": [0, 0, 1, 0.55],
+        "lower-40": [0, 0.6, 1, 1],
+        "bottom-15": [0, 0.85, 1, 1],
+        "subject": [0, 0.6, 1, 1]
       }
     }
   },
@@ -321,15 +252,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#98a8b8",
       "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAwCdASoUAAsAPt1cqE0opSQiMAgBEBuJQBOl4AA6ItInWxTogAD94pVD22jNH3TT5+QGmdSkSfByJC8fofGTffmio6hTkAA=",
       "zoneLuminance": {
@@ -507,15 +431,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#e8e8d8",
       "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoUACQAPt1gqU8opSOiMBVYARAbiWcAyRA2uxkzJl74F8sp+lt/MIAA/vCBoZruVJlNna6Z5cIjFehuOlnzxeGhRqpUSa+dPOg+/sixW164f9IUJtwiQ25X1iqSEIizzjrBidVQeo92bdJpZIgAAA==",
       "zoneLuminance": {
@@ -687,15 +604,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#e8e8e8",
       "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAsAPt1eqE0opSQiMAgBEBuJYwC7ACHwVj9aLcmVDiAA/pF0HMcrquKxE5fKERvrZheNaufMQ2aJs0pqEvRf0ZO0AAAA",
       "zoneLuminance": {
@@ -873,15 +783,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#281818",
       "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwBACdASoUACQAPt1gp0y/paOisAgD8BuJZwDI1C0Hwr5MzpM5utK+MrZ58tRAAP7uO4vS507eLORanqdtFqcymR4atjoVFSjPYFQK5e7+gzmDuIKnfqYDNlr88inKTvk1h6wAAAA=",
       "zoneLuminance": {
@@ -1053,15 +956,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#b8b8c8",
       "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJQBOgBDp73YQd08AEywAA/ldWD0Lj5MeTT2ISHC1QcOzOtdOl571Jo+z1Ejlh+Z8d8Jp3k9YAAA==",
       "zoneLuminance": {
@@ -1239,15 +1135,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#b8c8d8",
       "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBQCdASoUACQAPt1eqU0opSQiMBVaqRAbiWUAuwAubUPf23c9ZumOGXKpxtDHa73aAe8gAP7UqVlPWqxKNjaY4l7hLaxY3zYc4ukBhMRjeVrusRnKk5YbXMrAdVm3J2CdccCFArAJAM6/LYOggLqgAAA=",
       "zoneLuminance": {
@@ -1419,15 +1308,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#a8b8c8",
       "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJYwC7ACHYIg3n3AdenADOPYgAuts/7T4yX65xefRJrMAefzES1vjqHeW1k3fMbq8S4xTuKJhnpw/gXegAAA==",
       "zoneLuminance": {
@@ -1605,15 +1487,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#b8c8d8",
       "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQBQCdASoUACQAPt1iqU+opSOiJWzJEBuJYwC2FDnfuWmGMSkyjPLJ9nNv6jl2LeXyfVT/x1wAAP7q0n5YHiqVcQ3La4MylI623uKs3f4Nk8DS5fnmmtETnrFymAUmvdwPx753nmzeatAZ1sqGTz01BTeN/YiNmtJV8E2JBIL1cjcttEUaRymlgCLLtX/+emEoQAAA",
       "zoneLuminance": {
@@ -1785,15 +1660,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#281818",
       "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQBACdASoUAAsAPt1kqU2opaQiMAgBEBuJZwCdMoADTloIc5WIlnqgAAD8jwe5HvLQtWpPhjjE0eo9Qpc1YrwQq3fX+EfB5hu9X1AA",
       "zoneLuminance": {
@@ -1971,15 +1839,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#b8c8d8",
       "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBQCdASoUACQAPt1aqE6opKOiMBVaqRAbiWUAnTO+MWAVkfVXOUYgiq9xQcsxalMBOj8igAD+36TICm70x5Oocuj1PPd2xHJrLkrvaHPhCjm2itSPpysBwwtTfTXW7QXjeFJAG/IAR4d6U/7gNS6tnoGxpt1lEKHDZDgAAAA=",
       "zoneLuminance": {
@@ -2151,15 +2012,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#d8d8d8",
       "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAAsAPt1eqU2opSQiMAgBEBuJQBOgBDrOgES9/AAA/urS8WgstLeYQCG3EWcqem0UnFPnvBUCnutT4AA=",
       "zoneLuminance": {
@@ -2337,15 +2191,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#b8c8c8",
       "placeholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBQCdASoUACQAPt1gqUyopiQiMBVaqRAbiWUAvdAubUODYj90B9N7XEM85ZzuassAAP7FS4urhFVuRhuWAjm883NtAAfwn784igETrh9sxsyutB9pj74IA5q6GKDWzweZryH7jDQaKyVbqZsQ80HKuBfaYJqKIixAAA==",
       "zoneLuminance": {
@@ -2517,15 +2364,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#e8e8e8",
       "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQBACdASoUAAsAPt1kqU2opaQiMAgBEBuJZQCdMoADg/OPQSLcgvEh1plAAP5miqLk9O7sEURyd1LoAAPRedi9LUNvK3hkK8LP1azY7TxAE9RkgAA=",
       "zoneLuminance": {
@@ -2703,15 +2543,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#e8e8e8",
       "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBQCdASoUACQAPtVap0yoJSOiMAqpABqJZwC7ACHfFOmXjiV1Z3tcGZRforAOpYPb9jAA/ueH9jJ8wtVtx/Tepg+trxyn1vrPDKti54486/lGoyqpx1qYowDQiwMCr74Q3tX2kXkvcXtSEMidgAAA",
       "zoneLuminance": {
@@ -2883,15 +2716,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#b8b8b8",
       "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJQBOmUABpt0Wd+BKvUADeMt8QhYvUCz8m8cNhihE1AIQIvkTjLSoolFtFC6stAAA=",
       "zoneLuminance": {
@@ -3069,15 +2895,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#c8c8c8",
       "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwBACdASoUACQAPt1iqU6ouaOiMBVYAzAbiWcAxNg1xgyefMC1OELgOvwUC/OnUTAA/u6gHaS16NaWUg7ezd73+l92tVf4RvpFydlXn7m8LJwZNENXmVxnoEsF9tp4lh+gYxC4XqqjaMDs52NIwF4CU4IfwAAA",
       "zoneLuminance": {
@@ -3249,15 +3068,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#583828",
       "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoUAAsAPt1ep00opSOiMAgBEBuJQBWAA9DAXl8gH8IgAPyCq5shZsCE528xQISzOo3GtXPQ6Z053dZwF7I8yUiXXkgAAA==",
       "zoneLuminance": {
@@ -3435,15 +3247,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#281818",
       "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBACdASoUACQAPtlcoky/pSMiMAqr8BsJZQC0NCxbHFuulIHllaF8rhZByAAA/usqN7BhqnyadbgQ4ddADBCqwo3vWZMNhelww3oVyW/kRyd/bi2fTAeVb91n1fnVpLVBnnVJKgYEiUJJNNgt1AAA",
       "zoneLuminance": {
@@ -3615,15 +3420,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#98a8b8",
       "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAAsAPt1ep00opSOiMAgBEBuJQBOgA+YNjrhYJDTFjQMAAPcm6g4aBLyDZwgMm44jhJ2WI6O0VuNnSnDO4GsTPpnrSDxz/CYoAA==",
       "zoneLuminance": {
@@ -3801,15 +3599,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#88a8b8",
       "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBQCdASoUACQAPtlapUyoJSOiNVgIAQAbCWUAtsgWbNDbWleyRcNjYjzHovXY4/i2AAD+WcjToVUwtFjC75tRZE7Gl9t+LlbZpiwszrpEGi64sfbQ8ZydObYsHi5rDPtLb8OPdEiHrUC8QNfH4cOcEGIiwAAA",
       "zoneLuminance": {
@@ -3981,15 +3772,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#080808",
       "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJYwCdACHf/CmCRG11mAAA/C97+puue8ei0714U+ikv7qHwmWUWU+FKyMq00YamCUEaqIPKugXeD4JS8AAAA==",
       "zoneLuminance": {
@@ -4167,15 +3951,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#98b8c8",
       "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBgCdASoUACQAPt1WpEyopCMiNVQMARAbiWMAvnvaxZv2joahrCNV7yW/ymC8EiR7TlfQWZvoovcAAP6xS2pfKIxAydV5zg8EIKLMJdA08JYs6BXsBNczswfLVoLhDs22VNxrTYndDgBxEZ+VsclMSFRwRRrkjZCuUGT1P6MjqbOdZSbm6k8tIvt6ht0/nhtdZDgooAA=",
       "zoneLuminance": {
@@ -4347,15 +4124,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#281818",
       "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAsAPt1gqU2opaQiMAgBEBuJZQCdACHWvyHVwoH8oADLRFbpTbordjEb8wlaUyHk48Pg+4GeyaW+ggkS2QCGmaPYAA==",
       "zoneLuminance": {
@@ -4533,15 +4303,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#a8b8c8",
       "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBQCdASoUACQAPt1gpE2opaMjMBVaqRAbiWMAnTNVxIeJpmHXhFnwonVpFzHj7fzi0AAA/pAfygklHTtKm3cgaVgmWblmrprW7iE/Ht3rE4etsY+vVzTYdz8nWjKAOaYKUOqfGCxTWbrg9Kyl0fXKt1gcqyhgAAA=",
       "zoneLuminance": {
@@ -4713,15 +4476,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#683828",
       "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJQBOmUABpymG+uY3zCQAA/tSRwXq3uNqBvBBQt1S6JIysIqeY8gPxHV4gAA==",
       "zoneLuminance": {
@@ -4899,15 +4655,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#a8b8b8",
       "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBQCdASoUACQAPt1iqE0opiQiMBVaqRAbiWUArwwsKbF4dgEMZx4DuhHaSkUoblfgAP5Z6WYp1YXUSE+ad5UrEWr1MtFHIUg+ZWFgy02MDMoohfqjiXJGyyzLv/dTRaG/dM33PPpE9+RzQxN3ni2l5sAAAA==",
       "zoneLuminance": {
@@ -5079,15 +4828,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#c8c8c8",
       "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwBACdASoUAAsAPt1kqU2opaQiMAgBEBuJZQCdACP8wPCAby6jX8/oicAA+N5DOfXJVd16GodRG0XvBGYiJFh+i5cclbwx+isR4WG6guo5yQAA",
       "zoneLuminance": {
@@ -5265,15 +5007,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#a8b8c8",
       "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoUACQAPtVYpUyoJSOiMAqpABqJZwC7ACxbOX2xyRzZ+dWTkJnkt7gA/u1D8MUnev2eqYvhzqfzzjA9rRQ6vBGvaN3NJqZ3dzpw0wSga1uVo3JZH2vWasR0kr/+1/q4Q/D1g0+eN4nStpMAAAA=",
       "zoneLuminance": {
@@ -5445,15 +5180,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#c8c8c8",
       "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAsAPt1cqE0opSQiMAgBEBuJQBOl4AA6ItJKevjZgAD94pTeADF6KHY5j6CkrI1ePyirlV01yFtcujV91YdaygAAAA==",
       "zoneLuminance": {
@@ -5631,15 +5359,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#e8d8c8",
       "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwBACdASoUACQAPt1iqE6ouaOiMBVYAzAbiWcAAJMczuUGJRr431Uvhp0oomo4aYAA/vA0rYJf3pFq0IX3bVUI0HXSeDNmJquCbKKn0+8stJPKVUVqf8xWpo/jvpdN0Ihz6nbRRscwDaLoe6MKsBtuoGSAAAAA",
       "zoneLuminance": {
@@ -5811,15 +5532,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#b8c8d8",
       "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAAsAPt1eqE0opSQiMAgBEBuJQBOgBD4KdlIS2z80bAD+kXLRYTn0mFKubUblTV7QMZpinXw2aZiLf6lO6jz7suPE4AAA",
       "zoneLuminance": {
@@ -5997,15 +5711,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#b8c8d8",
       "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwBACdASoUACQAPtlco0y/pSMiMAqr8BsJZWllVpATQ9904GIAJrT9oD4SAIIAAP7uAoXe11uuYw/aq402DKKCnJEFOKDcu6iI6ydBt4hkJhJWUuRthM0KoJjA+Adc9dEY+1M/L/MYBVSYJ4AAAA==",
       "zoneLuminance": {
@@ -6177,15 +5884,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#b8b8b8",
       "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJQBOgBDtMf5mdPrt8AAD+Vvo/KtKKMflNLsk0fwVVtAMFi+K7dznC/ROowNnsoWk3PVipuNfZY3pIAAA=",
       "zoneLuminance": {
@@ -6363,15 +6063,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#98b8c8",
       "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASoUACQAPt1iqUyopiQiMBVaqRAbiWUAwzQubUOMMlS3FPGjZ2h+bJgoLvKgAP7Fb6VQMX/NEFosYXi0BeCUNZ6xd4/w8sfYniCkBXyc29OKD6CNPq44S5pXlHdm0lFwTIueze5uYJDzG+6a9zFQbHWAAAA=",
       "zoneLuminance": {
@@ -6543,15 +6236,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#181808",
       "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJYwCdMoADTeqrvfMiY5gAzj2HqvCAc7XxRAfbfmjea3Y3u61j6unk8fp+k2S9vdbS+tlUfMDz1w7DtAAAAA==",
       "zoneLuminance": {
@@ -6729,15 +6415,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#b8c8d8",
       "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBQCdASoUACQAPt1iqk8opSQjJWzJEBuJZQCCYw7uiIxYTR5ofvF/Pw9ohT64c9cter9ZAAD+54f2QfZ087VsQG9ujxvu1ztFC5VDSHGfOTP9ZcijA+9QoDHRD6i12VpgK0oyCtMKArytk6pG1GsG9JL93NLAPwSGr0tqZLQvLf/V/bDxSY1rs0hkHPnslpzUAA==",
       "zoneLuminance": {
@@ -6909,15 +6588,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#281818",
       "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQBACdASoUAAsAPt1apkyopSOiMAgBEBuJZQCdMoS6AA+gqwXrumYF2zyoAPfci1Fhea+m/jmQmVvZmwKIfpA6CutdoxYK3GtgAA==",
       "zoneLuminance": {
@@ -7095,15 +6767,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#b8c8d8",
       "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBQCdASoUACQAPt1aqU4opKQiMBVaqRAbiWUAp0eThIejgIHuUe4nzbO4v9kT8oOG+271BAD+1I82u7/XeK/ZAsO3UPxHDCx7Ph/bhbqy1+N/9/3EdGpE+VvZ80BoloDDWzAETgch3FycVFQtlJI0xGdWqWpwKxmQkBJx2AA=",
       "zoneLuminance": {
@@ -7275,15 +6940,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#a8b8c8",
       "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAsAPt1cp0yopSOiMAgBEBuJQBYdhDsDBJJdOjsfAAD+6tjFrq3yhQC3LZVrp+BzJ1D+Zpx8m5N33AVvngAA",
       "zoneLuminance": {
@@ -7461,15 +7119,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#b8c8c8",
       "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBQCdASoUACQAPt1iqE0opaQiMBVaqRAbiWUArwwubUKuSu8W9bgmEVg4vHvKsX1N8It7wAD+sT6Lq0A8eL+pucEVpQVP6jHpS/MpXi+Lj7Scjc5im7lPBMzS4CqoGFMuYNgoPCNa9cpex8u7edwAAAA=",
       "zoneLuminance": {
@@ -7641,15 +7292,8 @@
           }
         ]
       },
-      "widths": [
-        1280,
-        1920,
-        2560
-      ],
-      "focalPoint": [
-        0.8,
-        0.65
-      ],
+      "widths": [1280, 1920, 2560],
+      "focalPoint": [0.8, 0.65],
       "dominantColour": "#d8d8d8",
       "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUAAsAPt1eqU2opSQiMAgBEBuJYwCdACP/l418feXpTqiEQAD9/H4kk0S+yS23rtRVF3I5ZQNax3Q02BXTKUGiJjyDJjvAL+kHJxoQXAAAAA==",
       "zoneLuminance": {
@@ -7827,15 +7471,8 @@
           }
         ]
       },
-      "widths": [
-        750,
-        1080,
-        1440
-      ],
-      "focalPoint": [
-        0.5,
-        0.62
-      ],
+      "widths": [750, 1080, 1440],
+      "focalPoint": [0.5, 0.62],
       "dominantColour": "#c8c8d8",
       "placeholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoUACQAPtVYpkyoJSOiMAqpABqJZ2rDVkCTQ+w75J9XTFlmCgh8AAD+73IJeE4sC6Auhjtsoae20KdltWf5r/N03C1eyezf8LHv8HbthAT2/ME0dq3/svAsTE//2iv52A78ab6dUoVYI+gYZ/2xmw0ywAAAAA==",
       "zoneLuminance": {

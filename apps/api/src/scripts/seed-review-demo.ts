@@ -25,6 +25,7 @@ import 'dotenv/config';
 import { Client } from 'pg';
 import type { Role } from '../common/roles';
 import { PasswordService } from '../modules/auth/password.service';
+import { SAMPLE_AGENCIES, seedAgencyDirectory } from './seed-agency-directory';
 
 const TENANT_ID = '01920000-0000-7000-8000-00000000d001';
 const AGENT_ID = '01920000-0000-7000-8000-00000000d002';
@@ -40,7 +41,7 @@ const INVOICE_ID = '01920000-0000-7000-8000-00000000d00b';
 const INVOICE_LINE_ID = '01920000-0000-7000-8000-00000000d00c';
 
 /** Bump this only when a deliberate hosted demo reset is required. */
-export const HOSTED_SEED_VERSION = '2026-11-28-1';
+export const HOSTED_SEED_VERSION = '2026-12-05-1';
 
 /**
  * Synthetic agency service fee only — not a customs assessment, duty, VAT or a
@@ -159,9 +160,19 @@ export interface SeedQueryClient {
   query(text: string, values?: unknown[]): Promise<{ rowCount?: number | null }>;
 }
 
-/** True once the hosted demo has been seeded for this tenant. */
-export async function hostedSeedAlreadyApplied(db: SeedQueryClient): Promise<boolean> {
-  const result = await db.query('select 1 from demo_seed_state where tenant_id = $1', [TENANT_ID]);
+/**
+ * True once the hosted demo has been seeded at this exact version. Bumping
+ * HOSTED_SEED_VERSION in a commit therefore re-runs the (idempotent) seed on the
+ * next deploy, which is how new demo data ships.
+ */
+export async function hostedSeedAlreadyApplied(
+  db: SeedQueryClient,
+  version: string = HOSTED_SEED_VERSION,
+): Promise<boolean> {
+  const result = await db.query(
+    'select 1 from demo_seed_state where tenant_id = $1 and seed_version = $2',
+    [TENANT_ID, version],
+  );
   return (result.rowCount ?? 0) > 0;
 }
 
@@ -305,12 +316,17 @@ async function main(): Promise<void> {
          set last_number = greatest(invoice_counters.last_number, excluded.last_number)`,
       [TENANT_ID],
     );
+    const ratings = await seedAgencyDirectory(db, passwordHash);
+    // The helper switches the tenant context per agency; restore the demo tenant
+    // before writing its marker so the row-level policy accepts it.
+    await db.query(`select set_config('app.tenant_id', $1, true)`, [TENANT_ID]);
     await markSeedApplied(db, HOSTED_SEED_VERSION);
 
     await db.query('commit');
     console.log(
       `${hosted ? 'Hosted' : 'Local'} demo seed complete. ` +
         `Demo logins: ${DEMO_LOGINS.map((user) => `${user.label} ${user.email}`).join(' | ')} | ` +
+        `${SAMPLE_AGENCIES.length} sample agencies with ${ratings} sample ratings | ` +
         'shipment DEMO-IMPORT-0001 | review in_review | 10 seeded points | ' +
         `issued invoice ${DEMO_INVOICE.number} (agency service fee only, not a ZRA assessment)`,
     );

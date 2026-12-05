@@ -851,7 +851,6 @@
   }
 
   /* Banner art and eyebrows repeat what the top bar and icon rail already say. */
-  .shell--with-rail .visual-stage-banner__art,
   .shell--with-rail .visual-stage-banner__copy .eyebrow {
     display: none;
   }
@@ -1323,4 +1322,234 @@
 .platform-admin-overview__header.phero .platform-admin-overview__actions {
   align-self: end;
   justify-self: start;
+}
+
+/* ---- Agent directory cards ---- */
+.directory-list {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.directory-card {
+  padding: 18px 20px;
+}
+
+.agent-option {
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.agent-options {
+  border: 0;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.agent-card {
+  display: flex;
+  gap: 14px;
+}
+
+.agent-card__avatar {
+  align-items: center;
+  background: var(--rail-bg);
+  border-radius: 14px;
+  color: var(--on-primary);
+  display: grid;
+  flex: 0 0 48px;
+  font-weight: 800;
+  height: 48px;
+  place-items: center;
+}
+
+.agent-card__body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.agent-card__name {
+  font-size: 1.0625rem;
+}
+
+.agent-card__where,
+.agent-card__none {
+  color: var(--text-muted);
+}
+
+.agent-card__rating {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.agent-card__rating svg {
+  color: var(--primary);
+}
+
+.agent-card__rating span {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.agent-card__quote {
+  color: var(--text);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.agent-card__quote small {
+  color: var(--text-muted);
+}
+
+.agent-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.agent-card__tag {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+}
+
+.agent-card__tag--warn {
+  background: var(--warning-fill);
+  color: var(--warning-text, var(--text));
+}
+
+/* Page intro art: a soft grey tile that matches the render backdrops. */
+@media (min-width: 48rem) {
+  .shell--with-rail .visual-stage-banner__art {
+    background: var(--ohero-stage);
+    border-radius: 16px;
+    height: 96px;
+    object-fit: cover;
+    width: 132px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, black 62%, transparent 100%);
+  }
+}
+
+.ops-panel--docs img {
+  background: var(--ohero-stage);
+  object-fit: contain;
+}
+
+/* ---- Workflow lists: reviews, notifications, status, guidance ---- */
+@media (min-width: 48rem) {
+  .shell--with-rail .workflow {
+    display: grid;
+    gap: 14px;
+    padding: 22px 24px;
+  }
+
+  .shell--with-rail .workflow > h2 {
+    margin: 0;
+  }
+
+  /* Hints read as quiet helper text, not tinted boxes. */
+  .shell--with-rail .hint {
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    padding: 0;
+  }
+
+  .shell--with-rail .badge {
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+  }
+
+  .shell--with-rail .review-list,
+  .shell--with-rail .notice-list {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shell--with-rail .review-list > li,
+  .shell--with-rail .notice-list__item {
+    background: var(--surface-muted, var(--surface));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: grid;
+    gap: 10px;
+    padding: 16px 18px;
+  }
+
+  .shell--with-rail .review-list__sub,
+  .shell--with-rail .notice-list__sub {
+    color: var(--text-muted);
+    display: block;
+    font-size: 0.875rem;
+  }
+
+  .shell--with-rail .review-list__meta,
+  .shell--with-rail .notice-list__meta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .shell--with-rail .review-list__action {
+    display: grid;
+    gap: 8px;
+  }
+
+  .shell--with-rail .review-list__action textarea {
+    min-height: 72px;
+    resize: vertical;
+    width: 100%;
+  }
+
+  .shell--with-rail .review-list__action .zc-button {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 48rem) {
+  .shell--with-rail .review-list__action {
+    max-width: none;
+    width: 100%;
+  }
+
+  .shell--with-rail .review-list__action button {
+    background: var(--primary);
+    border: 0;
+    border-radius: 12px;
+    color: var(--on-primary);
+    cursor: pointer;
+    font-weight: 700;
+    justify-self: start;
+    min-height: 42px;
+    padding: 0 18px;
+  }
+
+  .shell--with-rail .review-list > li > hr,
+  .shell--with-rail .review-list__action {
+    border-top: 0;
+  }
 }

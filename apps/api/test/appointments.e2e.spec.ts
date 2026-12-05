@@ -200,6 +200,42 @@ describe('agent directory and consented appointment (e2e)', () => {
     });
     expect(response.body[0]).not.toHaveProperty('email');
     expect(response.body[0]).not.toHaveProperty('tpin');
+
+    const profileId = response.body[0].id as string;
+    expect(response.body[0]).toMatchObject({
+      ratingAverage: null,
+      ratingCount: 0,
+      recentRatings: [],
+    });
+
+    await db.withTenant(agencyTenant, async (trx) => {
+      for (const [rating, comment] of [
+        [5, 'Sample: kept us updated.'],
+        [4, 'Sample: clear checklist.'],
+      ] as const) {
+        await trx
+          .insertInto('agent_ratings')
+          .values({
+            id: uuidv7(),
+            tenant_id: agencyTenant,
+            agent_profile_id: profileId,
+            rating,
+            comment,
+            reviewer_label: 'Importer (sample)',
+          })
+          .execute();
+      }
+    });
+
+    const after = await server().get('/api/v1/agent-profiles').set('Authorization', auth);
+    expect(after.body[0].ratingAverage).toBe(4.5);
+    expect(after.body[0].ratingCount).toBe(2);
+    expect(after.body[0].recentRatings).toHaveLength(2);
+    expect(after.body[0].recentRatings[0]).toMatchObject({
+      reviewer: 'Importer (sample)',
+      isSample: true,
+    });
+    expect(after.body[0].recentRatings[0]).not.toHaveProperty('email');
   });
 
   it('lets an agency publish its own profile and denies importers', async () => {

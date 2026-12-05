@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { AgentCard } from './screens/AgentCard';
 import { api, messageOf, type AgentDirectoryEntry, type AppointmentResult } from './api';
 
 interface Props {
@@ -97,17 +98,7 @@ export function AgentDirectory({ token, caseId, onAppointed }: Props) {
                   checked={selectedUserId === agent.userId}
                   onChange={() => setSelectedUserId(agent.userId)}
                 />
-                <span>
-                  <strong>{agent.agencyName}</strong>
-                  <small>
-                    {agent.location}
-                    {agent.serviceArea ? ` · ${agent.serviceArea}` : ''}
-                    {agent.languages ? ` · ${agent.languages}` : ''}
-                  </small>
-                  <small className="badge badge--warn" data-testid={`agent-licence-${agent.id}`}>
-                    {agent.licenceNotice}
-                  </small>
-                </span>
+                <AgentCard agent={agent} />
               </label>
             ))}
           </fieldset>

@@ -1,5 +1,14 @@
 import { z } from 'zod';
 
+export interface AgentRatingView {
+  rating: number;
+  comment: string;
+  reviewer: string;
+  /** True for synthetic demo ratings. */
+  isSample: boolean;
+  createdAt: string;
+}
+
 /** Only curated, published fields are exposed in the shared directory. */
 export interface AgentDirectoryEntry {
   id: string;
@@ -11,6 +20,10 @@ export interface AgentDirectoryEntry {
   /** Always SIMULATED until a real ZRA source is verified. */
   licenceStatus: 'SIMULATED' | 'VERIFIED';
   licenceNotice: string;
+  /** Mean of published ratings, one decimal; null when there are none. */
+  ratingAverage: number | null;
+  ratingCount: number;
+  recentRatings: AgentRatingView[];
 }
 
 export const createAgentProfileSchema = z

@@ -7,6 +7,7 @@ import { AuditService } from '../audit/audit.service';
 import type { RequestMeta } from '../auth/auth.service';
 import type {
   AgentDirectoryEntry,
+  AgentRatingView,
   AgentProfileView,
   AppointAgentInput,
   AppointmentResult,
@@ -22,6 +23,9 @@ interface DirectoryRow {
   service_area: string | null;
   languages: string | null;
   licence_status: 'SIMULATED' | 'VERIFIED';
+  rating_average: string | null;
+  rating_count: number;
+  recent_ratings: AgentRatingView[] | null;
 }
 
 @Injectable()
@@ -49,6 +53,9 @@ export class AppointmentsService {
       languages: row.languages,
       licenceStatus: row.licence_status,
       licenceNotice: 'Simulated, pending ZRA API',
+      ratingAverage: row.rating_average === null ? null : Number(row.rating_average),
+      ratingCount: row.rating_count,
+      recentRatings: row.recent_ratings ?? [],
     }));
   }
 

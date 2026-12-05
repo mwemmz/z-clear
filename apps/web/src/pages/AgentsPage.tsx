@@ -3,7 +3,8 @@ import { api, messageOf, type AgentDirectoryEntry } from '../api';
 import { useWorkspace } from '../app/WorkspaceContext';
 import { cropForRole } from '../config/photoStory';
 import { AgentDirectory } from '../AgentDirectory';
-import { Button, StatePanel, StatusPill } from '../ui';
+import { Button, StatePanel } from '../ui';
+import { AgentCard } from '../screens/AgentCard';
 import { VisualPageFrame } from '../visuals/VisualPageFrame';
 
 /** Importers appoint from this page; staff see the curated agency directory. */
@@ -14,7 +15,7 @@ export function AgentsPage() {
   const isImporter = user?.role === 'client_viewer';
 
   useEffect(() => {
-    if (!token || isImporter) return;
+    if (!token) return;
     let cancelled = false;
     void (async () => {
       try {
@@ -30,6 +31,16 @@ export function AgentsPage() {
   }, [isImporter, token]);
 
   if (!token || !user) return <StatePanel variant="loading" />;
+
+  const agentList = (
+    <ul className="directory-list">
+      {agents.map((agent) => (
+        <li key={agent.id} className="card directory-card">
+          <AgentCard agent={agent} />
+        </li>
+      ))}
+    </ul>
+  );
 
   if (isImporter) {
     return (
@@ -56,6 +67,7 @@ export function AgentsPage() {
               }
             />
           )}
+          {current && current.assignedAgentId && agents.length > 0 ? agentList : null}
         </VisualPageFrame>
       </section>
     );
@@ -83,19 +95,7 @@ export function AgentsPage() {
             message="Agency owners publish their profile from their own workspace."
           />
         ) : (
-          <ul className="directory-list">
-            {agents.map((agent) => (
-              <li key={agent.id} className="card directory-card">
-                <strong>{agent.agencyName}</strong>
-                <p>
-                  {agent.location}
-                  {agent.serviceArea ? ` · ${agent.serviceArea}` : ''}
-                </p>
-                <p className="hint">{agent.languages ?? 'Languages not recorded'}</p>
-                <StatusPill tone="warning">{agent.licenceNotice}</StatusPill>
-              </li>
-            ))}
-          </ul>
+          agentList
         )}
       </VisualPageFrame>
     </section>

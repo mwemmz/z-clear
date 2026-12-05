@@ -640,18 +640,7 @@ function seedState(): SampleState {
         isVerified: false,
       },
     ],
-    agentProfiles: [
-      {
-        id: AGENT_PROFILE_ID,
-        userId: AGENT_USER_ID,
-        agencyName: 'Copperbelt Clearing (sample)',
-        location: 'Ndola',
-        serviceArea: 'Copperbelt',
-        languages: 'English, Bemba',
-        licenceStatus: 'SIMULATED',
-        licenceNotice: 'Simulated profile, pending verification',
-      },
-    ],
+    agentProfiles: sampleAgencies(),
     checklistRules: [
       rule('proof_of_purchase', 'Proof of purchase', 1, false),
       rule('packing_list', 'Packing list', 2, true),
@@ -662,6 +651,61 @@ function seedState(): SampleState {
     nextReview: 303,
     seq: 700,
   };
+}
+
+const SAMPLE_AGENCIES = [
+  ['Copperbelt Clearing', 'Ndola', 'Copperbelt, Kasumbalesa border', 'English, Bemba', [5, 4, 5]],
+  [
+    'Nakonde Gateway Clearing',
+    'Nakonde',
+    'Nakonde / Tunduma border',
+    'English, Bemba, Swahili',
+    [4, 5],
+  ],
+  ['Chirundu Border Agents', 'Chirundu', 'Chirundu, Lusaka', 'English, Nyanja', [4, 3]],
+  ['Livingstone Freight Desk', 'Livingstone', 'Victoria Falls, Kazungula', 'English, Tonga', [5]],
+  ['Lusaka ICD Brokers', 'Lusaka', 'Lusaka ICD, Chilanga', 'English, Nyanja, Bemba', [5, 4, 4]],
+  [
+    'Kasumbalesa Trade Services',
+    'Kasumbalesa',
+    'Kasumbalesa, Copperbelt',
+    'English, Bemba, French',
+    [],
+  ],
+] as const;
+
+const SAMPLE_COMMENTS = [
+  'Kept us posted at every stage.',
+  'Clear document checklist up front.',
+  'Helpful and quick to reply.',
+] as const;
+
+function sampleAgencies(): AgentDirectoryEntry[] {
+  return SAMPLE_AGENCIES.map(([name, location, area, languages, ratings], index) => {
+    const average =
+      ratings.length === 0
+        ? null
+        : Math.round((ratings.reduce((sum, value) => sum + value, 0) / ratings.length) * 10) / 10;
+    return {
+      id: index === 0 ? AGENT_PROFILE_ID : uuid(310 + index),
+      userId: index === 0 ? AGENT_USER_ID : uuid(320 + index),
+      agencyName: `${name} (sample)`,
+      location,
+      serviceArea: area,
+      languages,
+      licenceStatus: 'SIMULATED' as const,
+      licenceNotice: 'Simulated profile, pending verification',
+      ratingAverage: average,
+      ratingCount: ratings.length,
+      recentRatings: ratings.map((rating, ratingIndex) => ({
+        rating,
+        comment: SAMPLE_COMMENTS[ratingIndex % SAMPLE_COMMENTS.length] ?? '',
+        reviewer: 'Importer (sample)',
+        isSample: true,
+        createdAt: ago(60 * 24 * (3 + ratingIndex * 9)),
+      })),
+    };
+  });
 }
 
 let state = seedState();

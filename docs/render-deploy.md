@@ -172,3 +172,14 @@ Never seed real customer or customs data.
 - No AI model is called at runtime. `FEATURE_AI` is off by default and has a
   deterministic fallback; disclosure is in `docs/ai-safety.md`.
 - No secrets or real data in `render.yaml`, commits or logs.
+
+## Shipping new demo data from a commit
+
+The hosted seed (`db:seed:hosted`) records a version in `demo_seed_state`. It now
+skips only when the stored version equals `HOSTED_SEED_VERSION` in
+`apps/api/src/scripts/seed-review-demo.ts`. To ship new demo data (for example more
+sample agencies), edit the seed, bump `HOSTED_SEED_VERSION`, and push: the next
+deploy re-runs the idempotent seed once. It needs `HOSTED_DEMO_SEED_ONCE=true` and a
+`HOSTED_DEMO_PASSWORD` of at least 12 characters in the Render environment. The
+sample agencies and their ratings are synthetic, flagged `is_sample`, and shown in
+the UI as sample data with a simulated licence status.

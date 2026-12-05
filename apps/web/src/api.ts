@@ -111,6 +111,15 @@ export interface CreateCaseInput {
   consignment: Record<string, unknown>;
 }
 
+export interface AgentRatingView {
+  rating: number;
+  comment: string;
+  reviewer: string;
+  /** True for synthetic demo ratings; always labelled as samples in the UI. */
+  isSample: boolean;
+  createdAt: string;
+}
+
 /** Curated directory fields only: no contact details, TPIN or case data. */
 export interface AgentDirectoryEntry {
   id: string;
@@ -121,6 +130,9 @@ export interface AgentDirectoryEntry {
   languages: string | null;
   licenceStatus: 'SIMULATED' | 'VERIFIED';
   licenceNotice: string;
+  ratingAverage: number | null;
+  ratingCount: number;
+  recentRatings: AgentRatingView[];
 }
 
 export interface CaseStatus {

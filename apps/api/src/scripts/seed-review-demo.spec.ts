@@ -92,7 +92,8 @@ describe('demo seed', () => {
     };
     expect(await hostedSeedAlreadyApplied(db)).toBe(true);
     expect(queries[0]?.text).toMatch(/demo_seed_state/);
-    expect(queries[0]?.values).toHaveLength(1);
+    expect(queries[0]?.text).toMatch(/seed_version = \$2/);
+    expect(queries[0]?.values).toEqual([expect.any(String), HOSTED_SEED_VERSION]);
   });
 
   it('writes the marker inside the seed transaction', async () => {

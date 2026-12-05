@@ -401,7 +401,7 @@ export function DashboardPage() {
             </section>
             <section className="card ops-panel ops-panel--docs" aria-label="Documents">
               <h2>Documents</h2>
-              <img src="/visuals/ops-docs.jpg" alt="" loading="lazy" />
+              <img src="/visuals/customs-docs-3d.jpg" alt="" loading="lazy" />
               <Button
                 variant="secondary"
                 onClick={() => navigate(`/cases/${current.id}/documents`)}

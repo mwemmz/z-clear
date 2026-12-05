@@ -413,6 +413,18 @@ export interface AgentProfilesTable {
   updated_at: Timestamp;
 }
 
+export interface AgentRatingsTable {
+  id: string;
+  tenant_id: string;
+  agent_profile_id: string;
+  rating: number;
+  comment: string;
+  reviewer_label: string;
+  /** True for synthetic demo ratings; the UI labels them as samples. */
+  is_sample: Generated<boolean>;
+  created_at: Generated<Timestamp>;
+}
+
 export interface AppointmentsTable {
   id: string;
   tenant_id: string;
@@ -488,6 +500,7 @@ export interface Database {
   importer_reviews: ImporterReviewsTable;
   review_points: ReviewPointsTable;
   agent_profiles: AgentProfilesTable;
+  agent_ratings: AgentRatingsTable;
   appointments: AppointmentsTable;
   loyalty_program_config: LoyaltyProgramConfigTable;
   point_ledger_entries: PointLedgerEntriesTable;
