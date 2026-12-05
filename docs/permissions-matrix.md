@@ -40,6 +40,7 @@ here never means access to another tenant's or another importer's row.
 | `case:read` | — | — | ✓ | — | — |
 | `agent_directory:read` | — | — | ✓ | — | — |
 | `case:appoint` | — | — | ✓ | — | — |
+| `agent_rating:write` | — | — | ✓ | — | — |
 | `agent_profile:manage` | ✓ | ✓ | — | ✓ | — |
 | `document:read` | ✓ | ✓ | ✓ | ✓ | — |
 | `document:write` | ✓ | ✓ | — | ✓ | — |

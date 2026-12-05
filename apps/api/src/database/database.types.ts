@@ -420,6 +420,9 @@ export interface AgentRatingsTable {
   rating: number;
   comment: string;
   reviewer_label: string;
+  /** Set for real post-case ratings; NULL on sample rows. */
+  shipment_id: Nullable<string>;
+  rater_user_id: Nullable<string>;
   /** True for synthetic demo ratings; the UI labels them as samples. */
   is_sample: Generated<boolean>;
   created_at: Generated<Timestamp>;

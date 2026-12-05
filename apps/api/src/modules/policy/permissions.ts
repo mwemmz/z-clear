@@ -28,6 +28,8 @@ export const PERMISSIONS = [
   // explicit consent. The tenant transfer itself is validated in the database.
   'agent_directory:read',
   'case:appoint',
+  // Importers rate the appointed agent once, after their case is delivered.
+  'agent_rating:write',
   // Agencies publish their own directory profile.
   'agent_profile:manage',
   'document:read',
@@ -138,6 +140,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'case:read',
     'agent_directory:read',
     'case:appoint',
+    'agent_rating:write',
     'document:read',
     'guidance:read',
     'file:read',

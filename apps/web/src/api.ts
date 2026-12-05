@@ -304,6 +304,13 @@ export interface AppointmentResult {
   mustReauthenticate: true;
 }
 
+export interface CaseAgentRating {
+  canRate: boolean;
+  reason: string | null;
+  agencyName: string | null;
+  rating: { rating: number; comment: string; createdAt: string } | null;
+}
+
 export class ApiRequestError extends Error {
   constructor(
     message: string,
@@ -646,6 +653,30 @@ export const api = {
       token,
       () => sampleApi.listAgentProfiles(),
       () => request('/agent-profiles', token),
+    );
+  },
+
+  getCaseAgentRating(token: string, caseId: string): Promise<CaseAgentRating> {
+    return sampleOnly(
+      token,
+      (role, userId) => sampleApi.getCaseAgentRating(role, userId, caseId),
+      () => request(`/cases/${caseId}/agent-rating`, token),
+    );
+  },
+
+  rateAgent(
+    token: string,
+    caseId: string,
+    input: { rating: number; comment: string },
+  ): Promise<CaseAgentRating> {
+    return sampleOnly(
+      token,
+      (role, userId) => sampleApi.rateAgent(role, userId, caseId, input),
+      () =>
+        request(`/cases/${caseId}/agent-rating`, token, {
+          method: 'POST',
+          body: JSON.stringify(input),
+        }),
     );
   },
 

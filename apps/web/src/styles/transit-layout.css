@@ -142,13 +142,13 @@ html[data-plate-intensity] .shell__header.topbar {
   width: 100%;
 }
 
-.corridor-map .leaflet-control-attribution {
-  background: color-mix(in srgb, var(--surface) 84%, transparent);
+.corridor-map .leaflet-container .leaflet-control-attribution {
+  background: var(--surface);
   color: var(--text);
   font-size: 10px;
 }
 
-.corridor-map .leaflet-control-attribution a {
+.corridor-map .leaflet-container .leaflet-control-attribution a {
   color: var(--primary);
 }
 

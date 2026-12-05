@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Req } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Req } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { Request } from 'express';
@@ -8,11 +8,14 @@ import type { RequestMeta } from '../auth/auth.service';
 import { CurrentUser, RequirePermissions } from '../policy/decorators';
 import {
   appointAgentSchema,
+  rateAgentSchema,
   createAgentProfileSchema,
   type AgentDirectoryEntry,
   type AgentProfileView,
   type AppointAgentInput,
   type AppointmentResult,
+  type CaseAgentRatingView,
+  type RateAgentInput,
   type CreateAgentProfileInput,
 } from './appointments.dto';
 import { AppointmentsService } from './appointments.service';
@@ -52,6 +55,28 @@ export class AppointmentsController {
     @CurrentUser() user: AuthenticatedUser,
   ): Promise<AppointmentResult> {
     return this.appointments.appoint(user.tenantId, user.userId, body);
+  }
+
+  @RequirePermissions('agent_rating:write')
+  @Get('cases/:caseId/agent-rating')
+  @ApiOperation({ summary: 'Whether the importer can rate the appointed agent, or their rating' })
+  caseRating(
+    @Param('caseId', ParseUUIDPipe) caseId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<CaseAgentRatingView> {
+    return this.appointments.caseRating(user.tenantId, user.userId, caseId);
+  }
+
+  @RequirePermissions('agent_rating:write')
+  @Post('cases/:caseId/agent-rating')
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Rate the appointed agent once, after the case is delivered' })
+  rateCase(
+    @Param('caseId', ParseUUIDPipe) caseId: string,
+    @Body(new ZodValidationPipe(rateAgentSchema)) body: RateAgentInput,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<CaseAgentRatingView> {
+    return this.appointments.rateCase(user.tenantId, user.userId, caseId, body);
   }
 }
 

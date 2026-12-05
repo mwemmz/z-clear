@@ -96,7 +96,7 @@ describe('semantic colour tokens', () => {
   });
 
   it.each([
-    ['light', '#c94318', '#1b65b8'],
+    ['light', '#b93c13', '#1b65b8'],
     ['dark', '#58a6ff', '#58a6ff'],
   ] as const)(
     '%s keeps its mockup primary and blue informational accents',

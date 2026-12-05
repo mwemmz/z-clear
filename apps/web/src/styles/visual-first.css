@@ -318,6 +318,12 @@
 .truck-hero__slot--active {
   background: var(--accent-fill);
   border-color: var(--primary);
+  color: var(--on-accent-fill);
+}
+
+.truck-hero__slot--active .truck-hero__slot-label,
+.truck-hero__slot--active .truck-hero__slot-metric {
+  color: var(--on-accent-fill);
 }
 
 .truck-hero__slot--done {

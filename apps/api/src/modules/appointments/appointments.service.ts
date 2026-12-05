@@ -11,7 +11,9 @@ import type {
   AgentProfileView,
   AppointAgentInput,
   AppointmentResult,
+  CaseAgentRatingView,
   CreateAgentProfileInput,
+  RateAgentInput,
 } from './appointments.dto';
 
 interface DirectoryRow {
@@ -131,6 +133,115 @@ export class AppointmentsService {
         licenceStatus: row.licence_status,
       };
     });
+  }
+
+  /** Whether the importer can rate the agent on this case, or what they already said. */
+  async caseRating(
+    tenantId: string,
+    importerUserId: string,
+    caseId: string,
+  ): Promise<CaseAgentRatingView> {
+    return this.db.withTenant(tenantId, async (trx) => {
+      const found = await this.ratableCase(trx, importerUserId, caseId);
+      const existing = await trx
+        .selectFrom('agent_ratings')
+        .select(['rating', 'comment', 'created_at'])
+        .where('shipment_id', '=', caseId)
+        .executeTakeFirst();
+      const agencyName = found.agencyName;
+      if (existing) {
+        return {
+          canRate: false,
+          reason: null,
+          agencyName,
+          rating: {
+            rating: existing.rating,
+            comment: existing.comment,
+            createdAt: new Date(existing.created_at as unknown as string).toISOString(),
+          },
+        };
+      }
+      if (found.stage !== 'delivered') {
+        return {
+          canRate: false,
+          reason: 'Ratings open once the case is delivered.',
+          agencyName,
+          rating: null,
+        };
+      }
+      return { canRate: true, reason: null, agencyName, rating: null };
+    });
+  }
+
+  /** One rating per delivered case, from the importer on it. Stored as a non-sample row. */
+  async rateCase(
+    tenantId: string,
+    importerUserId: string,
+    caseId: string,
+    input: RateAgentInput,
+  ): Promise<CaseAgentRatingView> {
+    await this.db.withTenant(tenantId, async (trx) => {
+      const found = await this.ratableCase(trx, importerUserId, caseId);
+      if (found.stage !== 'delivered') {
+        throw ApiError.conflict('Ratings open once the case is delivered');
+      }
+      const id = uuidv7();
+      try {
+        await trx
+          .insertInto('agent_ratings')
+          .values({
+            id,
+            tenant_id: tenantId,
+            agent_profile_id: found.profileId,
+            rating: input.rating,
+            comment: input.comment,
+            reviewer_label: 'Importer on a delivered case',
+            shipment_id: caseId,
+            rater_user_id: importerUserId,
+            is_sample: false,
+          })
+          .execute();
+      } catch (error) {
+        if (error instanceof Error && error.message.includes('agent_ratings_shipment_uidx')) {
+          throw ApiError.conflict('This case has already been rated');
+        }
+        throw error;
+      }
+      await this.audit.recordInTransaction(trx, {
+        tenantId,
+        actorUserId: importerUserId,
+        action: 'agent.rated',
+        entityType: 'shipment',
+        entityId: caseId,
+        metadata: { rating: input.rating },
+      });
+    });
+    return this.caseRating(tenantId, importerUserId, caseId);
+  }
+
+  private async ratableCase(
+    trx: Parameters<Parameters<DatabaseService['withTenant']>[1]>[0],
+    importerUserId: string,
+    caseId: string,
+  ): Promise<{ stage: string; profileId: string; agencyName: string | null }> {
+    const shipment = await trx
+      .selectFrom('shipments')
+      .select(['stage', 'assigned_agent_id'])
+      .where('id', '=', caseId)
+      .where('importer_user_id', '=', importerUserId)
+      .where('is_active', '=', true)
+      .executeTakeFirst();
+    if (!shipment) throw ApiError.notFound('Case not found');
+    if (!shipment.assigned_agent_id) {
+      throw ApiError.conflict('This case has no appointed agent to rate');
+    }
+    const profile = await trx
+      .selectFrom('agent_profiles')
+      .select(['id', 'agency_name'])
+      .where('user_id', '=', shipment.assigned_agent_id)
+      .executeTakeFirst();
+    if (!profile) throw ApiError.conflict('The appointed agent has no directory profile to rate');
+    return { stage: shipment.stage, profileId: profile.id, agencyName: profile.agency_name };
   }
 
   /**

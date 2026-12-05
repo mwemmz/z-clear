@@ -68,3 +68,22 @@ export interface AppointmentResult {
   /** The access token still carries the old tenant; sign in again. */
   mustReauthenticate: true;
 }
+
+/** A verified rating comes from the importer on one delivered case; no name is stored. */
+export const rateAgentSchema = z
+  .object({
+    rating: z.number().int().min(1).max(5),
+    comment: z.string().trim().max(500).default(''),
+  })
+  .strict();
+
+export type RateAgentInput = z.infer<typeof rateAgentSchema>;
+
+export interface CaseAgentRatingView {
+  /** True when the importer may submit a rating now. */
+  canRate: boolean;
+  /** Plain-language reason when canRate is false and nothing was rated yet. */
+  reason: string | null;
+  agencyName: string | null;
+  rating: { rating: number; comment: string; createdAt: string } | null;
+}

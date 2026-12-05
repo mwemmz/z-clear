@@ -5,6 +5,7 @@ import { entryPointFor, goodsSummary, recordedValue } from '../app/case-copy';
 import { STAFF_ROLES, roleLabel, useWorkspace } from '../app/WorkspaceContext';
 import { api } from '../api';
 import { actorLabel, formatDateTime, relativeTimeFor } from '../presentation';
+import { AgentRating } from '../AgentRating';
 import { AgentReviews } from '../AgentReviews';
 import { CaseStatus } from '../CaseStatus';
 import { Checklist } from '../Checklist';
@@ -401,6 +402,13 @@ export function CaseDetailPage() {
                   caseId={shipment.id}
                 />
                 <ComplianceAssistant token={token} caseId={shipment.id} />
+                {shipment.assignedAgentId ? (
+                  <AgentRating
+                    key={`rating-${caseRefreshKey}`}
+                    token={token}
+                    caseId={shipment.id}
+                  />
+                ) : null}
               </>
             ) : null}
             {isDriver ? (

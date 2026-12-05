@@ -29,7 +29,7 @@
   --border-strong: #8a8278;
   --text: #1c1e21;
   --text-muted: #5a5652;
-  --primary: #c94318;
+  --primary: #b93c13;
   --on-primary: #ffffff;
   --primary-subtle: #ffede6;
   --accent-fill: #ffede6;
@@ -84,8 +84,8 @@
   --segment-active-text: #ffffff;
 
   /* Operations board accents (mockup: accent-d, kraft, green and their soft fills) */
-  --ob-accent-d: #9c2f0b;
-  --ob-kraft: #7a6f63;
+  --ob-accent-d: #8a2808;
+  --ob-kraft: #62574c;
   --ob-ksoft: #efece6;
   --ob-green: #167a38;
   --ob-gsoft: #dafbe1;
@@ -154,7 +154,7 @@
   --segment-active-text: #ffffff;
 
   /* Operations board accents (mockup: accent-d, kraft, green and their soft fills) */
-  --ob-accent-d: #1f6feb;
+  --ob-accent-d: #79c0ff;
   --ob-kraft: #8b949e;
   --ob-ksoft: #21262d;
   --ob-green: #3fb950;
@@ -173,24 +173,24 @@
   --surface-2: #f3e7d6;
   --surface-raised: #ffffff;
   --border: #efe4d6;
-  --border-strong: #8c8176;
+  --border-strong: #7d7266;
   --text: #2a2521;
-  --text-muted: #8c8176;
-  --primary: #e2612b;
+  --text-muted: #6b6055;
+  --primary: #c04a19;
   --on-primary: #ffffff;
   --primary-subtle: #fbe6d6;
-  --primary-darker: #c44e1e;
+  --primary-darker: #a83e16;
   --accent-fill: #fbe6d6;
-  --on-accent-fill: #c44e1e;
+  --on-accent-fill: #9c3a14;
   --success: #2e7d5b;
   --success-fill: #dceee4;
-  --warning: #9a6b3a;
+  --warning: #744d22;
   --warning-fill: #f3e7d6;
   --danger: #c62828;
   --danger-fill: #ffebe9;
   --info: #1b65b8;
   --info-fill: #e3f0ff;
-  --focus: #e2612b;
+  --focus: #c04a19;
   --charcoal: #2a2521;
   --charcoal-surface: #3b2a20;
   --charcoal-text: #fff9ee;
@@ -221,17 +221,17 @@
   --avatar-text: #7a3f18;
   --stage-bg: linear-gradient(180deg, #ffffff, #fff9f2);
   --hero-ink: #2a2521;
-  --hero-ink-muted: #8c8176;
+  --hero-ink-muted: #6b6055;
   --shadow-card: 0 8px 18px -12px rgba(80, 45, 20, 0.22);
   --shadow-card-lg: 0 16px 36px -20px rgba(80, 45, 20, 0.28);
   --segment-active: #2a2521;
   --segment-active-text: #ffffff;
 
   /* Operations board accents (mockup: accent-d, kraft, green and their soft fills) */
-  --ob-accent-d: #c44e1e;
-  --ob-kraft: #9a6b3a;
+  --ob-accent-d: #a83e16;
+  --ob-kraft: #7a5226;
   --ob-ksoft: #f3e7d6;
-  --ob-green: #2e7d5b;
+  --ob-green: #226646;
   --ob-gsoft: #dceee4;
   --ob-accent-soft: #fbe6d6;
 }
@@ -371,10 +371,10 @@
   --segment-active-text: #0b2e33;
 
   /* Operations board accents (mockup: accent-d, kraft, green and their soft fills) */
-  --ob-accent-d: #8fcdd5;
+  --ob-accent-d: #b8e3e9;
   --ob-kraft: #b8e3e9;
   --ob-ksoft: #1a4a51;
-  --ob-green: #5fc79a;
+  --ob-green: #86e0b8;
   --ob-gsoft: #17503f;
   --ob-accent-soft: #1a4a51;
 }

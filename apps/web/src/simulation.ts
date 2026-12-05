@@ -23,6 +23,7 @@ import type {
   AgentDirectoryEntry,
   AgentReviewSummary,
   AppointmentResult,
+  CaseAgentRating,
   CaseStatus,
   CaseValuation,
   ComplianceAssistantResult,
@@ -680,6 +681,26 @@ const SAMPLE_COMMENTS = [
   'Helpful and quick to reply.',
 ] as const;
 
+const sampleRatings = new Map<string, { rating: number; comment: string; createdAt: string }>();
+
+function ratingView(shipment: StoredShipment): CaseAgentRating {
+  const rating = sampleRatings.get(shipment.id) ?? null;
+  const agencyName = shipment.assignedAgentId ? 'Sample clearing agency' : null;
+  if (rating) return { canRate: false, reason: null, agencyName, rating };
+  if (!shipment.assignedAgentId) {
+    return { canRate: false, reason: 'No agent is appointed to this case.', agencyName, rating };
+  }
+  if (shipment.stage !== 'delivered') {
+    return {
+      canRate: false,
+      reason: 'Ratings open once the case is delivered.',
+      agencyName,
+      rating,
+    };
+  }
+  return { canRate: true, reason: null, agencyName, rating };
+}
+
 function sampleAgencies(): AgentDirectoryEntry[] {
   return SAMPLE_AGENCIES.map(([name, location, area, languages, ratings], index) => {
     const average =
@@ -711,6 +732,7 @@ function sampleAgencies(): AgentDirectoryEntry[] {
 let state = seedState();
 
 export function resetSampleWorkspace(): void {
+  sampleRatings.clear();
   state = seedState();
 }
 
@@ -1188,6 +1210,34 @@ export const sampleApi = {
 
   listAgentProfiles(): Promise<AgentDirectoryEntry[]> {
     return Promise.resolve(clone(state.agentProfiles));
+  },
+
+  getCaseAgentRating(role: SampleRole, userId: string, caseId: string): Promise<CaseAgentRating> {
+    requireRole(role, ['client_viewer']);
+    return Promise.resolve(ratingView(findVisibleShipment(role, userId, caseId)));
+  },
+
+  rateAgent(
+    role: SampleRole,
+    userId: string,
+    caseId: string,
+    input: { rating: number; comment: string },
+  ): Promise<CaseAgentRating> {
+    requireRole(role, ['client_viewer']);
+    const shipment = findVisibleShipment(role, userId, caseId);
+    const view = ratingView(shipment);
+    if (view.rating) throw new Error('You have already rated this case.');
+    if (!view.canRate) throw new Error(view.reason ?? 'This case cannot be rated yet.');
+    if (!Number.isInteger(input.rating) || input.rating < 1 || input.rating > 5) {
+      throw new Error('Choose a rating from 1 to 5.');
+    }
+    sampleRatings.set(shipment.id, {
+      rating: input.rating,
+      comment: input.comment.trim().slice(0, 500),
+      createdAt: new Date().toISOString(),
+    });
+    notify('agent.rated', `Sample rating saved for ${shipment.reference}`);
+    return Promise.resolve(ratingView(shipment));
   },
 
   appointAgent(

@@ -328,7 +328,7 @@ describe('agent directory and consented appointment (e2e)', () => {
     expect(sessions.every((row) => row.revoked_at !== null)).toBe(true);
   });
 
-  it('requires re-sign-in and then shows the case in the agency tenant', async () => {
+  it('requires re-sign-in, shows the case in the agency tenant and lets the importer rate once after delivery', async () => {
     const importer = await newImporter('relogin');
     const caseId = await createCase(importer.email);
     const auth = await bearer(importer.email);
@@ -348,6 +348,64 @@ describe('agent directory and consented appointment (e2e)', () => {
       .get(`/api/v1/shipments/${caseId}`)
       .set('Authorization', `Bearer ${login.body.accessToken as string}`)
       .expect(200);
+
+    const agencyAuth = `Bearer ${login.body.accessToken as string}`;
+    const path = `/api/v1/cases/${caseId}/agent-rating`;
+
+    const early = await server().get(path).set('Authorization', agencyAuth).expect(200);
+    expect(early.body).toMatchObject({ canRate: false, agencyName: 'Copperbelt Clearing' });
+    await server()
+      .post(path)
+      .set('Authorization', agencyAuth)
+      .send({ rating: 5, comment: 'Too early' })
+      .expect(409);
+
+    await db.withTenant(agencyTenant, (trx) =>
+      trx.updateTable('shipments').set({ stage: 'delivered' }).where('id', '=', caseId).execute(),
+    );
+
+    await server()
+      .post(path)
+      .set('Authorization', agencyAuth)
+      .send({ rating: 0, comment: '' })
+      .expect(400);
+    await server()
+      .post(`/api/v1/cases/${uuidv7()}/agent-rating`)
+      .set('Authorization', agencyAuth)
+      .send({ rating: 4, comment: 'Not my case' })
+      .expect(404);
+
+    const open = await server().get(path).set('Authorization', agencyAuth).expect(200);
+    expect(open.body.canRate).toBe(true);
+    const created = await server()
+      .post(path)
+      .set('Authorization', agencyAuth)
+      .send({ rating: 4, comment: 'Clear updates and fair fees.' })
+      .expect(201);
+    expect(created.body).toMatchObject({
+      canRate: false,
+      rating: { rating: 4, comment: 'Clear updates and fair fees.' },
+    });
+    await server()
+      .post(path)
+      .set('Authorization', agencyAuth)
+      .send({ rating: 1, comment: 'Second try' })
+      .expect(409);
+
+    const row = await db.withTenant(agencyTenant, (trx) =>
+      trx
+        .selectFrom('agent_ratings')
+        .select(['is_sample', 'rater_user_id', 'shipment_id'])
+        .where('shipment_id', '=', caseId)
+        .executeTakeFirstOrThrow(),
+    );
+    expect(row).toMatchObject({ is_sample: false, rater_user_id: importer.userId });
+
+    const directory = await server().get('/api/v1/agent-profiles').set('Authorization', agencyAuth);
+    const entry = (directory.body as Array<{ agencyName: string; ratingCount: number }>).find(
+      (item) => item.agencyName === 'Copperbelt Clearing',
+    );
+    expect(entry?.ratingCount).toBeGreaterThanOrEqual(1);
   });
 
   it('rejects a second appointment and an agent without a published profile', async () => {

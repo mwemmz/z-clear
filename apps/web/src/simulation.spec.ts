@@ -34,4 +34,28 @@ describe('sample shipment data', () => {
       }),
     ).toBe(true);
   });
+
+  it('lets an importer rate the agent once, only after delivery', async () => {
+    const user = sampleUser('client_viewer');
+    const shipments = await sampleApi.listShipments('client_viewer', user.id);
+    const appointed = shipments.find((item) => item.assignedAgentId && item.stage !== 'delivered');
+    expect(appointed).toBeDefined();
+    const early = await sampleApi.getCaseAgentRating('client_viewer', user.id, appointed!.id);
+    expect(early.canRate).toBe(false);
+    expect(early.reason).toMatch(/delivered/);
+    expect(() =>
+      sampleApi.rateAgent('client_viewer', user.id, appointed!.id, { rating: 5, comment: '' }),
+    ).toThrow();
+
+    const done = shipments.find((item) => item.assignedAgentId && item.stage === 'delivered');
+    if (!done) return;
+    const saved = await sampleApi.rateAgent('client_viewer', user.id, done.id, {
+      rating: 4,
+      comment: 'Quick',
+    });
+    expect(saved.rating?.rating).toBe(4);
+    expect(() =>
+      sampleApi.rateAgent('client_viewer', user.id, done.id, { rating: 5, comment: '' }),
+    ).toThrow(/already/);
+  });
 });
