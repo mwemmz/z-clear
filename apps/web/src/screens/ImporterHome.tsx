@@ -148,14 +148,22 @@ export function ImporterHome({
             darkSheet
             simulateMovement={simulateMovement}
           />
-          <section className="action-strip home__action" aria-label="Action needed">
-            <span className="action-strip__label">Next action</span>
-            <div className="action-strip__text">
-              <strong>Action needed</strong>
-              <span>{actionText}</span>
-            </div>
-            <p className="provenance">Check the case file before acting. No live ZRA feed.</p>
-          </section>
+          <div className="ihome__side">
+            <section className="action-strip home__action" aria-label="Action needed">
+              <span className="action-strip__label">Next action</span>
+              <div className="action-strip__text">
+                <strong>Action needed</strong>
+                <span>{actionText}</span>
+              </div>
+              <p className="provenance">Check the case file before acting. No live ZRA feed.</p>
+            </section>
+            <section className="card ihome__note" aria-label="Points and referrals">
+              <span className="eyebrow">Points &amp; referrals</span>
+              <strong>Referral records</strong>
+              <p>Structure only. No earning rate, reward or referral claim is configured.</p>
+              <span className="ihero__pill ihero__pill--note">Needs verification</span>
+            </section>
+          </div>
         </div>
 
         <div className="ihome__row">
@@ -183,6 +191,14 @@ export function ImporterHome({
               <IsometricParcel className="quick-vis" />
             </button>
           </div>
+          <section className="card ihome__note ihome__phone" aria-label="Feature phone">
+            <span className="eyebrow">Feature phone</span>
+            <strong>USSD &amp; SMS ready</strong>
+            <p>
+              Every case works on a basic phone. Importers get stage updates by SMS — interface
+              only, nothing is sent yet.
+            </p>
+          </section>
         </div>
 
         {children}

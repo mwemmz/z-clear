@@ -1,4 +1,5 @@
-import { SignOut, Wrench } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight, SignOut, Wrench } from '@phosphor-icons/react';
+import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { isCurrentNav, navItemsFor } from '../app/navigation';
 import { roleLabel, useWorkspace } from '../app/WorkspaceContext';
@@ -10,12 +11,52 @@ export function Sidebar() {
   const navigate = useNavigate();
   const location = useLocation();
   const items = navItemsFor(user?.role);
+  const [expanded, setExpanded] = useState(() => {
+    try {
+      return localStorage.getItem('zclear-rail') !== 'collapsed';
+    } catch {
+      return true;
+    }
+  });
+  const toggle = () => {
+    setExpanded((value) => {
+      try {
+        localStorage.setItem('zclear-rail', value ? 'collapsed' : 'expanded');
+      } catch {
+        /* storage unavailable: the menu still toggles for this visit */
+      }
+      return !value;
+    });
+  };
 
   return (
-    <aside className="app-rail" data-testid="app-rail" aria-label="Primary navigation">
-      <span className="app-rail__mark" aria-hidden="true">
-        P
-      </span>
+    <aside
+      className="app-rail"
+      data-testid="app-rail"
+      data-expanded={expanded}
+      aria-label="Primary navigation"
+    >
+      <div className="app-rail__brand">
+        <span className="app-rail__mark" aria-hidden="true">
+          P
+        </span>
+        <b className="app-rail__wordmark" aria-hidden="true">
+          Portlink
+        </b>
+        <button
+          type="button"
+          className="app-rail__toggle"
+          aria-label={expanded ? 'Collapse menu' : 'Expand menu'}
+          aria-expanded={expanded}
+          onClick={toggle}
+        >
+          {expanded ? (
+            <CaretLeft size={16} weight="bold" aria-hidden="true" />
+          ) : (
+            <CaretRight size={16} weight="bold" aria-hidden="true" />
+          )}
+        </button>
+      </div>
       {user ? (
         <button
           type="button"

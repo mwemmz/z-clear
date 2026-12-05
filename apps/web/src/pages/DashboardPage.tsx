@@ -14,6 +14,16 @@ import {
   trailerMetricsForStage,
 } from '../visuals/LogisticsVisuals';
 
+function progress(stage: ShipmentStatus): { label: string; pct: number } {
+  const pipeline = SHIPMENT_STATUSES.filter((item) => item !== 'on_hold');
+  const index = pipeline.findIndex((item) => item === stage);
+  if (index < 0) return { label: 'On hold · recorded by agency', pct: 0 };
+  return {
+    label: `Stage ${index + 1} of ${pipeline.length}`,
+    pct: ((index + 1) / pipeline.length) * 100,
+  };
+}
+
 interface PlatformAdminOverviewProps {
   shipments: ReadonlyArray<{ stage: ShipmentStatus }>;
   onOpenCases: () => void;
@@ -66,7 +76,8 @@ function PlatformAdminOverview({
       data-testid="platform-admin-dashboard"
       aria-labelledby="platform-admin-heading"
     >
-      <header className="platform-admin-overview__header">
+      <header className="platform-admin-overview__header phero">
+        <img className="phero__truck" src="/visuals/home-truck.jpg" alt="" aria-hidden="true" />
         <div className="platform-admin-overview__copy">
           <span className="eyebrow">Platform workspace</span>
           <h2 id="platform-admin-heading">Operations overview</h2>
@@ -377,6 +388,16 @@ export function DashboardPage() {
                   <dd>{SHIPMENT_STATUS_LABELS[current.stage]} · recorded by agency</dd>
                 </div>
               </dl>
+            </section>
+            <section className="card ops-panel" aria-label="Stage readiness">
+              <h2>Stage progress</h2>
+              <p className="ops-ready__label">{progress(current.stage).label}</p>
+              <div className="ops-ready__bar" aria-hidden="true">
+                <span style={{ width: `${progress(current.stage).pct}%` }} />
+              </div>
+              <p className="ops-ready__note">
+                Recorded by your agency. This is not a customs status and there is no live ZRA feed.
+              </p>
             </section>
             <section className="card ops-panel ops-panel--docs" aria-label="Documents">
               <h2>Documents</h2>

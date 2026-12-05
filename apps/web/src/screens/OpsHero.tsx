@@ -23,7 +23,7 @@ interface Props {
  * facts floating over the trailer and a collapsible shipments list. Every figure
  * here is an agency-entered record; duty is never calculated on this screen.
  */
-export function OpsHero({
+function OpsHeroCard({
   current,
   declaredValue,
   goods,
@@ -42,22 +42,24 @@ export function OpsHero({
         </span>
         <span className="ohero__tag ohero__tag--ghost">Manual record · not a ZRA feed</span>
       </div>
-      <img className="ohero__truck" src="/visuals/ops-truck.jpg" alt="" aria-hidden="true" />
-      <div className="ohero__float">
-        <div className="ohero__card">
-          <small>Declared value</small>
-          <b>{declaredValue}</b>
-          <span className="ohero__mini ohero__mini--warm">agency-entered</span>
-        </div>
-        <div className="ohero__card">
-          <small>Goods</small>
-          <b className="ohero__card-text">{goods}</b>
-          <span className="ohero__mini ohero__mini--green">sample record</span>
-        </div>
-        <div className="ohero__card">
-          <small>Duty</small>
-          <b className="ohero__card-text">Not calculated</b>
-          <span className="ohero__mini ohero__mini--warm">needs verification</span>
+      <div className="ohero__visual">
+        <img className="ohero__truck" src="/visuals/ops-truck.jpg" alt="" aria-hidden="true" />
+        <div className="ohero__float">
+          <div className="ohero__card">
+            <small>Declared value</small>
+            <b>{declaredValue}</b>
+            <span className="ohero__mini ohero__mini--warm">agency-entered</span>
+          </div>
+          <div className="ohero__card">
+            <small>Goods</small>
+            <b className="ohero__card-text">{goods}</b>
+            <span className="ohero__mini ohero__mini--green">sample record</span>
+          </div>
+          <div className="ohero__card">
+            <small>Duty</small>
+            <b className="ohero__card-text">Not calculated</b>
+            <span className="ohero__mini ohero__mini--warm">needs verification</span>
+          </div>
         </div>
       </div>
       <div className={`ohero__ships${open ? '' : ' ohero__ships--collapsed'}`}>
@@ -98,5 +100,41 @@ export function OpsHero({
       </div>
       <p className="ohero__updated">Last recorded {updatedLabel}</p>
     </section>
+  );
+}
+
+type LoadFilter = 'all' | 'transit' | 'hold';
+
+const FILTERS: ReadonlyArray<{ id: LoadFilter; label: string }> = [
+  { id: 'all', label: 'All loads' },
+  { id: 'transit', label: 'In transit' },
+  { id: 'hold', label: 'On hold' },
+];
+
+/** Hero plus a segmented filter that narrows the shipments list. Counts are real records. */
+export function OpsHero(props: Props) {
+  const [filter, setFilter] = useState<LoadFilter>('all');
+  const matches = (item: OpsShipment, id: LoadFilter) =>
+    id === 'all' || (id === 'transit' ? item.stage === 'in_transit' : item.stage === 'on_hold');
+  const visible = props.shipments.filter((item) => matches(item, filter));
+
+  return (
+    <>
+      <OpsHeroCard {...props} shipments={visible} />
+      <div className="ops-chips" role="group" aria-label="Filter loads">
+        {FILTERS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`ops-chip${filter === item.id ? ' ops-chip--on' : ''}`}
+            aria-pressed={filter === item.id}
+            onClick={() => setFilter(item.id)}
+          >
+            {item.label}
+            <em>{props.shipments.filter((ship) => matches(ship, item.id)).length}</em>
+          </button>
+        ))}
+      </div>
+    </>
   );
 }

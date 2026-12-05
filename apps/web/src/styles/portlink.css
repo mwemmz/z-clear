@@ -723,19 +723,6 @@
   }
 }
 
-/* Fade the render's rectangular backdrop into the stage so no box edge shows. */
-.ohero__truck,
-.ihero .ihero__truck {
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, black 7%, black 93%, transparent),
-    linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
-  mask-image:
-    linear-gradient(to right, transparent, black 7%, black 93%, transparent),
-    linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
-}
-
 /* ---- Shared primitives: every inner screen inherits the Portlink panel look ---- */
 @media (min-width: 48rem) {
   .shell--with-rail .page {
@@ -978,4 +965,362 @@
   .ops-panels {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---- Dashboards: photo hero, theme colours, cards inside the trailer ---- */
+.ihero__pill--note {
+  background: var(--ohero-tag-warm-bg);
+  color: var(--ohero-tag-warm-ink);
+  justify-self: start;
+}
+
+.ihome__side {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ihome__note {
+  align-content: start;
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+}
+
+.ihome__note p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.ihome__row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.ihome__row .quick-vis-grid {
+  grid-template-columns: 1fr;
+  margin-bottom: 0;
+}
+
+.ihero__pipe {
+  max-width: 560px;
+}
+
+.ihero__pipe .stage-track__label {
+  font-size: 11px;
+  hyphens: none;
+  overflow-wrap: normal;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+/* The photo sits in a bounded box that matches the stage, so no edge or fade shows. */
+.ohero {
+  min-height: 0;
+  padding: 22px 24px 16px;
+}
+
+.ohero__visual {
+  aspect-ratio: 2340 / 726;
+  justify-self: center;
+  margin-top: -4px;
+  position: relative;
+  width: min(100%, 980px);
+}
+
+.ohero .ohero__truck {
+  height: 100%;
+  inset: 0;
+  left: 0;
+  mask-image: none;
+  -webkit-mask-image: none;
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  position: absolute;
+  width: 100%;
+}
+
+/* Trailer box in the photo: x 23.5-93%, y 3-68%. Cards stay inside its inner panel. */
+.ohero .ohero__float {
+  bottom: auto;
+  display: grid;
+  gap: 2%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 50%;
+  left: 25.5%;
+  position: absolute;
+  right: auto;
+  top: 9%;
+  width: 66%;
+}
+
+.ohero .ohero__card {
+  align-content: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px 12px;
+}
+
+.ohero .ohero__card b {
+  font-size: clamp(12px, 1.5vw, 19px);
+  line-height: 1.2;
+}
+
+.ohero .ohero__card small,
+.ohero .ohero__mini {
+  font-size: clamp(9px, 0.85vw, 11px);
+}
+
+.ohero .ohero__card .ohero__card-text {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  overflow: hidden;
+}
+
+/* Admin overview header reuses the importer hero layout. */
+.platform-admin-overview__header.phero {
+  background: var(--ihero-stage);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card-lg);
+  min-height: 280px;
+  overflow: hidden;
+  padding: 30px 34px;
+  position: relative;
+}
+
+.phero > :not(.phero__truck) {
+  position: relative;
+  z-index: 2;
+}
+
+.phero .phero__truck {
+  bottom: 0;
+  height: 100%;
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  object-position: right center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 58%;
+  z-index: 1;
+}
+
+@media (max-width: 63.99rem) {
+  .ihome__row {
+    grid-template-columns: 1fr;
+  }
+
+  .phero .phero__truck {
+    opacity: 0.35;
+    width: 90%;
+  }
+}
+
+/* ---- Collapsible side menu ---- */
+.app-rail__wordmark,
+.app-rail__toggle {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .app-rail__brand {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .app-rail__brand .app-rail__mark {
+    margin-bottom: 0;
+  }
+
+  .app-rail__toggle {
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: grid;
+    height: 24px;
+    padding: 0;
+    place-items: center;
+    width: 24px;
+  }
+
+  .shell--with-rail:has(.app-rail[data-expanded='true']) .shell__body {
+    padding-left: calc(248px + 30px);
+  }
+
+  .shell--with-rail:has(.app-rail[data-expanded='true']) .shell__header.topbar {
+    padding-left: calc(248px + 30px);
+  }
+
+  .shell--with-rail .app-rail[data-expanded='true'] {
+    align-items: stretch;
+    padding: 22px 14px;
+    width: 248px;
+  }
+
+  .shell--with-rail .app-rail[data-expanded='true'] .app-rail__brand {
+    flex-direction: row;
+    gap: 11px;
+    padding: 0 6px;
+  }
+
+  .shell--with-rail .app-rail[data-expanded='true'] .app-rail__wordmark {
+    display: block;
+    font-size: 19px;
+    letter-spacing: -0.3px;
+  }
+
+  .shell--with-rail .app-rail[data-expanded='true'] .app-rail__toggle {
+    margin-left: auto;
+  }
+
+  .shell--with-rail .app-rail[data-expanded='true'] .app-rail__nav {
+    justify-items: stretch;
+  }
+
+  .shell--with-rail .app-rail[data-expanded='true'] .app-rail__nav button,
+  .shell--with-rail .app-rail[data-expanded='true'] .app-rail__signout,
+  .shell--with-rail .app-rail[data-expanded='true'] .app-rail__demo-tools {
+    display: flex;
+    gap: 12px;
+    height: 44px;
+    justify-content: flex-start;
+    padding: 0 13px;
+    width: 100%;
+  }
+
+  .shell--with-rail .app-rail[data-expanded='true'] .app-rail__label {
+    block-size: auto;
+    clip-path: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    inline-size: auto;
+    margin: 0;
+    overflow: visible;
+    position: static;
+    white-space: nowrap;
+  }
+
+  .shell--with-rail .app-rail[data-expanded='true'] .app-rail__signout {
+    margin-top: auto;
+  }
+}
+
+/* Photo and stage share the same neutral grey, so a short feather hides the edge
+   without any white fade. No blend mode: the photo keeps its own colours. */
+.ohero .ohero__truck,
+.ihero .ihero__truck,
+.phero .phero__truck {
+  mix-blend-mode: normal;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, black 4%, black 96%, transparent),
+    linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent, black 4%, black 96%, transparent),
+    linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+}
+
+.ihero .ihero__truck {
+  width: 52%;
+}
+
+/* Agent home: load filter chips and stage progress bar */
+.ops-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ops-chip {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 600;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.ops-chip em {
+  color: var(--text-muted);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ops-chip--on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+}
+
+.ops-chip--on em {
+  color: inherit;
+}
+
+.ops-ready__label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ops-ready__bar {
+  background: var(--border);
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.ops-ready__bar span {
+  background: var(--primary);
+  border-radius: 999px;
+  display: block;
+  height: 100%;
+}
+
+.ops-ready__note {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.ops-panels {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media (min-width: 48rem) {
+  /* Titles are in the top bar; keep these h1s for assistive tech only. */
+  .shell--with-rail .visual-stage-banner__copy h1 {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+}
+
+.platform-admin-overview__header.phero {
+  align-content: space-between;
+  display: grid;
+  min-height: 300px;
+}
+
+.platform-admin-overview__header.phero .platform-admin-overview__copy {
+  max-width: 42%;
+}
+
+.platform-admin-overview__header.phero .platform-admin-overview__actions {
+  align-self: end;
+  justify-self: start;
 }
