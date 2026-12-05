@@ -735,3 +735,167 @@
     linear-gradient(to right, transparent, black 7%, black 93%, transparent),
     linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
 }
+
+/* ---- Shared primitives: every inner screen inherits the Portlink panel look ---- */
+@media (min-width: 48rem) {
+  .shell--with-rail .page {
+    gap: 18px;
+  }
+
+  /* The top bar already carries the page title; keep the h2 for assistive tech only. */
+  .shell--with-rail .page-header__copy h2 {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .shell--with-rail .page-header {
+    align-items: center;
+  }
+
+  .shell--with-rail .page-header__copy > p {
+    font-size: 0.9375rem;
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  /* Flatten the old photo stage + floating cockpit + raised sheet into one calm canvas. */
+  .shell--with-rail .page-frame .frame__stage {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .shell--with-rail .page-frame .frame__cockpit,
+  .shell--with-rail .frame--plain .frame__cockpit {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 18px;
+    padding: 18px 22px;
+  }
+
+  .shell--with-rail .page-frame .frame__sheet,
+  .shell--with-rail .frame--plain .frame__sheet {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin-top: 0;
+    padding: 0;
+  }
+
+  /* Panels */
+  .shell--with-rail .card,
+  .shell--with-rail .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Nested boxes inside a panel lose their own frame so panels do not stack borders. */
+  .shell--with-rail .card .card,
+  .shell--with-rail .card .panel {
+    background: var(--surface-muted, transparent);
+    box-shadow: none;
+    border-radius: 14px;
+  }
+
+  .shell--with-rail .card > h2:first-child,
+  .shell--with-rail .card > h3:first-child {
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  /* Tabs read as a quiet underline strip. */
+  .shell--with-rail [role='tablist'] {
+    border-bottom: 1px solid var(--border);
+    gap: 4px;
+  }
+
+  .shell--with-rail [role='tab'] {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell--with-rail [role='tab'][aria-selected='true'] {
+    border-bottom-color: var(--primary);
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* Form controls */
+  .shell--with-rail input:not([type='checkbox']):not([type='radio']),
+  .shell--with-rail select,
+  .shell--with-rail textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-height: 42px;
+    padding: 8px 12px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .shell--with-rail h1,
+  .shell--with-rail h2,
+  .shell--with-rail h3,
+  .shell--with-rail h4 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+
+  .shell--with-rail .card h2,
+  .shell--with-rail .card h3 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  /* Banner art and eyebrows repeat what the top bar and icon rail already say. */
+  .shell--with-rail .visual-stage-banner__art,
+  .shell--with-rail .visual-stage-banner__copy .eyebrow {
+    display: none;
+  }
+
+  .shell--with-rail .visual-stage-banner {
+    align-items: center;
+  }
+
+  .shell--with-rail .visual-stage-banner__copy h2 {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .shell--with-rail .pill-filter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .shell--with-rail .pill-filter--active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--surface);
+  }
+
+  .shell--with-rail .quick-vis-card,
+  .shell--with-rail .case-card {
+    border-radius: 18px;
+  }
+}
