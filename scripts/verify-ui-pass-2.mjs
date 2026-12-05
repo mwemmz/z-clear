@@ -167,8 +167,7 @@ async function inspect(page) {
 
 function checkChrome(label, data, viewport) {
   if (data.overflowX > 2) fail(`${label}: horizontal overflow ${data.overflowX}px`);
-  if (data.suspicious.length > 0)
-    fail(`${label}: stray text ${JSON.stringify(data.suspicious)}`);
+  if (data.suspicious.length > 0) fail(`${label}: stray text ${JSON.stringify(data.suspicious)}`);
   if (!data.demoTag) fail(`${label}: Demo tag is not visible`);
   else if (data.demoTag.width > 72 || data.demoTag.height > 40) {
     fail(
@@ -199,9 +198,7 @@ function checkCaseQueue(label, data) {
     );
   }
   if (data.visibleRows !== data.uniqueReferences.length) {
-    fail(
-      `${label}: ${data.visibleRows} visible rows for ${data.uniqueReferences.length} cases`,
-    );
+    fail(`${label}: ${data.visibleRows} visible rows for ${data.uniqueReferences.length} cases`);
   }
 }
 
@@ -219,7 +216,13 @@ function checkCaseFile(label, data) {
     const now = Number(value?.now);
     const min = Number(value?.min);
     const max = Number(value?.max);
-    if (!Number.isFinite(now) || !Number.isFinite(min) || !Number.isFinite(max) || now < min || now > max) {
+    if (
+      !Number.isFinite(now) ||
+      !Number.isFinite(min) ||
+      !Number.isFinite(max) ||
+      now < min ||
+      now > max
+    ) {
       fail(`${label}: progress bar has invalid values ${JSON.stringify(value)}`);
     }
   }
@@ -246,7 +249,10 @@ async function main() {
       // Open the first case from the list, so the check covers the real navigation.
       const label = `agent_staff case file ${size}`;
       await open(page, 'agent_staff', '/cases', viewport, label);
-      await page.locator(viewport === MOBILE ? '.mini-case' : '.visual-case-card').first().click();
+      await page
+        .locator(viewport === MOBILE ? '.mini-case' : '.visual-case-card')
+        .first()
+        .click();
       await page.waitForSelector('[data-testid="case-reference"]', { timeout: 20_000 });
       await page.waitForTimeout(600);
       const data = await inspect(page);
