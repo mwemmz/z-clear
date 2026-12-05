@@ -21,33 +21,35 @@ export function CheckInPage() {
         art="truck"
         photo={cropForRole('driver')}
       >
-        {detail ? (
-          <div style={{ marginBottom: 'var(--space-4)' }}>
-            <CorridorMapCard
-              origin={detail.origin ?? 'Border'}
-              entryPoint={entryPointFor(detail.consignment)}
-              destination={detail.destination ?? 'Lusaka ICD'}
-              stage={detail.stage}
-              darkSheet
-              simulateMovement={Boolean(sampleRole)}
-            />
+        <div className="checkin-layout">
+          {detail ? (
+            <div>
+              <CorridorMapCard
+                origin={detail.origin ?? 'Border'}
+                entryPoint={entryPointFor(detail.consignment)}
+                destination={detail.destination ?? 'Lusaka ICD'}
+                stage={detail.stage}
+                darkSheet
+                simulateMovement={Boolean(sampleRole)}
+              />
+            </div>
+          ) : null}
+          <div className="checkin-card" data-testid="checkin-card">
+            {token && detail ? (
+              <DriverCheckIn token={token} shipment={detail} onCheckedIn={handleCheckedIn} />
+            ) : (
+              <StatePanel
+                variant="empty"
+                title="No assigned delivery"
+                message="Ask your agency to assign a shipment to this driver account."
+                action={
+                  <Button variant="secondary" onClick={() => navigate('/')}>
+                    Refresh view
+                  </Button>
+                }
+              />
+            )}
           </div>
-        ) : null}
-        <div className="checkin-card" data-testid="checkin-card">
-          {token && detail ? (
-            <DriverCheckIn token={token} shipment={detail} onCheckedIn={handleCheckedIn} />
-          ) : (
-            <StatePanel
-              variant="empty"
-              title="No assigned delivery"
-              message="Ask your agency to assign a shipment to this driver account."
-              action={
-                <Button variant="secondary" onClick={() => navigate('/')}>
-                  Refresh view
-                </Button>
-              }
-            />
-          )}
         </div>
       </VisualPageFrame>
     </section>
