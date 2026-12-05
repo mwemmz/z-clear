@@ -7,6 +7,7 @@ import { CasesPage } from '../pages/CasesPage';
 import { CheckInPage } from '../pages/CheckInPage';
 import { DashboardPage } from '../pages/DashboardPage';
 import { DemoPage } from '../pages/DemoPage';
+import { FeaturePhonePage } from '../pages/FeaturePhonePage';
 import { GuidancePage } from '../pages/GuidancePage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { NotificationsPage } from '../pages/NotificationsPage';
@@ -113,6 +114,7 @@ export function AppRoutes() {
         />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="status" element={<StatusPage />} />
+        <Route path="ussd" element={<FeaturePhonePage />} />
         <Route
           path="check-in"
           element={

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import {
   Bell,
   Cards,
+  DeviceMobile,
   CheckCircle,
   FileText,
   Gear,
@@ -78,6 +79,7 @@ export const NAV_ITEMS: Record<string, NavItem[]> = {
       match: '/notifications',
     },
     { label: 'Profile', path: '/settings', icon: <UserCircle size={20} />, match: '/settings' },
+    { label: 'Feature phone', path: '/ussd', icon: <DeviceMobile size={20} />, match: '/ussd' },
   ],
   driver: [
     {
@@ -133,6 +135,7 @@ export function pageTitleFor(pathname: string): { title: string; crumb?: string 
   if (pathname.startsWith('/notifications')) return { title: 'Notifications' };
   if (pathname.startsWith('/settings')) return { title: 'Profile' };
   if (pathname.startsWith('/status')) return { title: 'Status and limits' };
+  if (pathname.startsWith('/ussd')) return { title: 'Feature phone' };
   if (pathname.startsWith('/check-in')) return { title: 'Check-in' };
   if (pathname.startsWith('/demo')) return { title: 'Demo tools' };
   return { title: 'Not found' };

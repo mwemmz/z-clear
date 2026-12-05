@@ -326,5 +326,163 @@ button:active:not(:disabled) {
 /* Keep map controls beneath overlays such as the guided demo bar. */
 .leaflet-container {
   isolation: isolate;
-  z-index: 0;
+}
+
+/* Feature phone (USSD simulator). */
+.feature-phone-page {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.feature-phone-page > .page-header,
+.feature-phone-page > .honesty-label,
+.feature-phone-page > .provenance {
+  justify-self: stretch;
+}
+
+.honesty-label {
+  background: var(--warning-fill);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-surface);
+  color: var(--warning);
+  font-weight: 650;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+}
+
+.provenance code {
+  background: var(--surface-2);
+  border-radius: var(--radius-control);
+  padding: 1px 6px;
+}
+
+.feature-phone {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 32px;
+  box-shadow: var(--shadow-card-lg);
+  display: grid;
+  gap: var(--space-3);
+  max-width: 21rem;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  width: 100%;
+}
+
+.feature-phone__speaker {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+  height: 6px;
+  justify-self: center;
+  width: 3.5rem;
+}
+
+.feature-phone__display {
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-surface);
+  color: var(--text);
+  display: grid;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  gap: var(--space-2);
+  min-height: 14rem;
+  padding: var(--space-3);
+}
+
+.feature-phone__dialled {
+  border-bottom: 1px dashed var(--border-strong);
+  color: var(--primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding-bottom: var(--space-2);
+}
+
+.feature-phone__log {
+  align-content: start;
+  display: grid;
+  gap: var(--space-2);
+  max-height: 11rem;
+  overflow-y: auto;
+}
+
+.feature-phone__log p,
+.feature-phone__display p {
+  margin: 0;
+}
+
+.feature-phone__controls,
+.feature-phone__call-controls {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: 1fr 1fr;
+}
+
+.feature-phone__keypad {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.feature-phone button {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 650;
+  justify-content: center;
+  min-height: 2.75rem;
+  transition: transform 140ms var(--ease-strong);
+}
+
+.feature-phone__controls button {
+  font-size: 0.9rem;
+}
+
+.feature-phone .feature-phone__send {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.feature-phone .feature-phone__end {
+  background: var(--danger-fill, var(--surface));
+  color: var(--danger, var(--text));
+}
+
+@media (min-width: 64rem) {
+  .feature-phone-page {
+    align-items: start;
+    column-gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    justify-items: stretch;
+  }
+
+  .feature-phone-page > .page-header,
+  .feature-phone-page > .honesty-label,
+  .feature-phone-page > .provenance {
+    grid-column: 1;
+  }
+
+  .feature-phone-page > .feature-phone {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+}
+
+.feature-phone {
+  gap: var(--space-2);
+}
+
+.feature-phone__display {
+  min-height: 12rem;
+}
+
+.feature-phone__log {
+  max-height: 9.5rem;
+}
+
+.feature-phone button {
+  min-height: 2.25rem;
 }
