@@ -7,9 +7,10 @@ describe('theme', () => {
     document.documentElement.removeAttribute('data-theme');
   });
 
-  it('validates only the two selectable themes', () => {
+  it('validates only the selectable themes', () => {
     expect(isTheme('light')).toBe(true);
     expect(isTheme('dark')).toBe(true);
+    expect(isTheme('warm')).toBe(true);
     expect(isTheme('cocoa')).toBe(false);
     expect(isTheme('system')).toBe(false);
   });

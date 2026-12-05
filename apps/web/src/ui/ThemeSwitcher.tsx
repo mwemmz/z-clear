@@ -1,4 +1,4 @@
-import { Moon, Sun } from '@phosphor-icons/react';
+import { Moon, Sun, SunHorizon } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import {
   applyTheme,
@@ -11,6 +11,7 @@ import {
 
 const OPTIONS: Array<{ value: Theme; label: string; icon: typeof Sun }> = [
   { value: 'light', label: 'Light', icon: Sun },
+  { value: 'warm', label: 'Warm', icon: SunHorizon },
   { value: 'dark', label: 'Dark', icon: Moon },
 ];
 

@@ -12,7 +12,14 @@ import {
   srcSetFor,
   type PlateIntensity,
   type PlateState,
+  type PlateTheme,
 } from './plates';
+
+/** Map selectable UI themes to plate asset themes (warm uses light plates). */
+function toPlateTheme(t: Theme): PlateTheme {
+  if (t === 'warm') return 'light';
+  return t as PlateTheme;
+}
 import {
   effectivePhotoSetting,
   isPhotoSetting,
@@ -97,7 +104,9 @@ export function BackgroundPlate() {
     [pathname, user?.role, phone, plateState],
   );
   const viewportClass = phone ? 'mobile' : 'pc';
-  const plate = isSignInScreen ? getPlate(theme, selection.scene, viewportClass) : undefined;
+  const plate = isSignInScreen
+    ? getPlate(toPlateTheme(theme), selection.scene, viewportClass)
+    : undefined;
   const intensity: PlateIntensity | null =
     !isSignInScreen || photoSetting === 'off'
       ? null
