@@ -1,3 +1,4 @@
+import { matchesDeclaredType } from './file-signature';
 import { Inject, Injectable } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { ApiError } from '../../common/errors/api-error';
@@ -302,6 +303,12 @@ export class DocumentsService {
     if (!allowed.includes(contentType)) {
       throw ApiError.validation('File type is not allowed', [
         { field: 'file', issue: `content type ${contentType || '(unknown)'} is not allowed` },
+      ]);
+    }
+
+    if (!matchesDeclaredType(file.buffer, contentType)) {
+      throw ApiError.validation('File content does not match its declared type', [
+        { field: 'file', issue: 'content does not match the declared file type' },
       ]);
     }
 

@@ -256,6 +256,23 @@ describe('documents (e2e)', () => {
       .expect(413);
   });
 
+  it('rejects content that does not match its declared type', async () => {
+    const token = await tokenFor(ownerAEmail);
+    const shipmentId = await newShipment(token);
+    const documentId = await addDocument(token, shipmentId, 'commercial_invoice');
+
+    for (const [bytes, type, name] of [
+      [Buffer.from('<html><script>alert(1)</script></html>'), 'application/pdf', 'evil.pdf'],
+      [Buffer.from('<?php system($_GET[1]); ?>'), 'image/png', 'shell.png'],
+    ] as const) {
+      await server()
+        .post(`/api/v1/documents/${documentId}/files`)
+        .set('Authorization', `Bearer ${token}`)
+        .attach('file', bytes, { filename: name, contentType: type })
+        .expect(400);
+    }
+  });
+
   it('blocks downloads of files that failed the scan', async () => {
     const token = await tokenFor(ownerAEmail);
     const shipmentId = await newShipment(token);
