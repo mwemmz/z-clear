@@ -35,8 +35,15 @@ export interface RequestMeta {
   userAgent?: string;
 }
 
+const LOGIN_FAILED_MESSAGE = 'Invalid email or password';
+
+/** A second rotation request inside this window is a double-submit, not theft. */
+const REFRESH_REUSE_GRACE_MS = 10_000;
+
 @Injectable()
 export class AuthService {
+  private dummyHash?: Promise<string>;
+
   constructor(
     @Inject(APP_ENV) private readonly env: AppEnv,
     private readonly db: DatabaseService,
@@ -44,6 +51,11 @@ export class AuthService {
     private readonly tokens: TokenService,
     private readonly audit: AuditService,
   ) {}
+
+  private timingDummyHash(): Promise<string> {
+    this.dummyHash ??= this.passwords.hash('timing-equalisation-not-a-real-password');
+    return this.dummyHash;
+  }
 
   async login(email: string, password: string, meta: RequestMeta): Promise<LoginResult> {
     // SECURITY DEFINER function: authenticates before a tenant is known, since
@@ -54,21 +66,23 @@ export class AuthService {
     `.execute(this.db.kysely);
     const user = rows[0];
 
-    // Generic error everywhere: never reveal whether the account exists.
-    if (!user) {
-      throw ApiError.unauthenticated('Invalid email or password');
-    }
-    if (!user.is_active) {
-      throw ApiError.unauthenticated('Invalid email or password');
-    }
-    if (user.locked_until && user.locked_until.getTime() > Date.now()) {
-      throw ApiError.unauthenticated('Account temporarily locked. Try again later.');
+    // One generic error and one code path cost for every failure: unknown
+    // email, inactive account and locked account all burn a password hash so
+    // neither the message nor the response time reveals whether an account
+    // exists (account enumeration is the first step of credential stuffing).
+    if (
+      !user ||
+      !user.is_active ||
+      (user.locked_until && user.locked_until.getTime() > Date.now())
+    ) {
+      await this.passwords.verify(await this.timingDummyHash(), password);
+      throw ApiError.unauthenticated(LOGIN_FAILED_MESSAGE);
     }
 
     const passwordOk = await this.passwords.verify(user.password_hash, password);
     if (!passwordOk) {
       await this.registerFailedLogin(user);
-      throw ApiError.unauthenticated('Invalid email or password');
+      throw ApiError.unauthenticated(LOGIN_FAILED_MESSAGE);
     }
 
     const role: Role = isRole(user.role) ? user.role : 'client_viewer';
@@ -113,6 +127,9 @@ export class AuthService {
       from auth_refresh_lookup(${hashRefreshToken(rawToken)})
     `.execute(this.db.kysely);
     const stored = rows[0];
+    if (stored?.revoked_at) {
+      await this.handleRevokedRefreshToken(stored, meta);
+    }
     if (!stored || stored.revoked_at || stored.expires_at.getTime() <= Date.now()) {
       throw ApiError.unauthenticated('Invalid refresh token');
     }
@@ -165,6 +182,43 @@ export class AuthService {
       refreshToken: newPair.token,
       user: this.toProfile(userRow.id, stored.tenant_id, userRow.email, role),
     };
+  }
+
+  /**
+   * A rotated refresh token that is presented again means two parties hold the
+   * same token, so one of them stole it. Revoke every session of that user and
+   * record it. A repeat inside a short window is a double-submit, not theft.
+   */
+  private async handleRevokedRefreshToken(
+    stored: RefreshLookupRow,
+    meta: RequestMeta,
+  ): Promise<void> {
+    if (Date.now() - stored.revoked_at!.getTime() < REFRESH_REUSE_GRACE_MS) return;
+    const rotated = await this.db.withTenant(stored.tenant_id, (trx) =>
+      trx
+        .selectFrom('refresh_tokens')
+        .select('replaced_by')
+        .where('id', '=', stored.id)
+        .executeTakeFirst(),
+    );
+    if (!rotated?.replaced_by) return; // a plain logout, not a rotation
+    await this.db.withTenant(stored.tenant_id, (trx) =>
+      trx
+        .updateTable('refresh_tokens')
+        .set({ revoked_at: new Date() })
+        .where('user_id', '=', stored.user_id)
+        .where('revoked_at', 'is', null)
+        .execute(),
+    );
+    await this.audit.record({
+      tenantId: stored.tenant_id,
+      actorUserId: stored.user_id,
+      action: 'auth.refresh_reuse_detected',
+      entityType: 'session',
+      entityId: stored.id,
+      ip: meta.ip,
+      userAgent: meta.userAgent,
+    });
   }
 
   async logout(rawToken: string | undefined, meta: RequestMeta): Promise<void> {

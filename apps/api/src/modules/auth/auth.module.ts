@@ -13,7 +13,12 @@ import { TotpService } from './totp.service';
     JwtModule.registerAsync({
       global: true,
       inject: [APP_ENV],
-      useFactory: (env: AppEnv) => ({ secret: env.AUTH_JWT_SECRET }),
+      useFactory: (env: AppEnv) => ({
+        secret: env.AUTH_JWT_SECRET,
+        // Pin the algorithm so a token can never pick its own (alg confusion).
+        signOptions: { algorithm: 'HS256' },
+        verifyOptions: { algorithms: ['HS256'] },
+      }),
     }),
   ],
   controllers: [AuthController],
