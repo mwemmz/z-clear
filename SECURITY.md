@@ -140,6 +140,9 @@ data. Full detail and model/tool disclosure in `docs/ai-safety.md`.
   bundled; `SCAN_PROVIDER=clamav` talks INSTREAM to an external clamd and reports
   `failed` on timeout or connection error, so a broken scanner never silently
   unlocks a file.
+- The first bytes of every upload must match the declared type (PDF, JPEG, PNG,
+  DOCX signatures), so an HTML or script file cannot pass as a PDF or image
+  because the client set a friendly `Content-Type`.
 - Uploads and downloads carry tighter per-IP throttles (30/min and 60/min) than
   the global 120/min default, and the multipart reader is capped at one file per
   request.
@@ -186,6 +189,60 @@ data. Full detail and model/tool disclosure in `docs/ai-safety.md`.
   been confirmed from primary sources in this environment. Confirm statutory
   retention, lawful basis, and cross-border transfer rules before production.
   Tracked as an open item.
+
+## Hardening pass: production and AI-agent attackers (Dec 2026)
+
+Attackers now use autonomous LLM agents that enumerate every route, chain small
+weaknesses and weaponise published patches within hours. The controls below
+assume that: leak little, answer every failure the same way, limit what any one
+client can do, patch fast, and detect machine-speed behaviour.
+
+Shipped in this pass (each has a test or a config check):
+
+- **No account enumeration by message or timing.** Unknown email, inactive
+  account, locked account and wrong password return the same 401 text, and each
+  burns one Argon2id verification so response time does not reveal the account.
+  Trade-off: a locked user sees the generic message until the lock (15 min)
+  expires.
+- **Refresh-token theft detection.** Presenting an already-rotated refresh token
+  (outside a 10 second double-submit window) revokes every session of that user
+  and writes an `auth.refresh_reuse_detected` audit row.
+- **Algorithm pinning.** Access tokens are signed and verified as HS256 only.
+- **Real client IP for rate limits and audit rows.** `TRUST_PROXY_HOPS` (1 on
+  Render) makes Express derive `req.ip` from the right end of `X-Forwarded-For`.
+  Without it every user shared the proxy's address, so per-IP limits were
+  effectively global. Verify after deploy that audit rows show client addresses;
+  if they show a proxy, raise the value to 2. Render appends to, and does not
+  clear, a client-supplied `X-Forwarded-For`, which is why a hop count is used
+  instead of trusting the whole header.
+- **API docs hidden in production** (`API_DOCS_ENABLED=false`); set `true` only
+  for a reviewer demo.
+- **Upload content verification** by file signature (see Files and documents).
+- **Readiness endpoint** `GET /api/v1/health/ready` checks the database; the
+  health body no longer reports the environment name.
+- **Browser protections on the web host:** `nosniff`, `X-Frame-Options: DENY`,
+  referrer and permissions policies, HSTS, and a Content-Security-Policy in
+  **Report-Only** mode. Move it to enforcing once the console shows no
+  violations on the live app.
+- **CI hardening:** read-only `GITHUB_TOKEN`, actions pinned to full commit SHAs,
+  no persisted checkout credentials, Dependabot with a 5-day cooldown for
+  routine updates, `security.txt` for responsible disclosure.
+
+Still open (tracked, not hidden):
+
+- `SCAN_PROVIDER=noop` in the hosted demo: files are signature-checked but not
+  virus-scanned. Needs an external clamd.
+- Edge bot and agent management: put the web and API behind Cloudflare (WAF,
+  bot score rules, rate limits on `/auth/*` and uploads, Turnstile on login).
+- TOTP enforcement for owners and platform admins (primitives exist).
+- Known-breached-password rejection at account creation and password change.
+- Decoy endpoints/canary tokens that alert on first touch.
+- Enforce the CSP after Report-Only tuning; consider a separate registrable
+  domain for the web and API so SameSite cookies behave predictably.
+- Restore test of the Neon database backup and a written RPO/RTO.
+- Confirm Zambia Data Protection Act duties (registration, 24-hour breach
+  notice to the Commissioner) with a lawyer before real customer data is held.
+- Run `docs/incident-response.md` as a tabletop exercise once.
 
 ## What Phase 0 already does
 
