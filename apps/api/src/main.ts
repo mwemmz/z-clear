@@ -5,7 +5,7 @@ import helmet from 'helmet';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
-import { corsOrigins, loadEnv } from './config/env';
+import { corsOrigins, docsEnabled, loadEnv } from './config/env';
 import { createRootLogger, PinoNestLogger } from './common/logger/logger';
 import { ApiExceptionsFilter } from './common/errors/api-exceptions.filter';
 import { requestIdMiddleware } from './common/http/request-id.middleware';
@@ -19,6 +19,9 @@ async function bootstrap(): Promise<void> {
     logger: new PinoNestLogger(rootLogger),
   });
 
+  // Trust only the configured number of proxy hops, never the whole header.
+  app.getHttpAdapter().getInstance().set('trust proxy', env.TRUST_PROXY_HOPS);
+
   app.setGlobalPrefix('api/v1');
   app.use(helmet());
   app.use(compression());
@@ -28,7 +31,9 @@ async function bootstrap(): Promise<void> {
   app.enableCors({ origin: corsOrigins(env), credentials: true });
   app.enableShutdownHooks();
 
-  setupOpenApi(app, env);
+  if (docsEnabled(env)) {
+    setupOpenApi(app, env);
+  }
 
   await app.listen(env.API_PORT);
   rootLogger.info({ port: env.API_PORT }, 'api listening');

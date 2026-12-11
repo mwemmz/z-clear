@@ -22,6 +22,15 @@ export const envSchema = z.object({
   // Comma-separated list of allowed origins. Empty => same-origin only.
   CORS_ALLOWLIST: z.string().default(''),
 
+  // Number of reverse proxies in front of the API (Render adds at least one).
+  // Express then derives req.ip from the right-hand end of X-Forwarded-For, so
+  // rate limits and audit rows see the real client and a client cannot spoof it.
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
+
+  // Swagger UI and the OpenAPI JSON help attackers map the API. Default: on in
+  // development and test, off in production unless explicitly enabled.
+  API_DOCS_ENABLED: booleanish.optional(),
+
   // Auth. In production AUTH_JWT_SECRET must be provided (see the refine below).
   AUTH_JWT_SECRET: z.string().min(32).default('dev-only-insecure-jwt-secret-please-override-32b'),
   AUTH_ACCESS_TOKEN_TTL: z.string().default('15m'),
@@ -94,6 +103,10 @@ export function corsOrigins(env: AppEnv): string[] {
   return env.CORS_ALLOWLIST.split(',')
     .map((origin) => origin.trim())
     .filter((origin) => origin.length > 0);
+}
+
+export function docsEnabled(env: AppEnv): boolean {
+  return env.API_DOCS_ENABLED ?? env.NODE_ENV !== 'production';
 }
 
 export function allowedUploadTypes(env: AppEnv): string[] {

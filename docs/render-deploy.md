@@ -5,7 +5,7 @@ Blueprint that creates two services from `master`:
 
 | Service | Type | Purpose |
 |---|---|---|
-| `zclear-api` | Node web service | NestJS API at `/api/v1`, OpenAPI at `/api/docs` |
+| `zclear-api` | Node web service | NestJS API at `/api/v1`, OpenAPI at `/api/docs` (off in production unless `API_DOCS_ENABLED=true`) |
 | `zclear-web` | Static site | React/Vite client published from `apps/web/dist` |
 
 Both deploy only after GitHub Actions checks pass (`autoDeployTrigger:

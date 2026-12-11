@@ -15,7 +15,7 @@ See `ARCHITECTURE.md` for the design and `SECURITY.md` for the threat model.
 
 | Path | What |
 |---|---|
-| `apps/api` | NestJS API (modular monolith), `/api/v1`, generated OpenAPI at `/api/docs` |
+| `apps/api` | NestJS API (modular monolith), `/api/v1`, generated OpenAPI at `/api/docs` (hidden in production unless `API_DOCS_ENABLED=true`) |
 | `apps/web` | React + Vite client, mobile-first |
 | `packages/shared` | Shared domain types and pure helpers |
 | `docker/` | Dockerfiles + nginx config |

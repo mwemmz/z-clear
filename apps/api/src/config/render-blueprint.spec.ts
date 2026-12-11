@@ -58,4 +58,22 @@ describe('Render blueprint', () => {
   it('declares the hosted demo password as a Render secret', () => {
     expect(blueprint).toMatch(/- key: HOSTED_DEMO_PASSWORD\s+sync: false/);
   });
+
+  it('keeps the production exposure and proxy settings', () => {
+    expect(blueprint).toMatch(/- key: TRUST_PROXY_HOPS\s+value: '1'/);
+    expect(blueprint).toMatch(/- key: API_DOCS_ENABLED\s+value: 'false'/);
+  });
+
+  it('sets browser security headers on the static web host', () => {
+    for (const header of [
+      'X-Content-Type-Options',
+      'X-Frame-Options',
+      'Referrer-Policy',
+      'Permissions-Policy',
+      'Strict-Transport-Security',
+      'Content-Security-Policy-Report-Only',
+    ]) {
+      expect(blueprint).toContain(`name: ${header}`);
+    }
+  });
 });

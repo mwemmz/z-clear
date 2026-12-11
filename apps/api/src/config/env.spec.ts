@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { corsOrigins, loadEnv } from './env';
+import { corsOrigins, docsEnabled, loadEnv } from './env';
 
 describe('loadEnv', () => {
   it('applies safe defaults', () => {
@@ -51,5 +51,25 @@ describe('loadEnv', () => {
     expect(loadEnv({ ...production, HOSTED_DEMO_SEED_ONCE: 'false' })).toMatchObject({
       HOSTED_DEMO_SEED_ONCE: false,
     });
+  });
+});
+
+describe('production exposure defaults', () => {
+  const prod = {
+    NODE_ENV: 'production',
+    AUTH_JWT_SECRET: 'x'.repeat(40),
+    DATABASE_URL: 'postgres://u:p@localhost:5432/db',
+  } as NodeJS.ProcessEnv;
+
+  it('hides the API docs in production unless explicitly enabled', () => {
+    expect(docsEnabled(loadEnv(prod))).toBe(false);
+    expect(docsEnabled(loadEnv({ ...prod, API_DOCS_ENABLED: 'true' }))).toBe(true);
+    expect(docsEnabled(loadEnv({ NODE_ENV: 'development' } as NodeJS.ProcessEnv))).toBe(true);
+  });
+
+  it('bounds the number of trusted proxy hops', () => {
+    expect(loadEnv(prod).TRUST_PROXY_HOPS).toBe(0);
+    expect(loadEnv({ ...prod, TRUST_PROXY_HOPS: '1' }).TRUST_PROXY_HOPS).toBe(1);
+    expect(() => loadEnv({ ...prod, TRUST_PROXY_HOPS: '50' })).toThrow();
   });
 });

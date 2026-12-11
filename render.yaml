@@ -48,6 +48,15 @@ services:
         value: https://zclear-web.onrender.com
       - key: COOKIE_SECURE
         value: 'true'
+      # Render's proxy sits in front of the API. Trust exactly this many hops so
+      # req.ip (rate limits, audit rows) is the real client. Check an audit row
+      # after deploy; if it shows a proxy address, raise this to 2.
+      - key: TRUST_PROXY_HOPS
+        value: '1'
+      # Swagger UI and openapi.json off in production (recon surface). Set to
+      # 'true' temporarily for a reviewer demo if needed.
+      - key: API_DOCS_ENABLED
+        value: 'false'
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_MIGRATION_URL
@@ -106,6 +115,26 @@ services:
       - path: /backgrounds/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
+      # Browser protections on every page. CSP is Report-Only first so it can be
+      # tuned against the live app without breaking it; enforce once clean.
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(self), payment=(), usb=()
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - path: /*
+        name: Content-Security-Policy-Report-Only
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://zclear-api.onrender.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
     envVars:
       - key: VITE_API_ORIGIN
         fromService:
